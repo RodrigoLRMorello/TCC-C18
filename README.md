@@ -81,7 +81,37 @@ The experiments are conducted on a carefully curated dataset of **30 to 50 Git r
 
 ---
 
-## 4. Evaluation Metrics
+## 4. Repository Validation Script
+The repository includes the Python script [`scripts/validate_repositories.py`](scripts/validate_repositories.py) to support the repository selection stage. It reads a CSV or TSV candidate list with the columns `nome`, `url`, `linguagem`, and `fonte`, then uses the GitHub CLI (`gh`) to collect repository metadata.
+
+The generated output file includes:
+* repository age in years (`age_years`);
+* months since the last commit (`last_commit_months_ago`);
+* star count;
+* number of commits in the default branch;
+* validation reasons and collection errors, when applicable.
+
+### How to run
+Prerequisites:
+* GitHub CLI installed and authenticated with `gh auth login`;
+* Python 3 available in the terminal.
+
+Example:
+
+```powershell
+python scripts/validate_repositories.py examples/repositorios_candidatos.csv `
+  -o examples/resultados.csv `
+  --min-age-years 2 `
+  --max-last-commit-months 6 `
+  --min-stars 100 `
+  --min-commits 500
+```
+
+If no numeric thresholds are provided, the script still collects the metadata and writes the output CSV.
+
+---
+
+## 5. Evaluation Metrics
 
 ### SFL Performance
 Based on the Confusion Matrix classification (True Positive, True Negative, False Positive, False Negative):
@@ -105,7 +135,7 @@ Based on the Confusion Matrix classification (True Positive, True Negative, Fals
 
 ---
 
-## 5. Timeline & Milestones
+## 6. Timeline & Milestones
 The project is organized according to the following academic engineering roadmap:
 * **April:** Initial study and comprehensive literature review.
 * **May:** Dataset filtering, MSR criteria definition, and selection of the 30-50 target repositories.
@@ -117,7 +147,7 @@ The project is organized according to the following academic engineering roadmap
 
 ---
 
-## 6. Academic Context & Authors
+## 7. Academic Context & Authors
 * **Authors:** * Nicholas Sasaki Ogata
   * Rodrigo Leal Reis Morello
   * Vitor Thompson Borges
