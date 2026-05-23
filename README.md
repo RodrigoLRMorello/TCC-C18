@@ -82,7 +82,7 @@ The experiments are conducted on a carefully curated dataset of **30 to 50 Git r
 ---
 
 ## 4. Repository Validation Script
-The repository includes the Python script [`scripts/validate_repositories.py`](scripts/validate_repositories.py) to support the repository selection stage. It reads a CSV or TSV candidate list with the columns `nome`, `url`, `linguagem`, and `fonte`, then uses the GitHub CLI (`gh`) to collect repository metadata.
+The repository includes the Python script [`scripts/validate_repositories.py`](scripts/validate_repositories.py) to support the repository selection stage. It reads a CSV or TSV candidate list with the columns `name`, `url`, `language`, and `source`, then uses the GitHub CLI (`gh`) to collect repository metadata.
 
 The generated output file includes:
 * repository age in years (`age_years`);
@@ -99,8 +99,8 @@ Prerequisites:
 Example:
 
 ```powershell
-python scripts/validate_repositories.py examples/repositorios_candidatos.csv `
-  -o examples/resultados.csv `
+python scripts/validate_repositories.py examples/candidates_repositories.csv `
+  -o examples/repository_validation_results_en.csv `
   --min-age-years 2 `
   --max-last-commit-months 6 `
   --min-stars 100 `
