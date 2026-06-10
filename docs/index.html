@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TCC-C18 Documentation</title>
+  <link rel="stylesheet" href="docs.css">
+  <script>
+    const savedTheme = localStorage.getItem("docs-theme");
+    if (savedTheme === "light") {
+      document.documentElement.classList.add("light");
+    }
+  </script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">C18</div>
+        <strong>TCC-C18</strong>
+        <span>Temporal evaluation of software repositories for automated testing and debugging tasks.</span>
+      </div>
+
+      <div class="side-section">
+        <h2>Pages</h2>
+        <nav class="side-nav" aria-label="Documentation pages">
+          <a href="index.html" aria-current="page">Project Overview</a>
+          <a href="methodology-and-progress.html">Methodology and Progress</a>
+          <a href="data-collection-pipeline.html">Data Collection Pipeline</a>
+        </nav>
+      </div>
+
+      <div class="side-section">
+        <h2>On This Page</h2>
+        <nav class="side-nav" aria-label="Page sections">
+          <a href="#overview">Overview</a>
+          <a href="#research-tracks">Research Tracks</a>
+          <a href="#theory">Theoretical Background</a>
+          <a href="#dataset">Dataset</a>
+          <a href="#scripts">Repository Scripts</a>
+          <a href="#metrics">Evaluation Metrics</a>
+          <a href="#timeline">Timeline</a>
+          <a href="#references">References</a>
+        </nav>
+      </div>
+
+      <button class="theme-toggle" type="button" data-theme-toggle>Switch to light mode</button>
+    </aside>
+
+    <main class="content">
+      <div class="content-inner">
+        <section class="hero" id="overview">
+          <p class="eyebrow">USP Polytechnic School / PCS / 2026</p>
+          <h1>Temporal windows for scalable testing and debugging research.</h1>
+          <p>
+            Developer-facing documentation for the TCC-C18 repository: research motivation, methodology,
+            validation pipeline, evaluation metrics, tools, schedule, and implementation decisions.
+          </p>
+          <ul class="meta">
+            <li>Authors: Nicholas Sasaki Ogata, Rodrigo Leal Reis Morello, Vitor Thompson Borges</li>
+            <li>Advisor: Prof. Dr. Higor Amario de Souza</li>
+            <li>Ecosystems: Java and Python</li>
+            <li>Primary mining tool: PyDriller</li>
+          </ul>
+        </section>
+
+        <section class="doc-section">
+          <h2>Project Objective</h2>
+          <p class="lead">
+            The project investigates how to determine commit time windows, measured in months, that reduce the
+            amount of code processed by automated testing, debugging, and fault localization tools while preserving
+            the quality of their results.
+          </p>
+          <p>
+            Long-lived repositories accumulate commits, branches, refactorings, and obsolete historical information.
+            Running heavy validation tools over the full evolution history can increase execution time, computational
+            cost, and false positives. A temporal window restricts the analysis to the most recently modified code
+            segments, making the evaluated scope smaller and more relevant to current development activity.
+          </p>
+          <div class="callout">
+            <p>
+              <strong>Core hypothesis:</strong> restricting analysis to recent monthly windows reduces processed code
+              and tool execution cost without significantly compromising accuracy, coverage interpretation, mutation
+              score, or developer usefulness.
+            </p>
+          </div>
+          <div class="stat-grid">
+            <div class="stat"><strong>30-50</strong><span>target repositories</span></div>
+            <div class="stat"><strong>3, 6, 9, 12</strong><span>candidate month windows</span></div>
+            <div class="stat"><strong>3</strong><span>validation tracks</span></div>
+            <div class="stat"><strong>2</strong><span>language ecosystems</span></div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="research-tracks">
+          <h2>Research Tracks and Technology Stack</h2>
+          <p>
+            The project evaluates temporal scope optimization across three automated validation tracks, applied in
+            parallel to Java and Python repositories. Repository mining with PyDriller supplies the historical data
+            used to identify the code modified inside each monthly window.
+          </p>
+          <div class="grid">
+            <article class="card">
+              <h3>Spectrum-Based Fault Localization</h3>
+              <p>
+                SFL ranks code entities by suspiciousness using test execution data from passing and failing tests.
+                The project evaluates Ochiai, Tarantula, and Jaccard heuristics.
+              </p>
+              <p><strong>Java:</strong> Jaguar. <strong>Python:</strong> CharmFL.</p>
+            </article>
+            <article class="card">
+              <h3>Test Coverage</h3>
+              <p>
+                Coverage analysis measures which source code elements are exercised by the test suite, with special
+                attention to recently modified modules and files.
+              </p>
+              <p><strong>Java:</strong> JaCoCo. <strong>Python:</strong> coverage.py.</p>
+            </article>
+            <article class="card">
+              <h3>Mutation Testing</h3>
+              <p>
+                Mutation testing injects syntactic changes into the source code and checks whether the test suite
+                detects those artificial faults.
+              </p>
+              <p><strong>Java:</strong> pitest. <strong>Python:</strong> mutpy.</p>
+            </article>
+            <article class="card">
+              <h3>Machine Learning</h3>
+              <p>
+                Time-series models will be evaluated to predict custom temporal thresholds per repository instead of
+                enforcing a single fixed window.
+              </p>
+              <p><strong>Models:</strong> ARIMA, SARIMA, and Prophet.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="doc-section" id="theory">
+          <h2>Theoretical Background</h2>
+          <h3>Mining Software Repositories</h3>
+          <p>
+            Mining Software Repositories is the extraction and analysis of historical data from code repositories,
+            version control systems, defect trackers, and related development artifacts. In this project, MSR is the
+            methodological basis for collecting commit dates, authors, modified files, added lines, removed lines,
+            churn, and modification frequency.
+          </p>
+          <p>
+            PyDriller supports this stage by cloning or inspecting Git repositories and extracting structured metadata.
+            The extracted history makes it possible to define monthly windows and select the files or code sections
+            modified in each interval before running SFL, coverage, and mutation experiments.
+          </p>
+
+          <h3>Spectrum-Based Fault Localization</h3>
+          <p>
+            SFL automates debugging by relating test outcomes to coverage information. It assumes that code elements
+            executed more often by failing tests are more suspicious than elements executed only by passing tests.
+            Tools produce a ranked list of lines, statements, methods, or classes ordered by suspiciousness.
+          </p>
+          <p>
+            Jaguar is used for Java and offers command-line and Eclipse-oriented workflows. CharmFL is used for
+            Python and similarly builds ranked suspiciousness lists from unit-test execution information. The project
+            compares full-repository analysis against temporal-window analysis using ranking and confusion-matrix metrics.
+          </p>
+
+          <h3>Test Coverage</h3>
+          <p>
+            Software testing executes a program with selected inputs to verify whether observed behavior matches
+            expected behavior. Coverage tools report which statements, branches, methods, or files were exercised.
+            The temporal-window strategy focuses attention on recent code sections, where missing test coverage may
+            be more relevant to current development risk.
+          </p>
+
+          <h3>Mutation Testing</h3>
+          <p>
+            Mutation testing evaluates test-suite quality by generating modified versions of a program called mutants.
+            If at least one test fails for a mutant, it is classified as killed. If tests pass, the mutant survives.
+            Equivalent mutants do not produce observable behavioral changes and should be treated separately.
+          </p>
+          <p>
+            Because every mutant may require a test-suite execution, mutation testing can become expensive in large
+            repositories. This track studies whether limiting eligible code to recent temporal windows reduces cost
+            while preserving mutation-score interpretation.
+          </p>
+        </section>
+
+        <section class="doc-section" id="dataset">
+          <h2>Dataset and Repository Selection</h2>
+          <p>
+            Experiments target a curated set of open-source repositories that are active, mature, and equipped with
+            substantial automated tests. The selection pipeline is designed to produce reproducible evidence instead
+            of relying only on manual repository inspection.
+          </p>
+          <ul>
+            <li>Open-source projects.</li>
+            <li>Repository lifetime greater than two years.</li>
+            <li>Recent updates within a six-month period.</li>
+            <li>Primary codebase written in Java or Python.</li>
+            <li>Hundreds or thousands of structured automated tests.</li>
+          </ul>
+          <div class="callout">
+            <p>
+              <strong>SFL restriction:</strong> fault localization requires known real defects for confusion-matrix
+              validation and ranking evaluation. The SFL track therefore uses stable benchmark repositories:
+              Defects4J for Java and BugsInPy for Python.
+            </p>
+          </div>
+        </section>
+
+        <section class="doc-section" id="scripts">
+          <h2>Repository Validation Scripts</h2>
+          <p>
+            The repository contains a two-step screening pipeline. The first script validates repository-level GitHub
+            metadata. The second script consumes that output and validates whether the repository satisfies the
+            automated test-suite criterion.
+          </p>
+
+          <h3>Metadata Validation</h3>
+          <p>
+            <code>scripts/validate_repositories.py</code> reads a CSV or TSV candidate list with the columns
+            <code>name</code>, <code>url</code>, <code>language</code>, and <code>source</code>. It uses the GitHub CLI
+            to collect repository age, months since last commit, stars, default branch, commit count, validation
+            reasons, and collection errors.
+          </p>
+          <pre><code>python scripts/validate_repositories.py examples/candidates_repositories.csv `
+  -o examples/repository_validation_results_en.csv `
+  --min-age-years 2 `
+  --max-last-commit-months 6 `
+  --min-stars 100 `
+  --min-commits 500</code></pre>
+
+          <h3>Test-Suite Validation</h3>
+          <p>
+            <code>scripts/validate_repository_tests.py</code> inspects repository contents on the default branch,
+            detects Python frameworks such as pytest and unittest, detects Java frameworks such as JUnit and TestNG,
+            counts test cases, counts auxiliary test files, and appends approval evidence to the CSV.
+          </p>
+          <pre><code>python scripts/validate_repository_tests.py examples/repository_validation_results_en.csv `
+  -o examples/repository_test_validation_results_en.csv `
+  --min-test-cases 500</code></pre>
+
+          <h3>Batch Execution and Resume</h3>
+          <p>
+            The test-validation script can run in batches and reuse previous output rows. Rows already collected
+            successfully are preserved, while rows with <code>test_collection_error</code> can be retried.
+          </p>
+          <pre><code>python scripts/validate_repository_tests.py examples/repository_validation_results_en.csv `
+  -o examples/repository_test_validation_results_en.csv `
+  --min-test-cases 500 `
+  --batch-size 5 `
+  --batch-number 1</code></pre>
+        </section>
+
+        <section class="doc-section" id="metrics">
+          <h2>Evaluation Metrics</h2>
+          <h3>SFL Metrics</h3>
+          <p>
+            SFL performance is measured with confusion-matrix classification and ranking usefulness. The analyzed
+            elements are classified as true positives, true negatives, false positives, and false negatives.
+          </p>
+          <p><span class="formula">Precision = TP / (TP + FP)</span></p>
+          <p><span class="formula">Recall = TP / (TP + FN)</span></p>
+          <p><span class="formula">F1 = 2 * Precision * Recall / (Precision + Recall)</span></p>
+          <p>
+            Complementary ranking metrics include absolute defect position, top-n inclusion for top-5, top-10,
+            top-20, and top-30, and exam score, which measures the percentage of code inspected until the defect is found.
+          </p>
+
+          <h3>Coverage Metrics</h3>
+          <p>
+            Coverage experiments compare the percentage of code covered with the full repository baseline against
+            the percentage obtained after applying temporal restriction.
+          </p>
+
+          <h3>Mutation Metrics</h3>
+          <p>
+            Mutation experiments track generated mutants, killed mutants, surviving mutants, equivalent mutants, and
+            mutation score.
+          </p>
+          <p><span class="formula">ms(P,T) = DM(P,T) / (M(P) - EM(P))</span></p>
+
+          <h3>Computational Cost</h3>
+          <p>
+            Cost is evaluated through total execution time and the volume of processed code entities or artifacts,
+            such as generated mutants and ranked suspiciousness entities.
+          </p>
+        </section>
+
+        <section class="doc-section" id="timeline">
+          <h2>Timeline and Deliverables</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Phase</th>
+                  <th>Main Activity</th>
+                  <th>Deadline</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Initial Study</td>
+                  <td>Literature review and core concepts.</td>
+                  <td>April</td>
+                </tr>
+                <tr>
+                  <td>Criteria Definition</td>
+                  <td>Selection of 30 to 50 repositories and benchmarks.</td>
+                  <td>May</td>
+                </tr>
+                <tr>
+                  <td>Tool Study</td>
+                  <td>Ecosystem setup and integration with PyDriller.</td>
+                  <td>June</td>
+                </tr>
+                <tr>
+                  <td>Data Collection</td>
+                  <td>Batch extraction and historical dataset automation.</td>
+                  <td>July</td>
+                </tr>
+                <tr>
+                  <td>Window Definition</td>
+                  <td>Manual comparison of 3, 6, 9, and 12 month windows.</td>
+                  <td>September</td>
+                </tr>
+                <tr>
+                  <td>Dynamic Calculation</td>
+                  <td>ARIMA, SARIMA, and Prophet implementation.</td>
+                  <td>November</td>
+                </tr>
+                <tr>
+                  <td>Thesis Writing</td>
+                  <td>Final comparative analysis and monograph writing.</td>
+                  <td>November</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="doc-section" id="references">
+          <h2>References</h2>
+          <ul>
+            <li>BATCHELDER, N. <em>Coverage.py</em>. 2026.</li>
+            <li>BOURQUE, P. et al. The guide to the software engineering body of knowledge. <em>IEEE Software</em>, 1999.</li>
+            <li>DELAMARO, M. E.; MALDONADO, J. C.; JINO, M. <em>Introducao ao Teste de Software</em>. 2016.</li>
+            <li>ECLIPSE. <em>JaCoCo: Java Code Coverage Library</em>. 2025.</li>
+            <li>HASSAN, A. E. The road ahead for mining software repositories. 2008.</li>
+            <li>JUST, R.; JALALI, D.; ERNST, M. D. Defects4J. ISSTA, 2014.</li>
+            <li>MALDONADO, J. C.; DELAMARO, M. E.; VINCENZI, A. M. R. <em>Automatizacao de Teste de Software com Ferramentas de Software Livre</em>. 2018.</li>
+            <li>RIBEIRO, H. L. et al. Jaguar: A spectrum-based fault localization tool for real-world software. ICST, 2018.</li>
+            <li>SARHAN, Q. I. et al. CharmFL: A fault localization tool for Python. SCAM, 2021.</li>
+            <li>TASSEY, G. <em>The Economic Impacts of Inadequate Infrastructure for Software Testing</em>. 2002.</li>
+            <li>VIDONI, M. A systematic process for mining software repositories. <em>Information and Software Technology</em>, 2022.</li>
+            <li>WIDYASARI, R. et al. BugsInPy. ESEC/FSE, 2020.</li>
+          </ul>
+        </section>
+
+        <p class="footer">
+          This page consolidates the repository README and the project specification into a single developer-oriented reference.
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const toggle = document.querySelector("[data-theme-toggle]");
+
+    function syncToggleLabel() {
+      toggle.textContent = root.classList.contains("light") ? "Switch to dark mode" : "Switch to light mode";
+    }
+
+    toggle.addEventListener("click", () => {
+      root.classList.toggle("light");
+      localStorage.setItem("docs-theme", root.classList.contains("light") ? "light" : "dark");
+      syncToggleLabel();
+    });
+
+    syncToggleLabel();
+  </script>
+</body>
+</html>

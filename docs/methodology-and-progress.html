@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Methodology and Progress</title>
+  <link rel="stylesheet" href="docs.css">
+  <script>
+    const savedTheme = localStorage.getItem("docs-theme");
+    if (savedTheme === "light") {
+      document.documentElement.classList.add("light");
+    }
+  </script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">C18</div>
+        <strong>TCC-C18</strong>
+        <span>Research methodology, operational progress, and repository screening decisions.</span>
+      </div>
+
+      <div class="side-section">
+        <h2>Pages</h2>
+        <nav class="side-nav" aria-label="Documentation pages">
+          <a href="index.html">Project Overview</a>
+          <a href="methodology-and-progress.html" aria-current="page">Methodology and Progress</a>
+          <a href="data-collection-pipeline.html">Data Collection Pipeline</a>
+        </nav>
+      </div>
+
+      <div class="side-section">
+        <h2>On This Page</h2>
+        <nav class="side-nav" aria-label="Page sections">
+          <a href="#purpose">Purpose</a>
+          <a href="#stages">Stages</a>
+          <a href="#decisions">Decisions</a>
+          <a href="#rules">Rules</a>
+          <a href="#current-state">Current State</a>
+        </nav>
+      </div>
+
+      <button class="theme-toggle" type="button" data-theme-toggle>Switch to light mode</button>
+    </aside>
+
+    <main class="content">
+      <div class="content-inner">
+        <section class="hero" id="purpose">
+          <p class="eyebrow">Methodology</p>
+          <h1>Repository screening with traceable evidence.</h1>
+          <p>
+            This page records the implemented methodology for selecting repositories, validating metadata,
+            collecting test-suite evidence, and keeping the thesis narrative aligned with the automation code.
+          </p>
+        </section>
+
+        <section class="doc-section">
+          <h2>Purpose</h2>
+          <p class="lead">
+            The project needs repositories that are theoretically aligned with the TCC criteria and operationally
+            viable for later SFL, coverage, mutation, and temporal-window experiments.
+          </p>
+          <p>
+            The methodology therefore uses an incremental process: assemble candidates, validate repository-level
+            metadata, and then validate the automated test-suite criterion with direct evidence from repository
+            contents. This reduces manual subjectivity and preserves traceability between input candidates, applied
+            rules, generated spreadsheets, and final acceptance or rejection.
+          </p>
+        </section>
+
+        <section class="doc-section" id="stages">
+          <h2>Implemented Stages</h2>
+          <div class="grid">
+            <article class="card">
+              <h3>Stage 1: Candidate Prospecting</h3>
+              <p>
+                Candidate Java and Python repositories are assembled from open-source project discovery. This stage is
+                exploratory and does not serve as the final validation mechanism.
+              </p>
+              <p class="muted">Output: candidate list in CSV or TSV form.</p>
+            </article>
+            <article class="card">
+              <h3>Stage 2: Metadata Validation</h3>
+              <p>
+                <code>scripts/validate_repositories.py</code> reads the candidate spreadsheet and collects GitHub
+                repository metadata through GraphQL using the GitHub CLI.
+              </p>
+              <p class="muted">Output: repository metadata spreadsheet with validation reasons and row errors.</p>
+            </article>
+            <article class="card">
+              <h3>Stage 3: Test-Suite Validation</h3>
+              <p>
+                <code>scripts/validate_repository_tests.py</code> consumes the metadata spreadsheet, inspects the
+                repository tree, downloads candidate files, and validates test-framework evidence.
+              </p>
+              <p class="muted">Output: enriched spreadsheet with framework evidence, test counts, and approval.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="doc-section">
+          <h2>Why the Process Is Split</h2>
+          <p>
+            Metadata validation and test-suite validation answer different questions and use different levels of
+            repository access. Keeping them separate makes the pipeline easier to resume, test, and evolve.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Stage</th>
+                  <th>Question Answered</th>
+                  <th>Data Source</th>
+                  <th>Typical Failure Mode</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Metadata validation</td>
+                  <td>Does the repository meet general screening criteria?</td>
+                  <td>GitHub GraphQL repository metadata</td>
+                  <td>Repository not found, inaccessible repository, malformed URL</td>
+                </tr>
+                <tr>
+                  <td>Test-suite validation</td>
+                  <td>Does the repository have a structured automated test suite in relevant volume?</td>
+                  <td>Repository tree and file contents</td>
+                  <td>Rate limits, download issues, missing framework evidence, insufficient test count</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="doc-section" id="decisions">
+          <h2>Detailed Decisions</h2>
+          <h3>GitHub GraphQL for metadata</h3>
+          <p>
+            GraphQL is used because name with owner, creation date, default branch, last commit date, star count, and
+            default-branch commit history total fit naturally in a single repository query.
+          </p>
+
+          <h3>REST tree listing for test validation</h3>
+          <p>
+            Test validation needs file paths, sizes, and blobs. The recursive tree endpoint is a better fit for that
+            file-level inspection than the metadata query.
+          </p>
+
+          <h3>Multiple download strategies</h3>
+          <p>
+            Candidate files are downloaded through raw GitHub content first, then Git blob access, then the contents
+            endpoint. This reduces authenticated API pressure and tolerates different GitHub CLI behaviors.
+          </p>
+
+          <h3>Resumable output</h3>
+          <p>
+            Long repository lists and rate limits make restart cost high. The script reuses rows collected
+            successfully and retries only rows that contain <code>test_collection_error</code>.
+          </p>
+
+          <h3>Batch execution</h3>
+          <p>
+            Collection can run in batches using <code>--batch-size</code> and <code>--batch-number</code>, reducing
+            rate-limit pressure and making progress review easier.
+          </p>
+
+          <h3>Semicolon-delimited quoted CSV</h3>
+          <p>
+            CSV writers use <code>;</code> as delimiter and quote every field to improve Google Sheets and Excel
+            import behavior in locales that expect semicolon-separated spreadsheets.
+          </p>
+        </section>
+
+        <section class="doc-section" id="rules">
+          <h2>Current Validation Rules</h2>
+          <div class="grid">
+            <article class="card">
+              <h3>Metadata Stage</h3>
+              <ul>
+                <li>Language must be <code>python</code> or <code>java</code>.</li>
+                <li>Source must be <code>github</code>, <code>defects4j</code>, or <code>bugsinpy</code>.</li>
+                <li>Optional thresholds may require minimum age, recent activity, stars, and commit count.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>Test-Suite Stage</h3>
+              <ul>
+                <li>Framework evidence must exist for the repository language.</li>
+                <li>At least <code>500</code> detected test cases are required by default.</li>
+                <li>Python cases are counted from <code>test_*</code> functions and methods.</li>
+                <li>Java cases are counted from methods annotated with <code>@Test</code>.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="doc-section">
+          <h2>Operational Flow</h2>
+          <ol>
+            <li>Assemble or update the candidate repository list.</li>
+            <li>Run <code>scripts/validate_repositories.py</code> to produce the metadata spreadsheet.</li>
+            <li>Run <code>scripts/validate_repository_tests.py</code> to enrich the spreadsheet with test evidence.</li>
+            <li>Repeat test validation in batches when necessary.</li>
+            <li>Reuse the same output file to resume interrupted or rate-limited runs.</li>
+            <li>Import the semicolon-delimited CSV into Google Sheets or Excel for manual inspection.</li>
+          </ol>
+        </section>
+
+        <section class="doc-section" id="current-state">
+          <h2>Current State</h2>
+          <p>
+            The repository currently contains a working screening pipeline with unit tests covering metadata parsing,
+            CSV writing, batch argument validation, resumable output behavior, file download fallbacks, and
+            language-specific test detection heuristics.
+          </p>
+          <div class="callout">
+            <p>
+              New collection rules or heuristics should update the scripts, tests, and documentation together so the
+              final thesis remains aligned with the data-generation process.
+            </p>
+          </div>
+        </section>
+
+        <p class="footer">Methodology page for the TCC-C18 developer documentation.</p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const toggle = document.querySelector("[data-theme-toggle]");
+
+    function syncToggleLabel() {
+      toggle.textContent = root.classList.contains("light") ? "Switch to dark mode" : "Switch to light mode";
+    }
+
+    toggle.addEventListener("click", () => {
+      root.classList.toggle("light");
+      localStorage.setItem("docs-theme", root.classList.contains("light") ? "light" : "dark");
+      syncToggleLabel();
+    });
+
+    syncToggleLabel();
+  </script>
+</body>
+</html>

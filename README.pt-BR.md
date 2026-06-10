@@ -5,6 +5,11 @@
 
 > Esta é a documentação em Português. For the primary English version of this file, check out [README.md](README.md).
 
+As documentações HTML voltadas para desenvolvimento estão em:
+* [`docs/index.html`](docs/index.html)
+* [`docs/methodology-and-progress.html`](docs/methodology-and-progress.html)
+* [`docs/data-collection-pipeline.html`](docs/data-collection-pipeline.html)
+
 Este repositório armazena o desenvolvimento, scripts de automação e modelos preditivos desenvolvidos para o nosso Trabalho de Conclusão de Curso (TCC) em Engenharia de Computação na Escola Politécnica da Universidade de São Paulo (USP).
 
 ---
@@ -115,6 +120,44 @@ O roadmap técnico e científico do projeto segue as seguintes fases de entrega:
 * **Setembro:** Execução dos experimentos experimentais segmentados (janelas de 3, 6, 9 e 12 meses) e determinação manual do ponto ótimo preliminar.
 * **Novembro:** Implementação do pipeline de Cálculo Dinâmico com Machine Learning (ARIMA/SARIMA/Prophet).
 * **Novembro:** Cruzamento final de métricas de qualidade vs. custo computacional e escrita final da monografia.
+
+---
+
+## Etapa adicional de validação de testes
+O repositório também inclui o script [`scripts/validate_repository_tests.py`](scripts/validate_repository_tests.py), responsável por pós-processar a CSV gerada na etapa de validação de metadados e verificar se cada repositório satisfaz o critério de suíte de testes automatizados.
+
+Essa etapa:
+* lê a planilha CSV já gerada;
+* inspeciona o conteúdo atual do repositório no GitHub na branch padrão;
+* detecta evidências de framework de testes em Python (`pytest`, `unittest`) e Java (`JUnit`, `TestNG`);
+* conta casos de teste detectados e arquivos de teste auxiliares;
+* acrescenta as colunas `test_framework_detected`, `test_framework_evidence`, `test_case_count`, `test_files_count`, `test_validation_reasons`, `tests_approved` e `test_collection_error`.
+
+O repositório só é aprovado nessa etapa quando:
+* há evidência de framework compatível com a linguagem; e
+* existem pelo menos 500 casos de teste detectados por padrão.
+
+Exemplo:
+
+```powershell
+python scripts/validate_repository_tests.py examples/repository_validation_results_en.csv `
+  -o examples/repository_test_validation_results_en.csv `
+  --min-test-cases 500
+```
+
+Se a CSV de saída já existir, o script reaproveita linhas coletadas anteriormente sem `test_collection_error` e tenta novamente apenas as linhas que falharam. Use `--no-resume` para forçar uma nova coleta completa.
+
+Para coletar os repositórios em lotes de 5, execute um número de lote por vez:
+
+```powershell
+python scripts/validate_repository_tests.py examples/repository_validation_results_en.csv `
+  -o examples/repository_test_validation_results_en.csv `
+  --min-test-cases 500 `
+  --batch-size 5 `
+  --batch-number 1
+```
+
+Depois repita com `--batch-number 2`, `--batch-number 3` e assim por diante. As linhas fora do lote selecionado são mantidas no arquivo de saída, preservando resultados anteriores de coleta bem-sucedida ou com erro.
 
 ---
 
