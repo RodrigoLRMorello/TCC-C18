@@ -41,6 +41,11 @@ def read_candidates(path: Path) -> list[dict[str, str]]:
 def write_results(path: Path, rows: list[dict[str, Any]]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as csv_file:
-        writer = csv.DictWriter(csv_file, fieldnames=RESULT_FIELDNAMES)
+        writer = csv.DictWriter(
+            csv_file,
+            fieldnames=RESULT_FIELDNAMES,
+            delimiter=";",
+            quoting=csv.QUOTE_ALL,
+        )
         writer.writeheader()
         writer.writerows(rows)
