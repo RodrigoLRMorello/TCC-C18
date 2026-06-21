@@ -4,6 +4,8 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
+from repository_validation.paths import DATA_ROOT
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Validate candidate repositories using metadata from GitHub CLI."
@@ -17,8 +19,8 @@ def parse_args() -> argparse.Namespace:
         "-o",
         "--output",
         type=Path,
-        default=Path("repository_validation_results_en.csv"),
-        help="Output CSV path. Default: repository_validation_results_en.csv",
+        default=DATA_ROOT / "intermediate" / "repository-validation-results.csv",
+        help="Output CSV path. Default: data/intermediate/repository-validation-results.csv",
     )
     parser.add_argument(
         "--min-age-years",

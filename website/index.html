@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TCC-C18 Documentation</title>
-  <link rel="stylesheet" href="docs.css">
+  <link rel="stylesheet" href="assets/docs.css">
   <script>
     const savedTheme = localStorage.getItem("docs-theme");
     if (savedTheme === "light") {
@@ -25,7 +25,7 @@
         <h2>Pages</h2>
         <nav class="side-nav" aria-label="Documentation pages">
           <a href="index.html" aria-current="page">Project Overview</a>
-          <a href="project-dashboard.html">Project Dashboard</a>
+          <a href="../dashboard/index.html">Project Dashboard</a>
           <a href="methodology-and-progress.html">Methodology and Progress</a>
           <a href="data-collection-pipeline.html">Data Collection Pipeline</a>
         </nav>
@@ -87,7 +87,7 @@
           </div>
           <div class="callout">
             <p>
-              <strong>Track current collection:</strong> the <a href="project-dashboard.html">project dashboard</a>
+              <strong>Track current collection:</strong> the <a href="../dashboard/index.html">project dashboard</a>
               consolidates repository metadata, test-suite validation, dataset balance, errors, and pending work.
             </p>
           </div>
@@ -223,13 +223,13 @@
 
           <h3>Metadata Validation</h3>
           <p>
-            <code>scripts/validate_repositories.py</code> reads a CSV or TSV candidate list with the columns
+            <code>tools/repository-screening/commands/validate-repositories.py</code> reads a CSV or TSV candidate list with the columns
             <code>name</code>, <code>url</code>, <code>language</code>, and <code>source</code>. It uses the GitHub CLI
             to collect repository age, months since last commit, stars, default branch, commit count, validation
             reasons, and collection errors.
           </p>
-          <pre><code>python scripts/validate_repositories.py examples/candidates_repositories.csv `
-  -o examples/repository_validation_results_en.csv `
+          <pre><code>python tools/repository-screening/commands/validate-repositories.py data/input/candidate-repositories-with-benchmarks.csv `
+  -o data/intermediate/repository-validation-results.csv `
   --min-age-years 2 `
   --max-last-commit-months 6 `
   --min-stars 100 `
@@ -237,12 +237,12 @@
 
           <h3>Test-Suite Validation</h3>
           <p>
-            <code>scripts/validate_repository_tests.py</code> inspects repository contents on the default branch,
+            <code>tools/repository-screening/commands/validate-repository-tests.py</code> inspects repository contents on the default branch,
             detects Python frameworks such as pytest and unittest, detects Java frameworks such as JUnit and TestNG,
             counts test cases, counts auxiliary test files, and appends approval evidence to the CSV.
           </p>
-          <pre><code>python scripts/validate_repository_tests.py examples/repository_validation_results_en.csv `
-  -o examples/repository_test_validation_results_en.csv `
+          <pre><code>python tools/repository-screening/commands/validate-repository-tests.py data/intermediate/repository-validation-results.csv `
+  -o data/processed/repository-test-validation-results.csv `
   --min-test-cases 500</code></pre>
 
           <h3>Batch Execution and Resume</h3>
@@ -250,8 +250,8 @@
             The test-validation script can run in batches and reuse previous output rows. Rows already collected
             successfully are preserved, while rows with <code>test_collection_error</code> can be retried.
           </p>
-          <pre><code>python scripts/validate_repository_tests.py examples/repository_validation_results_en.csv `
-  -o examples/repository_test_validation_results_en.csv `
+          <pre><code>python tools/repository-screening/commands/validate-repository-tests.py data/intermediate/repository-validation-results.csv `
+  -o data/processed/repository-test-validation-results.csv `
   --min-test-cases 500 `
   --batch-size 5 `
   --batch-number 1</code></pre>

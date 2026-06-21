@@ -6,16 +6,18 @@
 > Esta é a documentação em Português. For the primary English version of this file, check out [README.md](README.md).
 
 As documentações HTML voltadas para desenvolvimento estão em:
-* [`docs/index.html`](docs/index.html)
-* [`docs/project-dashboard.html`](docs/project-dashboard.html)
-* [`docs/methodology-and-progress.html`](docs/methodology-and-progress.html)
-* [`docs/data-collection-pipeline.html`](docs/data-collection-pipeline.html)
+* [`website/index.html`](website/index.html)
+* [`dashboard/index.html`](dashboard/index.html)
+* [`website/methodology-and-progress.html`](website/methodology-and-progress.html)
+* [`website/data-collection-pipeline.html`](website/data-collection-pipeline.html)
 
 Sirva a raiz do repositório por HTTP para o dashboard consultar os CSVs atuais. Os dois scripts de validação atualizam
-o snapshot automaticamente após salvar os resultados. Execute `python scripts/generate-dashboard-data.py` para uma
+o snapshot automaticamente após salvar os resultados. Execute `python tools/repository-screening/commands/generate-dashboard-data.py` para uma
 regeneração manual quando necessário.
 
 Este repositório armazena o desenvolvimento, scripts de automação e modelos preditivos desenvolvidos para o nosso Trabalho de Conclusão de Curso (TCC) em Engenharia de Computação na Escola Politécnica da Universidade de São Paulo (USP).
+
+A implementação Python atual em [`tools/repository-screening/`](tools/repository-screening/) é uma ferramenta auxiliar de pesquisa usada para construir o conjunto de dados. Ela não é a implementação dos experimentos principais de análise temporal. Dados da pesquisa, documentação mantida manualmente, site estático e dashboard ficam separados em `data/`, `docs/`, `website/` e `dashboard/`, respectivamente.
 
 ---
 
@@ -129,7 +131,7 @@ O roadmap técnico e científico do projeto segue as seguintes fases de entrega:
 ---
 
 ## Etapa adicional de validação de testes
-O repositório também inclui o script [`scripts/validate_repository_tests.py`](scripts/validate_repository_tests.py), responsável por pós-processar a CSV gerada na etapa de validação de metadados e verificar se cada repositório satisfaz o critério de suíte de testes automatizados.
+O repositório também inclui o comando auxiliar [`validate-repository-tests.py`](tools/repository-screening/commands/validate-repository-tests.py), responsável por pós-processar a CSV gerada na etapa de validação de metadados e verificar se cada repositório satisfaz o critério de suíte de testes automatizados.
 
 Essa etapa:
 * lê a planilha CSV já gerada;
@@ -145,8 +147,8 @@ O repositório só é aprovado nessa etapa quando:
 Exemplo:
 
 ```powershell
-python scripts/validate_repository_tests.py examples/repository_validation_results_en.csv `
-  -o examples/repository_test_validation_results_en.csv `
+python tools/repository-screening/commands/validate-repository-tests.py data/intermediate/repository-validation-results.csv `
+  -o data/processed/repository-test-validation-results.csv `
   --min-test-cases 500
 ```
 
@@ -155,8 +157,8 @@ Se a CSV de saída já existir, o script reaproveita linhas coletadas anteriorme
 Para coletar os repositórios em lotes de 5, execute um número de lote por vez:
 
 ```powershell
-python scripts/validate_repository_tests.py examples/repository_validation_results_en.csv `
-  -o examples/repository_test_validation_results_en.csv `
+python tools/repository-screening/commands/validate-repository-tests.py data/intermediate/repository-validation-results.csv `
+  -o data/processed/repository-test-validation-results.csv `
   --min-test-cases 500 `
   --batch-size 5 `
   --batch-number 1

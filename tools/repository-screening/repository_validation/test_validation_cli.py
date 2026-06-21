@@ -3,6 +3,8 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
+from repository_validation.paths import DATA_ROOT
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Validate repository test-suite criteria using a previously generated CSV."
@@ -16,8 +18,8 @@ def parse_args() -> argparse.Namespace:
         "-o",
         "--output",
         type=Path,
-        default=Path("repository_test_validation_results_en.csv"),
-        help="Output CSV path. Default: repository_test_validation_results_en.csv",
+        default=DATA_ROOT / "processed" / "repository-test-validation-results.csv",
+        help="Output CSV path. Default: data/processed/repository-test-validation-results.csv",
     )
     parser.add_argument(
         "--min-test-cases",

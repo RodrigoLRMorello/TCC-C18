@@ -5,12 +5,12 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
+from repository_validation.paths import DASHBOARD_ROOT, DATA_ROOT
 
-ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_CANDIDATES = ROOT / "candidate-repositories.csv"
-DEFAULT_METADATA = ROOT / "examples" / "repository_validation_results_en.csv"
-DEFAULT_TESTS = ROOT / "examples" / "repository_test_validation_results_en.csv"
-DEFAULT_OUTPUT = ROOT / "docs" / "dashboard-data.js"
+DEFAULT_CANDIDATES = DATA_ROOT / "input" / "candidate-repositories.csv"
+DEFAULT_METADATA = DATA_ROOT / "intermediate" / "repository-validation-results.csv"
+DEFAULT_TESTS = DATA_ROOT / "processed" / "repository-test-validation-results.csv"
+DEFAULT_OUTPUT = DASHBOARD_ROOT / "data" / "dashboard-data.js"
 
 FIELDS = (
     "name",

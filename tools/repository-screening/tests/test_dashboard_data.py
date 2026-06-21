@@ -8,11 +8,10 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from repository_validation.dashboard_data import update_dashboard_snapshot
-import validate_repositories
-import validate_repository_tests
+from repository_validation import validate_repositories, validate_repository_tests
 
 
 class TestDashboardData(unittest.TestCase):

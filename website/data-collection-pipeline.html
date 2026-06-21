@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Data Collection Pipeline</title>
-  <link rel="stylesheet" href="docs.css">
+  <link rel="stylesheet" href="assets/docs.css">
   <script>
     const savedTheme = localStorage.getItem("docs-theme");
     if (savedTheme === "light") {
@@ -25,7 +25,7 @@
         <h2>Pages</h2>
         <nav class="side-nav" aria-label="Documentation pages">
           <a href="index.html">Project Overview</a>
-          <a href="project-dashboard.html">Project Dashboard</a>
+          <a href="../dashboard/index.html">Project Dashboard</a>
           <a href="methodology-and-progress.html">Methodology and Progress</a>
           <a href="data-collection-pipeline.html" aria-current="page">Data Collection Pipeline</a>
         </nav>
@@ -72,13 +72,13 @@
               <tbody>
                 <tr>
                   <td>Repository metadata validation</td>
-                  <td><code>scripts/validate_repositories.py</code></td>
+                  <td><code>tools/repository-screening/commands/validate-repositories.py</code></td>
                   <td><code>candidate_csv_files.py</code>, <code>github_client.py</code>, <code>validation.py</code>, <code>validation_result_rows.py</code></td>
                   <td>Repository metadata spreadsheet</td>
                 </tr>
                 <tr>
                   <td>Test-suite validation</td>
-                  <td><code>scripts/validate_repository_tests.py</code></td>
+                  <td><code>tools/repository-screening/commands/validate-repository-tests.py</code></td>
                   <td><code>test_validation_csv_files.py</code>, <code>github_repository_contents.py</code>, <code>test_suite_analysis.py</code>, <code>test_validation_rows.py</code></td>
                   <td>Enriched spreadsheet with test evidence</td>
                 </tr>
@@ -91,7 +91,7 @@
           <h2>Step 1: Metadata Validation</h2>
           <h3>Entry point</h3>
           <p>
-            <code>scripts/validate_repositories.py</code> reads command-line thresholds, opens the candidate CSV or TSV,
+            <code>tools/repository-screening/commands/validate-repositories.py</code> reads command-line thresholds, opens the candidate CSV or TSV,
             iterates through rows, and writes one output row per repository.
           </p>
 
@@ -127,7 +127,7 @@
           <h2>Step 2: Test-Suite Validation</h2>
           <h3>Entry point</h3>
           <p>
-            <code>scripts/validate_repository_tests.py</code> reads the metadata spreadsheet, validates batch arguments,
+            <code>tools/repository-screening/commands/validate-repository-tests.py</code> reads the metadata spreadsheet, validates batch arguments,
             builds caches for resumable execution, and processes only rows selected for the current run.
           </p>
 
@@ -242,8 +242,8 @@
             <li>Run metadata collection before test validation.</li>
             <li>Prefer batch execution for large repository sets.</li>
             <li>Reuse the same output file to benefit from resumable execution.</li>
-            <li>Both validation scripts update <code>docs/dashboard-data.js</code> after writing their results.</li>
-            <li>Use <code>python scripts/generate-dashboard-data.py</code> to regenerate the dashboard snapshot manually.</li>
+            <li>Both validation commands update <code>dashboard/data/dashboard-data.js</code> after writing their results.</li>
+            <li>Use <code>python tools/repository-screening/commands/generate-dashboard-data.py</code> to regenerate the dashboard snapshot manually.</li>
             <li>When changing heuristics, update the tests and this HTML documentation.</li>
           </ul>
         </section>

@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tcc-repository-screening"
+version = "0.1.0"
+description = "Auxiliary tooling for screening repositories used in the TCC dataset."
+requires-python = ">=3.10"
+
+[project.scripts]
+validate-repositories = "repository_validation.validate_repositories:main"
+validate-repository-tests = "repository_validation.validate_repository_tests:main"
+generate-dashboard-data = "repository_validation.generate_dashboard_data:main"
+
+[tool.setuptools]
+packages = ["repository_validation"]
+

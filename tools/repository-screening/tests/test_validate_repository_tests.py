@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from repository_validation.test_validation_csv_files import (
     read_validation_results,
@@ -15,7 +15,7 @@ from repository_validation.test_validation_csv_files import (
 )
 from repository_validation.test_validation_models import TestValidationThresholds
 from repository_validation.test_validation_rows import build_test_validation_row
-from validate_repository_tests import (
+from repository_validation.validate_repository_tests import (
     build_resume_cache,
     build_existing_result_cache,
     is_row_in_batch,

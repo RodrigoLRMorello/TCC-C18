@@ -1,6 +1,6 @@
 # Project Methodology and Progress
 
-> Prefer the HTML version for day-to-day reading: [docs/methodology-and-progress.html](/C:/Users/nicho/source/repos/TCC-C18/docs/methodology-and-progress.html).
+> Prefer the HTML version for day-to-day reading: [`website/methodology-and-progress.html`](../../website/methodology-and-progress.html).
 
 This document records, incrementally, the methodology adopted in the project and what has been completed so far. The intention is to keep this material as a living document throughout the TCC development, adding new stages, decisions, partial results, and process adjustments as the project evolves.
 
@@ -61,7 +61,7 @@ The objective of this stage was to transform the preliminary candidate list into
 
 ### Description of the Python script
 
-The main script is located at [scripts/validate_repositories.py](/C:/Users/nicho/source/repos/TCC-C18/scripts/validate_repositories.py) and its purpose is to validate candidate repositories from an input CSV or TSV file, query metadata from GitHub, and generate an output file with the consolidated results.
+The main command is located at [`tools/repository-screening/commands/validate-repositories.py`](../../tools/repository-screening/commands/validate-repositories.py) and its purpose is to validate candidate repositories from an input CSV or TSV file, query metadata from GitHub, and generate an output file with the consolidated results.
 
 In summary, the script:
 
@@ -82,7 +82,7 @@ The current process uses the following technical resources:
 - `csv` and `pathlib` for reading and writing tabular files;
 - `GitHub CLI (gh)` to query the GitHub GraphQL API;
 - a `GraphQL` query to retrieve repository and default branch data;
-- helper modules in `scripts/repository_validation/` to separate input reading, metadata collection, validation, and output row generation.
+- helper modules in `tools/repository-screening/repository_validation/` to separate input reading, metadata collection, validation, and output row generation.
 
 ### Metadata currently collected
 
@@ -124,7 +124,7 @@ The objective of this stage is to replace subjective inspection of test presence
 
 ### Description of the Python script
 
-The script responsible for this stage is located at [scripts/validate_repository_tests.py](/C:/Users/nicho/source/repos/TCC-C18/scripts/validate_repository_tests.py). It reads the CSV generated in the metadata validation stage, inspects the current contents of each GitHub repository on its default branch, and appends objective test-related evidence to a new output file.
+The command responsible for this stage is located at [`tools/repository-screening/commands/validate-repository-tests.py`](../../tools/repository-screening/commands/validate-repository-tests.py). It reads the CSV generated in the metadata validation stage, inspects the current contents of each GitHub repository on its default branch, and appends objective test-related evidence to a new output file.
 
 In summary, the script:
 
@@ -146,7 +146,7 @@ This stage extends the automation pipeline with the following technical resource
 - `Python` as the main automation language;
 - `csv` and `pathlib` for reading the previous spreadsheet and generating the enriched output;
 - `GitHub CLI (gh)` to inspect repository trees and file contents through the REST API;
-- helper modules in `scripts/repository_validation/` dedicated to:
+- helper modules in `tools/repository-screening/repository_validation/` dedicated to:
   - reading and writing the second-stage CSV;
   - retrieving repository trees and file contents;
   - detecting testing framework evidence;

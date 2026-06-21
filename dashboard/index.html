@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Project Dashboard | TCC-C18</title>
-  <link rel="stylesheet" href="docs.css">
-  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="../website/assets/docs.css">
+  <link rel="stylesheet" href="assets/dashboard.css">
   <script>
     const savedTheme = localStorage.getItem("docs-theme");
     if (savedTheme === "light") document.documentElement.classList.add("light");
@@ -23,10 +23,10 @@
       <div class="side-section">
         <h2>Pages</h2>
         <nav class="side-nav" aria-label="Documentation pages">
-          <a href="index.html">Project Overview</a>
-          <a href="project-dashboard.html" aria-current="page">Project Dashboard</a>
-          <a href="methodology-and-progress.html">Methodology and Progress</a>
-          <a href="data-collection-pipeline.html">Data Collection Pipeline</a>
+          <a href="../website/index.html">Project Overview</a>
+          <a href="index.html" aria-current="page">Project Dashboard</a>
+          <a href="../website/methodology-and-progress.html">Methodology and Progress</a>
+          <a href="../website/data-collection-pipeline.html">Data Collection Pipeline</a>
         </nav>
       </div>
 
@@ -195,13 +195,13 @@
 
         <footer class="footer dashboard-footer">
           <p>Live CSVs are checked every 30 seconds. Validation scripts refresh the fallback snapshot automatically.</p>
-          <code>python scripts/generate-dashboard-data.py</code>
+          <code>python tools/repository-screening/commands/generate-dashboard-data.py</code>
         </footer>
       </div>
     </main>
   </div>
 
-  <script src="dashboard-data.js"></script>
-  <script src="dashboard.js"></script>
+  <script src="data/dashboard-data.js"></script>
+  <script src="assets/dashboard.js"></script>
 </body>
 </html>

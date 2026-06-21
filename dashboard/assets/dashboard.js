@@ -2,9 +2,9 @@
   "use strict";
 
   const FILES = {
-    candidates: "../candidate-repositories.csv",
-    metadata: "../examples/repository_validation_results_en.csv",
-    tests: "../examples/repository_test_validation_results_en.csv",
+    candidates: "../data/input/candidate-repositories.csv",
+    metadata: "../data/intermediate/repository-validation-results.csv",
+    tests: "../data/processed/repository-test-validation-results.csv",
   };
   const REFRESH_INTERVAL = 30000;
   const number = new Intl.NumberFormat("en-US");
