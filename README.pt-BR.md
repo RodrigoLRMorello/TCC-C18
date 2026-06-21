@@ -7,8 +7,13 @@
 
 As documentações HTML voltadas para desenvolvimento estão em:
 * [`docs/index.html`](docs/index.html)
+* [`docs/project-dashboard.html`](docs/project-dashboard.html)
 * [`docs/methodology-and-progress.html`](docs/methodology-and-progress.html)
 * [`docs/data-collection-pipeline.html`](docs/data-collection-pipeline.html)
+
+Sirva a raiz do repositório por HTTP para o dashboard consultar os CSVs atuais. Os dois scripts de validação atualizam
+o snapshot automaticamente após salvar os resultados. Execute `python scripts/generate-dashboard-data.py` para uma
+regeneração manual quando necessário.
 
 Este repositório armazena o desenvolvimento, scripts de automação e modelos preditivos desenvolvidos para o nosso Trabalho de Conclusão de Curso (TCC) em Engenharia de Computação na Escola Politécnica da Universidade de São Paulo (USP).
 

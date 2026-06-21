@@ -7,8 +7,13 @@
 
 Developer-facing HTML documentation lives in:
 * [`docs/index.html`](docs/index.html)
+* [`docs/project-dashboard.html`](docs/project-dashboard.html)
 * [`docs/methodology-and-progress.html`](docs/methodology-and-progress.html)
 * [`docs/data-collection-pipeline.html`](docs/data-collection-pipeline.html)
+
+Serve the repository root over HTTP to let the dashboard poll the current CSV files. Both validation scripts update
+the bundled snapshot automatically after saving results. Run `python scripts/generate-dashboard-data.py` to regenerate
+it manually when needed.
 
 This repository contains the ongoing development, automated pipelines, and predictive models for our Graduation Project (TCC) in Computer Engineering at the Escola Politécnica of the University of São Paulo (USP).
 

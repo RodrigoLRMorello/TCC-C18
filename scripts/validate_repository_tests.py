@@ -4,6 +4,7 @@ import sys
 from typing import Any
 
 from repository_validation.test_validation_cli import parse_args
+from repository_validation.dashboard_data import update_dashboard_snapshot
 from repository_validation.test_validation_csv_files import (
     read_validation_results,
     write_test_validation_results,
@@ -113,6 +114,14 @@ def main() -> int:
 
     write_test_validation_results(args.output, fieldnames, enriched_rows)
     print(f"Results saved to: {args.output}")
+    try:
+        update_dashboard_snapshot(
+            metadata_path=args.input,
+            tests_path=args.output,
+        )
+        print("Dashboard snapshot updated.")
+    except Exception as exc:  # noqa: BLE001
+        print(f"Warning: dashboard snapshot was not updated: {exc}", file=sys.stderr)
     return 0
 
 

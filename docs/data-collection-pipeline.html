@@ -25,6 +25,7 @@
         <h2>Pages</h2>
         <nav class="side-nav" aria-label="Documentation pages">
           <a href="index.html">Project Overview</a>
+          <a href="project-dashboard.html">Project Dashboard</a>
           <a href="methodology-and-progress.html">Methodology and Progress</a>
           <a href="data-collection-pipeline.html" aria-current="page">Data Collection Pipeline</a>
         </nav>
@@ -241,6 +242,8 @@
             <li>Run metadata collection before test validation.</li>
             <li>Prefer batch execution for large repository sets.</li>
             <li>Reuse the same output file to benefit from resumable execution.</li>
+            <li>Both validation scripts update <code>docs/dashboard-data.js</code> after writing their results.</li>
+            <li>Use <code>python scripts/generate-dashboard-data.py</code> to regenerate the dashboard snapshot manually.</li>
             <li>When changing heuristics, update the tests and this HTML documentation.</li>
           </ul>
         </section>
