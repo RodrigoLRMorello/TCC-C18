@@ -9,6 +9,7 @@ Developer-facing HTML documentation lives in:
 * [`website/index.html`](website/index.html)
 * [`dashboard/index.html`](dashboard/index.html)
 * [`website/methodology-and-progress.html`](website/methodology-and-progress.html)
+* [`website/temporal-analysis-pilot.html`](website/temporal-analysis-pilot.html)
 * [`website/data-collection-pipeline.html`](website/data-collection-pipeline.html)
 
 Serve the repository root over HTTP to let the dashboard poll the current CSV files. Both validation scripts update

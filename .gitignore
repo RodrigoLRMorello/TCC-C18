@@ -1,4 +1,8 @@
 __pycache__/
 *.py[cod]
-.agents
+.agents/*
+!.agents/skills/
+.agents/skills/*
+!.agents/skills/update-project-website/
+!.agents/skills/update-project-website/**
 .obsidian

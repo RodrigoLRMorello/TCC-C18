@@ -9,6 +9,7 @@ As documentações HTML voltadas para desenvolvimento estão em:
 * [`website/index.html`](website/index.html)
 * [`dashboard/index.html`](dashboard/index.html)
 * [`website/methodology-and-progress.html`](website/methodology-and-progress.html)
+* [`website/temporal-analysis-pilot.html`](website/temporal-analysis-pilot.html)
 * [`website/data-collection-pipeline.html`](website/data-collection-pipeline.html)
 
 Sirva a raiz do repositório por HTTP para o dashboard consultar os CSVs atuais. Os dois scripts de validação atualizam
