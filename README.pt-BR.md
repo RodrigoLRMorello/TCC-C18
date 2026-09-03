@@ -18,7 +18,7 @@ regeneração manual quando necessário.
 
 Este repositório armazena o desenvolvimento, scripts de automação e modelos preditivos desenvolvidos para o nosso Trabalho de Conclusão de Curso (TCC) em Engenharia de Computação na Escola Politécnica da Universidade de São Paulo (USP).
 
-A implementação Python atual em [`tools/repository-screening/`](tools/repository-screening/) é uma ferramenta auxiliar de pesquisa usada para construir o conjunto de dados. Ela não é a implementação dos experimentos principais de análise temporal. Dados da pesquisa, documentação mantida manualmente, site estático e dashboard ficam separados em `data/`, `docs/`, `website/` e `dashboard/`, respectivamente.
+A implementação Python atual em [`tools/repository-screening/`](tools/repository-screening/) é uma ferramenta auxiliar de pesquisa usada para construir o conjunto de dados. Ela não é a implementação dos experimentos principais de análise temporal. O piloto de análise temporal será implementado como um pacote independente em `tools/temporal-analysis/`, conforme o [`plano de implementação`](docs/methodology/temporal-analysis-implementation-plan-pt-br.md). Dados da pesquisa, documentação mantida manualmente, site estático e dashboard ficam separados em `data/`, `docs/`, `website/` e `dashboard/`, respectivamente.
 
 ---
 

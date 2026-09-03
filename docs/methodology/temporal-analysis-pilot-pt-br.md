@@ -28,7 +28,7 @@ O piloto inclui:
 - as janelas `full`, 3, 6, 9 e 12 meses;
 - 30 condições reais de execução;
 - execução isolada em contêineres OCI sem privilégios;
-- preservação dos artefatos nativos e de seus hashes;
+- preservação dos artefatos nativos e de seus caminhos de origem;
 - normalização em oito datasets CSV;
 - verificações cruzadas entre cada execução restrita e o resultado derivado de
   `full`;
@@ -77,7 +77,9 @@ As quatro unidades produzem 30 condições reais, executadas sequencialmente:
 ```
 
 Cada condição corresponde a uma unidade, trilha, ferramenta, janela e
-configuração congelada.
+configuração congelada. Ela recebe um ID legível formado por linguagem, papel da
+unidade, trilha, ferramenta e janela. Uma execução é identificada por esse ID e
+pelo número da tentativa, `1` ou `2`; não são calculados IDs criptográficos.
 
 ### 3.2. Filas de candidatos
 
@@ -216,8 +218,7 @@ Para cada condição:
 
 - todo arquivo aplicável deve mapear para pelo menos uma entidade nativa;
 - toda entidade deve retornar sem ambiguidade a um arquivo selecionado;
-- a configuração exata do filtro deve ser materializada e receber SHA-256 antes
-  da execução;
+- a configuração exata do filtro deve ser materializada antes da execução;
 - o adaptador deve usar esse mesmo arquivo, sem regenerá-lo;
 - as entidades observadas no relatório devem ser reconciliadas com o mapeamento.
 
@@ -283,7 +284,8 @@ mutantes elegíveis do alvo são executados. Não há quantidade fixa, percentua
 ou amostragem de mutantes.
 
 Cada mutante preserva caminho, linha, operador nativo, família de operador,
-status nativo e um fingerprint estável. Os status canônicos são `killed`,
+chave nativa e status nativo. Esses campos formam sua identidade estrutural para
+comparação entre janelas. Os status canônicos são `killed`,
 `survived`, `uncovered`, `timeout`, `invalid`, `error` e `excluded`. Status
 nativos desconhecidos invalidam o resultado.
 
@@ -363,11 +365,11 @@ qualidade nem percentual mínimo de redução.
 
 Devem ser validados:
 
-- hash e conteúdo do manifesto;
+- conteúdo e estrutura do manifesto;
 - identidade dos snapshots, benchmarks, imagens e ferramentas;
 - ausência de `author_date`;
 - aninhamento das janelas;
-- completude dos mapeamentos e igualdade do filtro executado com seu hash;
+- completude dos mapeamentos e uso do arquivo de filtro registrado na condição;
 - inexistência de arquivos de produção fora do escopo;
 - fórmulas, denominadores, enums, chaves e ordenação dos oito CSVs;
 - rastreabilidade de cada linha de resultado até a condição, tentativa e
@@ -388,9 +390,9 @@ Cobertura exige igualdade de:
 
 Mutação exige igualdade de:
 
-- conjunto de fingerprints pertencentes ao escopo;
-- arquivo, linha e operador por fingerprint;
-- status canônico por fingerprint.
+- conjunto de identidades estruturais de mutantes pertencentes ao escopo;
+- arquivo, linha, operador e chave nativa por identidade;
+- status canônico por identidade.
 
 SFL exige igualdade de:
 
@@ -452,3 +454,11 @@ O resultado do piloto autoriza apenas a continuidade do método validado. As
 margens do experimento principal, repetições, escala do corpus, automação da
 janela e infraestrutura de execução em lote devem ser definidas depois do
 `go`.
+
+Para manter a implementação mínima, os manifestos são armazenados em JSON e o
+piloto não calcula hashes próprios para manifestos, CSVs, filtros, inventários,
+mapeamentos ou resultados. A integridade é verificada pela estrutura, pelas
+referências entre os arquivos e pela política de não sobrescrita. Permanecem
+apenas identificadores externos necessários para reproduzir o ambiente: SHAs Git
+dos commits e digests das imagens OCI. Essa simplificação não oferece detecção
+criptográfica de alterações manuais nos artefatos depois de produzidos.
