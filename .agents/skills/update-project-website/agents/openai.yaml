@@ -1,0 +1,4 @@
+interface:
+  display_name: "Update Project Website"
+  short_description: "Keep TCC-C18 HTML documentation synchronized"
+  default_prompt: "Use $update-project-website to synchronize the TCC-C18 HTML documentation with the repository sources."

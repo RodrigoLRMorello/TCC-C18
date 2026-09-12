@@ -9,6 +9,7 @@ Developer-facing HTML documentation lives in:
 * [`website/index.html`](website/index.html)
 * [`dashboard/index.html`](dashboard/index.html)
 * [`website/methodology-and-progress.html`](website/methodology-and-progress.html)
+* [`website/temporal-analysis-pilot.html`](website/temporal-analysis-pilot.html)
 * [`website/data-collection-pipeline.html`](website/data-collection-pipeline.html)
 
 Serve the repository root over HTTP to let the dashboard poll the current CSV files. Both validation scripts update
@@ -17,7 +18,7 @@ it manually when needed.
 
 This repository contains the ongoing development, automated pipelines, and predictive models for our Graduation Project (TCC) in Computer Engineering at the Escola Politécnica of the University of São Paulo (USP).
 
-The current Python implementation under [`tools/repository-screening/`](tools/repository-screening/) is auxiliary research tooling used to construct the dataset. It is not the implementation of the main temporal-analysis experiments. Research data, human-maintained documentation, the static website, and the dashboard are kept in `data/`, `docs/`, `website/`, and `dashboard/` respectively.
+The current Python implementation under [`tools/repository-screening/`](tools/repository-screening/) is auxiliary research tooling used to construct the dataset. It is not the implementation of the main temporal-analysis experiments. The temporal-analysis pilot will be implemented as an independent package under `tools/temporal-analysis/`, as defined by the [`implementation plan`](docs/methodology/temporal-analysis-implementation-plan-pt-br.md). Research data, human-maintained documentation, the static website, and the dashboard are kept in `data/`, `docs/`, `website/`, and `dashboard/` respectively.
 
 ---
 

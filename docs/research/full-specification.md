@@ -195,6 +195,16 @@ Where:
 - **M(P):** total number of generated mutants;
 - **EM(P):** number of mutants equivalent to `P`.
 
+Mutation tools do not determine `EM(P)` automatically. They first report a raw
+score with an explicit denominator. The temporal-analysis pilot keeps that raw
+score as its primary deterministic result and validates an exploratory,
+stratified manual-review procedure over surviving mutants. The pilot review
+does not alter quality gates or produce a confirmatory equivalence-adjusted
+score. Before the main experiment, the review evidence must be used to freeze
+whether and how `EM(P)` will be estimated, including sampling, independent
+review, disagreement handling, and uncertainty. An unresolved mutant must never
+be silently counted as equivalent.
+
 ---
 
 # 3. Project Stage Specification
@@ -231,6 +241,33 @@ In this stage, the focus will be on studying the tools presented in subsections 
 In addition to these tools, PyDriller will also be used, a Python library focused on Mining Software Repositories (MSR), which allows structured extraction of historical data from Git repositories, such as commits, authors, modified files, and code metrics. In the context of this work, PyDriller will be employed to support the collection and organization of the data necessary for defining and analyzing the temporal windows used in the experiments.
 
 The use of PyDriller in this work will initially occur through cloning or accessing the selected repositories and extracting their historical versioning data. From this, information such as commit dates, authors, modified files, number of added and removed lines, and modification frequency in specific code sections will be collected. These data will be organized into a structured database to allow analysis of the temporal evolution of the repositories. As a result, it will be possible to define monthly temporal windows, identifying which files or code sections were modified in each analyzed interval. Thus, PyDriller will be used as support to delimit the subset of code that will be submitted to the defect localization, test coverage, and mutation testing tools in each experiment.
+
+Repository-controlled commands, including dependency installation, build,
+tests, coverage, mutation testing, and fault-localization collection, must run
+in reproducible OCI containers rather than directly on the host. Images are
+identified by immutable digests and executions use non-root users, disposable
+workspaces, explicit resource limits, controlled mounts, and no host
+credentials or container-runtime socket. Network access is restricted to a
+recorded dependency-preparation stage; accepted experimental executions use a
+verified dependency bundle with networking disabled. The pilot uses its CLI,
+immutable manifests, and artifacts as orchestration state without requiring a
+database-backed service.
+
+Each planned tool/window condition may retain multiple failed or diagnostic
+attempts, but only one validated attempt can become its official result. Tool
+completion, normalization, validation, and acceptance are separate recorded
+states. Final datasets reference both the planned condition and the accepted
+attempt, preventing retries or partially processed artifacts from entering the
+analysis.
+
+Pilot execution completion and main-study readiness are separate decisions. The
+pilot may be execution-complete after every planned condition reaches an
+accepted or documented terminal state, including blocked or invalid tracks.
+The original main experiment receives a `go` decision only when pilot execution
+is complete and all required Java and Python coverage, mutation, and SFL tracks
+are validated. A blocked or invalid required track produces `no-go` until the
+affected stage passes or a formal research-protocol amendment defines and
+validates a changed study.
 
 ---
 
