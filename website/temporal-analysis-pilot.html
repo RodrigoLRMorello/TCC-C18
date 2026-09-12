@@ -18,7 +18,7 @@
       <div class="brand">
         <div class="brand-mark">C18</div>
         <strong>TCC-C18</strong>
-        <span>Consolidated methodology and implementation plan for the temporal-analysis pilot.</span>
+        <span>A plain-language guide to the temporal-analysis pilot and its implementation plan.</span>
       </div>
 
       <div class="side-section">
@@ -36,17 +36,18 @@
         <h2>On This Page</h2>
         <nav class="side-nav" aria-label="Page sections">
           <a href="#overview">Overview</a>
-          <a href="#decisions">Pilot Decisions</a>
-          <a href="#units">Selected Units</a>
-          <a href="#qualification">Qualification</a>
-          <a href="#data-flow">History and Scopes</a>
-          <a href="#protocols">Analysis Protocols</a>
-          <a href="#outputs">CSV and Validation</a>
-          <a href="#completion">Completion Criteria</a>
-          <a href="#implementation">Implementation</a>
-          <a href="#phases">Implementation Phases</a>
-          <a href="#testing">Testing and Milestones</a>
-          <a href="#risks">Risks and Items to Freeze</a>
+          <a href="#context">Context and Purpose</a>
+          <a href="#concepts">Key Concepts</a>
+          <a href="#scope">Scope and Boundaries</a>
+          <a href="#design">Experimental Design</a>
+          <a href="#selection">Candidate Selection</a>
+          <a href="#windows">Temporal Windows</a>
+          <a href="#tracks">Analysis Tracks</a>
+          <a href="#workflow">Pilot Workflow</a>
+          <a href="#evidence">Evidence and Results</a>
+          <a href="#validation">Validation and Decision</a>
+          <a href="#implementation">Implementation Plan</a>
+          <a href="#limitations">Limitations</a>
         </nav>
       </div>
 
@@ -56,1033 +57,458 @@
     <main class="content">
       <div class="content-inner">
         <section class="hero" id="overview">
-          <p class="eyebrow">Temporal Analysis / Pilot</p>
-          <h1>Validate the methods before scaling the experiment.</h1>
+          <p class="eyebrow">Temporal Analysis / Proposed Pilot</p>
+          <h1>Test the complete method before running the main experiment.</h1>
           <p>
-            This page consolidates the complete pilot methodology and its implementation plan. The pilot verifies
-            that selected repositories, tools, temporal scopes, metrics, artifacts, normalizers, and integrity checks
-            work together in a reproducible end-to-end flow.
+            This pilot checks whether repository selection, temporal filters, analysis tools, saved evidence, and
+            validation rules can work together from beginning to end. It is a method and integration check: it does
+            not determine the best time window and does not confirm the research hypothesis.
           </p>
           <ul class="meta">
-            <li>Four experimental units</li>
             <li>Java and Python</li>
-            <li>Coverage, mutation, and SFL</li>
-            <li>Final outputs in CSV</li>
-            <li>One accepted execution per configuration</li>
+            <li>Coverage, mutation testing, and fault localization</li>
+            <li>Five temporal windows</li>
+            <li>30 real execution conditions</li>
+            <li>Final decision: <code>go</code> or <code>no-go</code></li>
           </ul>
+          <div class="callout">
+            <p>
+              <strong>Current status:</strong> the pilot and its implementation are planned. The implementation is
+              intended to live in <code>tools/temporal-analysis/</code>; this page describes required behavior and
+              acceptance criteria, not completed software or experimental results.
+            </p>
+          </div>
         </section>
 
-        <section class="doc-section">
-          <h2>Pilot Purpose and Boundaries</h2>
+        <section class="doc-section" id="context">
+          <h2>Context and Purpose</h2>
           <p class="lead">
-            The practical question is whether the complete temporal-analysis workflow can be executed, normalized,
-            validated, and traced before the main experiment begins.
+            The project studies whether software-analysis tools can focus on recently changed production files and
+            process less code without losing too much useful information.
+          </p>
+          <p>
+            Large repositories contain years of code and history. Coverage, mutation testing, and fault-localization
+            tools may inspect many files that have not changed recently. The main research will compare a complete
+            repository snapshot with smaller scopes, such as files modified during the last three or six months.
+          </p>
+          <p>
+            Before that comparison can be trusted, the team must show that the procedure is feasible and traceable.
+            The pilot asks whether the project can select suitable repositories, build five temporal scopes, apply
+            each scope during real tool execution, convert outputs to common datasets, and verify every result against
+            its original evidence.
           </p>
           <div class="grid">
             <article class="card">
-              <h3>The pilot validates</h3>
+              <h3>What success means</h3>
+              <p>All six language-and-analysis combinations work in every window and pass independent checks.</p>
+            </article>
+            <article class="card">
+              <h3>What success does not mean</h3>
+              <p>The pilot does not show which window is best, that results generalize, or that execution is faster.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="doc-section" id="concepts">
+          <h2>Key Concepts</h2>
+          <div class="grid">
+            <article class="card">
+              <h3>Repository snapshot</h3>
+              <p>A fixed Git state, identified by a commit SHA. All windows use the same code, dependencies, and tests.</p>
+            </article>
+            <article class="card">
+              <h3>Temporal window</h3>
+              <p>A set of production files selected by recent eligible Git changes: <code>full</code>, 3, 6, 9, or 12 months.</p>
+            </article>
+            <article class="card">
+              <h3>Experimental unit</h3>
+              <p>A general repository snapshot or a known benchmark defect analyzed by one of the tools.</p>
+            </article>
+            <article class="card">
+              <h3>Execution condition</h3>
+              <p>One fixed combination of unit, track, tool, window, and configuration, executed separately.</p>
+            </article>
+            <article class="card">
+              <h3>Native artifact</h3>
+              <p>An original tool report, log, patch, or receipt preserved as the source of normalized results.</p>
+            </article>
+            <article class="card">
+              <h3>Cross-check</h3>
+              <p>A restricted view calculated from <code>full</code> and compared with the real restricted execution.</p>
+            </article>
+            <article class="card">
+              <h3>Benchmark defect</h3>
+              <p>A documented bug with faulty and corrected versions, tests, and a known patch.</p>
+            </article>
+            <article class="card">
+              <h3>OCI container</h3>
+              <p>An isolated, Docker-compatible environment that fixes runtime and tool versions.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="doc-section" id="scope">
+          <h2>Scope and Boundaries</h2>
+          <div class="grid">
+            <article class="card">
+              <h3>The pilot includes</h3>
               <ul>
-                <li>Repository and benchmark environment compatibility.</li>
-                <li>Historical mining and nested temporal scopes.</li>
-                <li>Coverage, mutation, and SFL integrations.</li>
-                <li>Tool-specific result normalization.</li>
-                <li>CSV schemas, hashes, and traceability.</li>
-                <li>Completion and blocking rules for each track.</li>
+                <li>One qualified Java family and one qualified Python family.</li>
+                <li>Two general snapshots and two benchmark defects.</li>
+                <li>Five windows and 30 real, sequential executions.</li>
+                <li>Isolated containers without privileges or network access.</li>
+                <li>Original outputs, eight CSV datasets, and cross-checks.</li>
+                <li>A final human-confirmed <code>go</code> or conservative <code>no-go</code>.</li>
               </ul>
             </article>
             <article class="card">
-              <h3>The pilot does not claim</h3>
+              <h3>The pilot does not include</h3>
               <ul>
                 <li>Confirmation or rejection of the research hypothesis.</li>
-                <li>Statistically stable effect sizes or runtime variability.</li>
-                <li>An optimal temporal window.</li>
-                <li>Non-inferiority margins.</li>
-                <li>Cross-language tool performance comparisons.</li>
-                <li>Representativeness of the complete repository corpus.</li>
+                <li>Selection of an ideal temporal window.</li>
+                <li>Statistical inference or repetitions for variability.</li>
+                <li>Combined Java and Python comparisons.</li>
+                <li>Adjustment for equivalent mutants.</li>
+                <li>Batch execution, concurrent workers, a database, or a dashboard.</li>
               </ul>
             </article>
           </div>
-          <div class="callout">
-            <p>
-              <strong>Interpretation rule:</strong> one general repository and one benchmark defect per language are
-              sufficient to validate the method and data flow, but not to support confirmatory statistical conclusions.
-            </p>
-          </div>
-          <p class="muted">
-            Maintained sources:
-            <a href="../docs/methodology/temporal-analysis-pilot.md">pilot methodology</a> and
-            <a href="../docs/methodology/temporal-analysis-implementation-plan.md">implementation plan</a>.
+          <p>
+            Duration is descriptive only. Reproducible counts of executable lines, mutants, and ranked entities are
+            the main workload indicators.
           </p>
         </section>
 
-        <section class="doc-section" id="decisions">
-          <h2>Pilot Decisions</h2>
+        <section class="doc-section" id="design">
+          <h2>Experimental Design</h2>
+          <p class="lead">Two languages, three analysis tracks, and five windows produce 30 official conditions.</p>
+          <div class="stat-grid">
+            <div class="stat"><strong>4</strong><span>experimental units</span></div>
+            <div class="stat"><strong>6</strong><span>language-and-track combinations</span></div>
+            <div class="stat"><strong>5</strong><span>windows per combination</span></div>
+            <div class="stat"><strong>30</strong><span>real conditions</span></div>
+          </div>
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr>
-                  <th>Topic</th>
-                  <th>Decision</th>
-                  <th>Operational Consequence</th>
-                </tr>
-              </thead>
+              <thead><tr><th>Language</th><th>General snapshot</th><th>Benchmark defect</th><th>Conditions</th></tr></thead>
               <tbody>
                 <tr>
-                  <td>Experimental units</td>
-                  <td>Four units</td>
-                  <td>One general repository and one benchmark defect per language.</td>
+                  <td>Java</td>
+                  <td>Coverage with JaCoCo; mutation with PIT</td>
+                  <td>SFL with Jaguar on Defects4J</td>
+                  <td>15</td>
                 </tr>
                 <tr>
-                  <td>Temporal windows</td>
-                  <td><code>full</code>, 3, 6, 9, and 12 months</td>
-                  <td>Every scope uses the same frozen snapshot and UTC <code>committer_date</code>.</td>
-                </tr>
-                <tr>
-                  <td>Executions</td>
-                  <td>One valid execution per tool configuration</td>
-                  <td>No statistical repetitions. Failed technical attempts remain recorded.</td>
-                </tr>
-                <tr>
-                  <td>Window reuse</td>
-                  <td>Derive windows from the same raw artifact</td>
-                  <td>Do not rerun tests merely because the temporal window changes.</td>
-                </tr>
-                <tr>
-                  <td>Final format</td>
-                  <td>UTF-8 CSV</td>
-                  <td>Stable headers, field order, row order, identifiers, and timestamp conventions.</td>
-                </tr>
-                <tr>
-                  <td>Raw evidence</td>
-                  <td>Preserve native formats</td>
-                  <td>XML, JSON, YAML, SQLite, logs, and patches remain immutable audit artifacts.</td>
-                </tr>
-                <tr>
-                  <td>Mutation strategy</td>
-                  <td>Operator-first</td>
-                  <td>Freeze operator families and a covered target; do not request a mutant count or percentage.</td>
-                </tr>
-                <tr>
-                  <td>Python mutation</td>
-                  <td>MutPy compatibility contract</td>
-                  <td>Evaluate Cosmic Ray first and mutmut second if MutPy does not satisfy the contract.</td>
-                </tr>
-                <tr>
-                  <td>Equivalent mutants</td>
-                  <td>Outside the quantitative pilot result</td>
-                  <td>Report the reproducible raw mutation score and retain surviving-mutant evidence.</td>
-                </tr>
-                <tr>
-                  <td>Cost evidence</td>
-                  <td>Descriptive only</td>
-                  <td>Record one duration and deterministic workload counts without inferring speedups.</td>
-                </tr>
-                <tr>
-                  <td>Primary unit</td>
-                  <td>Production source file</td>
-                  <td>Map to classes, modules, methods, or lines only when required by a tool or metric.</td>
+                  <td>Python</td>
+                  <td>Coverage with coverage.py; mutation with one qualified tool</td>
+                  <td>SFL with CharmFL on BugsInPy</td>
+                  <td>15</td>
                 </tr>
               </tbody>
             </table>
           </div>
-        </section>
-
-        <section class="doc-section" id="units">
-          <h2>Selected Experimental Units</h2>
+          <pre><code>2 general snapshots × 2 tracks × 5 windows = 20
+2 benchmark defects × 1 track × 5 windows = 10
+Total                                          = 30</code></pre>
           <p>
-            Selection evidence comes from
-            <a href="../data/processed/repository-test-validation-results.csv">the processed repository test-validation CSV</a>.
-            Exact SHAs and benchmark revisions are resolved and frozen at the start of preflight.
-          </p>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Unit ID</th>
-                  <th>Repository or Defect</th>
-                  <th>Tracks</th>
-                  <th>Rationale</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><code>general-java-commons-text</code></td>
-                  <td><code>apache/commons-text</code></td>
-                  <td>Coverage and mutation</td>
-                  <td>Maven/JUnit, 1,257 detected tests in 105 files, and a manageable scale for the pilot.</td>
-                </tr>
-                <tr>
-                  <td><code>general-python-httpx</code></td>
-                  <td><code>encode/httpx</code></td>
-                  <td>Coverage and mutation</td>
-                  <td>pytest, 539 detected tests in 37 files, compact layout, and pure-Python production modules.</td>
-                </tr>
-                <tr>
-                  <td><code>defects4j-csv-1</code></td>
-                  <td>Defects4J <code>Csv-1</code></td>
-                  <td>SFL</td>
-                  <td>Active defect with a localized one-file, one-line production patch.</td>
-                </tr>
-                <tr>
-                  <td><code>bugsinpy-thefuck-1</code></td>
-                  <td>BugsInPy <code>thefuck-1</code></td>
-                  <td>SFL</td>
-                  <td>One declared triggering test and a localized one-file production patch.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h3>Preflight replacement rule</h3>
-          <ol>
-            <li>Classify failures as environment, dependency, build, test, benchmark, or tool incompatibility.</li>
-            <li>Preserve commands, logs, and version information.</li>
-            <li>Attempt a bounded environment correction that does not modify source behavior.</li>
-            <li>Stop the unit if correction requires source changes or a different test suite.</li>
-            <li>Approve a replacement from the same language and stratum before continuing.</li>
-          </ol>
-          <p>
-            Reserve general-project candidates are <code>apache/commons-configuration</code> for Java and
-            <code>pallets/werkzeug</code> for Python. A benchmark replacement must remain in the same benchmark and
-            language.
+            Conditions run in a deterministic order: Java before Python, general snapshots before benchmark defects,
+            and <code>full</code> before 3, 6, 9, and 12 months. There is no parallel execution.
           </p>
         </section>
 
-        <section class="doc-section" id="qualification">
-          <h2>Manifest and Environment Qualification</h2>
-          <h3>Frozen pilot manifest</h3>
-          <p>The manifest records, at minimum:</p>
+        <section class="doc-section" id="selection">
+          <h2>Deterministic Candidate Selection</h2>
+          <p>
+            The pilot examines each queue in order and selects the first family whose general snapshot and benchmark
+            defect both pass every qualification check. This makes selection reproducible.
+          </p>
           <div class="grid">
             <article class="card">
-              <h3>Identity and source</h3>
-              <ul>
-                <li>Unit ID, repository URL, language, and stratum.</li>
-                <li>Selected SHA or benchmark bug ID.</li>
-                <li>Buggy and fixed revisions for benchmarks.</li>
-                <li>Anchor <code>committer_date</code> in UTC.</li>
-                <li>Source and test paths.</li>
-              </ul>
+              <h3>Java queue</h3>
+              <ol>
+                <li><code>Csv</code> — <code>apache/commons-csv</code></li>
+                <li><code>Jsoup</code> — <code>jhy/jsoup</code></li>
+                <li><code>Codec</code> — <code>apache/commons-codec</code></li>
+              </ol>
+              <p>Each family must provide an eligible Defects4J defect.</p>
             </article>
             <article class="card">
-              <h3>Execution environment</h3>
-              <ul>
-                <li>Build system and runtime versions.</li>
-                <li>Dependency, build, and test commands.</li>
-                <li>Coverage, mutation, and SFL tool versions.</li>
-                <li>Timeout and resource limits.</li>
-                <li>Expected baseline result.</li>
-              </ul>
-            </article>
-            <article class="card">
-              <h3>Experimental configuration</h3>
-              <ul>
-                <li>Selected native mutation operators.</li>
-                <li>Raw-artifact and final CSV directories.</li>
-                <li>Inclusion status and failure classification.</li>
-                <li>Content hash and manifest version.</li>
-              </ul>
+              <h3>Python queue</h3>
+              <ol>
+                <li><code>tornado</code> — <code>tornadoweb/tornado</code></li>
+                <li><code>luigi</code> — <code>spotify/luigi</code></li>
+                <li><code>scrapy</code> — <code>scrapy/scrapy</code></li>
+              </ol>
+              <p>Each family must provide an eligible BugsInPy defect.</p>
             </article>
           </div>
+          <h3>Qualification checks</h3>
+          <ol>
+            <li>Confirm age, activity, language, tests, build, and benchmark participation.</li>
+            <li>Freeze the complete Git SHA at the start of qualification.</li>
+            <li>Build the project and run its complete original test suite.</li>
+            <li>Build all five scopes and prove that each tool applies its filter.</li>
+            <li>Select a deterministic covered target for mutation testing.</li>
+            <li>Reproduce each benchmark defect and map its patch to executable lines.</li>
+          </ol>
           <p>
-            The manifest becomes immutable after the first accepted execution. A correction creates a new version and
-            invalidates results produced by the replaced version. Mined and normalized schemas must reject
-            <code>author_date</code>.
+            Commands, versions, outputs, and failures are preserved. A person must approve an environment correction,
+            which cannot change production behavior or replace the original test suite. A failed candidate advances
+            the process to the next candidate in the queue.
           </p>
+          <h3>Python mutation tool</h3>
+          <p>
+            MutPy is tested first, followed by Cosmic Ray and mutmut. The first tool that meets the complete contract
+            is used. It must run the tests, accept explicit targets and operators, apply a real file filter, and report
+            each mutant with a stable location, operator, and outcome. Results from different tools are never mixed.
+          </p>
+        </section>
 
-          <h3>General repositories</h3>
-          <ol>
-            <li>Check out the frozen SHA and install pinned dependencies.</li>
-            <li>Build or prepare the project.</li>
-            <li>Execute the complete original test suite once through the coverage adapter.</li>
-            <li>Confirm the baseline and preserve the machine-readable coverage report as the accepted artifact.</li>
-            <li>Enumerate the mutation target and operators without executing another full baseline.</li>
-            <li>Use the Python compatibility execution as the accepted mutation result when it is complete.</li>
-          </ol>
-
-          <h3>Benchmark defects</h3>
-          <ol>
-            <li>Check out the declared buggy revision and prepare it.</li>
-            <li>Execute triggering and required passing tests once through the SFL adapter.</li>
-            <li>Confirm trigger behavior and preserve the spectrum and native ranking.</li>
-            <li>Identify the fixed revision or patch.</li>
-            <li>Map the production patch to the SFL entity granularity.</li>
-          </ol>
+        <section class="doc-section" id="windows">
+          <h2>How the Temporal Windows Are Built</h2>
+          <p class="lead">A window selects production files from Git history without changing the snapshot.</p>
+          <h3>One fixed anchor</h3>
+          <p>
+            Every unit has an anchor commit. The pilot follows its complete first-parent history back to the root.
+            “First parent” means the main line of development when a merge has multiple parents. Only Git
+            <code>committer_date</code>, converted to UTC, determines the windows. Author timestamps are not used, and
+            the traversal cannot stop early because commit dates may be out of order.
+          </p>
+          <h3>Five nested scopes</h3>
+          <ul>
+            <li><code>full</code>: every eligible production file present at the anchor.</li>
+            <li>3, 6, 9, and 12 months: files changed from the calendar cutoff through the anchor, inclusive.</li>
+          </ul>
+          <pre><code>3 months ⊆ 6 months ⊆ 9 months ⊆ 12 months ⊆ full</code></pre>
+          <p>
+            Eligible files are tracked <code>.java</code> or <code>.py</code> production files, excluding tests,
+            generated code, and vendored dependencies. Content changes, additions, and renames count; permission-only
+            changes do not. Renames preserve history, copies start a new history, and deleted files are excluded.
+          </p>
+          <h3>From files to tool filters</h3>
+          <p>
+            The project uses the source file as its common unit. Each adapter maps files to the classes, modules,
+            methods, or lines understood by its tool. Every selected file must map to a tool entity, no unrelated
+            production file may enter the scope, and the exact filter is saved before execution.
+          </p>
           <div class="callout">
             <p>
-              <strong>No hidden repetition:</strong> the coverage execution qualifies the general-project baseline,
-              and the spectrum collection qualifies the benchmark. Later stages normalize these accepted artifacts.
+              <strong>Real restriction is mandatory:</strong> coverage and SFL restrict collection; mutation testing
+              restricts mutant generation and execution. Filtering only the final report is not sufficient.
             </p>
           </div>
         </section>
 
-        <section class="doc-section" id="data-flow">
-          <h2>Historical Mining, Temporal Scopes, and Execution Control</h2>
-          <h3>Historical mining</h3>
-          <p>PyDriller mines history reachable from each frozen anchor and records:</p>
-          <ul>
-            <li>Unit, repository, commit, and parent identifiers.</li>
-            <li><code>committer_date</code> normalized to UTC and branch-reachability evidence.</li>
-            <li>Merge indicator, change type, previous path, and current path.</li>
-            <li>Production, test, or configuration classification.</li>
-            <li>Added and deleted lines, modified ranges, and changed methods when reliable.</li>
-          </ul>
+        <section class="doc-section" id="tracks">
+          <h2>The Three Analysis Tracks</h2>
+          <h3>1. Test coverage</h3>
           <p>
-            Rename and copy operations retain path provenance. Deleted files remain historical evidence but cannot
-            enter a scope when they are absent from the anchor snapshot.
+            Coverage shows which executable source lines the tests exercise. JaCoCo is used for Java and coverage.py
+            for Python. In every window, the complete original test suite runs with the saved filter. The result records
+            eligible, covered, and missed lines by file. Branch data is kept when available but is not required.
           </p>
-
-          <h3>Temporal scopes</h3>
+          <h3>2. Mutation testing</h3>
           <p>
-            A file belongs to a window when it exists at anchor <code>A</code> and has at least one reachable change
-            whose UTC <code>committer_date</code> falls in the inclusive interval from <code>A - w months</code>
-            through <code>A</code>.
+            Mutation testing creates small controlled code changes, called mutants, and checks whether tests detect
+            them. A killed mutant was detected; a surviving mutant was not. PIT is used for Java, and Python uses the
+            first qualified tool among MutPy, Cosmic Ray, and mutmut.
           </p>
-          <pre><code>scope-3-month ⊆ scope-6-month ⊆ scope-9-month ⊆ scope-12-month ⊆ scope-full</code></pre>
-          <p>Each scope records:</p>
-          <ul>
-            <li>Source path, evidence commit and date, and source lines at the anchor.</li>
-            <li>Mapped Java class or Python module.</li>
-            <li>Mapped method or line when required.</li>
-            <li>Mapping status and failure reason.</li>
-          </ul>
-          <p>Scopes are manifests. They are never implemented by deleting or rewriting production source files.</p>
-
-          <h3>Single-execution policy</h3>
-          <ul>
-            <li>One accepted result exists per unit, track, snapshot, tool version, and operator configuration.</li>
-            <li>The pilot has no <code>repetition</code> execution dimension.</li>
-            <li>A technical retry receives a new attempt ID and preserves the failed attempt.</li>
-            <li>Only infrastructure, environment, or tool interruption can justify a retry.</li>
-            <li>Duration and resource use are descriptive; workload counts are the deterministic cost proxies.</li>
-          </ul>
+          <p>
+            A deterministic covered slice keeps the pilot manageable while including recent and older code. Every
+            native operator family in the fixed tool version is catalogued, and all eligible mutants in the slice are
+            executed. There is no random sample, percentage, or fixed quota. Results distinguish killed, survived,
+            uncovered, timed-out, invalid, errored, and excluded mutants.
+          </p>
+          <h3>3. Spectrum-based fault localization</h3>
+          <p>
+            Spectrum-based fault localization, or SFL, uses passing and failing tests to rank executable lines by
+            their association with a known failure. Jaguar collects Java data and CharmFL collects Python data. The
+            project calculates Ochiai, Tarantula, and Jaccard suspiciousness scores.
+          </p>
+          <p>
+            The benchmark patch identifies the known faulty lines, called the <em>ground truth</em>. The pilot checks
+            their rank, Top-5, Top-10, Top-20, Top-30, and EXAM—the share of ranked code inspected before finding a
+            faulty line. Tied scores share a rank. The <code>full</code> result defines a fixed universe so that faulty
+            lines outside a restricted window remain visible as false negatives.
+          </p>
         </section>
 
-        <section class="doc-section" id="protocols">
-          <h2>Analysis Protocols</h2>
-
-          <h3>Coverage</h3>
-          <ol>
-            <li>Reuse the qualified JaCoCo or coverage.py execution.</li>
-            <li>Verify that the report identifies the frozen snapshot and complete test suite.</li>
-            <li>Normalize file paths to the snapshot.</li>
-            <li>Join the report to all five temporal scopes.</li>
-            <li>Produce every window result without rerunning tests.</li>
-          </ol>
-          <p>Collect by file and window:</p>
-          <ul>
-            <li>Eligible, covered, and missed statements and branches.</li>
-            <li>Statement and branch coverage percentages with numerators and denominators.</li>
-            <li>Fraction of full files and source lines retained.</li>
-            <li>Fraction of baseline-covered statements retained.</li>
-            <li>Mapping and validation status.</li>
-          </ul>
-          <p>
-            Restricted-instrumentation runtime is reserved for the main experiment. The pilot validates coverage
-            normalization and temporal filtering.
-          </p>
-
-          <h3>Mutation testing: operator-first design</h3>
+        <section class="doc-section" id="workflow">
+          <h2>End-to-End Pilot Workflow</h2>
+          <p class="lead">The planned command-line package follows one sequence.</p>
+          <pre><code>preflight → prepare → run → report</code></pre>
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr>
-                  <th>Operator Family</th>
-                  <th>PIT</th>
-                  <th>MutPy</th>
-                  <th>Cosmic Ray</th>
-                </tr>
-              </thead>
+              <thead><tr><th>Stage</th><th>Responsibility</th><th>Main outputs</th></tr></thead>
               <tbody>
                 <tr>
-                  <td>Arithmetic replacement</td>
-                  <td><code>MATH</code></td>
-                  <td><code>AOR</code></td>
-                  <td>Binary arithmetic replacements</td>
+                  <td><code>preflight</code></td>
+                  <td>Qualify candidates, tools, containers, scopes, targets, and filters.</td>
+                  <td><code>manifest.qualified.json</code> and qualification evidence</td>
                 </tr>
                 <tr>
-                  <td>Relational or conditional replacement</td>
-                  <td><code>CONDITIONALS_BOUNDARY</code>, <code>NEGATE_CONDITIONALS</code></td>
-                  <td><code>ROR</code></td>
-                  <td>Comparison replacements</td>
+                  <td><code>prepare</code></td>
+                  <td>Recheck qualified evidence, save mappings, enumerate 30 conditions, and lock configuration.</td>
+                  <td><code>manifest.locked.json</code>, scopes, mappings, and filters</td>
                 </tr>
                 <tr>
-                  <td>Logical replacement</td>
-                  <td>Applicable logical mutations exposed by PIT</td>
-                  <td><code>LCR</code>, <code>LOR</code></td>
-                  <td>Boolean and logical replacements</td>
+                  <td><code>run</code></td>
+                  <td>Execute each pending condition, preserve outputs, and normalize the result.</td>
+                  <td>Native artifacts, run records, and track results</td>
+                </tr>
+                <tr>
+                  <td><code>report</code></td>
+                  <td>Validate evidence, perform cross-checks, summarize results, and explain blockers.</td>
+                  <td><code>validation-results.csv</code> and <code>pilot-summary.md</code></td>
                 </tr>
               </tbody>
             </table>
           </div>
+          <h3>Controlled execution</h3>
           <p>
-            Native transformations are not identical. Keep results stratified by language, native operator, and
-            operator family. Do not aggregate mutation scores across languages.
+            Official conditions run in OCI containers identified by immutable image digests. They use an unprivileged
+            user, fixed UTC time and locale, no network, no mounted credentials, and only approved writable folders.
           </p>
-          <ul>
-            <li>Enumerate operators in the pinned tool versions before execution.</li>
-            <li>Keep unsupported families language-specific or exclude them with a recorded reason.</li>
-            <li>Freeze a covered production package or module set.</li>
-            <li>Require at least one non-empty restricted window and available opportunities for selected families.</li>
-            <li>Execute every eligible mutant from the selected operators inside the target.</li>
-            <li>Do not use MutPy <code>--percentage</code>, random sampling, or a fixed mutant quota.</li>
-          </ul>
-
-          <h4>Mutation execution and temporal reuse</h4>
-          <ol>
-            <li>Freeze operators and mutation targets.</li>
-            <li>Run PIT or the accepted Python tool once against that target.</li>
-            <li>Preserve the native report and logs.</li>
-            <li>Normalize source path, line, native operator, family, and status for every mutant.</li>
-            <li>Assign each mutant to every window containing its source file.</li>
-            <li>Aggregate by repository, window, operator family, and native operator.</li>
-          </ol>
+          <h3>Failures and retries</h3>
           <p>
-            Collect generated, killed, survived, uncovered, timed-out, invalid or incompetent, errored, excluded, and
-            raw mutation-score values. The number of mutants is an outcome, not an input target.
-          </p>
-
-          <h4>Python mutation compatibility</h4>
-          <p>MutPy is accepted only when it:</p>
-          <ul>
-            <li>Installs in the pinned environment and parses the selected production target.</li>
-            <li>Runs the repository test runner and accepts the selected operators.</li>
-            <li>Completes the bounded target and emits a parseable YAML report.</li>
-            <li>Provides stable source location, operator, and status fields.</li>
-          </ul>
-          <p>
-            If any mandatory item fails, evaluate <strong>Cosmic Ray</strong> first because its operator filtering and
-            structured session data align with the adapter contract. Evaluate <strong>mutmut</strong> second when it
-            can expose the required operator and result data without heuristic inference. Accept at most one Python
-            tool and never combine results from different tools in the same unit.
-          </p>
-          <p>
-            The pilot reports the raw mutation score. Equivalent-mutant sampling, reviewer agreement, adjusted
-            scores, and uncertainty estimation belong to the main experimental protocol.
-          </p>
-
-          <h3>Spectrum-Based Fault Localization</h3>
-          <ol>
-            <li>Use the frozen buggy revision.</li>
-            <li>Reuse the qualified spectrum and native ranking.</li>
-            <li>Calculate Ochiai, Tarantula, and Jaccard suspiciousness.</li>
-            <li>Derive ground truth from the benchmark patch.</li>
-            <li>Generate the full ranking.</li>
-            <li>Filter scored entities through every temporal scope.</li>
-            <li>Rebuild restricted rankings with the same scores and tie policy.</li>
-            <li>Record whether each ground-truth entity remains in scope.</li>
-          </ol>
-          <p>Collect:</p>
-          <ul>
-            <li>Formula, entity, source location, suspiciousness, and tie group.</li>
-            <li>Full-scope rank and restricted-window rank.</li>
-            <li>Top-5, Top-10, Top-20, and Top-30 presence.</li>
-            <li>EXAM numerator and denominator.</li>
-            <li>Ground-truth flag, scope-retention flag, and ranked-entity count.</li>
-          </ul>
-          <p>
-            Top-10 is the primary cutoff for validating TP, FP, TN, FN, precision, recall, and F1 calculations. One
-            defect per language validates the implementation of those calculations, not SFL effectiveness.
+            The first valid result is official. A valid but unfavorable result cannot be repeated. One explicit second
+            attempt is allowed only after infrastructure failure, tool interruption, or command timeout. The first
+            technical failure stops execution; a second blocks the condition. Completed tools are never invoked again,
+            and original evidence is never overwritten.
           </p>
         </section>
 
-        <section class="doc-section" id="outputs">
-          <h2>Final CSV Datasets and Validation</h2>
+        <section class="doc-section" id="evidence">
+          <h2>Evidence, Artifacts, and Results</h2>
+          <p>Native artifacts preserve original outputs. Eight CSV datasets provide consistent, traceable tables.</p>
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr>
-                  <th>File</th>
-                  <th>Grain</th>
-                </tr>
-              </thead>
+              <thead><tr><th>Dataset</th><th>Purpose</th></tr></thead>
               <tbody>
-                <tr><td><code>pilot-runs.csv</code></td><td>One row per attempted or accepted tool execution.</td></tr>
-                <tr><td><code>temporal-scopes.csv</code></td><td>One row per unit, window, and source entity.</td></tr>
-                <tr><td><code>mutation-targets.csv</code></td><td>One row per frozen target path and operator opportunity.</td></tr>
-                <tr><td><code>coverage-results.csv</code></td><td>One row per unit, window, and covered source file.</td></tr>
-                <tr><td><code>mutation-results.csv</code></td><td>One row per mutant with window membership.</td></tr>
-                <tr><td><code>sfl-results.csv</code></td><td>One row per formula, window, and ranked entity.</td></tr>
-                <tr><td><code>validation-results.csv</code></td><td>One row per validation rule and artifact.</td></tr>
+                <tr><td><code>repository-qualification.csv</code></td><td>Candidates and qualification checks.</td></tr>
+                <tr><td><code>temporal-scopes.csv</code></td><td>Files in each window and supporting Git evidence.</td></tr>
+                <tr><td><code>tool-scope-mappings.csv</code></td><td>Source-file mappings to tool entities.</td></tr>
+                <tr><td><code>pilot-runs.csv</code></td><td>Conditions, attempts, outcomes, timing, and evidence paths.</td></tr>
+                <tr><td><code>coverage-results.csv</code></td><td>Executable, covered, and missed lines.</td></tr>
+                <tr><td><code>mutation-results.csv</code></td><td>Mutant identities, operators, outcomes, and windows.</td></tr>
+                <tr><td><code>sfl-results.csv</code></td><td>Test counts, scores, ranking, ground truth, and metrics.</td></tr>
+                <tr><td><code>validation-results.csv</code></td><td>Validation rules, outcomes, and evidence.</td></tr>
               </tbody>
             </table>
           </div>
-          <p>Every final CSV must:</p>
-          <ul>
-            <li>Use UTF-8, headers, a documented dialect, stable field order, and deterministic row order.</li>
-            <li>Keep identifiers as strings and timestamps in ISO 8601 UTC.</li>
-            <li>Represent empty values explicitly without overloaded sentinel text.</li>
-            <li>Include the raw artifact path and SHA-256 hash where applicable.</li>
-            <li>Exclude <code>author_date</code>.</li>
-          </ul>
           <p>
-            Raw reports retain native formats. CSV normalization is safely rerunnable without invoking analysis tools.
+            Manifests use JSON. Internal integrity relies on schemas, safe paths, unique keys, cross-file references,
+            deterministic ordering, and non-overwritten evidence—not pilot-generated hashes. Git SHAs and OCI image
+            digests remain because their external systems use them to identify exact snapshots and environments.
           </p>
-
-          <h3>Integrity rules</h3>
-          <ul>
-            <li>Manifest completeness, version, and frozen snapshot identity.</li>
-            <li>Tool and runtime versions.</li>
-            <li>Scope nesting and source-to-tool mapping.</li>
-            <li>Coverage numerator and denominator consistency.</li>
-            <li>Mutation status totals and operator mappings.</li>
-            <li>SFL ground-truth presence and tie handling.</li>
-            <li>CSV headers, types, row order, and uniqueness.</li>
-            <li>Raw artifact existence and SHA-256 verification.</li>
-            <li>One accepted result per tool configuration.</li>
-          </ul>
-          <p>An invalid normalized result cannot enter the pilot summary.</p>
+          <p>
+            CSVs and the Markdown summary can be rebuilt from preserved evidence without rerunning tools. Missing data
+            is reported as missing or not applicable; it is never silently treated as zero.
+          </p>
         </section>
 
-        <section class="doc-section" id="completion">
-          <h2>Completion Criteria and Scope Controls</h2>
-          <p>The pilot is complete when:</p>
+        <section class="doc-section" id="validation">
+          <h2>Validation and Final Decision</h2>
+          <p class="lead">Execution, mapping, normalized data, and original evidence must agree.</p>
+          <h3>Required checks</h3>
           <ul>
-            <li>All four units have documented preflight outcomes and accepted units have frozen environments.</li>
-            <li>Historical mining produces traceable nested scopes.</li>
-            <li>Java and Python coverage each produce one raw report and five window views.</li>
-            <li>Java mutation produces one operator-stratified result.</li>
-            <li>Python mutation produces one accepted result or a blocked outcome after alternatives are evaluated.</li>
-            <li>Both benchmarks produce one spectrum, ranking, and five window views.</li>
-            <li>Every final CSV passes schema and integrity validation.</li>
-            <li>Every normalized row traces to a raw artifact.</li>
-            <li>Limitations, amendments, exclusions, and blocked items are explicit.</li>
+            <li>Manifest, repository, benchmark, tool, and container-image identity.</li>
+            <li>Nested windows based only on <code>committer_date</code> in UTC.</li>
+            <li>Complete mappings, exact saved filters, and no unrelated production files.</li>
+            <li>Valid formulas, totals, keys, references, and ordering in all eight CSVs.</li>
+            <li>Traceability from every result to its condition, attempt, and native artifact.</li>
+            <li>An unprivileged, offline container execution for all 30 conditions.</li>
           </ul>
-          <p>The team can then decide to go, amend, repeat an affected stage, or stop a track.</p>
-
-          <h3>Controls that keep the pilot small</h3>
-          <div class="grid">
-            <article class="card">
-              <h3>Execution</h3>
-              <ul>
-                <li>One accepted execution per configuration.</li>
-                <li>Coverage and SFL artifacts reused across windows.</li>
-                <li>Mutation results reused through window membership.</li>
-              </ul>
-            </article>
-            <article class="card">
-              <h3>Analysis</h3>
-              <ul>
-                <li>Operator families rather than mutant-count targets.</li>
-                <li>Raw mutation score without an underpowered equivalence estimate.</li>
-                <li>Workload counts without statistical runtime claims.</li>
-              </ul>
-            </article>
-            <article class="card">
-              <h3>Infrastructure</h3>
-              <ul>
-                <li>Dedicated CSV schemas.</li>
-                <li>File-based manifests and artifacts.</li>
-                <li>No database-backed scheduler or distributed execution.</li>
-              </ul>
-            </article>
+          <h3>Cross-checks</h3>
+          <p>
+            For each restricted window, <code>report</code> calculates an expected view from the valid
+            <code>full</code> result and compares it with the real restricted execution. Coverage compares files and
+            line counts; mutation compares mutant identities and outcomes; SFL compares test counts, scores, rankings,
+            Top-n, and EXAM. Any unexplained difference invalidates the condition.
+          </p>
+          <h3><code>go</code> and <code>no-go</code></h3>
+          <pre><code>Java + coverage     Python + coverage
+Java + mutation     Python + mutation
+Java + SFL          Python + SFL</code></pre>
+          <p>
+            A combination is validated only when all five conditions, mappings, artifacts, normalized results,
+            cross-checks, and integrity rules pass. The main experiment receives <code>go</code> only when all 30
+            conditions and all six combinations are validated and a person confirms the decision.
+          </p>
+          <div class="callout">
+            <p>
+              <strong>Conservative rule:</strong> any missing, blocked, or invalid condition produces
+              <code>no-go</code>. Complete technical evidence without human confirmation also remains
+              <code>no-go</code>. Human confirmation cannot override failed evidence.
+            </p>
           </div>
-
-          <h3>Methodological details frozen during preflight</h3>
-          <ol>
-            <li>General-project anchor SHAs and benchmark revisions.</li>
-            <li>Runtime, dependency, and tool versions.</li>
-            <li>Source and test paths.</li>
-            <li>Native mutation operators and family mapping.</li>
-            <li>Timeout and resource limits.</li>
-            <li>Tool-specific include and target filters.</li>
-            <li>Accepted Python mutation tool.</li>
-            <li>CSV dialect and artifact directories.</li>
-          </ol>
+          <p>
+            A report can be generated after any stage. It shows the stage reached, available evidence, unexecuted
+            conditions, the reason for <code>no-go</code>, and the next permitted action.
+          </p>
         </section>
 
         <section class="doc-section" id="implementation">
           <h2>Implementation Plan</h2>
           <p class="lead">
-            The implementation proves a thin path from a frozen unit to validated CSV. It is not a generic experiment
-            platform.
+            Twenty-five small tasks are grouped into five deliveries. Intermediate work proves parts of the flow; only
+            the final real execution can validate the pilot.
           </p>
-          <pre><code>frozen unit
-  → qualified environment
-  → mined history
-  → temporal scopes
-  → one accepted tool execution
-  → tool-specific normalization
-  → final CSV datasets
-  → integrity validation</code></pre>
-
-          <h3>Selected vertical slices</h3>
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr>
-                  <th>Slice</th>
-                  <th>Unit</th>
-                  <th>Tool Path</th>
-                  <th>Primary Output</th>
-                </tr>
-              </thead>
+              <thead><tr><th>Delivery</th><th>Tasks</th><th>Evidence</th></tr></thead>
               <tbody>
-                <tr><td>Java coverage</td><td><code>commons-text</code></td><td>JaCoCo</td><td><code>coverage-results.csv</code></td></tr>
-                <tr><td>Python coverage</td><td><code>httpx</code></td><td>coverage.py</td><td><code>coverage-results.csv</code></td></tr>
-                <tr><td>Java mutation</td><td><code>commons-text</code></td><td>PIT</td><td><code>mutation-results.csv</code></td></tr>
-                <tr><td>Python mutation</td><td><code>httpx</code></td><td>MutPy or accepted alternative</td><td><code>mutation-results.csv</code></td></tr>
-                <tr><td>Java SFL</td><td><code>Csv-1</code></td><td>Jaguar and shared metrics</td><td><code>sfl-results.csv</code></td></tr>
-                <tr><td>Python SFL</td><td><code>thefuck-1</code></td><td>CharmFL and shared metrics</td><td><code>sfl-results.csv</code></td></tr>
+                <tr><td>E1 — Verifiable foundation</td><td>T01–T06</td><td>CLI, contracts, artifacts, OCI execution, and Git scopes.</td></tr>
+                <tr><td>E2 — First small complete flow</td><td>T07–T09</td><td>Real Java coverage on a fixture and a partial report.</td></tr>
+                <tr><td>E3 — Remaining capabilities</td><td>T10–T20</td><td>Both languages and all tools, or explicit incompatibility evidence.</td></tr>
+                <tr><td>E4 — Integrated public flow</td><td>T21–T24</td><td>Four commands, selection, 30 conditions, cross-checks, and report.</td></tr>
+                <tr><td>E5 — Pilot acceptance</td><td>T25</td><td>Real queues and tools produce a human-confirmed decision.</td></tr>
               </tbody>
             </table>
           </div>
-
-          <h3>Implementation sequence alternatives</h3>
-          <div class="grid">
-            <article class="card">
-              <h3>Vertical slices — recommended</h3>
-              <ol>
-                <li>Shared manifests and artifacts.</li>
-                <li>Java and Python coverage.</li>
-                <li>Python mutation compatibility.</li>
-                <li>Java and Python mutation.</li>
-                <li>Java and Python SFL.</li>
-                <li>Consolidated validation and summary.</li>
-              </ol>
-              <p>Real integration problems appear as early as possible.</p>
-            </article>
-            <article class="card">
-              <h3>Shared layers first</h3>
-              <p>
-                Build every abstraction before integrating real repositories. This may reduce later refactoring but
-                delays the first complete result and risks unnecessary infrastructure.
-              </p>
-            </article>
-          </div>
-          <p>
-            Do not create a generic abstraction until at least two real adapters need it.
-          </p>
-
-          <h3>Minimal architecture</h3>
-          <pre><code>CLI
-├── manifest loader
-├── preflight commands
-├── PyDriller history miner
-├── temporal-scope builder
-├── thin tool adapters
-│   ├── JaCoCo and coverage.py
-│   ├── PIT and the accepted Python mutation tool
-│   └── Jaguar and CharmFL
-├── raw artifact collector
-├── CSV normalizers
-├── integrity validators
-└── pilot summary</code></pre>
-          <p>
-            Workflow state consists of immutable manifests, per-attempt metadata, raw artifacts, and validation rows.
-            SQLite is not required.
-          </p>
-
-          <h3>Proposed repository structure</h3>
-          <pre><code>tools/
-  temporal-analysis/
-    pyproject.toml
-    commands/
-      temporal-analysis.py
-    temporal_analysis/
-      cli.py
-      manifests.py
-      artifacts.py
-      failures.py
-      mining.py
-      scopes.py
-      operators.py
-      adapters/
-        coverage/
-        mutation/
-        sfl/
-      normalization/
-      validation/
-    tests/
-      fixtures/
-      unit/
-      integration/
-
-containers/
-  temporal-analysis/
-    java/
-    python/
-    defects4j/
-    bugsinpy/</code></pre>
-          <p>Only directories required by an implemented slice should be created.</p>
-
-          <h3>Command surface</h3>
-          <pre><code>temporal-analysis pilot preflight --manifest &lt;path&gt;
-temporal-analysis pilot mine --manifest &lt;path&gt;
-temporal-analysis pilot build-scopes --manifest &lt;path&gt;
-temporal-analysis pilot run --manifest &lt;path&gt; --track &lt;track&gt;
-temporal-analysis pilot normalize --manifest &lt;path&gt;
-temporal-analysis pilot validate --manifest &lt;path&gt;
-temporal-analysis pilot summarize --manifest &lt;path&gt;</code></pre>
-          <p>
-            <code>run</code> invokes a tool once for the frozen configuration. <code>normalize</code> applies the
-            temporal windows to the resulting raw artifact.
-          </p>
-        </section>
-
-        <section class="doc-section" id="phases">
-          <h2>Implementation Phases</h2>
-
-          <h3>Phase 0 — Freeze execution inputs</h3>
-          <p>
-            Create one versioned manifest for the four units. Schemas reject missing identifiers, timezone-free dates,
-            <code>author_date</code>, duplicate IDs, incompatible adapters, and missing track-specific commands.
-          </p>
-          <pre><code>id: general-java-commons-text
-kind: general
-language: java
-repository-url: https://github.com/apache/commons-text
-anchor-sha: &lt;resolve-at-start-of-preflight&gt;
-committer-date-utc: &lt;resolve-at-start-of-preflight&gt;
-runtime-version: &lt;freeze-after-preflight&gt;
-build-command: &lt;freeze-after-preflight&gt;
-test-command: &lt;freeze-after-preflight&gt;
-source-paths: []
-test-paths: []
-tracks:
-  - coverage
-  - mutation</code></pre>
-
-          <h3>Phase 1 — Artifact and attempt contract</h3>
-          <pre><code>&lt;artifacts&gt;/&lt;manifest-hash&gt;/&lt;unit-id&gt;/&lt;track&gt;/&lt;attempt-id&gt;/</code></pre>
-          <p>
-            Store <code>attempt.json</code>, stdout, stderr, native reports, checksums, and normalized fragments.
-            Allowed statuses are <code>started</code>, <code>accepted</code>, <code>failed-environment</code>,
-            <code>failed-infrastructure</code>, <code>failed-tool</code>, <code>invalid-result</code>, and
-            <code>blocked</code>. A retry receives a new attempt ID and never overwrites evidence.
-          </p>
-
-          <h3>Phase 2 — Environment preflight</h3>
-          <p>
-            Add thin preflight scripts for Maven/JUnit, Python/pytest, Defects4J, BugsInPy, JaCoCo, coverage.py, PIT,
-            MutPy, Jaguar, and CharmFL. Capture paths, commands, versions, baseline status, trigger and patch evidence,
-            accepted coverage or spectrum artifacts, failures, and logs.
-          </p>
-
-          <h3>Phase 3 — Historical mining</h3>
-          <pre><code>unit_id
-commit_sha
-parent_sha
-committer_date_utc
-is_merge
-change_type
-old_path
-new_path
-file_category
-lines_added
-lines_deleted</code></pre>
-          <p>
-            The same frozen input must produce byte-identical normalized CSV. Add line and method detail only when
-            reliable.
-          </p>
-
-          <h3>Phase 4 — Temporal scopes and mutation target</h3>
-          <p>
-            Write <code>temporal-scopes.csv</code> with unit, window, path, anchor, evidence commit and date, LOC,
-            tool entity, mapping status, and reason. Validate nesting before tools execute.
-          </p>
-          <p>Two mutation-target strategies remain possible:</p>
+          <h3>Planned commands</h3>
+          <pre><code>temporal-analysis pilot preflight --manifest &lt;path&gt; --artifacts &lt;path&gt;
+temporal-analysis pilot prepare   --manifest &lt;path&gt; --artifacts &lt;path&gt;
+temporal-analysis pilot run       --manifest &lt;path&gt; --artifacts &lt;path&gt;
+temporal-analysis pilot report    --manifest &lt;path&gt; --artifacts &lt;path&gt;</code></pre>
+          <h3>Testing strategy</h3>
           <ul>
-            <li><strong>Full eligible scope:</strong> stronger coverage with higher execution cost.</li>
-            <li><strong>Bounded production slice:</strong> recommended for the pilot when covered and operator-complete.</li>
+            <li>Small deterministic Java and Python fixtures test Git history and integrations.</li>
+            <li>Unit and contract tests cover dates, scopes, mappings, formulas, CSV rules, retries, and decisions.</li>
+            <li>Versioned native examples let normalizers run offline.</li>
+            <li>OCI tests verify isolation, fixed environment, safe mounts, and preserved outputs.</li>
+            <li>The final task uses the real queues, repositories, benchmarks, images, and tools.</li>
           </ul>
           <p>
-            Freeze selected paths and rationale in <code>mutation-targets.csv</code>. The limit applies to source
-            targets, not the number or percentage of mutants.
-          </p>
-
-          <h3>Phase 5 — Coverage slices</h3>
-          <p>
-            Reuse the accepted JaCoCo and coverage.py reports, normalize counters, and join them to all scopes. Full
-            counts must match native reports, and restricted counts must match the scope joins.
-          </p>
-
-          <h3>Phase 6 — Python mutation compatibility</h3>
-          <p>
-            Test MutPy against the complete adapter contract. Preserve a compatible run as the accepted result. If it
-            fails, preserve evidence, then test Cosmic Ray and finally mutmut. Name one accepted tool in the manifest
-            or mark the track blocked.
-          </p>
-
-          <h3>Phase 7 — Mutation slices</h3>
-          <p>
-            Run PIT once and reuse or perform one complete Python mutation run. Preserve native reports and normalize
-            every mutant.
-          </p>
-          <pre><code>run_id
-unit_id
-language
-tool
-tool_version
-anchor_sha
-mutant_id
-source_path
-line_number
-operator_family
-operator_native
-status
-window_full
-window_3_month
-window_6_month
-window_9_month
-window_12_month
-raw_artifact_path
-raw_artifact_sha256</code></pre>
-
-          <h3>Phase 8 — SFL slices</h3>
-          <p>
-            Reuse qualified spectra and native rankings for <code>Csv-1</code> and <code>thefuck-1</code>, or derive
-            rankings from preserved spectra without rerunning tests. Calculate the shared formulas and map patches to
-            ground truth.
-          </p>
-          <pre><code>run_id
-unit_id
-bug_id
-language
-formula
-window
-entity
-source_path
-line_number
-suspiciousness
-full_rank
-window_rank
-tie_group
-is_ground_truth
-is_in_top_5
-is_in_top_10
-is_in_top_20
-is_in_top_30
-exam_numerator
-exam_denominator
-raw_artifact_path
-raw_artifact_sha256</code></pre>
-
-          <h3>Phase 9 — Final normalization and validation</h3>
-          <p>
-            Publish the seven final CSV files with dedicated schemas. Generic metric-value cells are prohibited.
-            Reject unknown statuses and make normalization byte-identical and safely rerunnable.
-          </p>
-          <pre><code>validation_id
-unit_id
-track
-artifact
-rule
-status
-message
-checked_at_utc</code></pre>
-
-          <h3>Phase 10 — Pilot summary</h3>
-          <p>
-            Summarize accepted versions, outcomes, scope sizes, coverage retention, mutation results by operator,
-            Python compatibility, SFL rankings, workload counts, validation failures, limitations, and amendments.
-            Do not infer statistical stability, optimal windows, or corpus-level effectiveness.
-          </p>
-
-          <h3>Phase acceptance checklist</h3>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Phase</th>
-                  <th>Acceptance Criteria</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>0 — Inputs</td>
-                  <td>All four unit types parse, the manifest has a content hash, unresolved fields are explicit, and no accepted run can start with a required field missing.</td>
-                </tr>
-                <tr>
-                  <td>1 — Attempts</td>
-                  <td>Artifacts survive success and failure, duplicate accepted configurations are rejected, every result is traceable, and windows do not trigger reruns.</td>
-                </tr>
-                <tr>
-                  <td>2 — Preflight</td>
-                  <td>General baselines pass, benchmark triggers reproduce, each tool produces input evidence or a classified incompatibility, and exact versions are frozen.</td>
-                </tr>
-                <tr>
-                  <td>3 — Mining</td>
-                  <td>Frozen input produces byte-identical CSV, paths trace to commits, rename fixtures pass, and <code>author_date</code> is absent.</td>
-                </tr>
-                <tr>
-                  <td>4 — Scopes</td>
-                  <td>All five scopes exist and nest, tool targets map to anchor paths, mutation targets and opportunities are frozen, and source is not rewritten.</td>
-                </tr>
-                <tr>
-                  <td>5 — Coverage</td>
-                  <td>One raw report exists per language, full counts match native reports, restricted counts match scope joins, and every percentage retains its absolute counts.</td>
-                </tr>
-                <tr>
-                  <td>6 — Python mutation</td>
-                  <td>One tool is frozen or the track is blocked, every candidate attempt is classified, tool results are not mixed, and the adapter emits all required fields.</td>
-                </tr>
-                <tr>
-                  <td>7 — Mutation</td>
-                  <td>Every eligible mutant has a status, totals reconcile, source and operator mappings are complete, window membership is deterministic, and no quota is used.</td>
-                </tr>
-                <tr>
-                  <td>8 — SFL</td>
-                  <td>Each language has one spectrum and ranking, ties are explicit, ground truth traces to the patch, every window derives from one ranking, and metric fixtures pass.</td>
-                </tr>
-                <tr>
-                  <td>9 — Validation</td>
-                  <td>CSV schemas pass, repeated normalization is byte-identical, aggregates reconcile, invalid results are excluded, and raw hashes verify.</td>
-                </tr>
-                <tr>
-                  <td>10 — Summary</td>
-                  <td>Every reported value traces to validated CSV and raw evidence, limitations are explicit, and a go, amend, repeat-stage, or stop-track decision can be made.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section class="doc-section" id="testing">
-          <h2>Testing Strategy and Milestones</h2>
-          <div class="grid">
-            <article class="card">
-              <h3>Unit tests</h3>
-              <ul>
-                <li>Manifest and timezone validation.</li>
-                <li>Calendar-month cutoffs and scope nesting.</li>
-                <li>Path renames and operator-family mapping.</li>
-                <li>Coverage and mutation arithmetic.</li>
-                <li>SFL formulas, ties, Top-n, EXAM, and confusion matrices.</li>
-                <li>CSV ordering and serialization.</li>
-              </ul>
-            </article>
-            <article class="card">
-              <h3>Fixture tests</h3>
-              <ul>
-                <li>Controlled Git histories, merges, renames, and deletions.</li>
-                <li>Synthetic coverage, mutation, and SFL reports.</li>
-                <li>Malformed and unknown tool statuses.</li>
-              </ul>
-            </article>
-            <article class="card">
-              <h3>Integration tests</h3>
-              <ul>
-                <li>Minimal Java and Python coverage.</li>
-                <li>Selected-operator mutation smoke runs.</li>
-                <li>Benchmark trigger and patch extraction.</li>
-                <li>Raw-artifact-to-CSV traceability.</li>
-              </ul>
-            </article>
-          </div>
-          <p>
-            Reproducibility tests rerun scope builders and normalizers against fixed artifacts. They do not rerun test
-            suites.
-          </p>
-
-          <h3>Milestones</h3>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Milestone</th>
-                  <th>Output</th>
-                  <th>Depends On</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td>M1</td><td>Frozen manifests and artifact contract</td><td>Preflight decisions</td></tr>
-                <tr><td>M2</td><td>Qualified environments for four units</td><td>M1</td></tr>
-                <tr><td>M3</td><td>Historical mining and nested scopes</td><td>M1, M2</td></tr>
-                <tr><td>M4</td><td>Java and Python coverage CSV</td><td>M2, M3</td></tr>
-                <tr><td>M5</td><td>Accepted Python mutation tool and frozen operators</td><td>M2, M3</td></tr>
-                <tr><td>M6</td><td>Java and Python mutation CSV</td><td>M3, M5</td></tr>
-                <tr><td>M7</td><td>Java and Python SFL CSV</td><td>M2, M3</td></tr>
-                <tr><td>M8</td><td>Consolidated validation CSV and pilot summary</td><td>M4, M6, M7</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section class="doc-section" id="risks">
-          <h2>Risks, Controls, and Execution Details</h2>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Risk</th>
-                  <th>Pilot Impact</th>
-                  <th>Control</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Historical dependencies</td>
-                  <td>Build or test failure</td>
-                  <td>Pin an isolated environment, classify evidence, and apply the replacement rule.</td>
-                </tr>
-                <tr>
-                  <td>MutPy incompatibility</td>
-                  <td>Python mutation blocked</td>
-                  <td>Apply the adapter contract, then evaluate Cosmic Ray and mutmut.</td>
-                </tr>
-                <tr>
-                  <td>Excessive mutation scope</td>
-                  <td>Pilot stalls</td>
-                  <td>Freeze a covered production slice while preserving the selected operators.</td>
-                </tr>
-                <tr>
-                  <td>Operator mismatch</td>
-                  <td>Invalid cross-language interpretation</td>
-                  <td>Retain native names, map only broad families, and analyze languages separately.</td>
-                </tr>
-                <tr>
-                  <td>Jaguar or CharmFL batch limits</td>
-                  <td>SFL blocked</td>
-                  <td>Perform an input/output spike during preflight and preserve spectra.</td>
-                </tr>
-                <tr>
-                  <td>Entity mapping failure</td>
-                  <td>Invalid window result</td>
-                  <td>Validate every path and tool entity before normalization.</td>
-                </tr>
-                <tr>
-                  <td>Noisy single-run timing</td>
-                  <td>Misleading cost claim</td>
-                  <td>Use time descriptively and use workload counts as pilot evidence.</td>
-                </tr>
-                <tr>
-                  <td>Stale tool cache</td>
-                  <td>Contaminated output</td>
-                  <td>Use fresh result directories and record cache policy and configuration hashes.</td>
-                </tr>
-                <tr>
-                  <td>Generic schema</td>
-                  <td>Ambiguous CSV semantics</td>
-                  <td>Use dedicated detailed schemas and validated aggregates.</td>
-                </tr>
-                <tr>
-                  <td>Platform overgrowth</td>
-                  <td>Delayed method validation</td>
-                  <td>Defer scheduling databases, distributed workers, dashboards, and statistics.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h3>Execution details still to freeze</h3>
-          <ol>
-            <li>Exact anchor SHAs for <code>commons-text</code> and <code>httpx</code>.</li>
-            <li>Exact buggy and fixed revisions for <code>Csv-1</code> and <code>thefuck-1</code>.</li>
-            <li>Container runtime and image digests.</li>
-            <li>Runtime, dependency, and tool versions.</li>
-            <li>Source, test, and bounded mutation-target paths.</li>
-            <li>Native operator set and family mapping.</li>
-            <li>Timeout, CPU, memory, network, and cache policies.</li>
-            <li>Accepted Python mutation tool.</li>
-            <li>CSV dialect and generated-artifact root.</li>
-          </ol>
-          <p>
-            Schemas, fixtures, and normalizers may be implemented before these details are known. Accepted executions
-            require all affected values to be frozen, and none may be inferred from the results.
+            Fabricated data can test a parser but cannot qualify a scientific tool. Qualification requires a real tool
+            execution that demonstrates the required output, filtering, and traceability.
           </p>
         </section>
 
-        <p class="footer">Consolidated temporal-analysis pilot documentation for TCC-C18.</p>
+        <section class="doc-section" id="limitations">
+          <h2>Limitations and Interpretation</h2>
+          <ul>
+            <li>One family and one defect per language cannot represent the complete corpus.</li>
+            <li>One valid run per condition cannot estimate runtime variability.</li>
+            <li>The bounded mutation target does not represent the whole repository.</li>
+            <li>The raw mutation score may include equivalent mutants.</li>
+            <li>Two defects can verify SFL calculations but not general effectiveness.</li>
+            <li>Java and Python results remain separate.</li>
+          </ul>
+          <p>
+            A successful pilot authorizes continuation with the validated method. It does not establish quality-loss
+            margins, corpus scale, repetition counts, automatic window selection, or batch infrastructure.
+          </p>
+          <h3>Authoritative documents</h3>
+          <p>
+            This page is a reader-friendly explanation. Detailed contracts are defined in the
+            <a href="../docs/methodology/temporal-analysis-pilot-pt-br.md">Temporal Analysis Pilot Proposal</a>
+            and the
+            <a href="../docs/methodology/temporal-analysis-implementation-plan-pt-br.md">Temporal Analysis Pilot Implementation Plan</a>.
+          </p>
+        </section>
+
+        <p class="footer">Temporal-analysis pilot documentation for TCC-C18.</p>
       </div>
     </main>
   </div>
