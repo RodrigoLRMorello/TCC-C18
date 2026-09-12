@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Coding Standards"
+  short_description: "Keep TCC-C18 code consistent and verifiable"
+  default_prompt: "Use $project-coding-standards to implement or review code in TCC-C18 with the repository conventions and checks."

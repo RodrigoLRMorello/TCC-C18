@@ -5,4 +5,6 @@ __pycache__/
 .agents/skills/*
 !.agents/skills/update-project-website/
 !.agents/skills/update-project-website/**
+!.agents/skills/project-coding-standards/
+!.agents/skills/project-coding-standards/**
 .obsidian

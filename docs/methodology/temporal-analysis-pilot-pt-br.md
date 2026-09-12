@@ -16,6 +16,12 @@ O fluxo será considerado validado somente se executar cobertura, mutação e
 localização de falhas baseada em espectro (SFL) em Java e Python, com filtros
 temporais reais, resultados rastreáveis e regras objetivas de validação.
 
+A implementação será incremental: primeiro um fluxo completo pequeno para
+verificar os contratos, depois sua extensão às seis combinações e cinco janelas.
+Essas entregas intermediárias não reduzem o escopo de aceite do piloto. As tasks,
+suas dependências e critérios de aceite estão no
+[plano de implementação](temporal-analysis-implementation-plan-pt-br.md#10-tasks-de-implementação).
+
 ---
 
 ## 2. Escopo e limites
@@ -49,7 +55,7 @@ O piloto não inclui:
 - dashboard ou publicação dos resultados.
 
 A duração será registrada apenas como informação descritiva. As contagens de
-statements, mutantes e entidades ranqueadas serão os proxies determinísticos de
+linhas executáveis, mutantes e entidades ranqueadas serão os proxies determinísticos de
 custo.
 
 ---
@@ -106,19 +112,40 @@ Para cada candidato:
 1. revalidar idade, atividade, linguagem, testes, build e participação no
    benchmark;
 2. resolver o SHA completo do topo da branch padrão no início do `preflight`;
-3. qualificar cobertura e mutação no snapshot geral;
-4. ordenar os defeitos ativos e não descontinuados do mesmo projeto por:
-   um arquivo de produção modificado, menos linhas de produção modificadas,
-   menos testes acionadores e ID numérico do defeito;
+3. inventariar produção e testes, minerar o histórico, construir os cinco
+   escopos e qualificar cobertura e mutação no snapshot geral;
+4. ordenar os defeitos ativos e não descontinuados do mesmo projeto pela tupla:
+   prioridade `0` para exatamente um arquivo de produção modificado e `1` nos
+   demais casos; total de linhas de produção adicionadas mais removidas;
+   quantidade de testes acionadores; ID numérico do defeito;
 5. qualificar os defeitos nessa ordem até a primeira aprovação completa de SFL;
-6. selecionar a família somente após a aprovação das duas unidades.
+6. verificar o histórico, os cinco escopos e o mapeamento do defeito;
+7. selecionar a família somente após a aprovação das duas unidades, incluindo
+   a viabilidade do alvo de mutação e dos filtros de todas as janelas.
+
+O `preflight` usa as mesmas funções de mineração, inventário, seleção de alvo e
+mapeamento que serão usadas pelo restante do fluxo. Ele preserva seus resultados
+por candidato. `prepare` valida e consolida os resultados do candidato aprovado;
+não descobre requisitos novos nem seleciona outro alvo ou família. Uma divergência
+nessa consolidação é erro de integridade, não motivo para escolher silenciosamente
+outro candidato.
+
+Qualificação de capacidade e execução experimental possuem finalidades distintas.
+O `preflight` executa o baseline completo necessário de cobertura e SFL e provas
+pequenas de filtragem e mutação, descritas no plano. Ele verifica estaticamente os
+cinco mapeamentos, mas não executa antecipadamente a matriz de 30 condições.
+As provas ficam em `raw/preflight/`, separadas das condições oficiais. `run`
+executa cada condição oficial uma vez, salvo a repetição técnica permitida.
+Portanto, há invocações de qualificação adicionais às 30 condições. Retomar um
+comando não repete uma prova de qualificação que já terminou validamente.
 
 Se uma etapa falhar, devem ser preservados comando, versões e logs. Uma pessoa
 deve aprovar qualquer correção de ambiente antes de sua aplicação. É permitida
 no máximo uma correção por etapa, e ela não pode mudar o código de produção, o
-comportamento ou a suíte original de testes. Depois da falha final, o fluxo segue
-para o próximo candidato. Se todos os candidatos de uma linguagem falharem, o
-piloto para até uma alteração humana do protocolo.
+comportamento ou a suíte original de testes. Depois da falha final de um defeito,
+tenta-se o próximo defeito ordenado; depois da falha da unidade geral ou do
+esgotamento dos defeitos, tenta-se a próxima família. Se todos os candidatos de
+uma linguagem falharem, o piloto para até uma alteração humana do protocolo.
 
 ### 3.3. Requisitos de qualificação
 
@@ -129,7 +156,8 @@ A unidade geral deve:
 - produzir cobertura legível por máquina;
 - permitir um alvo determinístico de mutação e a seleção explícita de
   operadores;
-- aplicar todos os cinco escopos como filtros reais da ferramenta.
+- materializar filtros reais para os cinco escopos e comprovar a restrição em
+  uma prova pequena, conforme o contrato do adaptador.
 
 O defeito de benchmark deve:
 
@@ -140,7 +168,8 @@ O defeito de benchmark deve:
 - produzir o espectro exigido pelo coletor declarado;
 - mapear o patch de produção para linhas executáveis usadas como local conhecido
   do defeito, ou `ground truth`;
-- aplicar todos os cinco escopos como filtros reais.
+- materializar os cinco filtros reais e comprovar a restrição em uma prova
+  pequena; as cinco execuções oficiais serão verificadas em `run` e `report`.
 
 Jaguar é o coletor obrigatório para Java e CharmFL para Python. Se a ferramenta
 declarada não produzir o espectro exigido, o defeito falha na qualificação.
@@ -154,7 +183,8 @@ A ferramenta de mutação Python é resolvida integralmente no `preflight`:
 2. se qualquer requisito obrigatório falhar, testar Cosmic Ray;
 3. se qualquer requisito obrigatório falhar, testar mutmut;
 4. aceitar a primeira ferramenta que cumprir todo o contrato;
-5. bloquear a trilha se as três falharem.
+5. reprovar a unidade geral e avançar para a próxima família se as três falharem;
+   bloquear a trilha somente após esgotar a fila da linguagem.
 
 O contrato exige instalação, análise sintática, execução do pytest, seleção
 explícita de operadores e alvo, filtro sem arquivos de produção não relacionados,
@@ -172,13 +202,29 @@ primeiro pai até o commit raiz. Commits comuns são comparados com seu único p
 merges com o primeiro pai e o commit raiz com a árvore vazia. Um histórico
 shallow ou com pai ausente é rejeitado.
 
-Somente `committer_date` em UTC participa do cálculo. `author_date` nunca é
-armazenado nem usado. O percurso não pode parar antecipadamente porque as datas
+Somente `committer_date` em UTC participa do cálculo. `author_date` não é
+armazenado nos dados próprios do piloto nem usado na seleção; metadados Git
+originais permanecem nos clones preservados. O percurso não pode parar antecipadamente porque as datas
 dos commits podem não ser monotônicas.
 
 Renomeações preservam a linhagem do caminho até o arquivo da âncora. Uma cópia
 inicia uma nova linhagem no commit da cópia. Arquivos removidos da árvore da
 âncora não entram no escopo.
+
+Produção é o conjunto de arquivos rastreados `.java` ou `.py` incluídos pelas
+raízes e exclusões explícitas do perfil do projeto. Testes, dependências
+vendorizadas e arquivos gerados ficam fora. Uma modificação elegível é adição,
+alteração de conteúdo ou renomeação de arquivo dessa linhagem; mudança apenas de
+permissão não conta. Usar Git com detecção de renomeação/cópia a 50%, incluindo
+fontes de cópia não modificadas, e registrar versão e opções. Empate de origem
+ou proveniência não demonstrável reprova o candidato, sem escolher uma origem
+arbitrariamente. PyDriller pode coordenar a leitura, mas deve preservar essas
+regras e a evidência do diff contra o primeiro pai.
+
+Para cada arquivo e janela, a evidência é o commit elegível de menor distância
+ao longo do primeiro pai que satisfaça as datas daquela janela. Para `full`,
+usar a modificação elegível de menor distância, sem cutoff. A linhagem é
+percorrida por completo mesmo que a evidência já tenha sido encontrada.
 
 ### 4.2. Construção das janelas
 
@@ -198,8 +244,10 @@ Antes de executar ferramentas, validar:
 3 meses ⊆ 6 meses ⊆ 9 meses ⊆ 12 meses ⊆ full
 ```
 
-Os escopos restritos não podem ser vazios nem produzir cinco condições
-indistinguíveis. O filtro temporal seleciona arquivos de produção, sem reescrever
+Os escopos restritos não podem ser vazios. Deve existir ao menos uma janela
+restrita cujo conjunto de arquivos seja subconjunto próprio de `full`; janelas
+restritas iguais entre si são permitidas. Em mutação, a mesma regra se aplica à
+interseção com o alvo fixo. O filtro temporal seleciona arquivos de produção, sem reescrever
 nem excluir fisicamente o código-fonte.
 
 ### 4.3. Mapeamento controlado
@@ -224,6 +272,12 @@ Para cada condição:
 
 Resultados derivados de `full` nunca substituem uma execução restrita real.
 
+Em cobertura e SFL, o filtro restringe instrumentação/coleta; em mutação,
+restringe a geração e execução dos mutantes. Filtrar apenas a apresentação do
+relatório não comprova a restrição. A configuração do relatório também deve
+respeitar o escopo para permitir a reconciliação. O restante do programa continua
+disponível e pode executar normalmente como dependência dos testes.
+
 ---
 
 ## 5. Protocolos das trilhas
@@ -239,6 +293,24 @@ janela:
 4. reconciliar o relatório com um inventário prévio dos arquivos elegíveis;
 5. normalizar uma linha por arquivo.
 
+A unidade de cobertura é a linha executável do arquivo-fonte. Em JaCoCo, uma
+linha com ao menos uma instrução executada conta como coberta, inclusive quando
+a cobertura da linha for parcial; classes devem conter informação de depuração.
+O denominador e os números de linha vêm da análise nativa. Em coverage.py,
+usar as linhas executáveis, executadas e ausentes reconhecidas pela ferramenta,
+com exclusões congeladas. Não converter instruções de bytecode em statements.
+
+Cada par `(source_path, line_number)` é contado uma única vez. Para Java, usar
+o agregado nativo por arquivo ou a união dos conjuntos de linhas, nunca somar
+contadores das classes internas. O inventário inclui números de linhas elegíveis
+e cobertas do baseline, permitindo verificar oportunidades de mutação. O CSV
+público continua agregado por arquivo; o detalhe por linha permanece interno.
+As semânticas por linguagem ficam registradas no resumo, sem comparação
+agregada entre ecossistemas.
+
+Referências: [contadores do JaCoCo](https://www.jacoco.org/jacoco/trunk/doc/counters.html)
+e [funcionamento do coverage.py](https://coverage.readthedocs.io/en/latest/howitworks.html).
+
 Um arquivo elegível omitido pelo relatório pode receber contadores cobertos
 iguais a zero somente quando a ferramenta terminar com sucesso, o filtro e o
 mapeamento forem válidos, o relatório for estruturalmente válido e a versão
@@ -246,14 +318,14 @@ fixada da ferramenta puder omitir entidades nunca executadas. Entidades
 inesperadas, mapeamentos ambíguos e divergências de denominadores invalidam a
 condição.
 
-Para statements:
+Para linhas executáveis:
 
 ```text
-missed_statements = eligible_statements - covered_statements
-statement_coverage = covered_statements / eligible_statements
+missed_lines = eligible_lines - covered_lines
+line_coverage = covered_lines / eligible_lines
 ```
 
-O denominador agregado de statements deve ser positivo. Branches são
+O denominador agregado de linhas executáveis deve ser positivo. Branches são
 preservados quando a ferramenta os fornecer, mas não são obrigatórios para
 aprovar o piloto.
 
@@ -263,19 +335,36 @@ PIT é usado em Java. Em Python, usa-se a primeira ferramenta aprovada entre
 MutPy, Cosmic Ray e mutmut.
 
 O piloto usa uma única estratégia: uma fatia limitada de produção. O alvo é
-selecionado durante a preparação pelo seguinte algoritmo:
+selecionado durante a qualificação e consolidado em `prepare`.
+
+O conjunto de operadores contém **todas as famílias nativas da ferramenta
+selecionada**, e todos os operadores nativos dessas famílias disponíveis na
+versão fixada. Enumerar e congelar esse catálogo antes da execução; não usar
+implicitamente o conjunto padrão da ferramenta. `operator_family` preserva a
+taxonomia nativa e não presume equivalência entre ferramentas ou linguagens.
+Quando a ferramenta não agrupar operadores em famílias, cada operador constitui
+uma família identificada pelo seu próprio nome nativo.
+
+Uma família sem oportunidade em linha coberta no snapshot fica registrada como
+`not-applicable`, com motivo e evidência da enumeração. Ela permanece no catálogo
+e na configuração, mas não obriga acrescentar arquivo ao alvo. Deve haver ao
+menos uma oportunidade coberta no grupo de 3 meses e outra fora desse grupo.
+
+Seleção do alvo:
 
 1. considerar arquivos de produção presentes em `full`;
 2. manter apenas arquivos cobertos e com oportunidade para um operador
    permitido;
-3. agrupar cada arquivo pela primeira janela em que aparece;
+3. agrupar cada arquivo pela primeira janela em que aparece, na ordem
+   `3,6,9,12,full`; `full` é o grupo de arquivos ausentes em 12 meses;
 4. exigir um arquivo presente em 3 meses;
 5. exigir um arquivo ausente em 3 meses, para diferenciar ao menos duas janelas;
 6. ordenar os caminhos lexicograficamente;
 7. escolher o menor caminho do grupo de 3 meses;
 8. escolher o menor caminho do grupo mais antigo não vazio;
-9. acrescentar, em ordem lexical, apenas os arquivos necessários para que cada
-   família de operadores suportada tenha uma oportunidade;
+9. acrescentar, em ordem lexical, apenas arquivos que cubram alguma família ainda
+   sem oportunidade no alvo, até representar todas as famílias que possuem
+   oportunidade em linha coberta no snapshot;
 10. parar assim que os requisitos forem satisfeitos;
 11. rejeitar a família se o alvo não puder ser construído.
 
@@ -283,9 +372,25 @@ Todos os operadores nativos declarados das famílias permitidas e todos os
 mutantes elegíveis do alvo são executados. Não há quantidade fixa, percentual
 ou amostragem de mutantes.
 
+Para a janela `w`, o escopo efetivo é `alvo_fixo ∩ arquivos(w)`; em `full`, é
+todo o alvo fixo. Arquivos da janela fora do alvo são `not-applicable` para
+mutação. Uma oportunidade é uma transformação elegível identificada pelo
+enumerador nativo, com arquivo, linha, operador e identidade estrutural; uma
+heurística baseada somente no texto do arquivo não é suficiente. O perfil deve
+comprovar enumeração sem executar os testes de cada mutante; quando isso não for
+possível, a ferramenta falha no contrato. Para selecionar o alvo, considerar
+somente oportunidades em linhas cobertas pelo baseline congelado.
+
+A fatia limita arquivos, mas não garante uma duração máxima pequena. Executar
+todos os mutantes elegíveis da fatia, inclusive os não cobertos que a ferramenta
+enumerar. Distinguir timeout por mutante, normalizado como `timeout`, de timeout
+do comando inteiro, que impede sua conclusão e gera `failed-technical`.
+
 Cada mutante preserva caminho, linha, operador nativo, família de operador,
-chave nativa e status nativo. Esses campos formam sua identidade estrutural para
-comparação entre janelas. Os status canônicos são `killed`,
+chave nativa e status nativo. Sua identidade entre janelas é `(language,
+anchor_sha, source_path, line_number, operator_native, native_mutant_key)`;
+status, janela e tentativa nunca participam dela. O status é comparado após
+identificar o mesmo mutante. Os status canônicos são `killed`,
 `survived`, `uncovered`, `timeout`, `invalid`, `error` e `excluded`. Status
 nativos desconhecidos invalidam o resultado.
 
@@ -321,21 +426,50 @@ Jaccard = ef / (ef + ep + nf)
 Uma entidade não coberta recebe score zero. Outro denominador inválido bloqueia
 a condição.
 
-As linhas executáveis do resultado `full` formam o universo fixo. Entidades
-fora de uma janela continuam no dataset, marcadas como fora do escopo e sem
-contagens, score ou posição. Uma linha alterada pelo patch corrigido define o
-`ground truth`. Se nenhuma linha executável do patch puder ser mapeada, o
-defeito falha na qualificação.
+As linhas executáveis do resultado `full`, incluindo as não cobertas, formam
+o universo fixo. Todas são ranqueáveis; uma linha em escopo com score zero
+continua no ranking. Entidades fora de uma janela continuam no dataset,
+marcadas como fora do escopo e sem contagens, score ou posição.
+
+O `ground truth` é o conjunto de todas as linhas executáveis removidas ou
+substituídas do lado defeituoso do diff de produção entre revisão defeituosa e
+corrigida. Usar os números e caminhos da revisão defeituosa, sem linhas de
+contexto e sem linhas de testes. Adições puras não recebem uma linha vizinha
+inventada: se não restar nenhuma linha executável do lado defeituoso, rejeitar
+esse defeito e avançar na fila. Mudanças com mapeamento ambíguo também reprovam.
+
+A âncora temporal do benchmark é o commit upstream defeituoso indicado e
+verificado pelo adaptador. Preservar o SHA corrigido, a revisão do benchmark e
+a relação entre checkout e upstream. Os arquivos de produção executados devem
+coincidir com os arquivos dessa âncora; adaptações oficiais de testes/build do
+benchmark são registradas separadamente. Sem histórico completo ou essa
+correspondência de produção, o defeito não é qualificado.
+
+Congelar os IDs coletados dos casos de teste, incluindo parâmetros, e sua
+classificação `passed`, `failed` ou `skipped`. Executar toda a suíte; casos
+`skipped` permanecem registrados, mas não entram nas contagens. Erro de coleta,
+preparação ou teardown reprova a qualificação. Deve existir ao menos um teste
+aprovado e um reprovado na revisão defeituosa. Nas cinco janelas, exigir os
+mesmos IDs e classificações. Na corrigida, exigir aprovação dos casos executados
+e os mesmos skips documentados; nenhuma nova falha é aceita.
 
 Scores iguais recebem `competition rank`, por exemplo `1, 1, 3`. A ordenação
 por caminho e linha serve apenas para serialização e não desfaz empates. Top-5,
 Top-10, Top-20 e Top-30 incluem todo grupo empatado que cruza o limite.
+
+O valor canônico do score é calculado com precisão decimal de 40 dígitos e
+arredondado por half-even a 12 casas antes da comparação e do ranking. Assim,
+empates e cross-checks usam a mesma precisão que o CSV persistido.
 
 O EXAM usa denominador fixo:
 
 ```text
 EXAM = melhor posição do ground truth / quantidade de entidades ranqueáveis em full
 ```
+
+Se nenhuma entidade de ground truth estiver em escopo, posição e EXAM do resumo
+são não aplicáveis e todos os indicadores de localização Top-n são falsos;
+essas entidades continuam como falsos negativos na matriz de confusão.
 
 Para cada Top-n, TP, FP, TN e FN são calculados no universo `full`. O ground
 truth define os positivos reais; uma entidade em escopo com posição menor ou
@@ -349,10 +483,10 @@ recebem zero arbitrário.
 
 | Trilha | Métricas do piloto |
 |---|---|
-| Cobertura | Arquivos e linhas no escopo; statements elegíveis, cobertos e não cobertos; cobertura de statements; branches quando disponíveis |
+| Cobertura | Arquivos e linhas no escopo; linhas executáveis elegíveis, cobertas e não cobertas; cobertura por linhas; branches quando disponíveis |
 | Mutação | Gerados, mortos, sobreviventes, sem cobertura, timeout, inválidos e erro; numerador, denominador e score bruto |
 | SFL | Ochiai, Tarantula e Jaccard; posição do ground truth; Top-5, Top-10, Top-20 e Top-30; EXAM; TP, FP, TN, FN, precisão, recall e F1 |
-| Custo | Duração descritiva; statements processados; mutantes executados; entidades ranqueadas |
+| Custo | Duração descritiva; linhas executáveis no escopo; mutantes gerados e executados quando comprováveis; entidades ranqueadas |
 
 As métricas são avaliadas por linguagem e trilha. O piloto não define margem de
 qualidade nem percentual mínimo de redução.
@@ -367,7 +501,7 @@ Devem ser validados:
 
 - conteúdo e estrutura do manifesto;
 - identidade dos snapshots, benchmarks, imagens e ferramentas;
-- ausência de `author_date`;
+- ausência de `author_date` nos dados próprios do piloto;
 - aninhamento das janelas;
 - completude dos mapeamentos e uso do arquivo de filtro registrado na condição;
 - inexistência de arquivos de produção fora do escopo;
@@ -379,8 +513,9 @@ Devem ser validados:
 
 ### 7.2. Verificação cruzada
 
-Após validar as cinco execuções reais de uma trilha, as quatro janelas
-restritas são derivadas do resultado `full` apenas para comparação.
+Para cada par válido de execução real (`full`, janela restrita), derivar a
+janela de `full` apenas para comparação. A validação da trilha exige seus quatro
+cross-checks, mesmo que um relatório parcial consiga verificar apenas alguns.
 
 Cobertura exige igualdade de:
 
@@ -410,7 +545,10 @@ O primeiro resultado válido é o oficial. Uma única repetição é permitida q
 a primeira tentativa falhar por infraestrutura, interrupção da ferramenta ou
 timeout. Uma segunda falha técnica bloqueia a condição. Resultado desfavorável
 ou válido não pode ser repetido para obter outro resultado. Uma anomalia para o
-fluxo até decisão humana.
+fluxo até decisão humana. A primeira falha técnica para a execução; a repetição
+é solicitada explicitamente pelo operador, nunca automática. Mudança de
+configuração após o bloqueio exige uma nova raiz de piloto e nova qualificação;
+não reutilizar tentativas oficiais sob condições alteradas.
 
 ### 7.4. `go` e `no-go`
 
@@ -436,6 +574,14 @@ Qualquer condição ou trilha ausente, `blocked` ou `invalid` impõe `no-go`.
 Remover uma linguagem ou trilha não transforma o resultado em `go`; isso exige
 uma alteração formal da pesquisa.
 
+O relatório deve poder ser emitido em qualquer etapa, inclusive sem manifesto
+final ou sem resultados oficiais. Ele mostra a etapa alcançada, evidência
+disponível, condições não executadas e o motivo do `no-go`. Ausência de dados não
+é contagem zero nem aprovação. Se todas as regras técnicas passarem mas faltar
+a confirmação humana, registrar `technical_readiness=true` e `no-go` por
+`human-confirmation-pending`. A confirmação libera somente o `go` já sustentado
+pelas evidências; ela não dispensa regras inválidas.
+
 ---
 
 ## 8. Limitações
@@ -458,7 +604,9 @@ janela e infraestrutura de execução em lote devem ser definidas depois do
 Para manter a implementação mínima, os manifestos são armazenados em JSON e o
 piloto não calcula hashes próprios para manifestos, CSVs, filtros, inventários,
 mapeamentos ou resultados. A integridade é verificada pela estrutura, pelas
-referências entre os arquivos e pela política de não sobrescrita. Permanecem
+referências entre os arquivos e pela política de não sobrescrever fontes de
+evidência. CSVs consolidados e resumo podem ser reconstruídos dessas fontes,
+como definido no plano. Permanecem
 apenas identificadores externos necessários para reproduzir o ambiente: SHAs Git
 dos commits e digests das imagens OCI. Essa simplificação não oferece detecção
 criptográfica de alterações manuais nos artefatos depois de produzidos.
