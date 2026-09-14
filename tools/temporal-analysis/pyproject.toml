@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tcc-temporal-analysis"
+version = "0.1.0"
+description = "Temporal-analysis pilot of the TCC: preflight, prepare, run, and report."
+requires-python = ">=3.10"
+
+[project.scripts]
+temporal-analysis = "temporal_analysis.cli:main"
+
+[tool.setuptools]
+packages = ["temporal_analysis"]
