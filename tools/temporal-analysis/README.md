@@ -51,6 +51,8 @@ temporal-analysis pilot report    --manifest <path> --artifacts <path>
 
 - `temporal_analysis/cli.py`: command-line interface and exit codes.
 - `tests/`: unit tests for this package.
+- `docs/`: review guides for each implemented task, in Portuguese, starting with
+  [`t01-command-line-pt-br.md`](docs/t01-command-line-pt-br.md).
 
 ## Tests
 

@@ -37,6 +37,8 @@ class PilotCommand:
     planned_task: str
 
 
+# One record per pilot stage. The parser, the help text, and the "not implemented"
+# message all read from these records, so a stage is changed in a single place.
 PILOT_COMMANDS = (
     PilotCommand(
         name="preflight",
@@ -72,6 +74,7 @@ def build_parser() -> argparse.ArgumentParser:
         prog="temporal-analysis",
         description="Temporal-analysis pilot: preflight -> prepare -> run -> report.",
         epilog=epilog,
+        # Keeps the exit-code list of the epilog on separate lines.
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     groups = parser.add_subparsers(dest="group", metavar="GROUP", required=True)
@@ -111,6 +114,7 @@ def build_parser() -> argparse.ArgumentParser:
                 metavar="ID",
                 help="repeat only this condition after a first technical failure (exit code 4)",
             )
+        # Tells main() which stage was chosen without comparing strings.
         stage.set_defaults(pilot_command=command)
     return parser
 
@@ -122,6 +126,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     """
     arguments = build_parser().parse_args(argv)
     command: PilotCommand = arguments.pilot_command
+    # No stage is implemented yet (task T01). Code 2 is the only exit code in the plan
+    # that means neither success, a pending human decision, nor an allowed retry.
     print(
         f"temporal-analysis: 'pilot {command.name}' is not implemented yet "
         f"(planned in task {command.planned_task}).",
