@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tcc-c18:temporal-analysis:result",
+  "title": "Result record of the temporal-analysis pilot",
+  "description": "result.json, written once at the end of an attempt; native time and output fields are null without recoverable evidence (implementation plan, Sections 4.3 and 7.5).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "attempt_number",
+    "result_status",
+    "reason_code",
+    "message",
+    "started_at_utc",
+    "completed_at_utc",
+    "execution_duration_seconds",
+    "native_exit_code",
+    "raw_artifact_paths",
+    "retry_reason"
+  ],
+  "properties": {
+    "condition_id": {
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/condition-id"
+    },
+    "qualification_key": {
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/qualification-key"
+    },
+    "attempt_number": {
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/attempt-number"
+    },
+    "result_status": {
+      "enum": ["completed", "failed-technical", "failed-tool", "invalid"]
+    },
+    "reason_code": {
+      "description": "Stable reason of the status; required unless the status is completed.",
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/nullable-slug"
+    },
+    "message": {
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/text"
+    },
+    "started_at_utc": {
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/nullable-timestamp"
+    },
+    "completed_at_utc": {
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/nullable-timestamp"
+    },
+    "execution_duration_seconds": {
+      "if": {
+        "type": "number"
+      },
+      "then": {
+        "minimum": 0
+      },
+      "else": {
+        "type": "null"
+      }
+    },
+    "native_exit_code": {
+      "if": {
+        "type": "integer"
+      },
+      "then": {
+        "minimum": 0,
+        "maximum": 255
+      },
+      "else": {
+        "type": "null"
+      }
+    },
+    "raw_artifact_paths": {
+      "description": "Preserved native artifacts; may be empty when the failure happened before the native process.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/artifact-path"
+      }
+    },
+    "retry_reason": {
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/nullable-text"
+    }
+  },
+  "allOf": [
+    {
+      "$ref": "urn:tcc-c18:temporal-analysis:attempt#/$defs/condition-or-qualification"
+    },
+    {
+      "if": {
+        "required": ["attempt_number"],
+        "properties": {
+          "attempt_number": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "retry_reason": {
+            "description": "must be filled in attempt 2",
+            "not": {
+              "type": "null"
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "retry_reason": {
+            "description": "must be null outside attempt 2",
+            "not": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["result_status"],
+        "properties": {
+          "result_status": {
+            "const": "completed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "started_at_utc": {
+            "$ref": "#/$defs/required-when-completed"
+          },
+          "completed_at_utc": {
+            "$ref": "#/$defs/required-when-completed"
+          },
+          "execution_duration_seconds": {
+            "$ref": "#/$defs/required-when-completed"
+          },
+          "native_exit_code": {
+            "$ref": "#/$defs/required-when-completed"
+          },
+          "raw_artifact_paths": {
+            "minItems": 1
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "reason_code": {
+            "description": "must not be null unless result_status is 'completed'",
+            "not": {
+              "type": "null"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "required-when-completed": {
+      "description": "must not be null when result_status is 'completed'",
+      "not": {
+        "type": "null"
+      }
+    }
+  }
+}

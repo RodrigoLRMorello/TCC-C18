@@ -1,7 +1,8 @@
 # Metodologia e Progresso da Implementação do Piloto
 
 > **Situação:** em andamento. A etapa de arquitetura da ferramenta (task T01)
-> foi concluída em 14/09/2026; as demais etapas estão pendentes.
+> foi concluída em 14/09/2026, e a etapa de manifestos e perfis de projeto (task
+> T02), em 15/09/2026; as demais etapas estão pendentes.
 
 Este documento registra, de forma incremental, a implementação da ferramenta que
 executa o piloto de análise temporal. A intenção é mantê-lo como um documento
@@ -149,11 +150,172 @@ qual os dados passam a ser produzidos nas etapas seguintes.
 
 ## 3. Manifestos e perfis de projeto
 
-**Situação:** pendente (task T02).
+**Situação:** concluída em 15/09/2026 (task T02), em cinco sessões de trabalho.
+Parte da nomenclatura cobre lacunas do plano de implementação e ainda será
+confirmada pelo grupo.
 
-Conteúdo previsto: contratos dos manifestos preliminar, qualificado e bloqueado,
-e dos perfis de projeto e de ferramenta, que descrevem as unidades
-experimentais, os ambientes e os comandos de cada ferramenta.
+### 3.1. Objetivo da etapa
+
+O objetivo desta etapa é definir, de forma verificável por programa, o formato de
+cada documento trocado entre os estágios do piloto: os manifestos preliminar,
+qualificado e bloqueado, os perfis de projeto e de ferramenta e os registros das
+execuções. Como cada estágio parte das saídas do anterior, um campo ausente ou
+incorreto comprometeria todas as etapas seguintes. A validação formal desses
+documentos permite interromper o piloto antes da execução das ferramentas, com a
+indicação do campo e do motivo de cada inconsistência.
+
+### 3.2. Descrição da abordagem
+
+Os formatos são especificados em JSON Schema (Draft 2020-12), um padrão aberto
+para descrever a estrutura e os valores admissíveis de documentos JSON. Cada
+documento do piloto tem um schema próprio, e as definições comuns a mais de um
+documento, como a regra de caminhos relativos, são declaradas uma única vez e
+reutilizadas.
+
+A validação foi organizada em três níveis:
+
+| Nível | Verifica | Situação |
+|---|---|---|
+| Leitura | O documento é JSON válido, codificado em UTF-8 sem BOM, sem chaves repetidas e sem valores numéricos fora do padrão (`NaN` e `Infinity`) | Implementado |
+| Estrutura | O documento obedece ao seu schema; todos os problemas são relatados de uma só vez, em ordem determinística, cada um com o campo e o motivo | Implementado para os 16 documentos do piloto |
+| Semântica | Correspondências entre linguagem, trilha, ferramenta e benchmark, unicidade, ordenação, referências entre objetos e documentos, ordem dos perfis e das condições, preservação do manifesto qualificado, datas reais e marcadores não resolvidos | Implementado |
+
+### 3.3. O que foi implementado
+
+Na primeira sessão, foram implementados:
+
+- a leitura dos documentos JSON com as restrições descritas;
+- a validação estrutural, com o relatório de todos os problemas encontrados;
+- a definição comum de caminho relativo, conforme as regras de caminhos do plano
+  de implementação;
+- o schema do manifesto preliminar, que fixa a versão do schema, a versão das
+  filas de candidatos, os limiares da triagem (idade superior a 24 meses, no
+  máximo 6 meses desde o último commit e ao menos 100 testes coletados) e a
+  lista dos seis perfis de projeto;
+- o exemplo estrutural do manifesto preliminar;
+- onze testes automatizados, que incluem vinte variações inválidas do manifesto
+  preliminar.
+
+Na segunda sessão, foram implementados os schemas dos perfis de projeto e de
+ferramenta, que descrevem cada família candidata e cada ferramenta das três
+trilhas. Esses schemas fixam:
+
+- as raízes de produção e de testes e os caminhos excluídos da produção;
+- o ambiente de execução em contêiner Docker, com locale `C.UTF-8`, fuso `UTC`,
+  rede desabilitada e usuário sem privilégios de administrador;
+- versões exatas de runtimes e ferramentas, sem `latest`, intervalos de versão ou
+  versões móveis;
+- os comandos de cada ferramenta, executados como lista de argumentos, sem shell,
+  com prazo máximo, códigos de saída e artefatos esperados declarados;
+- os campos exclusivos da trilha de mutação, como o catálogo de operadores e o
+  tempo limite por mutante;
+- os comandos do benchmark de defeitos, de listagem, checkout das versões
+  defeituosa e corrigida, extração do patch, coleta e execução dos testes.
+
+Para os testes, foi criado um perfil de projeto fictício, identificado como tal
+em seu conteúdo, de modo que não possa ser confundido com um perfil qualificado.
+Os perfis reais serão produzidos nas etapas de integração das ferramentas, com
+versões e comandos verificados.
+
+Na terceira sessão, foram especificados os manifestos qualificado e bloqueado. O
+qualificado registra as quatro unidades selecionadas, com repositório, SHA e data
+de âncora, os ambientes identificados pelo digest da imagem construída, os perfis
+de ferramenta resolvidos e as evidências preparadas de cada unidade. Os campos
+próprios do defeito de benchmark só são aceitos nessa unidade. O bloqueado
+preserva todos esses campos com as mesmas definições e acrescenta a versão do
+contrato dos dados, a organização dos artefatos e as 30 condições experimentais.
+
+Na quarta sessão, foram especificados os documentos que registram a execução e as
+evidências:
+
+- o registro da tentativa, gravado antes da execução, que identifica uma condição
+  oficial ou uma prova de qualificação;
+- o recibo do processo nativo e o resultado da tentativa, cujos campos de tempo e
+  de saída ficam nulos quando não há evidência recuperável, e cujo status
+  `completed` exige início, fim, duração, código de saída e artefatos;
+- os inventários de linhas de cobertura, de testes, de entidades e de linhas
+  defeituosas (ground truth), o catálogo de operadores de mutação e o inventário
+  de oportunidades de mutação;
+- a solicitação de decisão humana e o registro das decisões.
+
+Na quinta sessão, foram implementadas as regras semânticas, que complementam os
+schemas com verificações que dependem de mais de um campo ou documento:
+
+- a correspondência entre linguagem, ferramenta, trilha, benchmark e estágio de
+  aplicação do filtro, incluindo a ordem de tentativa das ferramentas de mutação
+  para Python;
+- a unicidade dos identificadores e a ordenação dos conjuntos de caminhos e
+  linhas;
+- as referências entre unidades, ambientes, perfis de ferramenta, condições,
+  mapeamentos e inventários;
+- a ordem fixa dos seis perfis de projeto e das 30 condições;
+- a preservação, no manifesto bloqueado, de todos os campos do qualificado;
+- a validade das datas e a ausência de marcadores não resolvidos, como `TODO`.
+
+Para os testes, foram criados documentos fictícios identificados como tais: um
+exemplo válido de cada documento, sem valores que possam ser confundidos com dados
+reais. Os manifestos de exemplo são gerados por programa, e um teste garante que
+os arquivos continuam iguais ao gerador.
+
+A etapa conta com 67 testes automatizados, que exercitam 248 variações inválidas e
+18 variações válidas dos documentos, além dos 18 documentos de exemplo. A
+capacidade dos testes de detectar defeitos foi verificada com 27 alterações
+deliberadas no código, nos schemas e nas regras, no mesmo princípio do teste de
+mutação, e todas foram detectadas.
+
+### 3.4. Ferramentas e componentes utilizados
+
+- `JSON Schema`, Draft 2020-12, para a especificação dos formatos;
+- biblioteca `jsonschema`, versão 4.26.0, para a validação estrutural;
+- biblioteca `referencing`, versão 0.37.0, para a resolução das referências
+  entre schemas;
+- módulo `json`, da biblioteca padrão do Python, para a leitura dos documentos.
+
+### 3.5. Decisões e justificativas
+
+| Decisão | Justificativa |
+|---|---|
+| Especificação dos formatos em JSON Schema | Padrão aberto que documenta e valida os formatos ao mesmo tempo |
+| Uso de uma biblioteca de validação em vez de implementação própria | Reduz o código a manter e garante aderência ao padrão |
+| Versões das bibliotecas fixadas | Validação e mensagens idênticas em todos os ambientes do grupo |
+| Recusa de chaves repetidas | O leitor padrão do Python manteria apenas o último valor, sem aviso, o que poderia alterar um manifesto silenciosamente |
+| Relato de todos os problemas em ordem determinística | Permite corrigir um documento em uma única revisão e torna as mensagens reproduzíveis |
+| Limiares da triagem fixados no schema | Garante que todos os candidatos sejam avaliados com os mesmos critérios |
+| Isolamento do ambiente declarado no perfil e conferido pelo schema (rede desabilitada, fuso, locale e usuário sem privilégios) | Impede que um perfil descreva um ambiente diferente do exigido pelo protocolo antes de qualquer execução |
+| Versões exatas obrigatórias | Uma versão móvel, como `latest`, poderia mudar entre execuções e comprometer a reprodutibilidade |
+| Comandos como lista de argumentos, com um conjunto fechado de marcadores substituíveis | Elimina a interpretação por shell e torna explícito o que é preenchido durante a execução |
+| Identificador do defeito como único marcador adicional nos comandos do benchmark | O defeito só é conhecido durante a qualificação; a decisão cobre uma lacuna do plano e ainda será confirmada pelo grupo |
+| Perfis fictícios restritos aos testes e identificados em seu conteúdo | Evita que dados inventados sejam tomados como perfis qualificados |
+| Manifesto bloqueado construído sobre as mesmas definições do qualificado | Uma regra de unidade ou de ambiente não pode divergir entre os dois manifestos, e a proveniência é verificada campo a campo |
+| Campos de evidência nulos quando não há evidência recuperável | Distingue ausência de evidência de valor zero e permite registrar uma falha anterior ao processo nativo |
+| Regras semânticas separadas dos schemas | Os schemas descrevem cada documento isoladamente; as regras que comparam campos, documentos ou caminhos em disco ficam em funções próprias e testáveis |
+| Nomes de campos definidos onde o plano descreve apenas o conteúdo | Os estágios precisam de nomes estáveis; as escolhas seguem o vocabulário do plano e ainda serão confirmadas pelo grupo |
+
+### 3.6. Dados produzidos
+
+Esta etapa não produz dados experimentais. Ela define os formatos dos documentos
+que registram as decisões e as execuções do piloto.
+
+### 3.7. Limitações conhecidas
+
+- Os estágios do piloto ainda não utilizam os schemas e as regras; a integração
+  ocorre nas etapas de fluxo integrado.
+- A existência dos arquivos citados pelos documentos, como receitas de imagem,
+  catálogos e inventários, e sua permanência dentro da raiz de artefatos só serão
+  verificadas quando os estágios lerem esses arquivos.
+- Números como `1.0` são aceitos onde se espera o inteiro `1`, pois o padrão JSON
+  Schema os considera equivalentes.
+- A detecção de marcadores não resolvidos reconhece apenas marcas conhecidas.
+- Parte da nomenclatura dos comandos do benchmark, do recibo de execução, da
+  solicitação de decisão e da chave das provas de qualificação cobre lacunas do
+  plano e ainda precisa ser confirmada pelo grupo.
+- A execução foi testada somente no Python 3.12.
+
+### 3.8. Referências
+
+- Task T02 do [plano de implementação](temporal-analysis-implementation-plan-pt-br.md)
+  (Seções 2.1, 4.1 a 4.4, 6.2 a 6.4 e 7).
+- [Guia técnico da T02](../../tools/temporal-analysis/docs/t02-json-schemas-pt-br.md).
 
 ## 4. Formato dos dados
 

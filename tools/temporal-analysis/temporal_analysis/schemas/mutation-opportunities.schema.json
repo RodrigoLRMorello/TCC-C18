@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tcc-c18:temporal-analysis:mutation-opportunities",
+  "title": "Mutation opportunity inventory of the temporal-analysis pilot",
+  "description": "One item per eligible transformation found by the native enumerator in the snapshot (implementation plan, Section 6.3).",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "source_path",
+      "line_number",
+      "operator_family",
+      "operator_native",
+      "native_mutant_key",
+      "covered_by_baseline",
+      "evidence_path"
+    ],
+    "properties": {
+      "source_path": {
+        "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/repo-path"
+      },
+      "line_number": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "operator_family": {
+        "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/text"
+      },
+      "operator_native": {
+        "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/text"
+      },
+      "native_mutant_key": {
+        "description": "Stable structural key; never the window, status, attempt or an unstable sequence number.",
+        "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/text"
+      },
+      "covered_by_baseline": {
+        "type": "boolean"
+      },
+      "evidence_path": {
+        "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/artifact-path"
+      }
+    }
+  }
+}

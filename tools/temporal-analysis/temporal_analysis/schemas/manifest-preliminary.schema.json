@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tcc-c18:temporal-analysis:manifest-preliminary",
+  "title": "Preliminary manifest of the temporal-analysis pilot",
+  "description": "Input of preflight: fixed screening thresholds and the six project profiles of the candidate queues (implementation plan, Section 4.2.1).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_schema_version",
+    "stage",
+    "queue_version",
+    "screening",
+    "project_profiles"
+  ],
+  "properties": {
+    "manifest_schema_version": {
+      "description": "Version of the manifest schemas.",
+      "const": 1
+    },
+    "stage": {
+      "description": "Manifest stage.",
+      "const": "preliminary"
+    },
+    "queue_version": {
+      "description": "Version of the candidate queues.",
+      "const": 1
+    },
+    "screening": {
+      "$ref": "#/$defs/screening"
+    },
+    "project_profiles": {
+      "description": "Paths of the six project profiles, relative to the directory of this manifest, in the order Java Csv, Jsoup, Codec and Python tornado, luigi, scrapy.",
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/relative-path"
+      }
+    }
+  },
+  "$defs": {
+    "screening": {
+      "description": "Screening thresholds rechecked for every candidate.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "minimum_age_months",
+        "maximum_inactivity_months",
+        "minimum_collected_tests"
+      ],
+      "properties": {
+        "minimum_age_months": {
+          "description": "The repository age must be strictly greater than this value.",
+          "const": 24
+        },
+        "maximum_inactivity_months": {
+          "description": "Maximum number of months since the last commit.",
+          "const": 6
+        },
+        "minimum_collected_tests": {
+          "description": "Minimum number of tests collected in the repository.",
+          "const": 100
+        }
+      }
+    }
+  }
+}

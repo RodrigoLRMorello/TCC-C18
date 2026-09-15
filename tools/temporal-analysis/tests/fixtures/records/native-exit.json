@@ -1,0 +1,14 @@
+{
+  "command": {
+    "argv": ["fixture-command", "run", "--repo", "/workspace/repo", "--output", "/workspace/output", "--filter", "/workspace/filter.txt"],
+    "cwd": "repo-root",
+    "env": {"FIXTURE_MODE": "run"},
+    "timeout_seconds": 1800,
+    "expected_exit_codes": [0],
+    "expected_artifacts": ["fixture-report.xml"]
+  },
+  "started_at_utc": "2026-02-01T10:00:05.000000Z",
+  "completed_at_utc": "2026-02-01T10:00:17.500000Z",
+  "native_exit_code": 0,
+  "output_paths": ["conditions/java-general-coverage-jacoco-3m/attempts/attempt-1/raw/fixture-report.xml"]
+}

@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tcc-c18:temporal-analysis:manifest-locked",
+  "title": "Locked manifest of the temporal-analysis pilot",
+  "description": "Output of prepare: every field of the qualified manifest, with stage locked, plus the CSV contract version, the artifact layout and the 30 conditions (implementation plan, Sections 2.1, 4.2 and 4.2.1).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_schema_version",
+    "stage",
+    "queue_version",
+    "screening",
+    "input_path",
+    "units",
+    "environments",
+    "tool_profiles",
+    "qualification_path",
+    "prepared_units",
+    "csv_contract_version",
+    "artifact_layout",
+    "conditions"
+  ],
+  "properties": {
+    "manifest_schema_version": {
+      "const": 1
+    },
+    "stage": {
+      "const": "locked"
+    },
+    "queue_version": {
+      "const": 1
+    },
+    "screening": {
+      "$ref": "urn:tcc-c18:temporal-analysis:manifest-preliminary#/$defs/screening"
+    },
+    "input_path": {
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/artifact-path"
+    },
+    "units": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "$ref": "urn:tcc-c18:temporal-analysis:manifest-qualified#/$defs/unit"
+      }
+    },
+    "environments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "urn:tcc-c18:temporal-analysis:manifest-qualified#/$defs/environment"
+      }
+    },
+    "tool_profiles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "urn:tcc-c18:temporal-analysis:tool-profile"
+      }
+    },
+    "qualification_path": {
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/artifact-path"
+    },
+    "prepared_units": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "$ref": "urn:tcc-c18:temporal-analysis:manifest-qualified#/$defs/prepared-unit"
+      }
+    },
+    "csv_contract_version": {
+      "const": 2
+    },
+    "artifact_layout": {
+      "const": "single-artifacts-root"
+    },
+    "conditions": {
+      "description": "The 30 conditions, in the order of Section 2.1 of the implementation plan.",
+      "type": "array",
+      "minItems": 30,
+      "maxItems": 30,
+      "items": {
+        "$ref": "#/$defs/condition"
+      }
+    }
+  },
+  "$defs": {
+    "condition": {
+      "description": "One real condition: unit, track, tool, window and frozen configuration.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "condition_id",
+        "unit_id",
+        "language",
+        "role",
+        "track",
+        "tool",
+        "tool_version",
+        "window",
+        "environment_id",
+        "tool_profile_id",
+        "mapping_path",
+        "filter_config_path",
+        "command"
+      ],
+      "properties": {
+        "condition_id": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/condition-id"
+        },
+        "unit_id": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/unit-id"
+        },
+        "language": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/language"
+        },
+        "role": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/role"
+        },
+        "track": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/track"
+        },
+        "tool": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/tool"
+        },
+        "tool_version": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/exact-version"
+        },
+        "window": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/window"
+        },
+        "environment_id": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/slug"
+        },
+        "tool_profile_id": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/slug"
+        },
+        "mapping_path": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/artifact-path"
+        },
+        "filter_config_path": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/artifact-path"
+        },
+        "command": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/command"
+        },
+        "inventory_path": {
+          "description": "Inventory of the unit: required for coverage and SFL, absent for mutation.",
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/artifact-path"
+        }
+      },
+      "if": {
+        "required": ["track"],
+        "properties": {
+          "track": {
+            "const": "mutation"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "inventory_path": {
+            "description": "not allowed when track is 'mutation'",
+            "not": {}
+          }
+        }
+      },
+      "else": {
+        "required": ["inventory_path"]
+      }
+    }
+  }
+}

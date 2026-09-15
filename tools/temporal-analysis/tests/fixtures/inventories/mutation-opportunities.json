@@ -1,0 +1,20 @@
+[
+  {
+    "source_path": "src/main/java/fixture/Old.java",
+    "line_number": 3,
+    "operator_family": "FIXTURE_FAMILY_A",
+    "operator_native": "FIXTURE_OPERATOR_A1",
+    "native_mutant_key": "fixture-key-old-3-a1",
+    "covered_by_baseline": true,
+    "evidence_path": "raw/preflight/java/1/general/mutation-capability/attempt-1/raw/fixture-mutants.txt"
+  },
+  {
+    "source_path": "src/main/java/fixture/Recent.java",
+    "line_number": 5,
+    "operator_family": "FIXTURE_FAMILY_A",
+    "operator_native": "FIXTURE_OPERATOR_A2",
+    "native_mutant_key": "fixture-key-recent-5-a2",
+    "covered_by_baseline": true,
+    "evidence_path": "raw/preflight/java/1/general/mutation-capability/attempt-1/raw/fixture-mutants.txt"
+  }
+]

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tcc-c18:temporal-analysis:operator-catalog",
+  "title": "Mutation operator catalog of the temporal-analysis pilot",
+  "description": "Every native family and operator of the fixed tool version, including families without a covered opportunity (implementation plan, Section 6.3; proposal, Section 5.2).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tool", "tool_version", "families", "evidence_path"],
+  "properties": {
+    "tool": {
+      "enum": ["pit", "mutpy", "cosmic-ray", "mutmut"]
+    },
+    "tool_version": {
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/exact-version"
+    },
+    "families": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/family"
+      }
+    },
+    "evidence_path": {
+      "description": "Evidence of the native enumeration.",
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/artifact-path"
+    }
+  },
+  "$defs": {
+    "family": {
+      "description": "Native family; a tool without families has one family per operator, named after the operator.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["native_name", "operators", "status"],
+      "properties": {
+        "native_name": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/text"
+        },
+        "operators": {
+          "description": "Complete list of the native operators of the family.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/text"
+          }
+        },
+        "status": {
+          "enum": ["applicable", "not-applicable"]
+        },
+        "reason": {
+          "description": "Why the family has no opportunity on a covered line.",
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/text"
+        }
+      },
+      "if": {
+        "required": ["status"],
+        "properties": {
+          "status": {
+            "const": "not-applicable"
+          }
+        }
+      },
+      "then": {
+        "required": ["reason"]
+      },
+      "else": {
+        "properties": {
+          "reason": {
+            "description": "only allowed when status is 'not-applicable'",
+            "not": {}
+          }
+        }
+      }
+    }
+  }
+}

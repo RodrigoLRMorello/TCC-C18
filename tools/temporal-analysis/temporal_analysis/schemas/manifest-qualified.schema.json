@@ -1,0 +1,358 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tcc-c18:temporal-analysis:manifest-qualified",
+  "title": "Qualified manifest of the temporal-analysis pilot",
+  "description": "Output of preflight: selected units, resolved environments and tool profiles, and the prepared evidence of each unit (implementation plan, Sections 4.2 and 4.2.1).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_schema_version",
+    "stage",
+    "queue_version",
+    "screening",
+    "input_path",
+    "units",
+    "environments",
+    "tool_profiles",
+    "qualification_path",
+    "prepared_units"
+  ],
+  "properties": {
+    "manifest_schema_version": {
+      "const": 1
+    },
+    "stage": {
+      "const": "qualified"
+    },
+    "queue_version": {
+      "const": 1
+    },
+    "screening": {
+      "$ref": "urn:tcc-c18:temporal-analysis:manifest-preliminary#/$defs/screening"
+    },
+    "input_path": {
+      "description": "Preserved copy of the preliminary manifest.",
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/artifact-path"
+    },
+    "units": {
+      "description": "The four selected units.",
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "$ref": "#/$defs/unit"
+      }
+    },
+    "environments": {
+      "description": "Resolved environments referenced by units and conditions.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/environment"
+      }
+    },
+    "tool_profiles": {
+      "description": "Tool profiles resolved during qualification.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "urn:tcc-c18:temporal-analysis:tool-profile"
+      }
+    },
+    "qualification_path": {
+      "description": "Qualification dataset (repository-qualification.csv).",
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/artifact-path"
+    },
+    "prepared_units": {
+      "description": "Prepared evidence of the four units.",
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "$ref": "#/$defs/prepared-unit"
+      }
+    }
+  },
+  "$defs": {
+    "environment": {
+      "description": "Environment resolved by preflight and identified by the digest of the built image.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "environment_id",
+        "runtime",
+        "image_recipe_path",
+        "runtime_versions",
+        "dependencies_path",
+        "user",
+        "locale",
+        "timezone",
+        "network",
+        "image_digest"
+      ],
+      "properties": {
+        "environment_id": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/slug"
+        },
+        "runtime": {
+          "const": "docker"
+        },
+        "image_recipe_path": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/artifact-path"
+        },
+        "runtime_versions": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/identifier"
+          },
+          "additionalProperties": {
+            "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/exact-version"
+          }
+        },
+        "dependencies_path": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/artifact-path"
+        },
+        "user": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/container-user"
+        },
+        "locale": {
+          "const": "C.UTF-8"
+        },
+        "timezone": {
+          "const": "UTC"
+        },
+        "network": {
+          "const": "none"
+        },
+        "image_digest": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/image-digest"
+        }
+      }
+    },
+    "unit": {
+      "description": "Selected experimental unit; the benchmark fields exist only in the benchmark-defect role.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unit_id",
+        "language",
+        "role",
+        "repository_family_id",
+        "repository_url",
+        "anchor_sha",
+        "anchor_committer_date_utc",
+        "production_roots",
+        "test_roots",
+        "excluded_paths",
+        "test_inventory_path",
+        "environment_id"
+      ],
+      "properties": {
+        "unit_id": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/unit-id"
+        },
+        "language": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/language"
+        },
+        "role": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/role"
+        },
+        "repository_family_id": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/identifier"
+        },
+        "repository_url": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/https-url"
+        },
+        "anchor_sha": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/git-sha"
+        },
+        "anchor_committer_date_utc": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/timestamp"
+        },
+        "production_roots": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/repo-path"
+          }
+        },
+        "test_roots": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/repo-path"
+          }
+        },
+        "excluded_paths": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/repo-path"
+          }
+        },
+        "test_inventory_path": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/artifact-path"
+        },
+        "environment_id": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/slug"
+        },
+        "benchmark": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/benchmark"
+        },
+        "benchmark_revision": {
+          "description": "Revision of the benchmark used for the checkout.",
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/text"
+        },
+        "bug_id": {
+          "description": "Defect identifier in the benchmark, as a slug safe for evidence paths.",
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/slug"
+        },
+        "fixed_sha": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/git-sha"
+        },
+        "checkout_provenance_path": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/artifact-path"
+        },
+        "ground_truth_path": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/artifact-path"
+        }
+      },
+      "if": {
+        "required": ["role"],
+        "properties": {
+          "role": {
+            "const": "benchmark-defect"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "benchmark",
+          "benchmark_revision",
+          "bug_id",
+          "fixed_sha",
+          "checkout_provenance_path",
+          "ground_truth_path"
+        ]
+      },
+      "else": {
+        "properties": {
+          "benchmark": {
+            "$ref": "#/$defs/benchmark-only"
+          },
+          "benchmark_revision": {
+            "$ref": "#/$defs/benchmark-only"
+          },
+          "bug_id": {
+            "$ref": "#/$defs/benchmark-only"
+          },
+          "fixed_sha": {
+            "$ref": "#/$defs/benchmark-only"
+          },
+          "checkout_provenance_path": {
+            "$ref": "#/$defs/benchmark-only"
+          },
+          "ground_truth_path": {
+            "$ref": "#/$defs/benchmark-only"
+          }
+        }
+      }
+    },
+    "prepared-unit": {
+      "description": "Evidence prepared for one unit; the fields depend on the role encoded in unit_id.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unit_id", "scopes_path", "mapping_path", "evidence_path"],
+      "properties": {
+        "unit_id": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/unit-id"
+        },
+        "scopes_path": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/artifact-path"
+        },
+        "mapping_path": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/artifact-path"
+        },
+        "evidence_path": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/artifact-path"
+        },
+        "coverage_inventory_path": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/artifact-path"
+        },
+        "operator_catalog_path": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/artifact-path"
+        },
+        "mutation_opportunities_path": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/artifact-path"
+        },
+        "mutation_target_paths": {
+          "description": "Fixed mutation target: at least one file present in the 3-month window and one file absent from it.",
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/repo-path"
+          }
+        },
+        "entity_inventory_path": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/artifact-path"
+        },
+        "ground_truth_path": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/artifact-path"
+        }
+      },
+      "if": {
+        "required": ["unit_id"],
+        "properties": {
+          "unit_id": {
+            "enum": ["java-general", "python-general"]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "coverage_inventory_path",
+          "operator_catalog_path",
+          "mutation_opportunities_path",
+          "mutation_target_paths"
+        ],
+        "properties": {
+          "entity_inventory_path": {
+            "$ref": "#/$defs/benchmark-only"
+          },
+          "ground_truth_path": {
+            "$ref": "#/$defs/benchmark-only"
+          }
+        }
+      },
+      "else": {
+        "required": ["entity_inventory_path", "ground_truth_path"],
+        "properties": {
+          "coverage_inventory_path": {
+            "$ref": "#/$defs/general-only"
+          },
+          "operator_catalog_path": {
+            "$ref": "#/$defs/general-only"
+          },
+          "mutation_opportunities_path": {
+            "$ref": "#/$defs/general-only"
+          },
+          "mutation_target_paths": {
+            "$ref": "#/$defs/general-only"
+          }
+        }
+      }
+    },
+    "benchmark-only": {
+      "description": "only allowed for a benchmark-defect unit",
+      "not": {}
+    },
+    "general-only": {
+      "description": "only allowed for a general unit",
+      "not": {}
+    }
+  }
+}

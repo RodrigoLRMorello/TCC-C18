@@ -1,0 +1,236 @@
+{
+  "profile_id": "fixture-java",
+  "language": "java",
+  "repository_family_id": "FixtureJava",
+  "repository_url": "https://example.invalid/fixture-java.git",
+  "benchmark": "defects4j",
+  "production_roots": ["src/main/java"],
+  "test_roots": ["src/test/java"],
+  "excluded_paths": ["src/main/java/generated"],
+  "environment": {
+    "environment_id": "fixture-java-env",
+    "runtime": "docker",
+    "image_recipe_path": "recipes/fixture-java.Dockerfile",
+    "runtime_versions": {
+      "java": "0.0.0-fixture",
+      "maven": "0.0.0-fixture"
+    },
+    "dependencies_path": "dependencies/fixture-java.txt",
+    "user": "1000:1000",
+    "locale": "C.UTF-8",
+    "timezone": "UTC",
+    "network": "none"
+  },
+  "tools": [
+    {
+      "tool_profile_id": "fixture-jacoco",
+      "tool": "jacoco",
+      "tool_version": "0.0.0-fixture",
+      "track": "coverage",
+      "install_command": {
+        "argv": ["fixture-command", "install"],
+        "cwd": "repo-root",
+        "env": {},
+        "timeout_seconds": 600,
+        "expected_exit_codes": [0],
+        "expected_artifacts": []
+      },
+      "baseline_command": {
+        "argv": ["fixture-command", "baseline", "--repo", "{repo}", "--output", "{output}"],
+        "cwd": "repo-root",
+        "env": {"FIXTURE_MODE": "baseline"},
+        "timeout_seconds": 1800,
+        "expected_exit_codes": [0],
+        "expected_artifacts": ["fixture-report.xml"]
+      },
+      "restricted_probe_command": {
+        "argv": ["fixture-command", "probe", "--repo", "{repo}", "--output", "{output}", "--filter", "{filter}"],
+        "cwd": "repo-root",
+        "env": {"FIXTURE_MODE": "probe"},
+        "timeout_seconds": 1800,
+        "expected_exit_codes": [0],
+        "expected_artifacts": ["fixture-report.xml"]
+      },
+      "run_command": {
+        "argv": ["fixture-command", "run", "--repo", "{repo}", "--output", "{output}", "--filter", "{filter}"],
+        "cwd": "repo-root",
+        "env": {"FIXTURE_MODE": "run"},
+        "timeout_seconds": 1800,
+        "expected_exit_codes": [0],
+        "expected_artifacts": ["fixture-report.xml"]
+      },
+      "native_format": "fixture-xml",
+      "native_schema_path": "schemas/fixture-jacoco-native.schema.json",
+      "filter_contract": {
+        "native_entity_type": "fixture-class",
+        "application_stage": "instrumentation",
+        "serialization": "Fixture: one native entity per line.",
+        "argument_binding": "Fixture: the filter file is passed with --filter.",
+        "observability_check": "Fixture: the effective configuration lists only the filtered entities."
+      },
+      "status_mapping": {},
+      "evidence_paths": []
+    },
+    {
+      "tool_profile_id": "fixture-pit",
+      "tool": "pit",
+      "tool_version": "0.0.0-fixture",
+      "track": "mutation",
+      "install_command": {
+        "argv": ["fixture-command", "install"],
+        "cwd": "repo-root",
+        "env": {},
+        "timeout_seconds": 600,
+        "expected_exit_codes": [0],
+        "expected_artifacts": []
+      },
+      "baseline_command": {
+        "argv": ["fixture-command", "baseline", "--repo", "{repo}", "--output", "{output}"],
+        "cwd": "repo-root",
+        "env": {},
+        "timeout_seconds": 3600,
+        "expected_exit_codes": [0],
+        "expected_artifacts": ["fixture-mutations.xml"]
+      },
+      "restricted_probe_command": {
+        "argv": ["fixture-command", "probe", "--repo", "{repo}", "--output", "{output}", "--filter", "{filter}"],
+        "cwd": "repo-root",
+        "env": {},
+        "timeout_seconds": 3600,
+        "expected_exit_codes": [0],
+        "expected_artifacts": ["fixture-mutations.xml"]
+      },
+      "run_command": {
+        "argv": ["fixture-command", "run", "--repo", "{repo}", "--output", "{output}", "--filter", "{filter}"],
+        "cwd": "repo-root",
+        "env": {},
+        "timeout_seconds": 3600,
+        "expected_exit_codes": [0],
+        "expected_artifacts": ["fixture-mutations.xml"]
+      },
+      "native_format": "fixture-xml",
+      "native_schema_path": "schemas/fixture-pit-native.schema.json",
+      "filter_contract": {
+        "native_entity_type": "fixture-class",
+        "application_stage": "mutation-generation",
+        "serialization": "Fixture: one native entity per line.",
+        "argument_binding": "Fixture: the filter file is passed with --filter.",
+        "observability_check": "Fixture: every generated mutant belongs to a filtered entity."
+      },
+      "status_mapping": {
+        "FIXTURE_KILLED": "killed",
+        "FIXTURE_SURVIVED": "survived"
+      },
+      "evidence_paths": [],
+      "enumerate_command": {
+        "argv": ["fixture-command", "enumerate", "--repo", "{repo}", "--output", "{output}"],
+        "cwd": "repo-root",
+        "env": {},
+        "timeout_seconds": 1800,
+        "expected_exit_codes": [0],
+        "expected_artifacts": ["fixture-opportunities.json"]
+      },
+      "operator_catalog_path": "catalogs/fixture-pit-operators.json",
+      "mutant_timeout_seconds": 60
+    },
+    {
+      "tool_profile_id": "fixture-jaguar",
+      "tool": "jaguar",
+      "tool_version": "0.0.0-fixture",
+      "track": "sfl",
+      "install_command": {
+        "argv": ["fixture-command", "install"],
+        "cwd": "repo-root",
+        "env": {},
+        "timeout_seconds": 600,
+        "expected_exit_codes": [0],
+        "expected_artifacts": []
+      },
+      "baseline_command": {
+        "argv": ["fixture-command", "baseline", "--repo", "{repo}", "--output", "{output}"],
+        "cwd": "repo-root",
+        "env": {},
+        "timeout_seconds": 1800,
+        "expected_exit_codes": [0, 1],
+        "expected_artifacts": ["fixture-spectrum.xml"]
+      },
+      "restricted_probe_command": {
+        "argv": ["fixture-command", "probe", "--repo", "{repo}", "--output", "{output}", "--filter", "{filter}"],
+        "cwd": "repo-root",
+        "env": {},
+        "timeout_seconds": 1800,
+        "expected_exit_codes": [0, 1],
+        "expected_artifacts": ["fixture-spectrum.xml"]
+      },
+      "run_command": {
+        "argv": ["fixture-command", "run", "--repo", "{repo}", "--output", "{output}", "--filter", "{filter}"],
+        "cwd": "repo-root",
+        "env": {},
+        "timeout_seconds": 1800,
+        "expected_exit_codes": [0, 1],
+        "expected_artifacts": ["fixture-spectrum.xml"]
+      },
+      "native_format": "fixture-xml",
+      "native_schema_path": "schemas/fixture-jaguar-native.schema.json",
+      "filter_contract": {
+        "native_entity_type": "fixture-class",
+        "application_stage": "collection",
+        "serialization": "Fixture: one native entity per line.",
+        "argument_binding": "Fixture: the filter file is passed with --filter.",
+        "observability_check": "Fixture: the spectrum lists only lines of the filtered entities."
+      },
+      "status_mapping": {},
+      "evidence_paths": []
+    }
+  ],
+  "benchmark_commands": {
+    "list_defects_command": {
+      "argv": ["fixture-benchmark", "list", "--output", "{output}"],
+      "cwd": "repo-root",
+      "env": {},
+      "timeout_seconds": 600,
+      "expected_exit_codes": [0],
+      "expected_artifacts": ["fixture-defects.csv"]
+    },
+    "checkout_buggy_command": {
+      "argv": ["fixture-benchmark", "checkout", "--bug", "{bug_id}", "--version", "buggy", "--workdir", "{repo}"],
+      "cwd": "repo-root",
+      "env": {},
+      "timeout_seconds": 600,
+      "expected_exit_codes": [0],
+      "expected_artifacts": []
+    },
+    "checkout_fixed_command": {
+      "argv": ["fixture-benchmark", "checkout", "--bug", "{bug_id}", "--version", "fixed", "--workdir", "{repo}"],
+      "cwd": "repo-root",
+      "env": {},
+      "timeout_seconds": 600,
+      "expected_exit_codes": [0],
+      "expected_artifacts": []
+    },
+    "extract_patch_command": {
+      "argv": ["fixture-benchmark", "patch", "--bug", "{bug_id}", "--output", "{output}"],
+      "cwd": "repo-root",
+      "env": {},
+      "timeout_seconds": 600,
+      "expected_exit_codes": [0],
+      "expected_artifacts": ["fixture.patch"]
+    },
+    "collect_tests_command": {
+      "argv": ["fixture-benchmark", "collect-tests", "--workdir", "{repo}", "--output", "{output}"],
+      "cwd": "repo-root",
+      "env": {},
+      "timeout_seconds": 1800,
+      "expected_exit_codes": [0],
+      "expected_artifacts": ["fixture-tests.txt"]
+    },
+    "run_tests_command": {
+      "argv": ["fixture-benchmark", "run-tests", "--workdir", "{repo}", "--output", "{output}"],
+      "cwd": "repo-root",
+      "env": {},
+      "timeout_seconds": 1800,
+      "expected_exit_codes": [0, 1],
+      "expected_artifacts": ["fixture-test-results.txt"]
+    }
+  }
+}

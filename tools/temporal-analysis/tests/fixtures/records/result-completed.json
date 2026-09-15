@@ -1,0 +1,13 @@
+{
+  "condition_id": "java-general-coverage-jacoco-3m",
+  "attempt_number": 1,
+  "result_status": "completed",
+  "reason_code": null,
+  "message": "Fixture: the native report was normalized.",
+  "started_at_utc": "2026-02-01T10:00:05.000000Z",
+  "completed_at_utc": "2026-02-01T10:00:17.500000Z",
+  "execution_duration_seconds": 12.5,
+  "native_exit_code": 0,
+  "raw_artifact_paths": ["conditions/java-general-coverage-jacoco-3m/attempts/attempt-1/raw/fixture-report.xml"],
+  "retry_reason": null
+}

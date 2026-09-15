@@ -1,0 +1,19 @@
+{
+  "condition_id": "java-general-coverage-jacoco-3m",
+  "attempt_number": 1,
+  "manifest_path": "manifest.locked.json",
+  "mapping_path": "raw/preflight/fixture/java-general/tool-scope-mappings.csv",
+  "filter_config_path": "filters/java-general-coverage-jacoco-3m.txt",
+  "tool_profile_id": "fixture-jacoco",
+  "command": {
+    "argv": ["fixture-command", "run", "--repo", "{repo}", "--output", "{output}", "--filter", "{filter}"],
+    "cwd": "repo-root",
+    "env": {"FIXTURE_MODE": "run"},
+    "timeout_seconds": 1800,
+    "expected_exit_codes": [0],
+    "expected_artifacts": ["fixture-report.xml"]
+  },
+  "image_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "container_name": "fixture-java-general-coverage-jacoco-3m-attempt-1",
+  "recorded_at_utc": "2026-02-01T10:00:00Z"
+}

@@ -294,6 +294,13 @@ python -m unittest discover tools/temporal-analysis/tests -v
 
 Resultado esperado: `Ran 7 tests` e `OK`.
 
+> **Nota a partir da T02:** o pacote passou a depender do `jsonschema`, então os
+> testes devem rodar com o Python do ambiente virtual da Seção 8.2
+> (`..\temporal-analysis-venv\Scripts\python -m unittest discover tools/temporal-analysis/tests -v`),
+> e o total de testes aumenta. A instalação também passa a baixar essas
+> dependências. Ver a Seção 11 do
+> [guia da T02](t02-json-schemas-pt-br.md).
+
 ### 8.2. Instalação e uso
 
 Crie um ambiente virtual fora do repositório e instale o pacote. A instalação

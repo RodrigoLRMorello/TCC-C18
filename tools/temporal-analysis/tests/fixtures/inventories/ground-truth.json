@@ -1,0 +1,9 @@
+[
+  {
+    "source_path": "src/main/java/fixture/Recent.java",
+    "line_number": 5,
+    "patch_path": "inventories/java-benchmark-defect/fixture.patch",
+    "buggy_sha": "2222222222222222222222222222222222222222",
+    "fixed_sha": "ffffffffffffffffffffffffffffffffffffffff"
+  }
+]

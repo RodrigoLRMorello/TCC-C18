@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tcc-c18:temporal-analysis:native-exit",
+  "title": "Native exit receipt of the temporal-analysis pilot",
+  "description": "native-exit.json, written by the executor when the native process ends: command, start, end, exit code and output paths (implementation plan, Section 4.4).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["command", "started_at_utc", "completed_at_utc", "native_exit_code", "output_paths"],
+  "properties": {
+    "command": {
+      "description": "Effective command line, after the tokens were replaced.",
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/command"
+    },
+    "started_at_utc": {
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/timestamp"
+    },
+    "completed_at_utc": {
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/timestamp"
+    },
+    "native_exit_code": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255
+    },
+    "output_paths": {
+      "description": "Outputs found when the process ended.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/artifact-path"
+      }
+    }
+  }
+}

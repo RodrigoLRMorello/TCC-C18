@@ -1,0 +1,21 @@
+{
+  "unit_id": "java-general",
+  "anchor_sha": "1111111111111111111111111111111111111111",
+  "tool": "jacoco",
+  "tool_version": "0.0.0-fixture",
+  "raw_artifact_path": "raw/preflight/java/1/general/coverage/attempt-1/raw/fixture-report.xml",
+  "files": [
+    {
+      "source_path": "src/main/java/fixture/Old.java",
+      "eligible_line_numbers": [3, 4, 7],
+      "covered_line_numbers": [3, 4],
+      "excluded_line_numbers": []
+    },
+    {
+      "source_path": "src/main/java/fixture/Recent.java",
+      "eligible_line_numbers": [5, 6],
+      "covered_line_numbers": [5],
+      "excluded_line_numbers": [9]
+    }
+  ]
+}

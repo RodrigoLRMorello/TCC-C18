@@ -1,0 +1,18 @@
+{
+  "tool": "pit",
+  "tool_version": "0.0.0-fixture",
+  "families": [
+    {
+      "native_name": "FIXTURE_FAMILY_A",
+      "operators": ["FIXTURE_OPERATOR_A1", "FIXTURE_OPERATOR_A2"],
+      "status": "applicable"
+    },
+    {
+      "native_name": "FIXTURE_FAMILY_B",
+      "operators": ["FIXTURE_OPERATOR_B1"],
+      "status": "not-applicable",
+      "reason": "Fixture: no opportunity on a covered line of the snapshot."
+    }
+  ],
+  "evidence_path": "raw/preflight/java/1/general/mutation-capability/attempt-1/raw/fixture-operators.txt"
+}

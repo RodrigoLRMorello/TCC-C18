@@ -1,0 +1,19 @@
+{
+  "decision_id": "fixture-java-build-correction",
+  "kind": "environment-correction",
+  "reason": "Fixture: the build step failed while installing a dependency.",
+  "manifest_path": "manifest.input.json",
+  "evidence_paths": ["raw/preflight/java/1/general/build/attempt-1/result.json"],
+  "affected_object": "environment fixture-java-env",
+  "proposed_commands": [
+    {
+      "argv": ["fixture-command", "install", "--offline-cache"],
+      "cwd": "repo-root",
+      "env": {},
+      "timeout_seconds": 600,
+      "expected_exit_codes": [0],
+      "expected_artifacts": []
+    }
+  ],
+  "corrected_profile_path": "raw/preflight/corrections/fixture-java-build-correction/java-project-profile.json"
+}

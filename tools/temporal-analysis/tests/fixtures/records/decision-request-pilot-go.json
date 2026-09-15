@@ -1,0 +1,7 @@
+{
+  "decision_id": "fixture-pilot-go",
+  "kind": "pilot-go",
+  "reason": "Fixture: every technical rule passed and only the human confirmation is missing.",
+  "manifest_path": "manifest.locked.json",
+  "evidence_paths": ["pilot-summary.md", "validation-results.csv"]
+}

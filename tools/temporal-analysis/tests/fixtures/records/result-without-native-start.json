@@ -1,0 +1,13 @@
+{
+  "condition_id": "java-general-mutation-pit-6m",
+  "attempt_number": 1,
+  "result_status": "failed-technical",
+  "reason_code": "container-not-started",
+  "message": "Fixture: the container ended before the native command started.",
+  "started_at_utc": null,
+  "completed_at_utc": null,
+  "execution_duration_seconds": null,
+  "native_exit_code": null,
+  "raw_artifact_paths": [],
+  "retry_reason": null
+}

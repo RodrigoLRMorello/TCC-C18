@@ -1,0 +1,18 @@
+{
+  "manifest_schema_version": 1,
+  "stage": "preliminary",
+  "queue_version": 1,
+  "screening": {
+    "minimum_age_months": 24,
+    "maximum_inactivity_months": 6,
+    "minimum_collected_tests": 100
+  },
+  "project_profiles": [
+    "profiles/java-csv.json",
+    "profiles/java-jsoup.json",
+    "profiles/java-codec.json",
+    "profiles/python-tornado.json",
+    "profiles/python-luigi.json",
+    "profiles/python-scrapy.json"
+  ]
+}

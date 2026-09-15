@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tcc-c18:temporal-analysis:ground-truth",
+  "title": "SFL ground truth of the temporal-analysis pilot",
+  "description": "Executable lines removed or replaced on the buggy side of the production diff, with line numbers of the buggy revision; never empty (implementation plan, Section 6.4; proposal, Section 5.3).",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["source_path", "line_number", "patch_path", "buggy_sha", "fixed_sha"],
+    "properties": {
+      "source_path": {
+        "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/repo-path"
+      },
+      "line_number": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "patch_path": {
+        "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/artifact-path"
+      },
+      "buggy_sha": {
+        "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/git-sha"
+      },
+      "fixed_sha": {
+        "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/git-sha"
+      }
+    }
+  }
+}

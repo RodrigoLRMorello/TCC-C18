@@ -1,0 +1,17 @@
+[
+  {
+    "test_id": "fixture.OldTest#keepsValue",
+    "outcome": "passed",
+    "raw_artifact_path": "raw/preflight/java/1/1/benchmark-reproduce/attempt-1/raw/fixture-tests.txt"
+  },
+  {
+    "test_id": "fixture.RecentTest#failsOnBug[input=2]",
+    "outcome": "failed",
+    "raw_artifact_path": "raw/preflight/java/1/1/benchmark-reproduce/attempt-1/raw/fixture-tests.txt"
+  },
+  {
+    "test_id": "fixture.RecentTest#skippedByBenchmark",
+    "outcome": "skipped",
+    "raw_artifact_path": "raw/preflight/java/1/1/benchmark-reproduce/attempt-1/raw/fixture-tests.txt"
+  }
+]

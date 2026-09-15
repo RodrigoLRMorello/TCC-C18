@@ -5,15 +5,19 @@ Python package for the temporal-analysis pilot described in the
 It exposes the `temporal-analysis` command with the four pilot stages:
 `preflight -> prepare -> run -> report`.
 
-> **Status:** task T01. The command line and its arguments are in place, but no
-> stage is implemented yet. Every stage reports that it is not implemented and
-> exits with code `2`.
+> **Status:** tasks T01 and T02 implemented. The command line and its arguments
+> are in place, but no stage is implemented yet: every stage reports that it is
+> not implemented and exits with code `2`. The JSON Schemas and semantic rules of
+> every pilot document exist and are not yet used by any stage.
 
 ## Requirements
 
-- Python 3.10 or newer.
+- Python 3.10 or newer (tested with Python 3.12).
 - Git, for history mining (planned).
 - Docker with Linux containers, for tool execution (planned).
+
+The installation downloads the pinned dependencies `jsonschema==4.26.0` and
+`referencing==0.37.0`, plus their own dependencies, from PyPI.
 
 `--help` does not require Docker, network access, or manifests.
 
@@ -50,14 +54,25 @@ temporal-analysis pilot report    --manifest <path> --artifacts <path>
 ## Internal structure
 
 - `temporal_analysis/cli.py`: command-line interface and exit codes.
+- `temporal_analysis/json_documents.py`: JSON reading and schema validation.
+- `temporal_analysis/document_rules.py`: semantic rules and checks across
+  documents.
+- `temporal_analysis/schemas/`: JSON Schemas (Draft 2020-12) of the 17 pilot
+  documents and common definitions, installed with the package.
+- `examples/pilot-input.json`: structural example of the preliminary manifest.
+  The six project profiles it references do not exist yet.
 - `tests/`: unit tests for this package.
-- `docs/`: review guides for each implemented task, in Portuguese, starting with
-  [`t01-command-line-pt-br.md`](docs/t01-command-line-pt-br.md).
+- `tests/fixtures/`: fictitious documents used only by the tests; they are not
+  qualified profiles.
+- `docs/`: review guides for each implemented task, in Portuguese:
+  [`t01-command-line-pt-br.md`](docs/t01-command-line-pt-br.md) and
+  [`t02-json-schemas-pt-br.md`](docs/t02-json-schemas-pt-br.md).
 
 ## Tests
 
-Run from the repository root:
+The tests need the package dependencies, so run them with the Python of the
+virtual environment, from the repository root:
 
 ```powershell
-python -m unittest discover tools/temporal-analysis/tests
+..\temporal-analysis-venv\Scripts\python -m unittest discover tools/temporal-analysis/tests
 ```

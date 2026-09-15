@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tcc-c18:temporal-analysis:decision-request",
+  "title": "Human decision request of the temporal-analysis pilot",
+  "description": "Request emitted before returning exit code 3: an environment correction proposed by preflight, or the confirmation of a technically ready go emitted by report (implementation plan, Section 4.2.3).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["decision_id", "kind", "reason", "manifest_path", "evidence_paths"],
+  "properties": {
+    "decision_id": {
+      "description": "Readable slug, unique in the artifacts root.",
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/slug"
+    },
+    "kind": {
+      "enum": ["environment-correction", "pilot-go"]
+    },
+    "reason": {
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/text"
+    },
+    "manifest_path": {
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/artifact-path"
+    },
+    "evidence_paths": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/artifact-path"
+      }
+    },
+    "affected_object": {
+      "description": "Environment-correction only: the object that failed, such as an environment or a tool profile.",
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/text"
+    },
+    "proposed_commands": {
+      "description": "Environment-correction only: the commands of the single correction proposed.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/command"
+      }
+    },
+    "corrected_profile_path": {
+      "description": "Environment-correction only: the corrected profile.",
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/artifact-path"
+    }
+  },
+  "if": {
+    "required": ["kind"],
+    "properties": {
+      "kind": {
+        "const": "environment-correction"
+      }
+    }
+  },
+  "then": {
+    "required": ["affected_object", "proposed_commands", "corrected_profile_path"]
+  },
+  "else": {
+    "properties": {
+      "affected_object": {
+        "$ref": "#/$defs/correction-only"
+      },
+      "proposed_commands": {
+        "$ref": "#/$defs/correction-only"
+      },
+      "corrected_profile_path": {
+        "$ref": "#/$defs/correction-only"
+      }
+    }
+  },
+  "$defs": {
+    "correction-only": {
+      "description": "only allowed when kind is 'environment-correction'",
+      "not": {}
+    }
+  }
+}

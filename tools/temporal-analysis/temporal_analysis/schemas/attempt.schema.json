@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tcc-c18:temporal-analysis:attempt",
+  "title": "Attempt record of the temporal-analysis pilot",
+  "description": "attempt.json, written before the execution and never changed; an official condition uses condition_id and a qualification proof uses qualification_key (implementation plan, Section 4.3).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "attempt_number",
+    "manifest_path",
+    "mapping_path",
+    "filter_config_path",
+    "tool_profile_id",
+    "command",
+    "image_digest",
+    "container_name",
+    "recorded_at_utc"
+  ],
+  "properties": {
+    "condition_id": {
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/condition-id"
+    },
+    "qualification_key": {
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/qualification-key"
+    },
+    "attempt_number": {
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/attempt-number"
+    },
+    "manifest_path": {
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/artifact-path"
+    },
+    "mapping_path": {
+      "description": "Mapping used by the attempt; null only in a qualification proof without a mapping, such as a baseline.",
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/nullable-artifact-path"
+    },
+    "filter_config_path": {
+      "description": "Filter used by the attempt; null only in a qualification proof without a filter, such as a baseline.",
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/nullable-artifact-path"
+    },
+    "tool_profile_id": {
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/slug"
+    },
+    "command": {
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/command"
+    },
+    "image_digest": {
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/image-digest"
+    },
+    "container_name": {
+      "description": "Readable container name, unique in the artifacts root.",
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/slug"
+    },
+    "recorded_at_utc": {
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/timestamp"
+    }
+  },
+  "allOf": [
+    {
+      "$ref": "#/$defs/condition-or-qualification"
+    },
+    {
+      "if": {
+        "required": ["condition_id"]
+      },
+      "then": {
+        "properties": {
+          "mapping_path": {
+            "description": "must not be null in an official condition",
+            "not": {
+              "type": "null"
+            }
+          },
+          "filter_config_path": {
+            "description": "must not be null in an official condition",
+            "not": {
+              "type": "null"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "condition-or-qualification": {
+      "description": "must have exactly one of condition_id and qualification_key",
+      "oneOf": [
+        {
+          "required": ["condition_id"]
+        },
+        {
+          "required": ["qualification_key"]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tcc-c18:temporal-analysis:tool-profile",
+  "title": "Tool profile of the temporal-analysis pilot",
+  "description": "One tool of a project profile: fixed version, commands, native output and filter contract (implementation plan, Section 4.2.2). Paths are relative to the project profile.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "tool_profile_id",
+    "tool",
+    "tool_version",
+    "track",
+    "install_command",
+    "baseline_command",
+    "restricted_probe_command",
+    "run_command",
+    "native_format",
+    "native_schema_path",
+    "filter_contract",
+    "status_mapping",
+    "evidence_paths"
+  ],
+  "properties": {
+    "tool_profile_id": {
+      "description": "Readable identifier of the tool profile, safe to use in evidence paths.",
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/slug"
+    },
+    "tool": {
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/tool"
+    },
+    "tool_version": {
+      "description": "Fixed version of the tool.",
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/exact-version"
+    },
+    "track": {
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/track"
+    },
+    "install_command": {
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/command"
+    },
+    "baseline_command": {
+      "description": "Baseline of the qualification (implementation plan, Section 6.5).",
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/command"
+    },
+    "restricted_probe_command": {
+      "description": "Small qualification probe with a real filter (implementation plan, Section 6.5).",
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/command"
+    },
+    "run_command": {
+      "description": "Official execution of a condition.",
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/command"
+    },
+    "native_format": {
+      "description": "Name of the native output format.",
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/text"
+    },
+    "native_schema_path": {
+      "description": "Schema of the native output.",
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/relative-path"
+    },
+    "filter_contract": {
+      "description": "How the filter is applied, serialized, bound to the native option and observed; the meaning is documented per tool.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "native_entity_type",
+        "application_stage",
+        "serialization",
+        "argument_binding",
+        "observability_check"
+      ],
+      "properties": {
+        "native_entity_type": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/text"
+        },
+        "application_stage": {
+          "enum": ["instrumentation", "collection", "mutation-generation"]
+        },
+        "serialization": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/text"
+        },
+        "argument_binding": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/text"
+        },
+        "observability_check": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/text"
+        }
+      }
+    },
+    "status_mapping": {
+      "description": "Native status token to canonical status: not empty in mutation and empty in the other tracks.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/text"
+      },
+      "additionalProperties": {
+        "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/canonical-mutation-status"
+      }
+    },
+    "evidence_paths": {
+      "description": "Evidence of the real proof; empty until the proof exists.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/relative-path"
+      }
+    },
+    "enumerate_command": {
+      "description": "Mutation only: enumerates operators and opportunities without running the tests of each mutant.",
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/command"
+    },
+    "operator_catalog_path": {
+      "description": "Mutation only: catalog of every native operator family and operator of the version.",
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/relative-path"
+    },
+    "mutant_timeout_seconds": {
+      "description": "Mutation only: timeout of each mutant, separate from the command timeout.",
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "if": {
+    "required": ["track"],
+    "properties": {
+      "track": {
+        "const": "mutation"
+      }
+    }
+  },
+  "then": {
+    "required": ["enumerate_command", "operator_catalog_path", "mutant_timeout_seconds"],
+    "properties": {
+      "status_mapping": {
+        "minProperties": 1
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "status_mapping": {
+        "maxProperties": 0
+      },
+      "enumerate_command": {
+        "$ref": "#/$defs/mutation-only"
+      },
+      "operator_catalog_path": {
+        "$ref": "#/$defs/mutation-only"
+      },
+      "mutant_timeout_seconds": {
+        "$ref": "#/$defs/mutation-only"
+      }
+    }
+  },
+  "$defs": {
+    "mutation-only": {
+      "description": "only allowed when track is 'mutation'",
+      "not": {}
+    }
+  }
+}

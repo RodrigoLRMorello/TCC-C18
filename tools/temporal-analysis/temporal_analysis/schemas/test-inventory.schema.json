@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tcc-c18:temporal-analysis:test-inventory",
+  "title": "Test inventory of the temporal-analysis pilot",
+  "description": "Frozen test cases of a unit, with parameters in the identifier, and their classification (implementation plan, Section 6.4; proposal, Section 5.3).",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["test_id", "outcome", "raw_artifact_path"],
+    "properties": {
+      "test_id": {
+        "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/text"
+      },
+      "outcome": {
+        "enum": ["passed", "failed", "skipped"]
+      },
+      "raw_artifact_path": {
+        "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/artifact-path"
+      }
+    }
+  }
+}

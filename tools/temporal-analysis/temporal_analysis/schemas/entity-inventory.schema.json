@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tcc-c18:temporal-analysis:entity-inventory",
+  "title": "SFL entity inventory of the temporal-analysis pilot",
+  "description": "Executable lines of the buggy revision that form the fixed SFL universe, ordered by path and line (implementation plan, Section 6.4).",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["source_path", "line_number"],
+    "properties": {
+      "source_path": {
+        "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/repo-path"
+      },
+      "line_number": {
+        "type": "integer",
+        "minimum": 1
+      }
+    }
+  }
+}

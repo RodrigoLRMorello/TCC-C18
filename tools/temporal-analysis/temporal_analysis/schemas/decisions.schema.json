@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tcc-c18:temporal-analysis:decisions",
+  "title": "Human decisions of the temporal-analysis pilot",
+  "description": "decisions.json, the optional human record; commands never write it (implementation plan, Sections 4.1 and 4.2.3).",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["decision_id", "decision", "approved_by", "decided_at_utc", "request_path"],
+    "properties": {
+      "decision_id": {
+        "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/slug"
+      },
+      "decision": {
+        "enum": ["approve", "reject"]
+      },
+      "approved_by": {
+        "description": "Person who decided.",
+        "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/text"
+      },
+      "decided_at_utc": {
+        "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/timestamp"
+      },
+      "request_path": {
+        "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/artifact-path"
+      }
+    }
+  }
+}
