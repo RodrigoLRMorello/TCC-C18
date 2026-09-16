@@ -316,7 +316,10 @@ O perfil de projeto contém `profile_id`, `language`, `repository_family_id`,
 `environment`, `tools` e `benchmark_commands`. `environment` contém
 `environment_id`, `runtime=docker`, `image_recipe_path`, `runtime_versions`
 (mapa nome/versão), `dependencies_path`, `user`, `locale=C.UTF-8`,
-`timezone=UTC`, `network=none`; após a construção, acrescentar `image_digest`.
+`timezone=UTC`, `network=none` e, quando exigido pela suíte nativa, `sysctls`.
+O único ajuste permitido no piloto é
+`net.ipv4.ip_unprivileged_port_start=1024`, registrado no perfil e aplicado
+pelo executor; após a construção, acrescentar `image_digest`.
 Receitas e declarações de dependência fazem parte do pacote. A execução OCI usa
 Linux; o README explica o requisito de Docker com contêineres Linux no host.
 
@@ -576,6 +579,15 @@ Durante `preflight`, o adaptador cria um inventário interno dos arquivos e
 linhas executáveis elegíveis. O caminho do inventário entra na condição
 referenciada por `attempt.json`. Após a execução, o normalizador agrega entidades nativas por
 arquivo e faz um outer join com o inventário.
+
+Na qualificação Python, uma pré-análise `analysis-only` do coverage.py fixado
+precede a construção final dos escopos do candidato. Ela recebe todos os `.py`
+alcançados pelas raízes e exclusões então vigentes e pode acrescentar ao perfil
+somente caminhos cuja união nativa `executed_lines ∪ missing_lines` seja vazia.
+O relatório nativo, a lista candidata e a lista final de exclusões ficam como
+evidência. Em seguida T06 é reaplicada ao perfil final. O componente genérico de
+T06 continua independente de coverage.py; essa ordenação pertence à
+qualificação concreta e não usa os resultados cobertos de T10.
 
 Um arquivo elegível ausente do relatório recebe `report_status=validated-zero`
 somente após validar conclusão, filtro, mapeamento, estrutura do relatório e o

@@ -221,6 +221,17 @@ ou proveniência não demonstrável reprova o candidato, sem escolher uma origem
 arbitrariamente. PyDriller pode coordenar a leitura, mas deve preservar essas
 regras e a evidência do diff contra o primeiro pai.
 
+Para Python, uma pré-análise nativa do coverage.py na versão fixada pode provar,
+antes da construção final dos escopos, que um arquivo candidato possui zero
+linhas executáveis. Somente nesse caso o caminho pode ser acrescentado às
+exclusões explícitas do perfil. A decisão usa exclusivamente a união nativa de
+linhas executadas e ausentes, não o resultado coberto da suíte, e preserva o
+relatório de análise, a lista candidata anterior e a exclusão resultante. Uma
+omissão no relatório ou qualquer divergência de caminho reprova essa exclusão.
+Depois da decisão, os escopos Git são reconstruídos com o perfil final; a regra
+não remove arquivos por convenção de nome nem cria dependência da cobertura
+observada durante as condições experimentais.
+
 Para cada arquivo e janela, a evidência é o commit elegível de menor distância
 ao longo do primeiro pai que satisfaça as datas daquela janela. Para `full`,
 usar a modificação elegível de menor distância, sem cutoff. A linhagem é
