@@ -23,7 +23,8 @@ EXIT_CODE_DESCRIPTIONS = {
     ExitCode.SUCCESS: "success (for report, only a go decision)",
     ExitCode.INVALID_INPUT_OR_TERMINAL_FAILURE: "invalid input or terminal failure",
     ExitCode.HUMAN_DECISION_PENDING: "human decision pending",
-    ExitCode.RETRYABLE_TECHNICAL_FAILURE: "first technical failure; retry with 'run --condition-id'",
+    ExitCode.RETRYABLE_TECHNICAL_FAILURE:
+        "first technical failure; retry with 'run --condition-id'",
 }
 
 

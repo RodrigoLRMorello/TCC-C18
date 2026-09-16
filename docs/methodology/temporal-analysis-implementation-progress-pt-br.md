@@ -515,10 +515,126 @@ preservada e como o piloto se recupera de uma interrupção.
 
 ## 6. Execução isolada em contêineres
 
-**Situação:** pendente (task T05).
+**Situação:** concluída em 15/09/2026 (task T05).
 
-Conteúdo previsto: execução dos comandos em contêineres OCI, com usuário sem
-privilégios, rede desabilitada e ambiente identificado por digest.
+### 6.1. Objetivo da etapa
+
+As condições experimentais do piloto medem o tempo de execução e a saída de
+ferramentas científicas. Se duas condições rodarem com versões diferentes de
+bibliotecas, com fuso horário distinto ou com acesso à rede em momentos
+distintos, a diferença observada entre elas deixa de medir a janela temporal e
+passa a medir o ambiente. O objetivo desta etapa é eliminar essa fonte de
+variação: todo comando do piloto é executado dentro de um ambiente congelado,
+igual para todas as condições, sem acesso à rede e sem privilégios.
+
+### 6.2. Descrição da abordagem
+
+Cada ambiente necessário é construído como uma imagem de contêiner a partir de
+uma receita versionada no repositório. A imagem construída é identificada pelo
+seu digest, e é esse digest — não o nome da imagem — que é registrado no
+manifesto travado e utilizado por todas as execuções.
+
+A execução de um comando obedece às restrições definidas pelo plano:
+
+| Restrição | Forma de aplicação |
+|---|---|
+| Processo sem privilégios | O contêiner é criado com o usuário declarado no manifesto, sem privilégios administrativos |
+| Fuso e locale fixos | As variáveis de ambiente correspondentes são definidas antes das variáveis da ferramenta |
+| Rede desabilitada | O contêiner é criado sem interface de rede; nenhuma conexão pode ser estabelecida a partir dele |
+| Escrita restrita | O sistema de arquivos da imagem é somente leitura; apenas a cópia do repositório e a pasta da tentativa são graváveis |
+| Ausência de credenciais | Somente três montagens existem, e o arquivo de filtro é montado como somente leitura |
+| Comando sem interpretador implícito | O comando declarado é passado como vetor de argumentos, sem interpretação por shell |
+| Limite de tempo | O tempo limite declarado no manifesto é aplicado à duração do comando nativo |
+| Remoção do contêiner | A remoção ocorre em todos os caminhos de saída, inclusive em caso de falha |
+
+O repositório do projeto analisado nunca é utilizado diretamente: é criada uma
+cópia descartável, montada no contêiner e descartada ao final, de modo que
+alterações feitas por uma ferramenta não afetem a condição seguinte.
+
+A duração da execução não é medida pelo relógio do piloto, mas obtida dos
+instantes de início e término registrados pelo próprio ambiente de execução.
+Dessa forma, a duração corresponde ao processo nativo e exclui a construção da
+imagem, a criação do contêiner, a coleta dos artefatos e a validação, conforme
+exigido pelo plano.
+
+Ao final da execução, os registros de saída são preservados e, quando o processo
+nativo efetivamente executou, é gravado um recibo com o comando efetivo, os
+instantes de início e término, o código de saída e os caminhos dos artefatos
+produzidos. O recibo é validado antes de ser gravado e é a evidência a partir da
+qual a etapa anterior constrói o resultado da tentativa. Quando o processo não
+chega a iniciar, não há recibo, e a distinção entre "a ferramenta executou e
+falhou" e "a ferramenta não executou" é preservada.
+
+### 6.3. O que foi implementado
+
+- a construção registrada de imagens a partir de receitas versionadas, com
+  leitura do digest da imagem construída;
+- a execução de um comando por digest, com usuário sem privilégios, fuso e
+  locale fixos, rede desabilitada e sistema de arquivos da imagem somente
+  leitura;
+- a cópia descartável do repositório e a substituição dos marcadores do comando
+  pelos três caminhos existentes dentro do contêiner;
+- a aplicação do tempo limite, com encerramento forçado do contêiner e registro
+  da ocorrência;
+- a coleta dos artefatos produzidos, a preservação dos registros de saída e a
+  gravação do recibo validado;
+- a remoção do contêiner em todos os caminhos de saída e a consulta ao contêiner
+  de uma tentativa, utilizada pela retomada.
+
+A etapa conta com 35 testes automatizados, divididos em duas suítes: uma que
+substitui o ambiente de execução para provocar situações difíceis de reproduzir,
+como a falha ao iniciar o contêiner, e outra que executa contra o ambiente real
+e observa o isolamento efetivamente obtido. A segunda suíte é ignorada quando
+não há ambiente de execução disponível na máquina. A capacidade de detectar
+defeitos foi verificada com 17 alterações deliberadas no código, todas
+detectadas.
+
+### 6.4. Ferramentas e componentes utilizados
+
+- Docker 29.8.0 como ambiente de execução de contêineres;
+- imagem `busybox` 1.37 como base das receitas utilizadas nos testes;
+- módulos `subprocess`, `shutil` e `tempfile`, da biblioteca padrão do Python;
+- os schemas e a raiz de artefatos das etapas anteriores.
+
+### 6.5. Decisões e justificativas
+
+| Decisão | Justificativa |
+|---|---|
+| Identificação do ambiente pelo digest da imagem | Uma reconstrução posterior da imagem não altera o ambiente de nenhuma tentativa já registrada |
+| Instantes obtidos do ambiente de execução | A duração exigida pelo plano exclui preparação e coleta, o que a medição externa não garante |
+| Criação e execução do contêiner em passos separados | O nome do contêiner passa a existir antes da execução, o que permite à retomada verificar se a tentativa ainda está ativa |
+| Restrições lidas do manifesto, e não fixadas no código | A qualificação pode utilizar rede durante a construção registrada sem exigir um caminho de execução distinto |
+| Criação da pasta de saída pelo piloto | Uma pasta criada pelo ambiente de execução pertenceria ao usuário administrador, impedindo a escrita pelo processo sem privilégios |
+| Imagem mínima nas receitas de teste | Os testes do executor não dependem das ferramentas científicas, que chegam com as etapas de integração |
+
+### 6.6. Dados produzidos
+
+Esta etapa não produz dados experimentais. Ela produz, para cada tentativa
+executada, o recibo do processo nativo e os registros de saída, que são as
+evidências utilizadas pelas etapas seguintes.
+
+### 6.7. Limitações conhecidas
+
+- O digest de uma imagem não é reproduzível a partir da receita: construções
+  sucessivas da mesma receita produzem sistemas de arquivos idênticos, mas
+  identificadores distintos, porque o registro da construção integra a
+  configuração resumida no identificador. A reprodução do piloto em outra
+  máquina apoia-se, portanto, na receita versionada e nas camadas do sistema de
+  arquivos, e não no identificador da imagem.
+- A verificação de divergência entre o contêiner efetivamente criado e o
+  ambiente declarado no manifesto pertence à etapa de execução do fluxo
+  integrado.
+- Não são aplicados limites de memória ou de processador, por não serem exigidos
+  pelo plano e por alterarem a medida de tempo observada; o fato fica registrado
+  como fator não controlado.
+- As receitas dos ambientes reais das duas trilhas são entregues pelas etapas de
+  integração das ferramentas.
+
+### 6.8. Referências
+
+- Task T05 do [plano de implementação](temporal-analysis-implementation-plan-pt-br.md)
+  (Seção 5).
+- [Guia técnico da T05](../../tools/temporal-analysis/docs/t05-container-execution-pt-br.md).
 
 ## 7. Extração temporal
 

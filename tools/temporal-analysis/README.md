@@ -5,17 +5,18 @@ Python package for the temporal-analysis pilot described in the
 It exposes the `temporal-analysis` command with the four pilot stages:
 `preflight -> prepare -> run -> report`.
 
-> **Status:** tasks T01 to T04 implemented. The command line and its arguments
+> **Status:** tasks T01 to T05 implemented. The command line and its arguments
 > are in place, but no stage is implemented yet: every stage reports that it is
 > not implemented and exits with code `2`. The JSON Schemas, the semantic rules,
-> the eight CSV contracts and the artifact store with its attempt recovery exist
-> and are not yet used by any stage.
+> the eight CSV contracts, the artifact store with its attempt recovery and the
+> container executor exist and are not yet used by any stage.
 
 ## Requirements
 
 - Python 3.10 or newer (tested with Python 3.12).
 - Git, for history mining (planned).
-- Docker with Linux containers, for tool execution (planned).
+- Docker with Linux containers, for tool execution. Without it, the executor
+  reports that no runtime answers and its integration tests are skipped.
 
 The installation downloads the pinned dependencies `jsonschema==4.26.0` and
 `referencing==0.37.0`, plus their own dependencies, from PyPI.
@@ -62,6 +63,8 @@ temporal-analysis pilot report    --manifest <path> --artifacts <path>
   serialization, reading and validation of the eight CSV datasets.
 - `temporal_analysis/artifacts.py` and `temporal_analysis/attempt_recovery.py`:
   the artifacts root, atomic writing and the attempt state machine.
+- `temporal_analysis/oci_executor.py`: execution of one command in an isolated
+  container, with its logs and its receipt.
 - `temporal_analysis/schemas/`: JSON Schemas (Draft 2020-12) of the 17 pilot
   documents and common definitions, installed with the package.
 - `examples/pilot-input.json`: structural example of the preliminary manifest.
@@ -72,8 +75,9 @@ temporal-analysis pilot report    --manifest <path> --artifacts <path>
 - `docs/`: review guides for each implemented task, in Portuguese:
   [`t01-command-line-pt-br.md`](docs/t01-command-line-pt-br.md),
   [`t02-json-schemas-pt-br.md`](docs/t02-json-schemas-pt-br.md),
-  [`t03-csv-contracts-pt-br.md`](docs/t03-csv-contracts-pt-br.md) and
-  [`t04-artifacts-and-recovery-pt-br.md`](docs/t04-artifacts-and-recovery-pt-br.md).
+  [`t03-csv-contracts-pt-br.md`](docs/t03-csv-contracts-pt-br.md),
+  [`t04-artifacts-and-recovery-pt-br.md`](docs/t04-artifacts-and-recovery-pt-br.md)
+  and [`t05-container-execution-pt-br.md`](docs/t05-container-execution-pt-br.md).
 
 ## Tests
 
@@ -83,3 +87,6 @@ virtual environment, from the repository root:
 ```powershell
 ..\temporal-analysis-venv\Scripts\python -m unittest discover tools/temporal-analysis/tests
 ```
+
+The container tests build a small image and run it with no network; they are
+skipped when no container runtime answers.
