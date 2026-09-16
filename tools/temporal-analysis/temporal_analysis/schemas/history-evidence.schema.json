@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tcc-c18:temporal-analysis:history-evidence",
+  "title": "History evidence of the temporal-analysis pilot",
+  "description": "history-evidence.json, written next to the temporal scopes of one unit: Git version and options, the first-parent walk and the size of each window (proposal, Section 4.1; implementation plan, task T06).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "unit_id",
+    "anchor_sha",
+    "anchor_committer_date_utc",
+    "git_version",
+    "git_command",
+    "git_environment",
+    "first_parent_commits",
+    "root_commit_sha",
+    "provenance_checks",
+    "production_roots",
+    "test_roots",
+    "excluded_paths",
+    "unmatched_excluded_paths",
+    "windows"
+  ],
+  "properties": {
+    "unit_id": {
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/unit-id"
+    },
+    "anchor_sha": {
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/git-sha"
+    },
+    "anchor_committer_date_utc": {
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/timestamp"
+    },
+    "git_version": {
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/text"
+    },
+    "git_command": {
+      "description": "Arguments of the history command, from git to the anchor, without host paths.",
+      "type": "array",
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "const": "git"
+        }
+      ],
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "git_environment": {
+      "description": "Variables that isolate git from the configuration of the host.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[A-Z][A-Z0-9_]*(?![\\s\\S])"
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "first_parent_commits": {
+      "description": "Commits from the anchor to the root, following the first parent.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "root_commit_sha": {
+      "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/git-sha"
+    },
+    "provenance_checks": {
+      "description": "Renames and copies of production lineages whose source was checked for a tie.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "production_roots": {
+      "$ref": "#/$defs/paths",
+      "minItems": 1
+    },
+    "test_roots": {
+      "$ref": "#/$defs/paths",
+      "minItems": 1
+    },
+    "excluded_paths": {
+      "$ref": "#/$defs/paths"
+    },
+    "unmatched_excluded_paths": {
+      "description": "Excluded paths that match no file of the anchor.",
+      "$ref": "#/$defs/paths"
+    },
+    "windows": {
+      "description": "The five windows in the order full, 3, 6, 9 and 12.",
+      "type": "array",
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/window",
+          "properties": {
+            "window": {
+              "const": "full"
+            },
+            "cutoff_utc": {
+              "type": "null"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/restricted-window",
+          "properties": {
+            "window": {
+              "const": "3"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/restricted-window",
+          "properties": {
+            "window": {
+              "const": "6"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/restricted-window",
+          "properties": {
+            "window": {
+              "const": "9"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/restricted-window",
+          "properties": {
+            "window": {
+              "const": "12"
+            }
+          }
+        }
+      ],
+      "minItems": 5,
+      "items": false
+    }
+  },
+  "$defs": {
+    "paths": {
+      "description": "Repository paths without duplicates, in lexicographic order.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/repo-path"
+      }
+    },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["window", "cutoff_utc", "files", "loc"],
+      "properties": {
+        "window": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/window"
+        },
+        "cutoff_utc": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/nullable-timestamp"
+        },
+        "files": {
+          "description": "Production files in the window.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "loc": {
+          "description": "Physical lines of those files in the anchor.",
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "restricted-window": {
+      "$ref": "#/$defs/window",
+      "properties": {
+        "cutoff_utc": {
+          "$ref": "urn:tcc-c18:temporal-analysis:common#/$defs/timestamp"
+        }
+      }
+    }
+  }
+}

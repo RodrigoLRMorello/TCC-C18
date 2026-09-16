@@ -5,16 +5,19 @@ Python package for the temporal-analysis pilot described in the
 It exposes the `temporal-analysis` command with the four pilot stages:
 `preflight -> prepare -> run -> report`.
 
-> **Status:** tasks T01 to T05 implemented. The command line and its arguments
+> **Status:** tasks T01 to T06 implemented. The command line and its arguments
 > are in place, but no stage is implemented yet: every stage reports that it is
 > not implemented and exits with code `2`. The JSON Schemas, the semantic rules,
-> the eight CSV contracts, the artifact store with its attempt recovery and the
-> container executor exist and are not yet used by any stage.
+> the eight CSV contracts, the artifact store with its attempt recovery, the
+> container executor and the history mining exist and are not yet used by any
+> stage.
 
 ## Requirements
 
 - Python 3.10 or newer (tested with Python 3.12).
-- Git, for history mining (planned).
+- Git 2.31 or newer, for history mining. The history is read from Git objects
+  only, so the clones need no checkout, but they must be complete: shallow,
+  partial and grafted clones are refused.
 - Docker with Linux containers, for tool execution. Without it, the executor
   reports that no runtime answers and its integration tests are skipped.
 
@@ -65,7 +68,10 @@ temporal-analysis pilot report    --manifest <path> --artifacts <path>
   the artifacts root, atomic writing and the attempt state machine.
 - `temporal_analysis/oci_executor.py`: execution of one command in an isolated
   container, with its logs and its receipt.
-- `temporal_analysis/schemas/`: JSON Schemas (Draft 2020-12) of the 17 pilot
+- `temporal_analysis/git_history.py` and `temporal_analysis/temporal_scopes.py`:
+  reading of the first-parent history, production inventory and the five
+  temporal scopes of a unit.
+- `temporal_analysis/schemas/`: JSON Schemas (Draft 2020-12) of the 18 pilot
   documents and common definitions, installed with the package.
 - `examples/pilot-input.json`: structural example of the preliminary manifest.
   The six project profiles it references do not exist yet.
@@ -76,8 +82,9 @@ temporal-analysis pilot report    --manifest <path> --artifacts <path>
   [`t01-command-line-pt-br.md`](docs/t01-command-line-pt-br.md),
   [`t02-json-schemas-pt-br.md`](docs/t02-json-schemas-pt-br.md),
   [`t03-csv-contracts-pt-br.md`](docs/t03-csv-contracts-pt-br.md),
-  [`t04-artifacts-and-recovery-pt-br.md`](docs/t04-artifacts-and-recovery-pt-br.md)
-  and [`t05-container-execution-pt-br.md`](docs/t05-container-execution-pt-br.md).
+  [`t04-artifacts-and-recovery-pt-br.md`](docs/t04-artifacts-and-recovery-pt-br.md),
+  [`t05-container-execution-pt-br.md`](docs/t05-container-execution-pt-br.md)
+  and [`t06-history-mining-pt-br.md`](docs/t06-history-mining-pt-br.md).
 
 ## Tests
 
@@ -89,4 +96,5 @@ virtual environment, from the repository root:
 ```
 
 The container tests build a small image and run it with no network; they are
-skipped when no container runtime answers.
+skipped when no container runtime answers. The history tests build small Git
+repositories with `git fast-import`; they are skipped when Git is not installed.

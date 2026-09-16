@@ -22,9 +22,13 @@ the integration tasks (T07, T10 and T12 to T19).
 | `records/result-completed.json`, `records/result-without-native-start.json` | Completed result, and a technical failure before the native process started |
 | `records/decision-request-environment-correction.json` | Environment correction request without a decision (pending) |
 | `records/decision-request-pilot-go.json`, `records/decisions.json` | Go confirmation request and its approval |
+| `records/history-evidence.json` | How the temporal scopes of a unit were mined |
 | `inventories/*.json` | Coverage, test, entity and ground-truth inventories, operator catalog and mutation opportunities |
 | `csv/*.csv` | One canonical example of each of the eight CSV datasets, written by hand |
 | `oci/fixture.Dockerfile` | Minimal environment recipe used only by the container tests |
 
 After changing `../manifest_fixtures.py`, rewrite the manifests from the
 repository root with `python tools/temporal-analysis/tests/manifest_fixtures.py`.
+
+The Git repositories of the history tests are not stored here: `../git_fixtures.py`
+builds them in temporary folders, from snapshots declared in the tests.

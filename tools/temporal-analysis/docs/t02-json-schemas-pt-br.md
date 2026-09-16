@@ -132,6 +132,11 @@ a T19).
 | `tests/document_cases.py` (alterado) | `assert_invalid_cases` passou a aceitar a função de validação |
 | `tests/fixtures/README.md`, `README.md` e este guia (alterados) | Documentação final da task |
 
+> **Depois da T02:** a T06 acrescentou um 18º schema, `history-evidence`, com
+> a versão e as opções do Git usadas na mineração, e sua regra semântica em
+> `document_rules.py`. Ele está descrito no
+> [guia da T06](t06-history-mining-pt-br.md#9-o-que-é-gravado).
+
 ---
 
 ## 4. JSON Schema em poucos minutos

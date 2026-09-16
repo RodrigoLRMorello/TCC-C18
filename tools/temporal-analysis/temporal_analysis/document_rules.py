@@ -433,6 +433,34 @@ def _decisions_problems(decisions: Any) -> list[DocumentProblem]:
     return _duplicate_problems(ids, ROOT_FIELD, "decision_id")
 
 
+def _history_evidence_problems(evidence: Any) -> list[DocumentProblem]:
+    problems = []
+    for name in ("production_roots", "test_roots", "excluded_paths", "unmatched_excluded_paths"):
+        problems += _order_problems(evidence[name], f"$.{name}")
+    unknown = sorted(set(evidence["unmatched_excluded_paths"]) - set(evidence["excluded_paths"]))
+    if unknown:
+        reason = f"{unknown} are not excluded paths"
+        problems.append(DocumentProblem("$.unmatched_excluded_paths", reason))
+    if evidence["anchor_sha"] not in evidence["git_command"]:
+        problems.append(DocumentProblem("$.git_command", "must name the anchor commit"))
+    windows = evidence["windows"]
+    # Proposal, Section 4.2: 3 ⊆ 6 ⊆ 9 ⊆ 12 ⊆ full, so no size shrinks along this chain.
+    chain = [1, 2, 3, 4, 0]
+    for smaller, larger in zip(chain, chain[1:]):
+        for name in ("files", "loc"):
+            if windows[smaller][name] > windows[larger][name]:
+                reason = f"must not exceed the {name} of the window {windows[larger]['window']}"
+                problems.append(DocumentProblem(f"$.windows[{smaller}].{name}", reason))
+    later = _parse_timestamp(evidence["anchor_committer_date_utc"])
+    for index in chain[:-1]:
+        cutoff = _parse_timestamp(windows[index]["cutoff_utc"])
+        if cutoff is not None and later is not None and cutoff >= later:
+            reason = "must be earlier than the anchor and than the cutoff of the shorter window"
+            problems.append(DocumentProblem(f"$.windows[{index}].cutoff_utc", reason))
+        later = cutoff
+    return problems
+
+
 SINGLE_DOCUMENT_RULES: dict[str, Rule] = {
     "project-profile": _project_profile_problems,
     "tool-profile": _tool_profile_problems,
@@ -448,6 +476,7 @@ SINGLE_DOCUMENT_RULES: dict[str, Rule] = {
     "result": _execution_problems,
     "decision-request": _decision_request_problems,
     "decisions": _decisions_problems,
+    "history-evidence": _history_evidence_problems,
 }
 
 

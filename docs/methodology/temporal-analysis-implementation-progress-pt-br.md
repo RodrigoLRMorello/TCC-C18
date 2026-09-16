@@ -1,9 +1,10 @@
 # Metodologia e Progresso da Implementação do Piloto
 
 > **Situação:** em andamento. Foram concluídas as etapas de arquitetura da
-> ferramenta (task T01), em 14/09/2026, e de manifestos e perfis de projeto
-> (task T02), formato dos dados (task T03) e registro e retomada das execuções
-> (task T04), em 15/09/2026; as demais etapas estão pendentes.
+> ferramenta (task T01), em 14/09/2026; de manifestos e perfis de projeto
+> (task T02), formato dos dados (task T03), registro e retomada das execuções
+> (task T04) e execução isolada em contêineres (task T05), em 15/09/2026; e de
+> extração temporal (task T06), em 16/09/2026. As demais etapas estão pendentes.
 
 Este documento registra, de forma incremental, a implementação da ferramenta que
 executa o piloto de análise temporal. A intenção é mantê-lo como um documento
@@ -638,12 +639,152 @@ evidências utilizadas pelas etapas seguintes.
 
 ## 7. Extração temporal
 
-**Situação:** pendente (task T06).
+**Situação:** concluída em 16/09/2026 (task T06).
 
-Conteúdo previsto: mineração do histórico pela linha principal e construção dos
-escopos `full`, 3, 6, 9 e 12 meses. Os
-[experimentos exploratórios](temporal-extraction-experiments-pt-br.md) já
-fundamentam várias decisões desta etapa.
+### 7.1. Objetivo da etapa
+
+A hipótese do trabalho compara ferramentas executadas sobre todo o código de
+produção com as mesmas ferramentas restritas ao código modificado recentemente.
+Esta etapa define, para cada unidade experimental, quais arquivos de produção
+pertencem a cada escopo: todos os arquivos (`full`) e os arquivos com
+modificação elegível nos últimos 3, 6, 9 e 12 meses. Como todas as condições
+experimentais dependem desses conjuntos, um erro nesta etapa comprometeria o
+experimento sem produzir nenhuma falha visível; por isso, as regras da proposta
+foram implementadas com verificação explícita de cada suposição sobre o
+histórico.
+
+### 7.2. Descrição da abordagem
+
+O histórico de cada unidade é lido diretamente do Git, a partir do commit
+âncora, seguindo apenas o primeiro pai até o commit raiz. Cada commit é
+comparado com seu primeiro pai; o commit raiz é comparado com a árvore vazia.
+Dessa forma, as alterações incorporadas por um merge são atribuídas ao merge,
+com a data em que entraram na linha principal, e não aos commits do ramo
+lateral. Apenas a data do committer, em UTC, participa do cálculo.
+
+O conjunto de produção é formado pelos arquivos regulares da âncora com a
+extensão da linguagem, contidos nas raízes de produção do perfil do projeto, e
+fora das raízes de teste e dos caminhos excluídos. Links simbólicos e
+submódulos não são considerados arquivos de produção. O tamanho de cada arquivo
+é medido em linhas físicas, contadas no objeto armazenado pelo Git.
+
+Para cada arquivo de produção, o histórico é percorrido por completo,
+acompanhando a linhagem do arquivo:
+
+| Alteração no commit | Efeito |
+|---|---|
+| Adição | Modificação elegível; a linhagem começa neste commit |
+| Alteração de conteúdo | Modificação elegível; a linhagem continua |
+| Alteração apenas de permissão | Não é modificação elegível |
+| Renomeação | Modificação elegível; a linhagem continua no nome anterior |
+| Cópia | Modificação elegível; uma nova linhagem começa neste commit |
+
+Renomeações e cópias são detectadas pelo Git com limiar de 50% de semelhança,
+considerando também arquivos não modificados como origem de cópia e sem limite
+para o número de comparações. Arquivos vazios não formam pares de renomeação ou
+cópia, pois não possuem conteúdo que demonstre proveniência.
+
+Quando o Git escolhe a origem de uma renomeação ou cópia, a escolha é
+verificada: o mesmo commit é comparado novamente, proibindo a origem escolhida.
+Se outra origem apresentar a mesma semelhança e a troca alterar a linhagem, o
+candidato é reprovado por proveniência ambígua, conforme a proposta. Um empate
+entre duas origens de cópia não altera o resultado, pois em ambos os casos a
+linhagem começa no mesmo commit, e por isso não reprova o candidato.
+
+Os cortes das janelas são obtidos subtraindo meses de calendário da data da
+âncora; quando o dia não existe no mês de destino, usa-se o último dia desse
+mês. A evidência de um arquivo em uma janela é a modificação elegível mais
+próxima da âncora, ao longo do primeiro pai, cuja data esteja entre o corte e a
+âncora, inclusive. Na janela `full` não há restrição de data. Como as datas dos
+commits podem não ser monótonas, um mesmo arquivo pode ter evidências
+diferentes em janelas diferentes.
+
+Por fim, os escopos são validados: 3 ⊆ 6 ⊆ 9 ⊆ 12 ⊆ `full`, nenhuma janela
+restrita vazia e ao menos uma janela restrita diferente de `full`.
+
+### 7.3. O que foi implementado
+
+- a leitura do histórico pela linha principal em uma única invocação do Git,
+  isolada da configuração da máquina e de objetos substituídos;
+- a recusa de clones incompletos ou reescritos: clones rasos, clones parciais,
+  históricos com enxertos e commits com pai ausente;
+- a recusa de âncoras que não sejam o SHA completo de um commit;
+- o inventário de produção a partir das raízes e exclusões do perfil;
+- o acompanhamento das linhagens, com renomeações, cópias, remoções e
+  alterações apenas de permissão;
+- a verificação de empate de origem e a recusa de detecção de renomeação
+  incompleta;
+- os cortes de calendário, a seleção da evidência e a validação dos escopos;
+- a gravação dos escopos no contrato de dados da etapa de formato dos dados e de
+  um documento de evidência com a versão e as opções do Git.
+
+A etapa conta com 68 testes automatizados, que constroem repositórios Git
+determinísticos com fim de mês, datas fora de ordem, renomeação, cópia,
+remoção, merge, alteração apenas de permissão e data do autor divergente da data
+do committer, e comparam os conjuntos e os commits esperados sem acesso à rede.
+A capacidade de detectar defeitos foi verificada com 61 alterações deliberadas
+no código: 60 foram detectadas, após o reforço de dois testes, e a restante
+revelou um trecho redundante, que foi removido. Uma segunda verificação,
+restrita ao comportamento, mostrou que alterar apenas o limiar de renomeação não
+muda o resultado, porque o Git utiliza um único limiar para renomeações e
+cópias, definido pela última opção informada; essa opção permanece protegida
+apenas pela verificação do texto do comando registrado.
+
+A implementação também foi aplicada ao repositório tornado, na mesma âncora do
+quinto experimento exploratório, e produziu um arquivo idêntico, byte a byte,
+ao do protótipo: 2.829 commits na linha principal, 35 arquivos de produção e
+janelas com 35, 9, 32, 32 e 32 arquivos, em 1,3 segundo.
+
+### 7.4. Ferramentas e componentes utilizados
+
+- Git 2.43.0, com versão mínima 2.31, que introduziu a comparação de merges com
+  o primeiro pai;
+- módulos `subprocess` e `calendar`, da biblioteca padrão do Python;
+- o contrato `temporal-scopes` da etapa de formato dos dados e a raiz de
+  artefatos da etapa de registro das execuções.
+
+### 7.5. Decisões e justificativas
+
+| Decisão | Justificativa |
+|---|---|
+| Leitura direta do Git em vez do PyDriller | O PyDriller 2.9 não percorre apenas o primeiro pai, não apresenta os arquivos alterados por merges e não detecta cópias, como mostraram os experimentos; a proposta admite o PyDriller apenas se essas regras forem preservadas |
+| Leitura dos objetos Git, e não da cópia de trabalho | A contagem de linhas independe da conversão de fim de linha do sistema operacional |
+| Verificação de empate usando o próprio Git | A semelhança verificada é a mesma que determinou a origem escolhida |
+| Empate apenas quando envolve renomeação | Entre duas cópias, a linhagem começa no mesmo commit, qualquer que seja a origem |
+| Arquivos vazios fora da detecção de renomeação | Todos os arquivos vazios são idênticos; considerá-los reprovaria quase todo projeto Python por empate |
+| Raízes de teste retiradas da produção | A proposta exclui os testes do conjunto de produção |
+| Exclusões sem correspondência apenas registradas | O mesmo perfil é aplicado a revisões diferentes da mesma família |
+| Registro da versão e das opções do Git em documento próprio | A proposta exige esse registro, e o plano não define o formato |
+
+### 7.6. Dados produzidos
+
+Esta etapa não produziu dados do piloto. Para cada unidade, ela produz o
+arquivo de escopos, com uma linha por janela e arquivo de produção, e o
+documento de evidência da mineração. O resultado obtido com o tornado reproduz
+o do quinto experimento exploratório.
+
+### 7.7. Limitações conhecidas
+
+- O Git informa a semelhança em porcentagem inteira; origens com semelhanças
+  distintas, mas com a mesma porcentagem inteira, são tratadas como empate.
+- Sem limite de comparações, commits com milhares de arquivos novos podem tornar
+  a leitura lenta em repositórios maiores que os da fila de candidatos.
+- Duas verificações dependem do texto das mensagens do Git, fixadas em inglês;
+  uma versão futura pode alterá-las.
+- Commits com alterações em massa, como reorganização de importações, continuam
+  contando como modificação elegível, conforme a regra objetiva da proposta; a
+  análise de sensibilidade discutida nos experimentos permanece pendente de
+  decisão do grupo.
+- A consolidação dos escopos das quatro unidades e o registro da etapa na
+  qualificação dos candidatos pertencem às etapas de preparação e de
+  qualificação.
+
+### 7.8. Referências
+
+- Task T06 do [plano de implementação](temporal-analysis-implementation-plan-pt-br.md)
+  e Seção 4 da [proposta do piloto](temporal-analysis-pilot-pt-br.md).
+- [Experimentos exploratórios de extração temporal](temporal-extraction-experiments-pt-br.md).
+- [Guia técnico da T06](../../tools/temporal-analysis/docs/t06-history-mining-pt-br.md).
 
 ## 8. Cobertura de testes
 

@@ -1,0 +1,73 @@
+{
+  "unit_id": "python-general",
+  "anchor_sha": "1111111111111111111111111111111111111111",
+  "anchor_committer_date_utc": "2026-05-31T12:00:00Z",
+  "git_version": "0.0.0-fixture",
+  "git_command": [
+    "git",
+    "-c",
+    "log.showRoot=true",
+    "log",
+    "--first-parent",
+    "--diff-merges=first-parent",
+    "-M50%",
+    "-C50%",
+    "--find-copies-harder",
+    "-l0",
+    "--no-rename-empty",
+    "--end-of-options",
+    "1111111111111111111111111111111111111111",
+    "--"
+  ],
+  "git_environment": {
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_NO_REPLACE_OBJECTS": "1",
+    "LC_ALL": "C"
+  },
+  "first_parent_commits": 12,
+  "root_commit_sha": "2222222222222222222222222222222222222222",
+  "provenance_checks": 1,
+  "production_roots": [
+    "src"
+  ],
+  "test_roots": [
+    "src/tests"
+  ],
+  "excluded_paths": [
+    "src/generated.py",
+    "src/vendor"
+  ],
+  "unmatched_excluded_paths": [],
+  "windows": [
+    {
+      "window": "full",
+      "cutoff_utc": null,
+      "files": 16,
+      "loc": 200
+    },
+    {
+      "window": "3",
+      "cutoff_utc": "2026-02-28T12:00:00Z",
+      "files": 7,
+      "loc": 70
+    },
+    {
+      "window": "6",
+      "cutoff_utc": "2025-11-30T12:00:00Z",
+      "files": 8,
+      "loc": 80
+    },
+    {
+      "window": "9",
+      "cutoff_utc": "2025-08-31T12:00:00Z",
+      "files": 9,
+      "loc": 90
+    },
+    {
+      "window": "12",
+      "cutoff_utc": "2025-05-31T12:00:00Z",
+      "files": 10,
+      "loc": 110
+    }
+  ]
+}
