@@ -5,10 +5,11 @@ Python package for the temporal-analysis pilot described in the
 It exposes the `temporal-analysis` command with the four pilot stages:
 `preflight -> prepare -> run -> report`.
 
-> **Status:** tasks T01 and T02 implemented. The command line and its arguments
+> **Status:** tasks T01 to T04 implemented. The command line and its arguments
 > are in place, but no stage is implemented yet: every stage reports that it is
-> not implemented and exits with code `2`. The JSON Schemas and semantic rules of
-> every pilot document exist and are not yet used by any stage.
+> not implemented and exits with code `2`. The JSON Schemas, the semantic rules,
+> the eight CSV contracts and the artifact store with its attempt recovery exist
+> and are not yet used by any stage.
 
 ## Requirements
 
@@ -57,6 +58,10 @@ temporal-analysis pilot report    --manifest <path> --artifacts <path>
 - `temporal_analysis/json_documents.py`: JSON reading and schema validation.
 - `temporal_analysis/document_rules.py`: semantic rules and checks across
   documents.
+- `temporal_analysis/csv_documents.py` and `temporal_analysis/csv_contracts.py`:
+  serialization, reading and validation of the eight CSV datasets.
+- `temporal_analysis/artifacts.py` and `temporal_analysis/attempt_recovery.py`:
+  the artifacts root, atomic writing and the attempt state machine.
 - `temporal_analysis/schemas/`: JSON Schemas (Draft 2020-12) of the 17 pilot
   documents and common definitions, installed with the package.
 - `examples/pilot-input.json`: structural example of the preliminary manifest.
@@ -65,8 +70,10 @@ temporal-analysis pilot report    --manifest <path> --artifacts <path>
 - `tests/fixtures/`: fictitious documents used only by the tests; they are not
   qualified profiles.
 - `docs/`: review guides for each implemented task, in Portuguese:
-  [`t01-command-line-pt-br.md`](docs/t01-command-line-pt-br.md) and
-  [`t02-json-schemas-pt-br.md`](docs/t02-json-schemas-pt-br.md).
+  [`t01-command-line-pt-br.md`](docs/t01-command-line-pt-br.md),
+  [`t02-json-schemas-pt-br.md`](docs/t02-json-schemas-pt-br.md),
+  [`t03-csv-contracts-pt-br.md`](docs/t03-csv-contracts-pt-br.md) and
+  [`t04-artifacts-and-recovery-pt-br.md`](docs/t04-artifacts-and-recovery-pt-br.md).
 
 ## Tests
 

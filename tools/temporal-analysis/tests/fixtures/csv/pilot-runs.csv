@@ -1,0 +1,4 @@
+condition_id,unit_id,language,track,tool,tool_version,window,attempt_number,result_status,retry_reason,started_at_utc,completed_at_utc,execution_duration_seconds,native_exit_code,result_path
+java-general-coverage-jacoco-full,java-general,java,coverage,jacoco,0.0.0-fixture,full,1,completed,,2026-02-01T10:00:05Z,2026-02-01T10:00:17.500000Z,12.5,0,conditions/java-general-coverage-jacoco-full/attempts/attempt-1/result.json
+java-general-mutation-pit-6m,java-general,java,mutation,pit,0.0.0-fixture,6,1,failed-technical,,,,,,conditions/java-general-mutation-pit-6m/attempts/attempt-1/result.json
+java-general-mutation-pit-6m,java-general,java,mutation,pit,0.0.0-fixture,6,2,completed,Fixture: the container runtime restarted.,2026-02-02T08:00:00Z,2026-02-02T09:30:00Z,5400,0,conditions/java-general-mutation-pit-6m/attempts/attempt-2/result.json

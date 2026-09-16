@@ -135,13 +135,18 @@ def _registry() -> Registry:
     return Registry().with_resources(loaded)
 
 
-@lru_cache(maxsize=None)
-def _validator(schema_name: str) -> Draft202012Validator:
+def schema_contents(schema_name: str) -> dict[str, Any]:
+    """Contents of a package schema, for rules that reuse its definitions outside JSON."""
     registry = _registry()
     schema_id = SCHEMA_ID_PREFIX + schema_name
     if schema_id not in registry:
         raise ValueError(f"unknown schema: {schema_name!r}")
-    return Draft202012Validator(registry[schema_id].contents, registry=registry)
+    return registry[schema_id].contents
+
+
+@lru_cache(maxsize=None)
+def _validator(schema_name: str) -> Draft202012Validator:
+    return Draft202012Validator(schema_contents(schema_name), registry=_registry())
 
 
 def _problems_from(error: ValidationError) -> list[DocumentProblem]:

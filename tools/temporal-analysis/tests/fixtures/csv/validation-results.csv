@@ -1,0 +1,7 @@
+validation_scope,condition_id,attempt_number,unit_id,language,track,window,artifact,rule,observed_value,expected_value,status,message,evidence_path,checked_at_utc
+manifest,,,,,,,manifest.locked.json,manifest-schema,,,valid,Fixture: the locked manifest follows its schema.,,2026-02-10T18:00:00Z
+dataset,,,,,,,coverage-results.csv,dataset-key,,,valid,Fixture: every key is unique.,,2026-02-10T18:00:01Z
+condition,java-general-coverage-jacoco-3m,1,java-general,java,coverage,3,coverage-results.csv,cross-check-coverage,12,12,valid,Fixture: the derived counts match the restricted run.,conditions/java-general-coverage-jacoco-3m/attempts/attempt-1/result.json,2026-02-10T18:00:02Z
+track,,,,java,coverage,,validation-results.csv,track-status,blocked,validated,blocked,Fixture: one window was not executed.,,2026-02-10T18:00:03Z
+track,,,,python,coverage,,validation-results.csv,track-status,blocked,validated,blocked,Fixture: the Python family was not selected yet.,,2026-02-10T18:00:03Z
+pilot,,,,,,,pilot-summary.md,main-study-readiness,no-go,go,invalid,Fixture: technical readiness is missing.,,2026-02-10T18:00:04Z

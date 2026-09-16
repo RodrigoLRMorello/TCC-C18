@@ -11,13 +11,7 @@ PACKAGE_ROOT = TESTS_ROOT.parent
 sys.path.insert(0, str(PACKAGE_ROOT))
 sys.path.insert(0, str(TESTS_ROOT))
 
-from document_cases import (
-    InvalidCase,
-    assert_invalid_cases,
-    assert_valid_cases,
-    remove_field,
-    set_field,
-)
+from document_cases import assert_invalid_cases, assert_valid_cases, remove_field, set_field
 from temporal_analysis.json_documents import InvalidDocumentError, load_document, validate_document
 
 RECORDS = TESTS_ROOT / "fixtures" / "records"

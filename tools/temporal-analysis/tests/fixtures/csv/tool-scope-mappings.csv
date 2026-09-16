@@ -1,0 +1,6 @@
+condition_id,unit_id,language,track,tool,tool_version,window,source_path,track_scope_status,native_entity_type,native_entity,mapping_relationship,mapping_status,mapping_reason,provenance,filter_config_path
+java-general-coverage-jacoco-full,java-general,java,coverage,jacoco,0.0.0-fixture,full,src/main/java/fixture/Old.java,applicable,class,fixture.Old,direct,mapped,,,filters/java-general-coverage-jacoco-full.txt
+java-general-coverage-jacoco-full,java-general,java,coverage,jacoco,0.0.0-fixture,full,src/main/java/fixture/Recent.java,applicable,class,fixture.Recent,direct,mapped,,,filters/java-general-coverage-jacoco-full.txt
+java-general-coverage-jacoco-full,java-general,java,coverage,jacoco,0.0.0-fixture,full,src/main/java/fixture/Recent.java,applicable,class,fixture.Recent$Inner,derived,mapped,,Fixture: inner class compiled from Recent.java.,filters/java-general-coverage-jacoco-full.txt
+java-general-coverage-jacoco-3m,java-general,java,coverage,jacoco,0.0.0-fixture,3,src/main/java/fixture/Old.java,not-applicable,,,,not-applicable,Fixture: the file is outside the 3-month window.,,
+java-general-coverage-jacoco-3m,java-general,java,coverage,jacoco,0.0.0-fixture,3,src/main/java/fixture/Recent.java,applicable,,,,failed,"Fixture: no class was identified, so the mapping failed.",,

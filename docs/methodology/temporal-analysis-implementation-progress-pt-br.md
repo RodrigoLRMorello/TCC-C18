@@ -1,8 +1,9 @@
 # Metodologia e Progresso da Implementação do Piloto
 
-> **Situação:** em andamento. A etapa de arquitetura da ferramenta (task T01)
-> foi concluída em 14/09/2026, e a etapa de manifestos e perfis de projeto (task
-> T02), em 15/09/2026; as demais etapas estão pendentes.
+> **Situação:** em andamento. Foram concluídas as etapas de arquitetura da
+> ferramenta (task T01), em 14/09/2026, e de manifestos e perfis de projeto
+> (task T02), formato dos dados (task T03) e registro e retomada das execuções
+> (task T04), em 15/09/2026; as demais etapas estão pendentes.
 
 Este documento registra, de forma incremental, a implementação da ferramenta que
 executa o piloto de análise temporal. A intenção é mantê-lo como um documento
@@ -319,18 +320,198 @@ que registram as decisões e as execuções do piloto.
 
 ## 4. Formato dos dados
 
-**Situação:** pendente (task T03).
+**Situação:** concluída em 15/09/2026 (task T03). Parte da nomenclatura cobre
+lacunas do plano de implementação e ainda será confirmada pelo grupo.
 
-Conteúdo previsto: contratos dos oito conjuntos de dados em CSV que registram a
-qualificação, os escopos temporais, os mapeamentos, as execuções, os resultados
-das três trilhas e a validação.
+### 4.1. Objetivo da etapa
+
+Os resultados do piloto são publicados em oito conjuntos de dados em formato CSV,
+que registram a qualificação dos candidatos, os escopos temporais, o mapeamento
+entre arquivos e entidades das ferramentas, as execuções, os resultados das três
+trilhas e a validação final. Esses arquivos são a evidência que sustenta as
+conclusões do trabalho, e o objetivo desta etapa é garantir que todos sejam
+escritos e lidos exatamente com o formato definido no plano de implementação,
+sem depender da disciplina de cada adaptador.
+
+### 4.2. Descrição da abordagem
+
+Cada conjunto de dados é descrito por um contrato declarativo: a lista de colunas
+na ordem exata do cabeçalho, o tipo de cada uma, quando cada valor pode ficar
+vazio, a chave que identifica um registro e a ordem dos registros no arquivo. Um
+único componente escreve, lê e valida qualquer um dos oito conjuntos a partir
+desses contratos.
+
+As regras de serialização são as do plano: codificação UTF-8 sem marca de ordem
+de bytes, vírgula como separador, quebra de linha LF, aspas conforme a RFC 4180,
+booleanos em minúsculas, timestamps em UTC, decimais finitos com no máximo doze
+casas arredondadas por half-even e sem zeros finais, e valor nulo representado
+pelo campo vazio.
+
+Os tipos compartilhados com os documentos JSON da etapa anterior, como caminhos
+relativos, SHAs do Git, digests de imagem e identificadores, são reaproveitados
+da mesma definição, de modo que uma regra exista em um único lugar.
+
+Além do formato, o contrato verifica três níveis de consistência:
+
+| Nível | Verifica |
+|---|---|
+| Célula | Tipo, enumeração, faixa numérica e obrigatoriedade |
+| Linha | Regras que dependem de mais de uma coluna, como contadores que precisam somar, campos exigidos por um status e a correspondência entre unidade, trilha, ferramenta, janela e identificador da condição |
+| Arquivo | Cabeçalho exato, unicidade da chave e ordem dos registros |
+
+### 4.3. O que foi implementado
+
+Foram implementados os oito contratos, com 138 colunas no total, e as regras de
+preenchimento condicional de cada um, entre elas: o motivo da falha existir
+apenas em registros com falha; o corte temporal existir apenas nas janelas
+restritas; a ausência de entidade nativa ser representável em um mapeamento que
+falhou; a duração existir apenas quando o início e o fim da execução são
+conhecidos; os contadores de cobertura somarem corretamente; o status derivado da
+cobertura implicar mutante não coberto; e, na localização de falhas, as contagens
+existirem apenas dentro do escopo, com os indicadores de Top-n correspondendo à
+posição e o EXAM correspondendo à razão entre seus dois campos.
+
+Para cada conjunto de dados foi escrito à mão um arquivo de exemplo fictício, que
+os testes leem e reescrevem para confirmar que a serialização produz exatamente
+aquele texto. A etapa conta com 26 testes automatizados, e a capacidade de
+detectar defeitos foi verificada com 15 alterações deliberadas no código, todas
+detectadas.
+
+### 4.4. Ferramentas e componentes utilizados
+
+- módulos `csv`, `decimal` e `datetime`, da biblioteca padrão do Python;
+- as definições de tipos já criadas na etapa de manifestos e perfis.
+
+### 4.5. Decisões e justificativas
+
+| Decisão | Justificativa |
+|---|---|
+| Contratos declarativos com um único motor de escrita e leitura | Evita que cada adaptador implemente o formato de novo e concentra as regras em um lugar revisável |
+| Reaproveitamento dos tipos dos documentos JSON | Uma regra de caminho ou de identificador vale para todos os formatos do piloto |
+| Ordenação aplicada na escrita | A saída é determinística, independentemente da ordem em que os registros foram produzidos |
+| Decimais representados com precisão decimal, recusando números de ponto flutuante | Evita erros de representação binária em evidência persistida |
+| Regras de linha aplicadas apenas a linhas com células válidas | Um erro de formato não gera uma cascata de mensagens derivadas |
+| Nulos normalizados na comparação de chaves | Permite que as seis linhas de status por trilha coexistam antes de haver unidades selecionadas |
+
+### 4.6. Dados produzidos
+
+Esta etapa não produz dados experimentais. Ela define e verifica o formato dos
+conjuntos de dados que serão publicados quando o piloto for executado.
+
+### 4.7. Limitações conhecidas
+
+- A gravação em disco com garantia de atomicidade e a reconstrução dos conjuntos
+  de dados pertencem à etapa seguinte.
+- O contrato confere as identidades escritas nas tabelas, mas não recalcula as
+  métricas de cobertura, mutação e localização de falhas a partir dos contadores;
+  esse recálculo pertence às etapas das trilhas e do relatório.
+- A consistência entre arquivos diferentes, como a correspondência entre uma
+  condição e o manifesto final, é verificada nas etapas de preparação e relatório.
+- A execução foi testada somente no Python 3.12.
+
+### 4.8. Referências
+
+- Task T03 do [plano de implementação](temporal-analysis-implementation-plan-pt-br.md)
+  (Seções 7 e 10).
+- [Guia técnico da T03](../../tools/temporal-analysis/docs/t03-csv-contracts-pt-br.md).
 
 ## 5. Registro e retomada das execuções
 
-**Situação:** pendente (task T04).
+**Situação:** concluída em 15/09/2026 (task T04).
 
-Conteúdo previsto: preservação dos artefatos produzidos pelas ferramentas,
-controle das tentativas de execução e retomada após interrupções.
+### 5.1. Objetivo da etapa
+
+As execuções das ferramentas do piloto são longas e podem ser interrompidas por
+falha de máquina, por interrupção do operador ou por tempo limite. O objetivo
+desta etapa é garantir que uma interrupção nunca provoque a repetição de uma
+execução já concluída, que nenhuma evidência seja sobrescrita e que um arquivo
+jamais fique gravado pela metade.
+
+### 5.2. Descrição da abordagem
+
+Todos os arquivos do piloto ficam em uma única raiz de artefatos, com a estrutura
+definida no plano: uma pasta por condição experimental, com uma subpasta por
+tentativa, e uma árvore separada para as provas de qualificação. Cada tentativa
+guarda o registro escrito antes da execução, o recibo do processo nativo, o
+resultado, os registros de saída e os artefatos produzidos pela ferramenta.
+
+Os arquivos são separados em três classes:
+
+| Classe | Conteúdo | Regra |
+|---|---|---|
+| Fonte | Manifestos, perfis copiados, inventários, filtros, registros de tentativa e resultado, recibos e artefatos nativos | Gravados uma única vez; regravar o mesmo conteúdo é permitido, alterá-lo não |
+| Projeção | Os oito conjuntos de dados e o resumo do piloto | Podem ser reconstruídos integralmente a partir das fontes |
+| Registro humano | O arquivo de decisões | Nunca é escrito por um comando |
+
+A gravação é atômica: o conteúdo é escrito em um arquivo temporário da mesma
+pasta, forçado para o disco e renomeado sobre o destino. Assim, uma interrupção
+durante a gravação deixa o arquivo anterior intacto.
+
+A retomada é tratada por uma função que recebe o que a pasta da tentativa
+preservou e devolve a única ação permitida, conforme a tabela do plano: reutilizar
+o resultado existente, esperar enquanto o contêiner ainda estiver ativo,
+normalizar as saídas preservadas quando houver recibo completo, selar a tentativa
+como falha técnica quando não houver evidência recuperável, ou selar como inválida
+quando a evidência for inconsistente. Nenhuma dessas ações autoriza executar a
+ferramenta novamente.
+
+### 5.3. O que foi implementado
+
+- a estrutura da raiz de artefatos e os caminhos das tentativas e das provas de
+  qualificação;
+- a gravação atômica, com validação de cada documento antes de ir para o disco;
+- a recusa de sobrescrever evidência e de escrever o registro humano de decisões;
+- a leitura das evidências de uma tentativa, incluindo a consulta ao contêiner
+  pelo nome registrado, feita apenas quando ainda não existe resultado;
+- a máquina de estados da retomada e a regra de numeração das tentativas, que
+  admite uma segunda tentativa apenas após falha técnica e nunca uma terceira;
+- a montagem do resultado a partir do recibo, preservando início, fim, código de
+  saída e duração observados;
+- a reconstrução do conjunto de dados das execuções a partir dos resultados
+  preservados, sem executar nenhuma ferramenta.
+
+A etapa conta com 23 testes automatizados, que injetam interrupções nos limites
+descritos pelo plano usando um substituto do executor. A capacidade de detectar
+defeitos foi verificada com 12 alterações deliberadas no código, todas
+detectadas.
+
+### 5.4. Ferramentas e componentes utilizados
+
+- módulos `os`, `tempfile` e `json`, da biblioteca padrão do Python;
+- os schemas e as regras das etapas de manifestos e de formato dos dados.
+
+### 5.5. Decisões e justificativas
+
+| Decisão | Justificativa |
+|---|---|
+| Separação explícita entre fonte, projeção e registro humano | Torna verificável a regra de que evidência não se altera e de que os conjuntos de dados podem ser reconstruídos |
+| Regravação idêntica permitida | Um comando repetido após interrupção confirma o que já existe, em vez de falhar ou apagar |
+| Máquina de estados como função pura | Permite testar todas as formas de interrupção sem depender de execução real |
+| Consulta ao contêiner antes de qualquer selo | Evita classificar como falha uma execução que ainda está em andamento |
+| Verificação de que o resultado pertence à tentativa | Impede que uma evidência gravada na pasta errada seja publicada como se fosse de outra condição |
+| Tradução para códigos de saída mantida fora desta etapa | A decisão de interromper o fluxo pertence à interface de linha de comando |
+
+### 5.6. Dados produzidos
+
+Esta etapa não produz dados experimentais. Ela define como a evidência é
+preservada e como o piloto se recupera de uma interrupção.
+
+### 5.7. Limitações conhecidas
+
+- A consulta real ao contêiner, o tempo limite e a remoção do contêiner
+  pertencem à etapa de execução isolada.
+- A conversão das saídas nativas em resultados normalizados pertence aos
+  adaptadores de cada trilha.
+- Apenas o conjunto de dados das execuções é reconstruído nesta etapa; os demais
+  dependem dos adaptadores e do relatório.
+- A sincronização em disco é aplicada ao arquivo, e não à pasta, porque o sistema
+  operacional utilizado não oferece essa operação.
+
+### 5.8. Referências
+
+- Task T04 do [plano de implementação](temporal-analysis-implementation-plan-pt-br.md)
+  (Seções 4.1, 4.3, 4.4 e 10).
+- [Guia técnico da T04](../../tools/temporal-analysis/docs/t04-artifacts-and-recovery-pt-br.md).
 
 ## 6. Execução isolada em contêineres
 

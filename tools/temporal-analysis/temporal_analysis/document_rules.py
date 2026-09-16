@@ -73,6 +73,12 @@ CONFIGURATION_SCHEMAS = frozenset(
 Rule = Callable[[Any], list[DocumentProblem]]
 
 
+def condition_id_for(unit_id: str, track: str, tool: str, window: str) -> str:
+    """Readable condition id of Section 2.1: dots of the tool become hyphens, windows end in m."""
+    window_label = window if window == "full" else f"{window}m"
+    return "-".join([unit_id, track, tool.replace(".", "-"), window_label])
+
+
 def check_document(document: Any, schema_name: str, source: str) -> None:
     """Validate the structure of a document and then its semantic rules."""
     validate_document(document, schema_name, source)
@@ -291,14 +297,8 @@ def _condition_problems(
         if TOOL_LANGUAGE_AND_TRACK[condition["tool"]][0] != condition["language"]:
             reason = "is not a tool of the condition language"
             problems.append(DocumentProblem(f"{field}.tool", reason))
-    window = condition["window"]
-    expected_id = "-".join(
-        [
-            condition["unit_id"],
-            condition["track"],
-            condition["tool"].replace(".", "-"),
-            window if window == "full" else f"{window}m",
-        ]
+    expected_id = condition_id_for(
+        condition["unit_id"], condition["track"], condition["tool"], condition["window"]
     )
     if condition["condition_id"] != expected_id:
         problems.append(DocumentProblem(f"{field}.condition_id", f"must be {expected_id!r}"))

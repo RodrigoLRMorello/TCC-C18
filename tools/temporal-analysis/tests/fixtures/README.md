@@ -23,6 +23,7 @@ the integration tasks (T07, T10 and T12 to T19).
 | `records/decision-request-environment-correction.json` | Environment correction request without a decision (pending) |
 | `records/decision-request-pilot-go.json`, `records/decisions.json` | Go confirmation request and its approval |
 | `inventories/*.json` | Coverage, test, entity and ground-truth inventories, operator catalog and mutation opportunities |
+| `csv/*.csv` | One canonical example of each of the eight CSV datasets, written by hand |
 
 After changing `../manifest_fixtures.py`, rewrite the manifests from the
 repository root with `python tools/temporal-analysis/tests/manifest_fixtures.py`.

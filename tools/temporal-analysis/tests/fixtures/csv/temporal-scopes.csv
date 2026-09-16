@@ -1,0 +1,4 @@
+unit_id,window,source_path,anchor_sha,cutoff_utc,evidence_commit_sha,evidence_committer_date_utc,evidence_first_parent_distance,source_loc
+java-general,full,src/main/java/fixture/Old.java,1111111111111111111111111111111111111111,,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,2025-01-15T09:00:00Z,40,120
+java-general,full,src/main/java/fixture/Recent.java,1111111111111111111111111111111111111111,,bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb,2026-01-20T10:30:00.500000Z,2,80
+java-general,3,src/main/java/fixture/Recent.java,1111111111111111111111111111111111111111,2025-10-31T12:00:00Z,bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb,2026-01-20T10:30:00.500000Z,2,80
