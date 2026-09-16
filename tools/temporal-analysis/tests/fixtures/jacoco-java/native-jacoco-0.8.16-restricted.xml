@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!DOCTYPE report PUBLIC "-//JACOCO//DTD Report 1.1//EN" "report.dtd">
+<report name="jacoco-java-fixture-restricted">
+  <sessioninfo id="fixture" start="0" dump="0"/>
+  <package name="example">
+    <class name="example/Selected" sourcefilename="Selected.java"/>
+    <class name="example/Selected$Inner" sourcefilename="Selected.java"/>
+    <sourcefile name="Selected.java">
+      <line nr="7" mi="0" ci="2" mb="1" cb="1"/>
+      <line nr="8" mi="0" ci="2" mb="0" cb="0"/>
+      <line nr="10" mi="1" ci="0" mb="0" cb="0"/>
+      <line nr="18" mi="0" ci="3" mb="0" cb="0"/>
+    </sourcefile>
+  </package>
+</report>

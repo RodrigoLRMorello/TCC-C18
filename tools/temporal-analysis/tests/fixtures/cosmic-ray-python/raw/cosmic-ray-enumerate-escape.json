@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "cosmic-ray",
+    "init",
+    "/input/config.toml",
+    "/output/escape-session.sqlite"
+  ],
+  "exit_code": 0,
+  "stderr_path": "cosmic-ray-enumerate-escape.stderr.log",
+  "stdout_path": "cosmic-ray-enumerate-escape.stdout.log"
+}

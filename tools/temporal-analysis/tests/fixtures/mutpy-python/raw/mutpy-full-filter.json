@@ -1,0 +1,142 @@
+{
+  "targets": [
+    {
+      "module": "tornado",
+      "source_path": "tornado/__init__.py"
+    },
+    {
+      "module": "tornado._locale_data",
+      "source_path": "tornado/_locale_data.py"
+    },
+    {
+      "module": "tornado.auth",
+      "source_path": "tornado/auth.py"
+    },
+    {
+      "module": "tornado.autoreload",
+      "source_path": "tornado/autoreload.py"
+    },
+    {
+      "module": "tornado.concurrent",
+      "source_path": "tornado/concurrent.py"
+    },
+    {
+      "module": "tornado.curl_httpclient",
+      "source_path": "tornado/curl_httpclient.py"
+    },
+    {
+      "module": "tornado.escape",
+      "source_path": "tornado/escape.py"
+    },
+    {
+      "module": "tornado.gen",
+      "source_path": "tornado/gen.py"
+    },
+    {
+      "module": "tornado.http1connection",
+      "source_path": "tornado/http1connection.py"
+    },
+    {
+      "module": "tornado.httpclient",
+      "source_path": "tornado/httpclient.py"
+    },
+    {
+      "module": "tornado.httpserver",
+      "source_path": "tornado/httpserver.py"
+    },
+    {
+      "module": "tornado.httputil",
+      "source_path": "tornado/httputil.py"
+    },
+    {
+      "module": "tornado.ioloop",
+      "source_path": "tornado/ioloop.py"
+    },
+    {
+      "module": "tornado.iostream",
+      "source_path": "tornado/iostream.py"
+    },
+    {
+      "module": "tornado.locale",
+      "source_path": "tornado/locale.py"
+    },
+    {
+      "module": "tornado.locks",
+      "source_path": "tornado/locks.py"
+    },
+    {
+      "module": "tornado.log",
+      "source_path": "tornado/log.py"
+    },
+    {
+      "module": "tornado.netutil",
+      "source_path": "tornado/netutil.py"
+    },
+    {
+      "module": "tornado.options",
+      "source_path": "tornado/options.py"
+    },
+    {
+      "module": "tornado.platform.asyncio",
+      "source_path": "tornado/platform/asyncio.py"
+    },
+    {
+      "module": "tornado.platform.caresresolver",
+      "source_path": "tornado/platform/caresresolver.py"
+    },
+    {
+      "module": "tornado.platform.twisted",
+      "source_path": "tornado/platform/twisted.py"
+    },
+    {
+      "module": "tornado.process",
+      "source_path": "tornado/process.py"
+    },
+    {
+      "module": "tornado.queues",
+      "source_path": "tornado/queues.py"
+    },
+    {
+      "module": "tornado.routing",
+      "source_path": "tornado/routing.py"
+    },
+    {
+      "module": "tornado.simple_httpclient",
+      "source_path": "tornado/simple_httpclient.py"
+    },
+    {
+      "module": "tornado.tcpclient",
+      "source_path": "tornado/tcpclient.py"
+    },
+    {
+      "module": "tornado.tcpserver",
+      "source_path": "tornado/tcpserver.py"
+    },
+    {
+      "module": "tornado.template",
+      "source_path": "tornado/template.py"
+    },
+    {
+      "module": "tornado.testing",
+      "source_path": "tornado/testing.py"
+    },
+    {
+      "module": "tornado.util",
+      "source_path": "tornado/util.py"
+    },
+    {
+      "module": "tornado.web",
+      "source_path": "tornado/web.py"
+    },
+    {
+      "module": "tornado.websocket",
+      "source_path": "tornado/websocket.py"
+    },
+    {
+      "module": "tornado.wsgi",
+      "source_path": "tornado/wsgi.py"
+    }
+  ],
+  "tool": "mutpy",
+  "tool_version": "0.6.1"
+}

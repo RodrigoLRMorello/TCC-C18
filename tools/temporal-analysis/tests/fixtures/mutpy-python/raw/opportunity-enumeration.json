@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "python",
+    "/opt/temporal-analysis/mutpy_native.py",
+    "enumerate",
+    "--filter",
+    "/input/filter.json",
+    "--catalog-output",
+    "/output/mutpy-operator-catalog.json",
+    "--output",
+    "/output/mutpy-enumeration-full.json"
+  ],
+  "exit_code": 1,
+  "stderr_path": "opportunity-enumeration.stderr.log",
+  "stdout_path": "opportunity-enumeration.stdout.log"
+}

@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "python",
+    "-m",
+    "pip",
+    "show",
+    "MutPy",
+    "coverage",
+    "pytest",
+    "pycares",
+    "pycurl",
+    "Twisted"
+  ],
+  "exit_code": 0,
+  "stderr_path": "installation.stderr.log",
+  "stdout_path": "installation.stdout.log"
+}

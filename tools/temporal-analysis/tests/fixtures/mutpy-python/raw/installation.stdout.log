@@ -1,0 +1,65 @@
+Name: MutPy
+Version: 0.6.1
+Summary: Mutation testing tool for Python 3.x source code.
+Home-page: https://github.com/mutpy/mutpy
+Author: Konrad Hałas
+Author-email: halas.konrad@gmail.com
+License: UNKNOWN
+Location: /usr/local/lib/python3.11/site-packages
+Requires: astmonkey, Jinja2, PyYAML, termcolor
+Required-by: 
+---
+Name: coverage
+Version: 7.13.4
+Summary: Code coverage measurement for Python
+Home-page: https://github.com/coveragepy/coveragepy
+Author: Ned Batchelder and 252 others
+Author-email: ned@nedbatchelder.com
+License: Apache-2.0
+Location: /usr/local/lib/python3.11/site-packages
+Requires: 
+Required-by: 
+---
+Name: pytest
+Version: 8.3.5
+Summary: pytest: simple powerful testing with Python
+Home-page: 
+Author: Holger Krekel, Bruno Oliveira, Ronny Pfannschmidt, Floris Bruynooghe, Brianna Laugher, Florian Bruhin, Others (See AUTHORS)
+Author-email: 
+License: MIT
+Location: /usr/local/lib/python3.11/site-packages
+Requires: iniconfig, packaging, pluggy
+Required-by: 
+---
+Name: pycares
+Version: 4.11.0
+Summary: Python interface for c-ares
+Home-page: http://github.com/saghul/pycares
+Author: Saúl Ibarra Corretgé
+Author-email: s@saghul.net
+License: MIT
+Location: /usr/local/lib/python3.11/site-packages
+Requires: cffi
+Required-by: 
+---
+Name: pycurl
+Version: 7.47.0
+Summary: PycURL -- A Python Interface To The cURL library
+Home-page: 
+Author: 
+Author-email: Kjetil Jacobsen <kjetilja@gmail.com>, "Markus F.X.J. Oberhumer" <markus@oberhumer.com>, Oleg Pudeyev <oleg@bsdpower.com>
+License: 
+Location: /usr/local/lib/python3.11/site-packages
+Requires: 
+Required-by: 
+---
+Name: Twisted
+Version: 26.4.0
+Summary: An asynchronous networking framework written in Python
+Home-page: 
+Author: 
+Author-email: Twisted Matrix Community <twisted@python.org>
+License: MIT License
+Location: /usr/local/lib/python3.11/site-packages
+Requires: attrs, automat, constantly, hyperlink, incremental, typing-extensions, zope-interface
+Required-by: 

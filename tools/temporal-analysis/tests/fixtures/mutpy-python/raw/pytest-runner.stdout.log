@@ -1,0 +1,27 @@
+[*] Start mutation process:
+   - targets: tornado.escape
+   - tests: tornado.test.escape_test
+[*] 11 tests passed:
+   - tornado.test.escape_test [0.70382 s]
+[*] Start mutants generation and execution:
+   - [#   1] AOR tornado.escape: [0.46181 s] survived
+   - [#   2] AOR tornado.escape: [0.38747 s] survived
+   - [#   3] AOR tornado.escape: [0.36741 s] survived
+   - [#   4] AOR tornado.escape: [0.47429 s] survived
+   - [#   5] AOR tornado.escape: [0.62767 s] survived
+   - [#   6] AOR tornado.escape: [0.60515 s] survived
+   - [#   7] AOR tornado.escape: [0.55731 s] survived
+   - [#   8] AOR tornado.escape: [0.56301 s] survived
+   - [#   9] AOR tornado.escape: [0.59973 s] survived
+   - [#  10] AOR tornado.escape: [0.55646 s] survived
+   - [#  11] AOR tornado.escape: [0.55560 s] survived
+   - [#  12] AOR tornado.escape: [0.53409 s] survived
+   - [#  13] AOR tornado.escape: [0.57456 s] survived
+   - [#  14] AOR tornado.escape: [0.54670 s] survived
+   - [#  15] AOR tornado.escape: [0.60129 s] survived
+[*] Mutation score [9.45751 s]: 0.0%
+   - all: 15
+   - killed: 0 (0.0%)
+   - survived: 15 (100.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

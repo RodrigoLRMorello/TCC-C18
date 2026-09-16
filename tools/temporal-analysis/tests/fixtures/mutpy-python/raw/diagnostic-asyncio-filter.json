@@ -1,0 +1,10 @@
+{
+  "targets": [
+    {
+      "module": "tornado.platform.asyncio",
+      "source_path": "tornado/platform/asyncio.py"
+    }
+  ],
+  "tool": "mutpy",
+  "tool_version": "0.6.1"
+}

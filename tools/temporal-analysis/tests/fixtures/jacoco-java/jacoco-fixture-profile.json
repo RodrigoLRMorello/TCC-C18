@@ -1,0 +1,146 @@
+{
+  "profile_id": "jacoco-java-fixture",
+  "language": "java",
+  "repository_family_id": "jacoco-fixture",
+  "repository_url": "https://fixtures.invalid/temporal-analysis-jacoco",
+  "benchmark": "fixture-only",
+  "production_roots": [
+    "src/main/java"
+  ],
+  "test_roots": [
+    "src/test/java"
+  ],
+  "excluded_paths": [],
+  "environment": {
+    "environment_id": "jacoco-java-fixture",
+    "runtime": "docker",
+    "image_recipe_path": "Dockerfile",
+    "runtime_versions": {
+      "java": "21",
+      "maven": "3.9.13"
+    },
+    "dependencies_path": "pom.xml",
+    "user": "65532:65532",
+    "locale": "C.UTF-8",
+    "timezone": "UTC",
+    "network": "none"
+  },
+  "tools": [
+    {
+      "tool_profile_id": "jacoco-0-8-16-fixture",
+      "tool": "jacoco",
+      "tool_version": "0.8.16",
+      "track": "coverage",
+      "install_command": {
+        "argv": [
+          "mvn",
+          "--offline",
+          "--batch-mode",
+          "--settings",
+          "{filter}",
+          "-Dmaven.repo.local=/opt/temporal-analysis-m2",
+          "test",
+          "jacoco:report"
+        ],
+        "cwd": "repo-root",
+        "env": {},
+        "timeout_seconds": 300,
+        "expected_exit_codes": [
+          0
+        ],
+        "expected_artifacts": [
+          "raw/jacoco.xml"
+        ]
+      },
+      "baseline_command": {
+        "argv": [
+          "mvn",
+          "--offline",
+          "--batch-mode",
+          "--settings",
+          "{filter}",
+          "-Dmaven.repo.local=/opt/temporal-analysis-m2",
+          "test",
+          "jacoco:report"
+        ],
+        "cwd": "repo-root",
+        "env": {},
+        "timeout_seconds": 300,
+        "expected_exit_codes": [
+          0
+        ],
+        "expected_artifacts": [
+          "raw/jacoco.xml"
+        ]
+      },
+      "restricted_probe_command": {
+        "argv": [
+          "mvn",
+          "--offline",
+          "--batch-mode",
+          "--settings",
+          "{filter}",
+          "-Dmaven.repo.local=/opt/temporal-analysis-m2",
+          "test",
+          "jacoco:report"
+        ],
+        "cwd": "repo-root",
+        "env": {},
+        "timeout_seconds": 300,
+        "expected_exit_codes": [
+          0
+        ],
+        "expected_artifacts": [
+          "raw/jacoco.xml"
+        ]
+      },
+      "run_command": {
+        "argv": [
+          "mvn",
+          "--offline",
+          "--batch-mode",
+          "--settings",
+          "{filter}",
+          "-Dmaven.repo.local=/opt/temporal-analysis-m2",
+          "test",
+          "jacoco:report"
+        ],
+        "cwd": "repo-root",
+        "env": {},
+        "timeout_seconds": 300,
+        "expected_exit_codes": [
+          0
+        ],
+        "expected_artifacts": [
+          "raw/jacoco.xml"
+        ]
+      },
+      "native_format": "JaCoCo XML report",
+      "native_schema_path": "native-jacoco-0.8.16-full.xml",
+      "filter_contract": {
+        "native_entity_type": "class",
+        "application_stage": "instrumentation",
+        "serialization": "Maven settings XML with colon-separated JaCoCo internal class names",
+        "argument_binding": "Maven receives the materialized settings file as its settings argument",
+        "observability_check": "reported source files exactly match the controlled class mapping"
+      },
+      "status_mapping": {},
+      "evidence_paths": []
+    }
+  ],
+  "benchmark_commands": {
+    "fixture-not-used": {
+      "argv": [
+        "mvn",
+        "--version"
+      ],
+      "cwd": "repo-root",
+      "env": {},
+      "timeout_seconds": 30,
+      "expected_exit_codes": [
+        0
+      ],
+      "expected_artifacts": []
+    }
+  }
+}

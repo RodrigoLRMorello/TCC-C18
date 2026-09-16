@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "format": 3,
+    "version": "7.13.4",
+    "timestamp": "2026-09-13T12:00:01.000000",
+    "branch_coverage": false,
+    "show_contexts": false
+  },
+  "files": {
+    "src/selected.py": {
+      "executed_lines": [1, 2, 3],
+      "missing_lines": [5, 6],
+      "excluded_lines": [4]
+    }
+  }
+}

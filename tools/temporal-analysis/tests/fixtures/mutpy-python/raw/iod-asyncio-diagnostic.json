@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "python",
+    "/opt/temporal-analysis/mutpy_native.py",
+    "enumerate",
+    "--filter",
+    "/input/filter.json",
+    "--catalog-output",
+    "/output/diagnostic-operator-catalog.json",
+    "--output",
+    "/output/diagnostic-asyncio-enumeration.json"
+  ],
+  "exit_code": 1,
+  "stderr_path": "iod-asyncio-diagnostic.stderr.log",
+  "stdout_path": "iod-asyncio-diagnostic.stdout.log"
+}

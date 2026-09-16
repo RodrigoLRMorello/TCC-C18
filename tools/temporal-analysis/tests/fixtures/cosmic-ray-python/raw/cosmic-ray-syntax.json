@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python",
+    "-m",
+    "compileall",
+    "-q",
+    "/usr/local/lib/python3.11/site-packages/cosmic_ray"
+  ],
+  "exit_code": 0,
+  "stderr_path": "cosmic-ray-syntax.stderr.log",
+  "stdout_path": "cosmic-ray-syntax.stdout.log"
+}

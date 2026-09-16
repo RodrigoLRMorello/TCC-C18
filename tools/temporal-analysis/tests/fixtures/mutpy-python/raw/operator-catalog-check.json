@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python",
+    "/opt/temporal-analysis/mutpy_native.py",
+    "catalog",
+    "--output",
+    "/output/mutpy-operator-catalog.json"
+  ],
+  "exit_code": 0,
+  "stderr_path": "operator-catalog-check.stderr.log",
+  "stdout_path": "operator-catalog-check.stdout.log"
+}

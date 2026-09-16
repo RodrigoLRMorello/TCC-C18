@@ -1,0 +1,47 @@
+Traceback (most recent call last):
+  File "/opt/temporal-analysis/mutpy_native.py", line 350, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/opt/temporal-analysis/mutpy_native.py", line 42, in main
+    _write_json(arguments.output, _enumeration_document(targets))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/temporal-analysis/mutpy_native.py", line 168, in _enumeration_document
+    for mutations, _ in mutator.mutate(
+  File "/usr/local/lib/python3.11/site-packages/mutpy/controller.py", line 292, in mutate
+    for mutation, mutant in op().mutate(target_ast, to_mutate, self.sampler, coverage_injector, module=module):
+  File "/usr/local/lib/python3.11/site-packages/mutpy/operators/base.py", line 36, in mutate
+    for new_node in self.visit(node):
+  File "/usr/local/lib/python3.11/site-packages/mutpy/operators/base.py", line 66, in visit
+    for new_node in self.generic_visit(node):
+  File "/usr/local/lib/python3.11/site-packages/mutpy/operators/base.py", line 78, in generic_visit
+    for _ in generator:
+  File "/usr/local/lib/python3.11/site-packages/mutpy/operators/base.py", line 85, in generic_visit_list
+    for new_value in self.visit(value):
+  File "/usr/local/lib/python3.11/site-packages/mutpy/operators/base.py", line 63, in visit
+    for new_node in self.generic_visit(node):
+  File "/usr/local/lib/python3.11/site-packages/mutpy/operators/base.py", line 78, in generic_visit
+    for _ in generator:
+  File "/usr/local/lib/python3.11/site-packages/mutpy/operators/base.py", line 85, in generic_visit_list
+    for new_value in self.visit(value):
+  File "/usr/local/lib/python3.11/site-packages/mutpy/operators/base.py", line 66, in visit
+    for new_node in self.generic_visit(node):
+  File "/usr/local/lib/python3.11/site-packages/mutpy/operators/base.py", line 78, in generic_visit
+    for _ in generator:
+  File "/usr/local/lib/python3.11/site-packages/mutpy/operators/base.py", line 85, in generic_visit_list
+    for new_value in self.visit(value):
+  File "/usr/local/lib/python3.11/site-packages/mutpy/operators/base.py", line 66, in visit
+    for new_node in self.generic_visit(node):
+  File "/usr/local/lib/python3.11/site-packages/mutpy/operators/base.py", line 78, in generic_visit
+    for _ in generator:
+  File "/usr/local/lib/python3.11/site-packages/mutpy/operators/base.py", line 85, in generic_visit_list
+    for new_value in self.visit(value):
+  File "/usr/local/lib/python3.11/site-packages/mutpy/operators/base.py", line 54, in visit
+    new_node = visitor(node)
+               ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mutpy/operators/inheritance.py", line 120, in mutate_FunctionDef
+    if self.is_overridden(node):
+       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mutpy/operators/inheritance.py", line 18, in is_overridden
+    parent_names.append(parent.name)
+                        ^^^^^^^^^^^
+AttributeError: 'If' object has no attribute 'name'

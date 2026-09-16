@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "cosmic-ray",
+    "dump",
+    "/output/escape-session.sqlite"
+  ],
+  "exit_code": 0,
+  "stderr_path": "cosmic-ray-enumeration-dump.stderr.log",
+  "stdout_path": "cosmic-ray-enumeration-dump.stdout.log"
+}
