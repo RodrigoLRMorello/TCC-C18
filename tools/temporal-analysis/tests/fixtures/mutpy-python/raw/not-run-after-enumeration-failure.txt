@@ -1,0 +1,2 @@
+Target filtering and per-mutant format were not evaluated after the mandatory
+opportunity-enumeration capability failed. T14 is the next permitted task.

@@ -1,0 +1,9 @@
+{
+  "coverage.py": "7.13.4",
+  "mutpy": "0.6.1",
+  "pycares": "4.11.0",
+  "pycurl": "7.47.0",
+  "pytest": "8.3.5",
+  "python": "3.11.14",
+  "twisted": "26.4.0"
+}

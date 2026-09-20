@@ -1,0 +1,93 @@
+{
+  "candidate": {
+    "anchor_committer_date_utc": "2026-09-15T16:51:11Z",
+    "anchor_sha": "98fa527474b163b344001b5477c8347e7be2566b",
+    "candidate_rank": 1,
+    "repository_family_id": "tornado",
+    "repository_url": "https://github.com/tornadoweb/tornado.git",
+    "unit_id": "python-general"
+  },
+  "checks": [
+    {
+      "command": ["python", "-m", "pip", "show", "cosmic-ray", "coverage", "pytest", "pycares", "pycurl", "Twisted"],
+      "evidence_path": "raw/cosmic-ray-installation.json",
+      "message": "The fixed packages are installed in the isolated Python 3.11.14 image.",
+      "requirement": "installation",
+      "result": "passed",
+      "tool_version": "8.7.0"
+    },
+    {
+      "command": ["python", "-m", "compileall", "-q", "/usr/local/lib/python3.11/site-packages/cosmic_ray"],
+      "evidence_path": "raw/cosmic-ray-syntax.json",
+      "message": "The installed Cosmic Ray package compiles successfully in the fixed image.",
+      "requirement": "syntax",
+      "result": "passed",
+      "tool_version": "8.7.0"
+    },
+    {
+      "command": ["cosmic-ray", "baseline", "/input/config.toml", "--session-file", "/output/escape-baseline.sqlite"],
+      "evidence_path": "raw/cosmic-ray-pytest-baseline.json",
+      "message": "The native local distributor completes the frozen pytest baseline for tornado/test/escape_test.py.",
+      "requirement": "pytest",
+      "result": "passed",
+      "tool_version": "8.7.0"
+    },
+    {
+      "command": ["cosmic-ray", "init", "/input/config.toml", "/output/parameterized-session.sqlite"],
+      "evidence_path": "raw/cosmic-ray-parameterized-operators.json",
+      "message": "The two catalogued variable operators require caller-chosen cause/effect names; an empty explicit configuration fails before a complete native enumeration can be built.",
+      "requirement": "opportunity-enumeration",
+      "result": "failed",
+      "tool_version": "8.7.0"
+    },
+    {
+      "command": ["cosmic-ray", "operators"],
+      "evidence_path": "raw/cosmic-ray-operator-catalog.json",
+      "message": "The native CLI exposes 213 operators, including VariableReplacer and VariableInserter.",
+      "requirement": "operator-catalog",
+      "result": "passed",
+      "tool_version": "8.7.0"
+    },
+    {
+      "command": ["cosmic-ray", "init", "/input/config.toml", "/output/escape-session.sqlite"],
+      "evidence_path": "raw/cosmic-ray-enumeration-dump.json",
+      "message": "The native session selects only tornado/escape.py, proving a real file-level filter before the complete-catalog failure.",
+      "requirement": "target-filter",
+      "result": "passed",
+      "tool_version": "8.7.0"
+    },
+    {
+      "command": ["cosmic-ray", "exec", "/input/config.toml", "/output/escape-session.sqlite"],
+      "evidence_path": "raw/not-run-after-enumeration-failure.txt",
+      "message": "No per-mutant result format was accepted after complete native enumeration failed.",
+      "requirement": "mutant-format",
+      "result": "not-run",
+      "tool_version": "8.7.0"
+    }
+  ],
+  "environment": {
+    "environment_id": "cosmic-ray-python-tornado-qualification",
+    "image_digest": "sha256:03986f0003ee65f83f4cf1b5dc5c26d53074193fbe8b14b21c4a2bd328817370",
+    "runtime_versions": {
+      "cosmic-ray": "8.7.0",
+      "coverage.py": "7.13.4",
+      "pycares": "4.11.0",
+      "pycurl": "7.47.0",
+      "pytest": "8.3.5",
+      "python": "3.11.14",
+      "twisted": "26.4.0"
+    },
+    "sysctls": {
+      "net.ipv4.ip_unprivileged_port_start": "1024"
+    }
+  },
+  "mutpy_fallback": {
+    "evidence_path": "raw/mutpy-0.6.1-tornado-qualification.json",
+    "failed_requirement": "opportunity-enumeration",
+    "status": "failed",
+    "tool": "mutpy",
+    "tool_version": "0.6.1"
+  },
+  "tool": "cosmic-ray",
+  "tool_version": "8.7.0"
+}

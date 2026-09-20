@@ -1,0 +1,39 @@
+Traceback (most recent call last):
+  File "/usr/local/bin/cosmic-ray", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/cosmic_ray/cli.py", line 332, in main
+    return cli(argv)
+           ^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/click/core.py", line 1631, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/click/core.py", line 1552, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/click/core.py", line 2032, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/click/core.py", line 1415, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/click/core.py", line 910, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/cosmic_ray/cli.py", line 123, in init
+    cosmic_ray.commands.init(modules, database, operators_cfg)
+  File "/usr/local/lib/python3.11/site-packages/cosmic_ray/commands/init.py", line 95, in init
+    work_db.add_work_items(_all_work_items(module_paths, operator_cfgs))
+  File "/usr/local/lib/python3.11/site-packages/cosmic_ray/work_db.py", line 98, in add_work_items
+    session.add_all(storage)
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 3508, in add_all
+    for instance in instances:
+  File "/usr/local/lib/python3.11/site-packages/cosmic_ray/work_db.py", line 96, in <genexpr>
+    storage = (_work_item_to_storage(work_item) for work_item in work_items)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/cosmic_ray/commands/init.py", line 57, in _all_work_items
+    for operator_name, operator_args, operator in _operators(operator_cfgs):
+  File "/usr/local/lib/python3.11/site-packages/cosmic_ray/commands/init.py", line 44, in _operators
+    yield operator_name, operator_args, operator_class(**operator_args)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: VariableReplacer.__init__() missing 1 required positional argument: 'cause_variable'

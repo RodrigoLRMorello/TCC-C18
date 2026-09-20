@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python",
+    "-m",
+    "tornado.test"
+  ],
+  "exit_code": 0,
+  "stderr_path": "baseline.stderr.log",
+  "stdout_path": "baseline.stdout.log"
+}

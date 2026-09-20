@@ -1,0 +1,8 @@
+[cosmic-ray]
+module-path = "tornado/escape.py"
+timeout = 30
+test-command = "python -m pytest tornado/test/escape_test.py"
+excluded-modules = []
+
+[cosmic-ray.distributor]
+name = "local"

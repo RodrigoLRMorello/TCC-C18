@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "python",
+    "-m",
+    "pip",
+    "show",
+    "cosmic-ray",
+    "coverage",
+    "pytest",
+    "pycares",
+    "pycurl",
+    "Twisted"
+  ],
+  "exit_code": 0,
+  "stderr_path": "cosmic-ray-installation.stderr.log",
+  "stdout_path": "cosmic-ray-installation.stdout.log"
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings>
+  <profiles>
+    <profile>
+      <id>temporal-analysis-jacoco-filter</id>
+      <properties>
+        <jacoco.includes>example/Selected:example/Selected$Inner:example/Unselected</jacoco.includes>
+      </properties>
+    </profile>
+  </profiles>
+  <activeProfiles>
+    <activeProfile>temporal-analysis-jacoco-filter</activeProfile>
+  </activeProfiles>
+</settings>

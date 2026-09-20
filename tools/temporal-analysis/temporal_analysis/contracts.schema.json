@@ -1,0 +1,352 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "nonEmptyString": {"type": "string", "minLength": 1},
+    "slug": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "gitSha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "utcTimestamp": {"type": "string", "format": "date-time", "pattern": "Z$"},
+    "artifactPath": {"type": "string", "format": "artifact-path"},
+    "repoPath": {"type": "string", "format": "repo-path"},
+    "fixedVersion": {"type": "string", "format": "fixed-version"},
+    "pathArray": {"type": "array", "items": {"$ref": "#/$defs/repoPath"}, "uniqueItems": true},
+    "command": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["argv", "cwd", "env", "timeout_seconds", "expected_exit_codes", "expected_artifacts"],
+      "properties": {
+        "argv": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/nonEmptyString"}},
+        "cwd": {"anyOf": [{"const": "repo-root"}, {"$ref": "#/$defs/repoPath"}]},
+        "env": {"type": "object", "additionalProperties": {"type": "string"}},
+        "timeout_seconds": {"type": "integer", "minimum": 1},
+        "expected_exit_codes": {"type": "array", "minItems": 1, "items": {"type": "integer"}, "uniqueItems": true},
+        "expected_artifacts": {"type": "array", "items": {"$ref": "#/$defs/artifactPath"}, "uniqueItems": true}
+      }
+    },
+    "screening": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["minimum_age_months", "maximum_inactivity_months", "minimum_collected_tests"],
+      "properties": {
+        "minimum_age_months": {"const": 24},
+        "maximum_inactivity_months": {"const": 6},
+        "minimum_collected_tests": {"const": 100}
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["environment_id", "runtime", "image_recipe_path", "runtime_versions", "dependencies_path", "user", "locale", "timezone", "network"],
+      "properties": {
+        "environment_id": {"$ref": "#/$defs/slug"},
+        "runtime": {"const": "docker"},
+        "image_recipe_path": {"$ref": "#/$defs/repoPath"},
+        "runtime_versions": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "#/$defs/fixedVersion"}},
+        "dependencies_path": {"$ref": "#/$defs/repoPath"},
+        "user": {"$ref": "#/$defs/nonEmptyString"},
+        "locale": {"const": "C.UTF-8"},
+        "timezone": {"const": "UTC"},
+        "network": {"const": "none"},
+        "sysctls": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "net.ipv4.ip_unprivileged_port_start": {"const": "1024"}
+          }
+        },
+        "image_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+      }
+    },
+    "resolvedEnvironment": {
+      "allOf": [{"$ref": "#/$defs/environment"}],
+      "required": ["image_digest"]
+    },
+    "filterContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["native_entity_type", "application_stage", "serialization", "argument_binding", "observability_check"],
+      "properties": {
+        "native_entity_type": {"$ref": "#/$defs/nonEmptyString"},
+        "application_stage": {"enum": ["instrumentation", "collection", "mutation-generation"]},
+        "serialization": {"$ref": "#/$defs/nonEmptyString"},
+        "argument_binding": {"$ref": "#/$defs/nonEmptyString"},
+        "observability_check": {"$ref": "#/$defs/nonEmptyString"}
+      }
+    },
+    "toolProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tool_profile_id", "tool", "tool_version", "track", "install_command", "baseline_command", "restricted_probe_command", "run_command", "native_format", "native_schema_path", "filter_contract", "status_mapping", "evidence_paths"],
+      "properties": {
+        "tool_profile_id": {"$ref": "#/$defs/slug"},
+        "tool": {"enum": ["jacoco", "coverage.py", "pit", "mutpy", "cosmic-ray", "mutmut", "jaguar", "charmfl"]},
+        "tool_version": {"$ref": "#/$defs/fixedVersion"},
+        "track": {"enum": ["coverage", "mutation", "sfl"]},
+        "install_command": {"$ref": "#/$defs/command"},
+        "baseline_command": {"$ref": "#/$defs/command"},
+        "restricted_probe_command": {"$ref": "#/$defs/command"},
+        "run_command": {"$ref": "#/$defs/command"},
+        "native_format": {"$ref": "#/$defs/nonEmptyString"},
+        "native_schema_path": {"$ref": "#/$defs/repoPath"},
+        "filter_contract": {"$ref": "#/$defs/filterContract"},
+        "status_mapping": {"type": "object", "additionalProperties": {"enum": ["killed", "survived", "uncovered", "timeout", "invalid", "error", "excluded"]}},
+        "evidence_paths": {"type": "array", "items": {"$ref": "#/$defs/artifactPath"}, "uniqueItems": true},
+        "enumerate_command": {"$ref": "#/$defs/command"},
+        "operator_catalog_path": {"$ref": "#/$defs/artifactPath"},
+        "mutant_timeout_seconds": {"type": "integer", "minimum": 1}
+      },
+      "allOf": [{
+        "if": {"properties": {"track": {"const": "mutation"}}},
+        "then": {"required": ["enumerate_command", "operator_catalog_path", "mutant_timeout_seconds"]},
+        "else": {"not": {"anyOf": [{"required": ["enumerate_command"]}, {"required": ["operator_catalog_path"]}, {"required": ["mutant_timeout_seconds"]}]}}
+      }]
+    },
+    "projectProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profile_id", "language", "repository_family_id", "repository_url", "benchmark", "production_roots", "test_roots", "excluded_paths", "environment", "tools", "benchmark_commands"],
+      "properties": {
+        "profile_id": {"$ref": "#/$defs/slug"},
+        "language": {"enum": ["java", "python"]},
+        "repository_family_id": {"$ref": "#/$defs/nonEmptyString"},
+        "repository_url": {"type": "string", "format": "uri"},
+        "benchmark": {"$ref": "#/$defs/nonEmptyString"},
+        "production_roots": {"allOf": [{"$ref": "#/$defs/pathArray"}], "minItems": 1},
+        "test_roots": {"allOf": [{"$ref": "#/$defs/pathArray"}], "minItems": 1},
+        "excluded_paths": {"$ref": "#/$defs/pathArray"},
+        "environment": {"$ref": "#/$defs/environment"},
+        "tools": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/toolProfile"}},
+        "benchmark_commands": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "#/$defs/command"}}
+      }
+    },
+    "unitCommon": {
+      "type": "object",
+      "required": ["unit_id", "language", "role", "repository_family_id", "repository_url", "anchor_sha", "anchor_committer_date_utc", "production_roots", "test_roots", "excluded_paths", "test_inventory_path", "environment_id"],
+      "properties": {
+        "unit_id": {"$ref": "#/$defs/slug"},
+        "language": {"enum": ["java", "python"]},
+        "role": {"enum": ["general", "benchmark-defect"]},
+        "repository_family_id": {"$ref": "#/$defs/nonEmptyString"},
+        "repository_url": {"type": "string", "format": "uri"},
+        "anchor_sha": {"$ref": "#/$defs/gitSha"},
+        "anchor_committer_date_utc": {"$ref": "#/$defs/utcTimestamp"},
+        "production_roots": {"allOf": [{"$ref": "#/$defs/pathArray"}], "minItems": 1},
+        "test_roots": {"allOf": [{"$ref": "#/$defs/pathArray"}], "minItems": 1},
+        "excluded_paths": {"$ref": "#/$defs/pathArray"},
+        "test_inventory_path": {"$ref": "#/$defs/artifactPath"},
+        "environment_id": {"$ref": "#/$defs/slug"}
+      }
+    },
+    "generalUnit": {
+      "allOf": [
+        {"$ref": "#/$defs/unitCommon"},
+        {"type": "object", "properties": {"role": {"const": "general"}}}
+      ],
+      "unevaluatedProperties": false
+    },
+    "benchmarkUnit": {
+      "allOf": [
+        {"$ref": "#/$defs/unitCommon"},
+        {"type": "object", "required": ["benchmark", "benchmark_revision", "bug_id", "fixed_sha", "checkout_provenance_path", "ground_truth_path"], "properties": {
+          "role": {"const": "benchmark-defect"},
+          "benchmark": {"$ref": "#/$defs/nonEmptyString"},
+          "benchmark_revision": {"$ref": "#/$defs/nonEmptyString"},
+          "bug_id": {"$ref": "#/$defs/nonEmptyString"},
+          "fixed_sha": {"$ref": "#/$defs/gitSha"},
+          "checkout_provenance_path": {"$ref": "#/$defs/artifactPath"},
+          "ground_truth_path": {"$ref": "#/$defs/artifactPath"}
+        }}
+      ],
+      "unevaluatedProperties": false
+    },
+    "preparedGeneralUnit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unit_id", "scopes_path", "mapping_path", "evidence_path", "coverage_inventory_path", "operator_catalog_path", "mutation_opportunities_path", "mutation_target_paths"],
+      "properties": {
+        "unit_id": {"$ref": "#/$defs/slug"},
+        "scopes_path": {"$ref": "#/$defs/artifactPath"},
+        "mapping_path": {"$ref": "#/$defs/artifactPath"},
+        "evidence_path": {"$ref": "#/$defs/artifactPath"},
+        "coverage_inventory_path": {"$ref": "#/$defs/artifactPath"},
+        "operator_catalog_path": {"$ref": "#/$defs/artifactPath"},
+        "mutation_opportunities_path": {"$ref": "#/$defs/artifactPath"},
+        "mutation_target_paths": {"allOf": [{"$ref": "#/$defs/pathArray"}], "minItems": 1}
+      }
+    },
+    "preparedBenchmarkUnit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unit_id", "scopes_path", "mapping_path", "evidence_path", "entity_inventory_path", "ground_truth_path"],
+      "properties": {
+        "unit_id": {"$ref": "#/$defs/slug"},
+        "scopes_path": {"$ref": "#/$defs/artifactPath"},
+        "mapping_path": {"$ref": "#/$defs/artifactPath"},
+        "evidence_path": {"$ref": "#/$defs/artifactPath"},
+        "entity_inventory_path": {"$ref": "#/$defs/artifactPath"},
+        "ground_truth_path": {"$ref": "#/$defs/artifactPath"}
+      }
+    },
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["condition_id", "unit_id", "language", "role", "track", "tool", "tool_version", "window", "environment_id", "tool_profile_id", "mapping_path", "filter_config_path", "command"],
+      "properties": {
+        "condition_id": {"$ref": "#/$defs/slug"},
+        "unit_id": {"$ref": "#/$defs/slug"},
+        "language": {"enum": ["java", "python"]},
+        "role": {"enum": ["general", "benchmark-defect"]},
+        "track": {"enum": ["coverage", "mutation", "sfl"]},
+        "tool": {"enum": ["jacoco", "coverage.py", "pit", "mutpy", "cosmic-ray", "mutmut", "jaguar", "charmfl"]},
+        "tool_version": {"$ref": "#/$defs/fixedVersion"},
+        "window": {"enum": ["full", "3m", "6m", "9m", "12m"]},
+        "environment_id": {"$ref": "#/$defs/slug"},
+        "tool_profile_id": {"$ref": "#/$defs/slug"},
+        "mapping_path": {"$ref": "#/$defs/artifactPath"},
+        "filter_config_path": {"$ref": "#/$defs/artifactPath"},
+        "command": {"$ref": "#/$defs/command"},
+        "inventory_path": {"$ref": "#/$defs/artifactPath"}
+      },
+      "allOf": [{
+        "if": {"properties": {"track": {"const": "mutation"}}},
+        "then": {"not": {"required": ["inventory_path"]}},
+        "else": {"required": ["inventory_path"]}
+      }]
+    },
+    "manifestPreliminary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["manifest_schema_version", "stage", "queue_version", "screening", "project_profiles"],
+      "properties": {
+        "manifest_schema_version": {"const": 1},
+        "stage": {"const": "preliminary"},
+        "queue_version": {"const": 1},
+        "screening": {"$ref": "#/$defs/screening"},
+        "project_profiles": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"$ref": "#/$defs/repoPath"}, "uniqueItems": true}
+      }
+    },
+    "qualifiedFields": {
+      "type": "object",
+      "required": ["manifest_schema_version", "queue_version", "screening", "input_path", "units", "environments", "tool_profiles", "qualification_path", "prepared_units"],
+      "properties": {
+        "manifest_schema_version": {"const": 1},
+        "queue_version": {"const": 1},
+        "screening": {"$ref": "#/$defs/screening"},
+        "input_path": {"$ref": "#/$defs/artifactPath"},
+        "units": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"oneOf": [{"$ref": "#/$defs/generalUnit"}, {"$ref": "#/$defs/benchmarkUnit"}]}},
+        "environments": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/resolvedEnvironment"}},
+        "tool_profiles": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/toolProfile"}},
+        "qualification_path": {"$ref": "#/$defs/artifactPath"},
+        "prepared_units": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"oneOf": [{"$ref": "#/$defs/preparedGeneralUnit"}, {"$ref": "#/$defs/preparedBenchmarkUnit"}]}}
+      }
+    },
+    "manifestQualified": {
+      "allOf": [
+        {"$ref": "#/$defs/qualifiedFields"},
+        {"type": "object", "required": ["stage"], "properties": {"stage": {"const": "qualified"}}}
+      ],
+      "unevaluatedProperties": false
+    },
+    "manifestLocked": {
+      "allOf": [
+        {"$ref": "#/$defs/qualifiedFields"},
+        {"type": "object", "required": ["stage", "csv_contract_version", "artifact_layout", "conditions"], "properties": {
+          "stage": {"const": "locked"},
+          "csv_contract_version": {"const": 2},
+          "artifact_layout": {"const": "single-artifacts-root"},
+          "conditions": {"type": "array", "minItems": 30, "maxItems": 30, "items": {"$ref": "#/$defs/condition"}}
+        }}
+      ],
+      "unevaluatedProperties": false
+    },
+    "positiveLines": {"type": "array", "items": {"type": "integer", "minimum": 1}, "uniqueItems": true},
+    "coverageInventory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unit_id", "anchor_sha", "tool", "tool_version", "raw_artifact_path", "files"],
+      "properties": {
+        "unit_id": {"$ref": "#/$defs/slug"},
+        "anchor_sha": {"$ref": "#/$defs/gitSha"},
+        "tool": {"enum": ["jacoco", "coverage.py"]},
+        "tool_version": {"$ref": "#/$defs/fixedVersion"},
+        "raw_artifact_path": {"$ref": "#/$defs/artifactPath"},
+        "files": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["source_path", "eligible_line_numbers", "covered_line_numbers", "excluded_line_numbers"], "properties": {
+          "source_path": {"$ref": "#/$defs/repoPath"},
+          "eligible_line_numbers": {"$ref": "#/$defs/positiveLines"},
+          "covered_line_numbers": {"$ref": "#/$defs/positiveLines"},
+          "excluded_line_numbers": {"$ref": "#/$defs/positiveLines"}
+        }}}
+      }
+    },
+    "sflInventory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tests", "entities", "ground_truth"],
+      "properties": {
+        "tests": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["test_id", "outcome", "raw_artifact_path"], "properties": {"test_id": {"$ref": "#/$defs/nonEmptyString"}, "outcome": {"enum": ["passed", "failed", "skipped"]}, "raw_artifact_path": {"$ref": "#/$defs/artifactPath"}}}},
+        "entities": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["source_path", "line_number"], "properties": {"source_path": {"$ref": "#/$defs/repoPath"}, "line_number": {"type": "integer", "minimum": 1}}}},
+        "ground_truth": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["source_path", "line_number", "patch_path", "buggy_sha", "fixed_sha"], "properties": {"source_path": {"$ref": "#/$defs/repoPath"}, "line_number": {"type": "integer", "minimum": 1}, "patch_path": {"$ref": "#/$defs/artifactPath"}, "buggy_sha": {"$ref": "#/$defs/gitSha"}, "fixed_sha": {"$ref": "#/$defs/gitSha"}}}}
+      }
+    },
+    "operatorCatalog": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tool", "tool_version", "families", "evidence_path"],
+      "properties": {
+        "tool": {"enum": ["pit", "mutpy", "cosmic-ray", "mutmut"]},
+        "tool_version": {"$ref": "#/$defs/fixedVersion"},
+        "evidence_path": {"$ref": "#/$defs/artifactPath"},
+        "families": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["native_name", "operators"], "properties": {"native_name": {"$ref": "#/$defs/nonEmptyString"}, "operators": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/nonEmptyString"}, "uniqueItems": true}, "status": {"const": "not-applicable"}, "reason": {"$ref": "#/$defs/nonEmptyString"}}, "allOf": [{"if": {"required": ["status"]}, "then": {"required": ["reason"]}, "else": {"not": {"required": ["reason"]}}}]}}
+      }
+    },
+    "mutationOpportunities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["opportunities"],
+      "properties": {
+        "opportunities": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["source_path", "line_number", "operator_family", "operator_native", "native_mutant_key", "covered_by_baseline", "evidence_path"], "properties": {"source_path": {"$ref": "#/$defs/repoPath"}, "line_number": {"type": "integer", "minimum": 1}, "operator_family": {"$ref": "#/$defs/nonEmptyString"}, "operator_native": {"$ref": "#/$defs/nonEmptyString"}, "native_mutant_key": {"$ref": "#/$defs/nonEmptyString"}, "covered_by_baseline": {"type": "boolean"}, "evidence_path": {"$ref": "#/$defs/artifactPath"}}}}
+      }
+    },
+    "decisionRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision_id", "decision", "approved_by", "decided_at_utc", "request_path"],
+      "properties": {"decision_id": {"$ref": "#/$defs/slug"}, "decision": {"enum": ["approve", "reject"]}, "approved_by": {"$ref": "#/$defs/nonEmptyString"}, "decided_at_utc": {"$ref": "#/$defs/utcTimestamp"}, "request_path": {"$ref": "#/$defs/artifactPath"}}
+    },
+    "decisions": {"type": "array", "items": {"$ref": "#/$defs/decisionRecord"}},
+    "decisionRequest": {
+      "oneOf": [
+        {"type": "object", "additionalProperties": false, "required": ["decision_id", "kind", "affected_object", "reason", "proposed_commands", "corrected_profile_path", "manifest_path", "evidence_paths"], "properties": {"decision_id": {"$ref": "#/$defs/slug"}, "kind": {"const": "environment-correction"}, "affected_object": {"$ref": "#/$defs/nonEmptyString"}, "reason": {"$ref": "#/$defs/nonEmptyString"}, "proposed_commands": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/command"}}, "corrected_profile_path": {"$ref": "#/$defs/artifactPath"}, "manifest_path": {"$ref": "#/$defs/artifactPath"}, "evidence_paths": {"type": "array", "items": {"$ref": "#/$defs/artifactPath"}}}},
+        {"type": "object", "additionalProperties": false, "required": ["decision_id", "kind", "manifest_path", "evidence_paths"], "properties": {"decision_id": {"$ref": "#/$defs/slug"}, "kind": {"const": "pilot-go"}, "manifest_path": {"$ref": "#/$defs/artifactPath"}, "evidence_paths": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/artifactPath"}}}}
+      ]
+    },
+    "attemptCommon": {
+      "type": "object",
+      "required": ["attempt_number", "manifest_path", "mapping_path", "filter_config_path", "tool_profile_id", "command", "image_digest", "container_name", "recorded_at_utc"],
+      "properties": {"attempt_number": {"enum": [1, 2]}, "manifest_path": {"$ref": "#/$defs/artifactPath"}, "mapping_path": {"$ref": "#/$defs/artifactPath"}, "filter_config_path": {"$ref": "#/$defs/artifactPath"}, "tool_profile_id": {"$ref": "#/$defs/slug"}, "command": {"$ref": "#/$defs/command"}, "image_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}, "container_name": {"$ref": "#/$defs/slug"}, "recorded_at_utc": {"$ref": "#/$defs/utcTimestamp"}}
+    },
+    "attempt": {
+      "oneOf": [
+        {"allOf": [{"$ref": "#/$defs/attemptCommon"}, {"type": "object", "required": ["condition_id"], "properties": {"condition_id": {"$ref": "#/$defs/slug"}}}], "unevaluatedProperties": false},
+        {"allOf": [{"$ref": "#/$defs/attemptCommon"}, {"type": "object", "required": ["qualification_key"], "properties": {"qualification_key": {"$ref": "#/$defs/nonEmptyString"}}}], "unevaluatedProperties": false}
+      ]
+    },
+    "nativeExit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["command", "started_at_utc", "completed_at_utc", "native_exit_code", "raw_artifact_paths"],
+      "properties": {"command": {"$ref": "#/$defs/command"}, "started_at_utc": {"$ref": "#/$defs/utcTimestamp"}, "completed_at_utc": {"$ref": "#/$defs/utcTimestamp"}, "native_exit_code": {"type": "integer"}, "raw_artifact_paths": {"type": "array", "items": {"$ref": "#/$defs/artifactPath"}}}
+    },
+    "resultFields": {
+      "type": "object",
+      "required": ["attempt_number", "result_status", "reason_code", "message", "started_at_utc", "completed_at_utc", "execution_duration_seconds", "native_exit_code", "raw_artifact_paths", "retry_reason"],
+      "properties": {"attempt_number": {"enum": [1, 2]}, "result_status": {"enum": ["completed", "failed-technical", "failed-tool", "invalid"]}, "reason_code": {"type": ["string", "null"]}, "message": {"$ref": "#/$defs/nonEmptyString"}, "started_at_utc": {"type": ["string", "null"], "format": "date-time"}, "completed_at_utc": {"type": ["string", "null"], "format": "date-time"}, "execution_duration_seconds": {"type": ["number", "null"], "minimum": 0}, "native_exit_code": {"type": ["integer", "null"]}, "raw_artifact_paths": {"type": "array", "items": {"$ref": "#/$defs/artifactPath"}}, "retry_reason": {"type": ["string", "null"]}},
+      "allOf": [{"if": {"properties": {"attempt_number": {"const": 2}}}, "then": {"properties": {"retry_reason": {"type": "string", "minLength": 1}}}, "else": {"properties": {"retry_reason": {"type": "null"}}}}]
+    },
+    "result": {
+      "oneOf": [
+        {"allOf": [{"$ref": "#/$defs/resultFields"}, {"type": "object", "required": ["condition_id"], "properties": {"condition_id": {"$ref": "#/$defs/slug"}}}], "unevaluatedProperties": false},
+        {"allOf": [{"$ref": "#/$defs/resultFields"}, {"type": "object", "required": ["qualification_key"], "properties": {"qualification_key": {"$ref": "#/$defs/nonEmptyString"}}}], "unevaluatedProperties": false}
+      ]
+    }
+  }
+}

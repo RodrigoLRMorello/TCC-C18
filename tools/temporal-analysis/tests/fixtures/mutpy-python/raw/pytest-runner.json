@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "mut.py",
+    "--target",
+    "tornado.escape",
+    "--unit-test",
+    "tornado.test.escape_test",
+    "--runner",
+    "pytest",
+    "--operator",
+    "AOR",
+    "--timeout-factor",
+    "1"
+  ],
+  "exit_code": 0,
+  "stderr_path": "pytest-runner.stderr.log",
+  "stdout_path": "pytest-runner.stdout.log"
+}

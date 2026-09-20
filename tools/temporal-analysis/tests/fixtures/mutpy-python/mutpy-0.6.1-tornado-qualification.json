@@ -1,0 +1,143 @@
+{
+  "candidate": {
+    "anchor_committer_date_utc": "2026-09-15T16:51:11Z",
+    "anchor_sha": "98fa527474b163b344001b5477c8347e7be2566b",
+    "candidate_rank": 1,
+    "repository_family_id": "tornado",
+    "repository_url": "https://github.com/tornadoweb/tornado.git",
+    "unit_id": "python-general"
+  },
+  "checks": [
+    {
+      "command": [
+        "python",
+        "-m",
+        "pip",
+        "show",
+        "MutPy",
+        "coverage",
+        "pytest",
+        "pycares",
+        "pycurl",
+        "Twisted"
+      ],
+      "evidence_path": "raw/installation.json",
+      "message": "The fixed packages are installed in the isolated Python 3.11.14 image.",
+      "requirement": "installation",
+      "result": "passed",
+      "tool_version": "0.6.1"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "compileall",
+        "-q",
+        "/usr/local/lib/python3.11/site-packages/mutpy"
+      ],
+      "evidence_path": "raw/mutpy-syntax.json",
+      "message": "The installed MutPy package compiles successfully in the fixed image.",
+      "requirement": "syntax",
+      "result": "passed",
+      "tool_version": "0.6.1"
+    },
+    {
+      "command": [
+        "mut.py",
+        "--target",
+        "tornado.escape",
+        "--unit-test",
+        "tornado.test.escape_test",
+        "--runner",
+        "pytest",
+        "--operator",
+        "AOR",
+        "--timeout-factor",
+        "1"
+      ],
+      "evidence_path": "raw/pytest-runner.json",
+      "message": "The native pytest runner completes 11 baseline tests and 15 real AOR mutants.",
+      "requirement": "pytest",
+      "result": "passed",
+      "tool_version": "0.6.1"
+    },
+    {
+      "command": [
+        "python",
+        "/opt/temporal-analysis/mutpy_native.py",
+        "enumerate",
+        "--filter",
+        "/input/filter.json",
+        "--catalog-output",
+        "/output/mutpy-operator-catalog.json",
+        "--output",
+        "/output/mutpy-enumeration-full.json"
+      ],
+      "evidence_path": "raw/opportunity-enumeration.json",
+      "message": "Native enumeration fails in IOD for tornado/platform/asyncio.py because MutPy reads name from an ast.If parent.",
+      "requirement": "opportunity-enumeration",
+      "result": "failed",
+      "tool_version": "0.6.1"
+    },
+    {
+      "command": [
+        "python",
+        "/opt/temporal-analysis/mutpy_native.py",
+        "catalog",
+        "--output",
+        "/output/mutpy-operator-catalog.json"
+      ],
+      "evidence_path": "raw/operator-catalog-check.json",
+      "message": "The native registry exposes 27 unique standard and experimental operators.",
+      "requirement": "operator-catalog",
+      "result": "passed",
+      "tool_version": "0.6.1"
+    },
+    {
+      "command": [
+        "mut.py",
+        "--target",
+        "selected.modules",
+        "--unit-test",
+        "complete.suite",
+        "--runner",
+        "pytest"
+      ],
+      "evidence_path": "raw/not-run-after-enumeration-failure.txt",
+      "message": "No target-filter proof ran after the mandatory enumeration failure.",
+      "requirement": "target-filter",
+      "result": "not-run",
+      "tool_version": "0.6.1"
+    },
+    {
+      "command": [
+        "mut.py",
+        "--report",
+        "raw/mutpy-report.yml"
+      ],
+      "evidence_path": "raw/not-run-after-enumeration-failure.txt",
+      "message": "No per-mutant format was accepted after the mandatory enumeration failure.",
+      "requirement": "mutant-format",
+      "result": "not-run",
+      "tool_version": "0.6.1"
+    }
+  ],
+  "environment": {
+    "environment_id": "mutpy-python-tornado-qualification",
+    "image_digest": "sha256:e6974a1937f54c411dca7fb650fc0e523930f73afddc0ebb6dbdfe5dc0333b6d",
+    "runtime_versions": {
+      "coverage.py": "7.13.4",
+      "mutpy": "0.6.1",
+      "pycares": "4.11.0",
+      "pycurl": "7.47.0",
+      "pytest": "8.3.5",
+      "python": "3.11.14",
+      "twisted": "26.4.0"
+    },
+    "sysctls": {
+      "net.ipv4.ip_unprivileged_port_start": "1024"
+    }
+  },
+  "tool": "mutpy",
+  "tool_version": "0.6.1"
+}

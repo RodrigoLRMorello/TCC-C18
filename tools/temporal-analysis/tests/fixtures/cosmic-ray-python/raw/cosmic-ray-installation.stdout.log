@@ -1,0 +1,83 @@
+Name: cosmic_ray
+Version: 8.7.0
+Summary: Mutation testing
+Home-page: 
+Author: 
+Author-email: Sixty North AS <austin@sixty-north.com>
+License: Copyright (c) 2015-2017 Sixty North AS
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+Location: /usr/local/lib/python3.11/site-packages
+Requires: aiohttp, anybadge, attrs, click, decorator, exit-codes, gitpython, parso, rich, sqlalchemy, stevedore, toml, yattag
+Required-by: 
+---
+Name: coverage
+Version: 7.13.4
+Summary: Code coverage measurement for Python
+Home-page: https://github.com/coveragepy/coveragepy
+Author: Ned Batchelder and 252 others
+Author-email: ned@nedbatchelder.com
+License: Apache-2.0
+Location: /usr/local/lib/python3.11/site-packages
+Requires: 
+Required-by: 
+---
+Name: pytest
+Version: 8.3.5
+Summary: pytest: simple powerful testing with Python
+Home-page: 
+Author: Holger Krekel, Bruno Oliveira, Ronny Pfannschmidt, Floris Bruynooghe, Brianna Laugher, Florian Bruhin, Others (See AUTHORS)
+Author-email: 
+License: MIT
+Location: /usr/local/lib/python3.11/site-packages
+Requires: iniconfig, packaging, pluggy
+Required-by: 
+---
+Name: pycares
+Version: 4.11.0
+Summary: Python interface for c-ares
+Home-page: http://github.com/saghul/pycares
+Author: Saúl Ibarra Corretgé
+Author-email: s@saghul.net
+License: MIT
+Location: /usr/local/lib/python3.11/site-packages
+Requires: cffi
+Required-by: 
+---
+Name: pycurl
+Version: 7.47.0
+Summary: PycURL -- A Python Interface To The cURL library
+Home-page: 
+Author: 
+Author-email: Kjetil Jacobsen <kjetilja@gmail.com>, "Markus F.X.J. Oberhumer" <markus@oberhumer.com>, Oleg Pudeyev <oleg@bsdpower.com>
+License: 
+Location: /usr/local/lib/python3.11/site-packages
+Requires: 
+Required-by: 
+---
+Name: Twisted
+Version: 26.4.0
+Summary: An asynchronous networking framework written in Python
+Home-page: 
+Author: 
+Author-email: Twisted Matrix Community <twisted@python.org>
+License: MIT License
+Location: /usr/local/lib/python3.11/site-packages
+Requires: attrs, automat, constantly, hyperlink, incremental, typing-extensions, zope-interface
+Required-by: 

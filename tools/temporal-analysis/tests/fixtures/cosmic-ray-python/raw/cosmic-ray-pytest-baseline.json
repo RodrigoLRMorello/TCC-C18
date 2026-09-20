@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "cosmic-ray",
+    "baseline",
+    "/input/config.toml",
+    "--session-file",
+    "/output/escape-baseline.sqlite"
+  ],
+  "exit_code": 0,
+  "stderr_path": "cosmic-ray-pytest-baseline.stderr.log",
+  "stdout_path": "cosmic-ray-pytest-baseline.stdout.log"
+}

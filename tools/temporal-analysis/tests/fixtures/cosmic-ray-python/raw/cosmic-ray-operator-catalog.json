@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "cosmic-ray",
+    "operators"
+  ],
+  "exit_code": 0,
+  "stderr_path": "cosmic-ray-operator-catalog.stderr.log",
+  "stdout_path": "cosmic-ray-operator-catalog.stdout.log"
+}

@@ -1,0 +1,3 @@
+Cosmic Ray 8.7.0 did not receive an approved per-mutant execution because its
+native session could not include all operators exposed by `cosmic-ray operators`.
+The remaining permitted action is the T15 mutmut qualification for this candidate.

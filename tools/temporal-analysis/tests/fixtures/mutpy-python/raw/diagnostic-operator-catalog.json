@@ -1,0 +1,169 @@
+{
+  "format_version": 1,
+  "operators": [
+    {
+      "family": "AOD",
+      "kind": "standard",
+      "long_name": "arithmetic operator deletion",
+      "operator": "AOD"
+    },
+    {
+      "family": "AOR",
+      "kind": "standard",
+      "long_name": "arithmetic operator replacement",
+      "operator": "AOR"
+    },
+    {
+      "family": "ASR",
+      "kind": "standard",
+      "long_name": "assignment operator replacement",
+      "operator": "ASR"
+    },
+    {
+      "family": "BCR",
+      "kind": "standard",
+      "long_name": "break continue replacement",
+      "operator": "BCR"
+    },
+    {
+      "family": "COD",
+      "kind": "standard",
+      "long_name": "conditional operator deletion",
+      "operator": "COD"
+    },
+    {
+      "family": "COI",
+      "kind": "standard",
+      "long_name": "conditional operator insertion",
+      "operator": "COI"
+    },
+    {
+      "family": "CRP",
+      "kind": "standard",
+      "long_name": "constant replacement",
+      "operator": "CRP"
+    },
+    {
+      "family": "DDL",
+      "kind": "standard",
+      "long_name": "decorator deletion",
+      "operator": "DDL"
+    },
+    {
+      "family": "EHD",
+      "kind": "standard",
+      "long_name": "exception handler deletion",
+      "operator": "EHD"
+    },
+    {
+      "family": "EXS",
+      "kind": "standard",
+      "long_name": "exception swallowing",
+      "operator": "EXS"
+    },
+    {
+      "family": "IHD",
+      "kind": "standard",
+      "long_name": "hiding variable deletion",
+      "operator": "IHD"
+    },
+    {
+      "family": "IOD",
+      "kind": "standard",
+      "long_name": "overriding method deletion",
+      "operator": "IOD"
+    },
+    {
+      "family": "IOP",
+      "kind": "standard",
+      "long_name": "overridden method calling position change",
+      "operator": "IOP"
+    },
+    {
+      "family": "LCR",
+      "kind": "standard",
+      "long_name": "logical connector replacement",
+      "operator": "LCR"
+    },
+    {
+      "family": "LOD",
+      "kind": "standard",
+      "long_name": "logical operator deletion",
+      "operator": "LOD"
+    },
+    {
+      "family": "LOR",
+      "kind": "standard",
+      "long_name": "logical operator replacement",
+      "operator": "LOR"
+    },
+    {
+      "family": "ROR",
+      "kind": "standard",
+      "long_name": "relational operator replacement",
+      "operator": "ROR"
+    },
+    {
+      "family": "SCD",
+      "kind": "standard",
+      "long_name": "super calling deletion",
+      "operator": "SCD"
+    },
+    {
+      "family": "SCI",
+      "kind": "standard",
+      "long_name": "super calling insert python",
+      "operator": "SCI"
+    },
+    {
+      "family": "SIR",
+      "kind": "standard",
+      "long_name": "slice index remove",
+      "operator": "SIR"
+    },
+    {
+      "family": "CDI",
+      "kind": "experimental",
+      "long_name": "classmethod decorator insertion",
+      "operator": "CDI"
+    },
+    {
+      "family": "OIL",
+      "kind": "experimental",
+      "long_name": "one iteration loop",
+      "operator": "OIL"
+    },
+    {
+      "family": "RIL",
+      "kind": "experimental",
+      "long_name": "reverse iteration loop",
+      "operator": "RIL"
+    },
+    {
+      "family": "SDI",
+      "kind": "experimental",
+      "long_name": "staticmethod decorator insertion",
+      "operator": "SDI"
+    },
+    {
+      "family": "SDL",
+      "kind": "experimental",
+      "long_name": "statement deletion",
+      "operator": "SDL"
+    },
+    {
+      "family": "SVD",
+      "kind": "experimental",
+      "long_name": "self variable deletion",
+      "operator": "SVD"
+    },
+    {
+      "family": "ZIL",
+      "kind": "experimental",
+      "long_name": "zero iteration loop",
+      "operator": "ZIL"
+    }
+  ],
+  "tool": "mutpy",
+  "tool_version": "0.6.1"
+}

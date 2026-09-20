@@ -1,0 +1,143 @@
+{
+  "profile_id": "coverage-py-fixture",
+  "language": "python",
+  "repository_family_id": "coverage-py-fixture",
+  "repository_url": "https://fixtures.invalid/temporal-analysis-coverage-py",
+  "benchmark": "fixture-only",
+  "production_roots": [
+    "src"
+  ],
+  "test_roots": [
+    "tests"
+  ],
+  "excluded_paths": [],
+  "environment": {
+    "environment_id": "coverage-py-fixture",
+    "runtime": "docker",
+    "image_recipe_path": "Dockerfile",
+    "runtime_versions": {
+      "python": "3.12",
+      "coverage.py": "7.13.4",
+      "pytest": "8.3.5"
+    },
+    "dependencies_path": "requirements.txt",
+    "user": "65532:65532",
+    "locale": "C.UTF-8",
+    "timezone": "UTC",
+    "network": "none"
+  },
+  "tools": [
+    {
+      "tool_profile_id": "coverage-py-7-13-4-fixture",
+      "tool": "coverage.py",
+      "tool_version": "7.13.4",
+      "track": "coverage",
+      "install_command": {
+        "argv": [
+          "python",
+          "fixture_runner.py",
+          "--rcfile",
+          "{filter}",
+          "--output",
+          "{output}"
+        ],
+        "cwd": "repo-root",
+        "env": {},
+        "timeout_seconds": 300,
+        "expected_exit_codes": [
+          0
+        ],
+        "expected_artifacts": [
+          "raw/coverage.json",
+          "raw/coverage-inventory.json"
+        ]
+      },
+      "baseline_command": {
+        "argv": [
+          "python",
+          "fixture_runner.py",
+          "--rcfile",
+          "{filter}",
+          "--output",
+          "{output}"
+        ],
+        "cwd": "repo-root",
+        "env": {},
+        "timeout_seconds": 300,
+        "expected_exit_codes": [
+          0
+        ],
+        "expected_artifacts": [
+          "raw/coverage.json",
+          "raw/coverage-inventory.json"
+        ]
+      },
+      "restricted_probe_command": {
+        "argv": [
+          "python",
+          "fixture_runner.py",
+          "--rcfile",
+          "{filter}",
+          "--output",
+          "{output}"
+        ],
+        "cwd": "repo-root",
+        "env": {},
+        "timeout_seconds": 300,
+        "expected_exit_codes": [
+          0
+        ],
+        "expected_artifacts": [
+          "raw/coverage.json",
+          "raw/coverage-inventory.json"
+        ]
+      },
+      "run_command": {
+        "argv": [
+          "python",
+          "fixture_runner.py",
+          "--rcfile",
+          "{filter}",
+          "--output",
+          "{output}"
+        ],
+        "cwd": "repo-root",
+        "env": {},
+        "timeout_seconds": 300,
+        "expected_exit_codes": [
+          0
+        ],
+        "expected_artifacts": [
+          "raw/coverage.json",
+          "raw/coverage-inventory.json"
+        ]
+      },
+      "native_format": "coverage.py JSON report",
+      "native_schema_path": "native-coverage-7.13.4-full.json",
+      "filter_contract": {
+        "native_entity_type": "source-file",
+        "application_stage": "collection",
+        "serialization": "coverage.py INI with run.include and report.exclude_lines",
+        "argument_binding": "fixture runner receives the materialized coverage.py configuration as --rcfile",
+        "observability_check": "reported source files exactly match the selected include paths"
+      },
+      "status_mapping": {},
+      "evidence_paths": []
+    }
+  ],
+  "benchmark_commands": {
+    "fixture-not-used": {
+      "argv": [
+        "python",
+        "--version"
+      ],
+      "cwd": "repo-root",
+      "env": {},
+      "timeout_seconds": 30,
+      "expected_exit_codes": [
+        0
+      ],
+      "expected_artifacts": []
+    }
+  }
+}

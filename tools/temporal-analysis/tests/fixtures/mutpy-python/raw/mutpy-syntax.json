@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python",
+    "-m",
+    "compileall",
+    "-q",
+    "/usr/local/lib/python3.11/site-packages/mutpy"
+  ],
+  "exit_code": 0,
+  "stderr_path": "mutpy-syntax.stderr.log",
+  "stdout_path": "mutpy-syntax.stdout.log"
+}

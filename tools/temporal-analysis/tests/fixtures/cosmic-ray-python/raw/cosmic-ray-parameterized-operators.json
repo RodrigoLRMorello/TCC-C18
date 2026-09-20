@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "cosmic-ray",
+    "init",
+    "/input/config.toml",
+    "/output/parameterized-session.sqlite"
+  ],
+  "exit_code": 1,
+  "stderr_path": "cosmic-ray-parameterized-operators.stderr.log",
+  "stdout_path": "cosmic-ray-parameterized-operators.stdout.log"
+}
