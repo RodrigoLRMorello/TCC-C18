@@ -923,10 +923,116 @@ espectro com Jaguar e CharmFL e cálculo das métricas.
 
 ## 11. Fluxo integrado e relatório
 
-**Situação:** pendente (tasks T08 e T21 a T24).
+**Situação:** em andamento. O núcleo do diagnóstico offline foi concluído em
+21/09/2026 (task T08); a integração dos quatro estágios (tasks T21 a T23) e as
+verificações cruzadas com o relatório final (task T24) estão pendentes.
 
-Conteúdo previsto: integração dos quatro estágios, verificações cruzadas e
-emissão do resumo e da decisão de continuidade.
+### 11.1. Objetivo da etapa
+
+O piloto pode parar em qualquer ponto: um candidato pode ser reprovado na
+qualificação, uma ferramenta pode falhar, uma condição pode ser interrompida.
+Mesmo assim, é preciso haver um documento que explique o que foi obtido, o que
+falta e por quê, sem executar nada novamente. O objetivo desta primeira parte foi
+construir esse diagnóstico, de forma que ele funcione em qualquer etapa, não
+dependa de rede nem de contêineres e não confunda ausência de dado com medida
+igual a zero.
+
+### 11.2. Descrição da abordagem
+
+O relatório descobre a etapa alcançada procurando, na raiz de artefatos, o
+manifesto mais avançado existente: bloqueado, qualificado ou preliminar. O
+manifesto encontrado é validado pelos schemas e pelas regras semânticas; um
+manifesto inválido é registrado como tal e não é utilizado como evidência.
+
+Em seguida, o relatório aplica o catálogo de regras definido pelo plano. Cada
+regra produz uma linha do conjunto de dados de validação, com um de quatro
+estados: válida, inválida, bloqueada ou não aplicável. O estado bloqueado é o
+que distingue ausência de erro: uma regra sem entrada não é aprovada nem
+reprovada, apenas registra que não pôde ser aplicada. As regras cujas entradas
+pertencem a etapas ainda não implementadas permanecem bloqueadas com o motivo
+escrito, de modo que o catálogo esteja completo desde o início.
+
+As verificações que o núcleo já aplica são a estrutura do manifesto, a
+existência de todos os caminhos que ele referencia, a conformidade de cada
+conjunto de dados presente com seu contrato e suas chaves, o aninhamento e a
+diferenciação das janelas, a completude de cada condição, a compatibilidade do
+código de saída preservado com o declarado na condição, a completude do
+mapeamento, o uso do filtro registrado e o recálculo dos percentuais de
+cobertura a partir dos contadores.
+
+Para cada uma das 30 condições, o relatório informa se existe um resultado
+completo preservado, se a última tentativa falhou ou se a condição nunca foi
+executada, e aponta o caminho relativo da evidência correspondente. As seis
+combinações obrigatórias de linguagem e trilha aparecem sempre, mesmo quando
+nenhuma unidade foi selecionada; uma combinação não executada é registrada como
+bloqueada, e não como inválida.
+
+A decisão final é conservadora: o experimento principal só recebe `go` quando
+nenhuma regra está inválida ou bloqueada, as 30 condições são válidas, as seis
+trilhas estão validadas e existe confirmação humana registrada. Qualquer outra
+situação produz `no-go`, com um motivo identificável, derivado da primeira regra
+quebrada. A confirmação humana é lida de um registro que nenhum comando escreve
+e nunca transforma evidência incompleta em aprovação.
+
+O resumo é gravado no formato fixo de seis seções definido pelo plano: decisão,
+matriz das seis combinações, condições, resultados por janela, validações e
+falhas, e limites. Ele é escrito em português, por ser o documento destinado à
+leitura humana e ao aproveitamento na monografia, enquanto os identificadores
+dos conjuntos de dados permanecem como registrados. Todo caminho citado no
+resumo é relativo à raiz e aponta para um arquivo existente.
+
+### 11.3. O que foi implementado
+
+- a descoberta da etapa alcançada e a validação do manifesto correspondente;
+- a aplicação do catálogo de regras, com registro explícito das que não puderam
+  ser aplicadas;
+- a classificação das 30 condições e das seis combinações obrigatórias;
+- o recálculo dos percentuais de cobertura e a agregação por unidade e janela,
+  excluindo resultados marcados como inválidos;
+- a decisão conservadora, com motivo e próxima ação permitida;
+- a gravação das duas projeções: o conjunto de dados de validação e o resumo.
+
+A etapa conta com 27 testes automatizados, que constroem raízes de artefatos em
+pastas temporárias e cobrem raiz vazia, manifesto malformado, qualificação
+interrompida, conjunto de dados vazio, resultado inválido, segunda tentativa,
+código de saída inesperado, janelas que quebram as regras, mapeamento fora da
+janela, filtro divergente e confirmação humana aprovada, recusada e ausente. A
+capacidade de detectar defeitos foi verificada com 30 alterações deliberadas no
+código: 29 foram detectadas, após o reforço de três testes, e a restante revelou
+uma verificação redundante, que foi removida.
+
+### 11.4. Ferramentas e componentes utilizados
+
+- os schemas e regras semânticas dos documentos, os oito contratos de dados, a
+  raiz de artefatos e as regras de janelas das etapas anteriores;
+- biblioteca padrão do Python, sem qualquer dependência de rede ou de contêiner.
+
+### 11.5. Decisões e justificativas
+
+| Decisão | Justificativa |
+|---|---|
+| Catálogo completo desde o início, com regras bloqueadas | O documento mostra o que falta e sustenta a decisão conservadora |
+| Motivo da decisão derivado da primeira regra quebrada | Produz um identificador estável, comparável entre execuções |
+| Distinção entre bloqueado e inválido na decisão final | Falta de evidência e evidência incorreta exigem ações diferentes |
+| Resumo em português | É o documento lido por pessoas e aproveitado na monografia |
+| Caminhos verificados pela convenção dos nomes de campo | Novos campos de caminho passam a ser verificados sem alterar o relatório |
+| Leitura dos resultados pelo conjunto de dados de execuções | Essa projeção já é reconstruída a partir das fontes preservadas |
+
+### 11.6. Dados produzidos
+
+Esta etapa não produz dados experimentais. Ela produz, a cada execução, o
+conjunto de dados de validação e o resumo do piloto, ambos reconstruíveis a
+partir das fontes preservadas.
+
+### 11.7. Limitações conhecidas
+
+- Os agregados de mutação e de localização de falhas dependem das etapas
+  correspondentes; até lá, o resumo informa que não são calculáveis e por quê.
+- As três verificações cruzadas e o catálogo completo de regras pertencem à
+  etapa final do relatório.
+- A interface de linha de comando ainda não invoca o diagnóstico.
+- Enquanto houver regras bloqueadas por etapas pendentes, a prontidão técnica
+  não pode ser verdadeira; esse é o comportamento conservador pretendido.
 
 ## 12. Execução do piloto e resultados
 

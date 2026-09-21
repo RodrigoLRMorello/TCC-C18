@@ -5,12 +5,12 @@ Python package for the temporal-analysis pilot described in the
 It exposes the `temporal-analysis` command with the four pilot stages:
 `preflight -> prepare -> run -> report`.
 
-> **Status:** tasks T01 to T07 implemented. The command line and its arguments
+> **Status:** tasks T01 to T08 implemented. The command line and its arguments
 > are in place, but no stage is implemented yet: every stage reports that it is
 > not implemented and exits with code `2`. The JSON Schemas, the semantic rules,
 > the eight CSV contracts, the artifact store with its attempt recovery, the
-> container executor, the history mining and the JaCoCo coverage adapter exist
-> and are not yet used by any stage.
+> container executor, the history mining, the JaCoCo coverage adapter and the
+> offline diagnostic exist and are not yet used by any stage.
 
 ## Requirements
 
@@ -76,6 +76,9 @@ temporal-analysis pilot report    --manifest <path> --artifacts <path>
   coverage tools.
 - `temporal_analysis/jacoco_adapter.py`: JaCoCo reports and execution data,
   mapping from source files to classes, filters and normalization.
+- `temporal_analysis/pilot_report.py` and `temporal_analysis/pilot_summary.py`:
+  the offline diagnostic, its validation rules and the fixed summary of the
+  pilot.
 - `temporal_analysis/schemas/`: JSON Schemas (Draft 2020-12) of the 18 pilot
   documents and common definitions, installed with the package.
 - `examples/pilot-input.json`: structural example of the preliminary manifest.
@@ -90,8 +93,9 @@ temporal-analysis pilot report    --manifest <path> --artifacts <path>
   [`t03-csv-contracts-pt-br.md`](docs/t03-csv-contracts-pt-br.md),
   [`t04-artifacts-and-recovery-pt-br.md`](docs/t04-artifacts-and-recovery-pt-br.md),
   [`t05-container-execution-pt-br.md`](docs/t05-container-execution-pt-br.md),
-  [`t06-history-mining-pt-br.md`](docs/t06-history-mining-pt-br.md)
-  and [`t07-jacoco-coverage-pt-br.md`](docs/t07-jacoco-coverage-pt-br.md).
+  [`t06-history-mining-pt-br.md`](docs/t06-history-mining-pt-br.md),
+  [`t07-jacoco-coverage-pt-br.md`](docs/t07-jacoco-coverage-pt-br.md)
+  and [`t08-offline-report-pt-br.md`](docs/t08-offline-report-pt-br.md).
 
 ## Tests
 

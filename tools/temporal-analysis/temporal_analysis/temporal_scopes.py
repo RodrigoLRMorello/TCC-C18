@@ -215,7 +215,7 @@ def evidence_for(
     modifications: Sequence[Modification], anchor_date: datetime, cutoff: datetime | None
 ) -> Modification | None:
     """The nearest eligible modification inside [cutoff, anchor]; without a cutoff, the nearest."""
-    for modification in reversed(modifications):
+    for modification in modifications:
         if cutoff is None or cutoff <= modification.committer_date <= anchor_date:
             return modification
     return None
