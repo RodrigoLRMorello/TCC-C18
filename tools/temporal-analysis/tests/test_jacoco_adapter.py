@@ -23,8 +23,11 @@ from temporal_analysis.coverage_results import (
     CoverageError,
     FileCoverage,
     FileLines,
+    SuiteSummary,
+    check_suite_passed,
     coverage_rows,
     reconcile,
+    suite_summary,
 )
 from temporal_analysis.csv_contracts import COVERAGE_RESULTS, TOOL_SCOPE_MAPPINGS
 from temporal_analysis.csv_documents import parse_csv, serialize_csv
@@ -527,25 +530,25 @@ class TestProbeTarget(AdapterTestCase):
 
 class TestSuiteAndVersion(unittest.TestCase):
     def test_the_whole_suite_passed_in_the_baseline(self) -> None:
-        summary = jacoco.suite_summary([native("baseline", "TEST-junit-jupiter.xml")])
+        summary = suite_summary([native("baseline", "TEST-junit-jupiter.xml")])
 
-        self.assertEqual(summary, jacoco.SuiteSummary(tests=7, failures=0, errors=0, skipped=0))
-        jacoco.check_suite_passed(summary)
+        self.assertEqual(summary, SuiteSummary(tests=7, failures=0, errors=0, skipped=0))
+        check_suite_passed(summary)
 
     def test_every_engine_report_is_added(self) -> None:
         other = b'<testsuite name="JUnit Vintage" tests="2" skipped="1" failures="0" errors="1"/>'
 
-        summary = jacoco.suite_summary([native("baseline", "TEST-junit-jupiter.xml"), other])
+        summary = suite_summary([native("baseline", "TEST-junit-jupiter.xml"), other])
 
-        self.assertEqual(summary, jacoco.SuiteSummary(tests=9, failures=0, errors=1, skipped=1))
+        self.assertEqual(summary, SuiteSummary(tests=9, failures=0, errors=1, skipped=1))
         with self.assertRaises(CoverageError):
-            jacoco.suite_summary([b"<testcase/>"])
+            suite_summary([b"<testcase/>"])
 
     def test_a_suite_that_failed_or_ran_nothing_is_refused(self) -> None:
-        for summary in (jacoco.SuiteSummary(7, 1, 0, 0), jacoco.SuiteSummary(7, 0, 1, 0),
-                        jacoco.SuiteSummary(0, 0, 0, 0)):
+        for summary in (SuiteSummary(7, 1, 0, 0), SuiteSummary(7, 0, 1, 0),
+                        SuiteSummary(0, 0, 0, 0)):
             with self.subTest(summary), self.assertRaises(CoverageError) as context:
-                jacoco.check_suite_passed(summary)
+                check_suite_passed(summary)
             self.assertEqual(context.exception.code, "suite-failed")
 
     def test_the_installed_version_must_be_the_pinned_one(self) -> None:

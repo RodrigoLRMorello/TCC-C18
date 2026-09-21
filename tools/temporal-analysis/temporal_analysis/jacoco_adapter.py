@@ -11,19 +11,28 @@ import re
 import xml.etree.ElementTree as ElementTree
 from collections.abc import Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 from temporal_analysis.coverage_results import (
+    Baseline,
     ConditionContext,
+    CoverageAdapter,
     CoverageError,
+    CoverageUnit,
     FileCoverage,
     FileLines,
+    NativeEvidence,
     reconcile,
+    suite_summary,
 )
 from temporal_analysis.temporal_scopes import TemporalScopes
 
 TOOL = "jacoco"
 NATIVE_ENTITY_TYPE = "jvm-class"
+REPORT_FILE = "jacoco.xml"
+EXECINFO_FILE = "execinfo.txt"
+SUITE_FOLDER = "junit/"
 REPORT_DOCTYPE = '<!DOCTYPE report PUBLIC "-//JACOCO//DTD Report 1.1//EN"'
 COUNTER_TYPES = frozenset({"INSTRUCTION", "BRANCH", "LINE", "COMPLEXITY", "METHOD", "CLASS"})
 # Verified on 0.8.15 with the Java fixture: a class given to the report is always listed, even
@@ -100,14 +109,6 @@ class WindowMapping:
     def filter_text(self) -> str:
         """The filter file: one binary class name per line, sorted, with LF."""
         return "".join(f"{name}\n" for name in self.classes)
-
-
-@dataclass(frozen=True)
-class SuiteSummary:
-    tests: int
-    failures: int
-    errors: int
-    skipped: int
 
 
 def parse_report(data: bytes) -> JacocoReport:
@@ -369,28 +370,63 @@ def mapping_rows(
     return rows
 
 
-def suite_summary(reports: Iterable[bytes]) -> SuiteSummary:
-    """Totals of the JUnit XML reports; each engine writes one."""
-    totals = {"tests": 0, "failures": 0, "errors": 0, "skipped": 0}
-    for data in reports:
-        try:
-            suite = ElementTree.fromstring(data)
-        except ElementTree.ParseError as error:
-            raise CoverageError("malformed-report", f"invalid test report: {error}") from error
-        if suite.tag != "testsuite":
-            raise CoverageError("malformed-report", f"unexpected test report <{suite.tag}>")
-        for name in totals:
-            totals[name] += _count(suite, name)
-    return SuiteSummary(**totals)
+def read_evidence(raw: Path, expected: Sequence[str]) -> NativeEvidence:
+    """Parse the outputs the attempt declared: report, execution data and test reports.
+
+    Plan, Section 4.3: the normalizer reads only the expected paths of `attempt.json`, so a
+    profile that does not declare them all has nothing to normalize.
+    """
+    declared = set(expected)
+    missing = [name for name in (REPORT_FILE, EXECINFO_FILE) if name not in declared]
+    suites = sorted(name for name in declared if name.startswith(SUITE_FOLDER))
+    if missing or not suites:
+        reason = f"the attempt does not declare {missing or [f'{SUITE_FOLDER}*.xml']}"
+        raise CoverageError("missing-output", reason)
+    return NativeEvidence(
+        report=parse_report((raw / REPORT_FILE).read_bytes()),
+        entities=parse_execinfo((raw / EXECINFO_FILE).read_text(encoding="utf-8")),
+        suite=suite_summary((raw / name).read_bytes() for name in suites),
+    )
 
 
-def check_suite_passed(summary: SuiteSummary) -> None:
-    """The whole original suite ran and passed (proposal, Section 3.3)."""
-    if summary.tests == 0:
-        raise CoverageError("suite-failed", "no test ran")
-    if summary.failures or summary.errors:
-        reason = f"{summary.failures} failures and {summary.errors} errors"
-        raise CoverageError("suite-failed", reason)
+def qualify(
+    evidence: NativeEvidence, unit: CoverageUnit, *, tool_version: str, raw_artifact_path: str
+) -> Baseline:
+    """`qualify` of Section 6.1: trace every class of the baseline and build the inventory."""
+    class_map = map_classes(
+        evidence.report,
+        roots=unit.roots.production,
+        known_paths=unit.known_paths,
+        production_paths=unit.scopes.windows["full"],
+    )
+    inventory = baseline_inventory(
+        evidence.report,
+        class_map,
+        roots=unit.roots.production,
+        known_paths=unit.known_paths,
+        unit_id=unit.unit_id,
+        anchor_sha=unit.anchor_sha,
+        tool_version=tool_version,
+        raw_artifact_path=raw_artifact_path,
+    )
+    return Baseline(inventory=inventory, entity_map=class_map)
+
+
+def normalize(
+    evidence: NativeEvidence,
+    mapping: WindowMapping,
+    inventory: Mapping[str, Any],
+    unit: CoverageUnit,
+) -> list[FileCoverage]:
+    """`normalize` of Section 6.1, with the roots and the files of the anchor of the unit."""
+    return normalize_run(
+        evidence.report,
+        evidence.entities,
+        mapping,
+        inventory,
+        roots=unit.roots.production,
+        known_paths=unit.known_paths,
+    )
 
 
 def check_tool_version(output: str, tool_version: str) -> None:
@@ -491,8 +527,14 @@ def _number(element: ElementTree.Element, name: str, minimum: int = 0) -> int:
     return int(text)
 
 
-def _count(suite: ElementTree.Element, name: str) -> int:
-    text = suite.get(name, "0")
-    if not text.isdigit():
-        raise CoverageError("malformed-report", f"<testsuite> has {name}={text!r}")
-    return int(text)
+ADAPTER = CoverageAdapter(
+    tool=TOOL,
+    native_report=REPORT_FILE,
+    read_evidence=read_evidence,
+    qualify=qualify,
+    probe_target=probe_target,
+    map_window=map_window,
+    check_filter=check_filter,
+    mapping_rows=mapping_rows,
+    normalize=normalize,
+)

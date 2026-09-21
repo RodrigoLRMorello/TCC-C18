@@ -924,8 +924,10 @@ espectro com Jaguar e CharmFL e cálculo das métricas.
 ## 11. Fluxo integrado e relatório
 
 **Situação:** em andamento. O núcleo do diagnóstico offline foi concluído em
-21/09/2026 (task T08); a integração dos quatro estágios (tasks T21 a T23) e as
-verificações cruzadas com o relatório final (task T24) estão pendentes.
+21/09/2026 (task T08) e o primeiro fluxo completo, da qualificação ao resumo, foi
+validado na mesma data com a trilha de cobertura Java (task T09); a integração
+dos quatro estágios (tasks T21 a T23) e as verificações cruzadas com o relatório
+final (task T24) estão pendentes.
 
 ### 11.1. Objetivo da etapa
 
@@ -936,6 +938,17 @@ falta e por quê, sem executar nada novamente. O objetivo desta primeira parte f
 construir esse diagnóstico, de forma que ele funcione em qualquer etapa, não
 dependa de rede nem de contêineres e não confunda ausência de dado com medida
 igual a zero.
+
+A segunda parte teve um objetivo diferente e complementar: verificar, com uma
+ferramenta real e antes de escrever os demais adaptadores, se as peças
+construídas isoladamente se encaixam. Mineração do histórico, execução isolada,
+adaptador de cobertura e relatório haviam sido validados cada um por seus
+próprios testes; faltava exercitar o caminho inteiro — minerar as cinco janelas
+de uma unidade, materializar cinco filtros, executar cinco contêineres,
+normalizar cada execução, comparar cada janela restrita com a visão derivada da
+janela completa e produzir o resumo. Um defeito de integração descoberto nesse
+ponto custa uma correção; descoberto depois de mais três adaptadores, custa
+quatro.
 
 ### 11.2. Descrição da abordagem
 
@@ -981,6 +994,43 @@ leitura humana e ao aproveitamento na monografia, enquanto os identificadores
 dos conjuntos de dados permanecem como registrados. Todo caminho citado no
 resumo é relativo à raiz e aponta para um arquivo existente.
 
+O fluxo completo foi organizado como um conjunto de serviços, e não como um
+programa de demonstração: são as mesmas funções que os comandos da interface de
+linha de comando invocarão, o que evita que exista um caminho experimental ao
+lado do caminho oficial. São quatro serviços. A qualificação executa a medição da
+unidade inteira, constrói o inventário de arquivos e linhas elegíveis que servirá
+de denominador para todas as janelas e, em seguida, executa uma prova restrita a
+um único arquivo; essa prova exige que a medição restrita reproduza exatamente os
+contadores que a medição completa obteve para aquele arquivo, já que restringir a
+instrumentação não pode alterar o que a suíte executa. A consolidação preserva os
+escopos da unidade, materializa um arquivo de filtro por janela, registra o
+mapeamento entre arquivos e entidades nativas e produz as cinco condições. A
+execução aplica, para cada condição, a única ação que o estado da pasta permite,
+e normaliza a saída nativa. O relatório é o diagnóstico offline já descrito.
+
+O acesso à ferramenta acontece por um contrato de adaptador declarado como um
+conjunto de funções, sem hierarquia de classes, conforme o plano determina. O
+coordenador não importa nenhum módulo de ferramenta: ele recebe a instância
+correspondente à trilha e à linguagem da unidade. Esse desenho é o que permitirá
+acrescentar as demais ferramentas sem reescrever o fluxo.
+
+A comparação entre a janela restrita e a visão derivada da janela completa segue
+os três itens exigidos pela proposta: conjunto de arquivos, contadores por
+arquivo e percentuais recalculados. A situação do arquivo no relatório não entra
+na comparação, porque uma ferramenta que omite do relatório um arquivo nunca
+executado informa os mesmos contadores sob outra situação, e reprovar por isso
+criaria uma exigência que a proposta não faz. A visão derivada existe apenas em
+memória e nunca substitui uma execução restrita real.
+
+A retomada segue a tabela de recuperação do plano. Um resultado já selado nunca
+faz a ferramenta executar de novo: as linhas dos conjuntos de dados são
+reconstruídas a partir dos artefatos nativos preservados, e não de um arquivo de
+dados anterior, porque esses conjuntos são projeções e as fontes são os artefatos.
+Uma tentativa interrompida com recibo e saídas completas é normalizada e selada
+sem nova execução; uma tentativa sem recibo é selada como falha técnica, único
+caso que autoriza uma segunda tentativa; um contêiner ainda ativo ou um resultado
+ilegível interrompem o fluxo para decisão humana.
+
 ### 11.3. O que foi implementado
 
 - a descoberta da etapa alcançada e a validação do manifesto correspondente;
@@ -1001,11 +1051,43 @@ capacidade de detectar defeitos foi verificada com 30 alterações deliberadas n
 código: 29 foram detectadas, após o reforço de três testes, e a restante revelou
 uma verificação redundante, que foi removida.
 
+Do fluxo completo foram implementados:
+
+- os quatro serviços descritos acima, com o contrato de adaptador por funções e a
+  instância correspondente ao JaCoCo;
+- a comparação entre cada janela restrita e a visão derivada da janela completa;
+- a classificação das falhas de uma tentativa, distinguindo falha técnica, falha
+  de ferramenta e evidência inválida, já que apenas a primeira autoriza repetir;
+- a retomada completa, sem nova execução da ferramenta.
+
+Essa parte conta com 30 testes automatizados: 23 executam o fluxo inteiro contra
+um contêiner simulado, que deriva cada execução do relatório nativo preservado da
+fixture, e 7 executam o fluxo real, em contêineres, sobre a fixture Java. O
+simulado permite exercitar os caminhos de falha que a ferramenta real não produz
+espontaneamente; o real é a prova da ferramenta e é ignorado quando não há
+ambiente de contêiner disponível. A capacidade de detectar defeitos foi
+verificada com 26 alterações deliberadas, todas detectadas; duas delas apenas
+após substituir uma verificação redundante da prova restrita pela comparação de
+contadores descrita acima e após o teste do resumo passar a conferir os valores
+de cobertura apresentados.
+
+A execução do fluxo completo também revelou um defeito no diagnóstico offline:
+uma condição de uma trilha ainda não implementada era reprovada por falta de
+mapeamento, quando o correto era bloqueá-la por ausência de entrada, como já
+ocorria na regra vizinha. A regra passou a distinguir a condição sem nenhuma
+linha de mapeamento, que fica bloqueada, da condição parcialmente mapeada, que
+continua inválida. Uma condição jamais mapeada segue impedindo a decisão
+favorável, porque nunca terá resultado válido.
+
 ### 11.4. Ferramentas e componentes utilizados
 
 - os schemas e regras semânticas dos documentos, os oito contratos de dados, a
   raiz de artefatos e as regras de janelas das etapas anteriores;
-- biblioteca padrão do Python, sem qualquer dependência de rede ou de contêiner.
+- o executor de contêineres, a mineração de histórico e o adaptador do JaCoCo das
+  etapas anteriores, com a fixture Java determinística e sua imagem fixada por
+  digest;
+- biblioteca padrão do Python; o diagnóstico e o resumo não dependem de rede nem
+  de contêiner, e as execuções reais dependem apenas de um runtime OCI local.
 
 ### 11.5. Decisões e justificativas
 
@@ -1017,20 +1099,40 @@ uma verificação redundante, que foi removida.
 | Resumo em português | É o documento lido por pessoas e aproveitado na monografia |
 | Caminhos verificados pela convenção dos nomes de campo | Novos campos de caminho passam a ser verificados sem alterar o relatório |
 | Leitura dos resultados pelo conjunto de dados de execuções | Essa projeção já é reconstruída a partir das fontes preservadas |
+| Fluxo implementado como serviços, e não como demonstração | Os comandos usarão as mesmas funções; não existe caminho experimental paralelo |
+| Contrato de adaptador declarado por funções | Atende à exigência do plano de não impor hierarquia de classes e isola o coordenador das ferramentas |
+| Prova restrita compara contadores com a medição completa | Verificar apenas o arquivo reportado era redundante; a comparação de contadores é a evidência de que a restrição funcionou |
+| Situação do arquivo fora da verificação cruzada | A proposta exige arquivos, contadores e percentuais; a situação difere legitimamente entre ferramentas |
+| Renormalização na retomada | Os conjuntos de dados são projeções; as fontes são os artefatos nativos preservados |
+| Suíte com falha classificada como falha de ferramenta | Apenas a falha técnica autoriza repetição; repetir uma suíte que falha não muda o resultado |
 
 ### 11.6. Dados produzidos
 
-Esta etapa não produz dados experimentais. Ela produz, a cada execução, o
-conjunto de dados de validação e o resumo do piloto, ambos reconstruíveis a
-partir das fontes preservadas.
+O diagnóstico produz, a cada execução, o conjunto de dados de validação e o
+resumo do piloto, ambos reconstruíveis a partir das fontes preservadas.
+
+A validação do fluxo completo produziu os primeiros resultados de cobertura do
+projeto, sobre a fixture Java: a janela completa tem 10 arquivos e 24 linhas
+elegíveis, com 19 cobertas, enquanto a janela de 3 meses tem 3 arquivos e 7
+linhas elegíveis, com 5 cobertas; as janelas de 6, 9 e 12 meses ficam entre esses
+extremos. Cada janela restrita coincidiu exatamente com a visão derivada da
+janela completa. Esses números ilustram a pergunta da pesquisa, mas não a
+respondem: a fixture é artificial e foi construída para exercitar casos difíceis
+de mapeamento, e o piloto real usa repositórios de produção.
 
 ### 11.7. Limitações conhecidas
 
 - Os agregados de mutação e de localização de falhas dependem das etapas
   correspondentes; até lá, o resumo informa que não são calculáveis e por quê.
-- As três verificações cruzadas e o catálogo completo de regras pertencem à
-  etapa final do relatório.
-- A interface de linha de comando ainda não invoca o diagnóstico.
+- O catálogo completo de regras e o registro das verificações cruzadas como
+  linhas de validação pertencem à etapa final do relatório; a comparação já é
+  executada pelo fluxo, mas ainda não vira regra registrada.
+- O fluxo foi validado com uma unidade e uma trilha; a generalização para as
+  quatro unidades e as 30 condições pertence às tasks de integração.
+- A segunda tentativa não é acionada automaticamente, por exigência da proposta:
+  ela é solicitada pelo operador.
+- A interface de linha de comando ainda não invoca o diagnóstico nem os serviços
+  do fluxo.
 - Enquanto houver regras bloqueadas por etapas pendentes, a prontidão técnica
   não pode ser verdadeira; esse é o comportamento conservador pretendido.
 

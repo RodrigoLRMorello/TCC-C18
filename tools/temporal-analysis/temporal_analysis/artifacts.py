@@ -54,18 +54,16 @@ class ArtifactsRoot:
     def condition_attempt(self, condition_id: str, attempt_number: int) -> Path:
         return self.path / "conditions" / condition_id / "attempts" / f"attempt-{attempt_number}"
 
+    def preflight_unit(self, language: str, candidate_rank: int, subject: str) -> Path:
+        """Folder of one qualification subject, which holds its stages and its own evidence."""
+        return self.path / RAW_FOLDER / "preflight" / language / str(candidate_rank) / subject
+
     def qualification_attempt(self, key: Mapping[str, Any], attempt_number: int) -> Path:
         """Folder of a qualification proof: language, candidate rank, subject and stage."""
-        return (
-            self.path
-            / RAW_FOLDER
-            / "preflight"
-            / key["language"]
-            / str(key["candidate_rank"])
-            / key["qualification_subject"]
-            / key["stage"]
-            / f"attempt-{attempt_number}"
+        folder = self.preflight_unit(
+            key["language"], key["candidate_rank"], key["qualification_subject"]
         )
+        return folder / key["stage"] / f"attempt-{attempt_number}"
 
     def is_projection(self, relative: str) -> bool:
         return Path(relative).as_posix() in PROJECTIONS

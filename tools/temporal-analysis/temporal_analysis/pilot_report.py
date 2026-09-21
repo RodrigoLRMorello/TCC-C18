@@ -452,6 +452,13 @@ def _mapping_rules(
             "mapping-completeness", "condition", "tool-scope-mappings.csv", "blocked",
             "the scopes of the window are not available", **common,
         )
+    elif not rows:
+        # A track that has not been mapped yet is a missing input, not a contradiction: absent
+        # is not zero, so the rule waits for the mapping of that condition.
+        completeness = Rule(
+            "mapping-completeness", "condition", "tool-scope-mappings.csv", "blocked",
+            "the condition has no mapping row", **common,
+        )
     else:
         valid = not missing and not extra
         completeness = Rule(

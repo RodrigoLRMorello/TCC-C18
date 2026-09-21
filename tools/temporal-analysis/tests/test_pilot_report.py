@@ -395,6 +395,20 @@ class TestConditions(ReportTestCase):
         self.assertEqual(rule.status, "invalid")
         self.assertIn(left, rule.message)
 
+    def test_a_condition_that_was_never_mapped_is_blocked(self) -> None:
+        manifest = self.complete_root()
+        condition = manifest["conditions"][0]
+        rows = [row for row in mapping_rows(manifest)
+                if row["condition_id"] != condition["condition_id"]]
+        self.root.write_dataset(TOOL_SCOPE_MAPPINGS, rows)
+
+        diagnostic = self.diagnose()
+
+        for name in ("mapping-completeness", "filter-use"):
+            rule = self.rule_of(diagnostic, name, condition_id=condition["condition_id"])
+            self.assertEqual((rule.status, rule.message), ("blocked", "the condition has no "
+                                                           "mapping row"), name)
+
     def test_a_mapping_that_points_to_another_filter_is_invalid(self) -> None:
         manifest = self.complete_root()
         condition = manifest["conditions"][0]

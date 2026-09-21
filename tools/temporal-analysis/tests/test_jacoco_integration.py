@@ -21,7 +21,13 @@ from git_fixtures import GIT_AVAILABLE, export_tree
 from java_fixture import EXPECTED_WINDOWS, MAIN, ROOTS, build_java_fixture
 from temporal_analysis import jacoco_adapter as jacoco
 from temporal_analysis.artifacts import ArtifactsRoot
-from temporal_analysis.coverage_results import ConditionContext, FileCoverage, coverage_rows
+from temporal_analysis.coverage_results import (
+    ConditionContext,
+    FileCoverage,
+    check_suite_passed,
+    coverage_rows,
+    suite_summary,
+)
 from temporal_analysis.csv_contracts import COVERAGE_RESULTS
 from temporal_analysis.csv_documents import serialize_csv
 from temporal_analysis.document_rules import load_checked_document
@@ -170,14 +176,14 @@ class TestJacocoOnTheJavaFixture(unittest.TestCase):
     def test_the_baseline_runs_the_whole_suite_and_passes(self) -> None:
         raw = self.attempt("general", "coverage") / "raw"
 
-        summary = jacoco.suite_summary(path.read_bytes() for path in raw.glob("junit/*.xml"))
+        summary = suite_summary(path.read_bytes() for path in raw.glob("junit/*.xml"))
 
         expected = PROFILE["baseline_command"]["expected_exit_codes"]
         self.assertIn(self.baseline.native_exit_code, expected)
         for artifact in PROFILE["baseline_command"]["expected_artifacts"]:
             self.assertTrue((raw / artifact).is_file(), artifact)
         self.assertEqual(summary.tests, 7)
-        jacoco.check_suite_passed(summary)
+        check_suite_passed(summary)
 
     def test_the_baseline_reproduces_the_offline_example(self) -> None:
         example = jacoco.parse_report(NATIVE_BASELINE.read_bytes())
