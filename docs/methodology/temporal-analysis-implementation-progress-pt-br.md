@@ -3,8 +3,10 @@
 > **Situação:** em andamento. Foram concluídas as etapas de arquitetura da
 > ferramenta (task T01), em 14/09/2026; de manifestos e perfis de projeto
 > (task T02), formato dos dados (task T03), registro e retomada das execuções
-> (task T04) e execução isolada em contêineres (task T05), em 15/09/2026; e de
-> extração temporal (task T06), em 16/09/2026. As demais etapas estão pendentes.
+> (task T04) e execução isolada em contêineres (task T05), em 15/09/2026; de
+> extração temporal (task T06), em 16/09/2026; e a integração do JaCoCo, primeira
+> parte da etapa de cobertura (task T07), em 18/09/2026. As demais etapas estão
+> pendentes.
 
 Este documento registra, de forma incremental, a implementação da ferramenta que
 executa o piloto de análise temporal. A intenção é mantê-lo como um documento
@@ -788,10 +790,122 @@ o do quinto experimento exploratório.
 
 ## 8. Cobertura de testes
 
-**Situação:** pendente (tasks T07, T09 e T10).
+**Situação:** em andamento. A integração do JaCoCo foi concluída em 18/09/2026
+(task T07); o primeiro fluxo completo com cobertura Java (task T09) e a
+integração do coverage.py (task T10) estão pendentes.
 
-Conteúdo previsto: integração do JaCoCo e do coverage.py, com execução restrita
-a cada janela e comparação com o resultado derivado da execução completa.
+### 8.1. Objetivo da etapa
+
+A trilha de cobertura mede, para cada janela, que proporção das linhas
+executáveis dos arquivos do escopo é exercitada pela suíte original de testes.
+Para que a comparação entre janelas seja válida, a restrição ao escopo precisa
+acontecer durante a coleta, e não apenas na apresentação do relatório: uma
+execução completa filtrada depois produziria números aparentemente restritos sem
+que a ferramenta tivesse sido restringida. O objetivo da primeira parte desta
+etapa foi integrar o JaCoCo, ferramenta de cobertura da trilha Java, e comprovar
+em uma execução real que a restrição acontece e pode ser demonstrada.
+
+### 8.2. Descrição da abordagem
+
+A integração foi feita sobre um repositório Java pequeno, construído para os
+testes com histórico Git determinístico. Cada arquivo de produção desse
+repositório exercita uma regra do protocolo, como classes internas, linhas
+parcialmente cobertas, arquivos sem código executável e arquivos excluídos pelo
+perfil do projeto.
+
+O JaCoCo instrumenta classes, enquanto o escopo das janelas é formado por
+arquivos-fonte. A tradução entre os dois é obtida do relatório da execução de
+referência, que registra, para cada classe, o arquivo-fonte de origem. Assim,
+classes que não seguem o nome do arquivo, como uma segunda classe declarada no
+mesmo arquivo, são atribuídas corretamente. Uma classe que não possa ser
+atribuída a exatamente um arquivo do repositório reprova a capacidade, em vez de
+ser associada por aproximação.
+
+Para cada janela, o filtro lista explicitamente as classes dos arquivos do
+escopo. Esse filtro é aplicado em dois pontos: na instrumentação, pelo agente do
+JaCoCo, e na geração do relatório, que recebe apenas as classes filtradas. A
+restrição é então comprovada por três evidências: os dados de execução contêm
+apenas classes do filtro, o relatório lista exatamente as classes do filtro e o
+arquivo de filtro utilizado é idêntico ao materializado pelo mapeamento.
+
+As linhas são contadas por arquivo-fonte, e não por classe. Uma linha que
+contém código de duas classes, como a declaração de uma classe anônima, aparece
+uma única vez no arquivo, mas seria contada duas vezes na soma das classes. Uma
+linha com ao menos uma instrução executada conta como coberta, inclusive quando
+a cobertura da linha é parcial. O resultado de cada execução é reconciliado com
+o inventário de linhas da execução de referência: um arquivo sem linhas
+executáveis é marcado como não aplicável, e uma divergência no número de linhas
+executáveis invalida a condição.
+
+A proposta admite contar como zero um arquivo omitido pelo relatório apenas
+quando a versão fixada da ferramenta omite entidades nunca executadas. Verificou-se
+que a versão utilizada do JaCoCo lista toda classe recebida, inclusive as nunca
+executadas e as sem código; por isso, para o JaCoCo, a ausência de um arquivo no
+relatório invalida a condição.
+
+### 8.3. O que foi implementado
+
+- o ambiente de execução do repositório de teste, com o JDK, o executor de
+  testes e o JaCoCo fixados por digest e por somas de verificação;
+- o perfil de ferramenta do JaCoCo, com os comandos de referência, de prova
+  restrita e de execução, e com as evidências da prova real;
+- o mapeamento de arquivos para classes, a materialização do filtro de cada
+  janela e a escolha do arquivo da prova restrita;
+- a leitura estrutural do relatório e dos dados de execução do JaCoCo;
+- a comprovação da restrição, a contagem de linhas por arquivo e a
+  reconciliação com o inventário;
+- as linhas dos conjuntos de dados de mapeamento e de resultados de cobertura.
+
+A etapa conta com 48 testes automatizados: 42 sobre saídas reais do JaCoCo
+preservadas no repositório, sem necessidade de contêiner, e 6 que executam o
+JaCoCo em contêiner sobre o repositório de teste. Na prova restrita, todos os
+testes da suíte foram executados, mas apenas a classe do arquivo selecionado foi
+instrumentada, conforme registrado pelos dados de execução. A capacidade de
+detectar defeitos foi verificada com 45 alterações deliberadas, todas
+detectadas; duas delas, no roteiro que executa o JaCoCo, simulam um filtro
+ignorado e um relatório não restrito, e só são percebidas pelas evidências
+nativas da execução real.
+
+### 8.4. Ferramentas e componentes utilizados
+
+- JaCoCo 0.8.15, agente e interface de linha de comando;
+- Eclipse Temurin 21.0.12, como JDK;
+- JUnit Platform Console 6.1.3, como executor de testes;
+- os escopos da etapa de extração temporal, o executor em contêiner e a raiz de
+  artefatos das etapas anteriores.
+
+### 8.5. Decisões e justificativas
+
+| Decisão | Justificativa |
+|---|---|
+| Mapeamento obtido do relatório de referência | O nome do arquivo não identifica todas as classes que ele declara |
+| Filtro com lista explícita de classes | Padrões com curinga podem alcançar classes de outros arquivos |
+| Relatório gerado apenas com as classes filtradas | A proposta exige que o relatório também respeite o escopo |
+| Comprovação pelos dados de execução | A ausência em um relatório filtrado, isoladamente, não comprova a restrição |
+| Contagem de linhas por arquivo-fonte | A soma por classe contaria duas vezes linhas compartilhadas |
+| Arquivo ausente do relatório invalida a condição | A versão fixada do JaCoCo nunca omite uma classe recebida |
+| Compilação direta e executor de testes em linha de comando no repositório de teste | Ambiente pequeno, sem acesso à rede durante a execução |
+
+### 8.6. Dados produzidos
+
+Esta etapa não produziu dados do piloto. As saídas reais do JaCoCo sobre o
+repositório de teste foram preservadas como exemplos nativos e evidência do
+perfil da ferramenta.
+
+### 8.7. Limitações conhecidas
+
+- A integração com projetos compilados por Maven, caso dos candidatos Java da
+  fila, será exercitada no perfil real do projeto selecionado.
+- A comparação entre o resultado derivado da execução completa e cada execução
+  restrita pertence ao primeiro fluxo completo.
+- Classes cujo pacote não corresponde à pasta do arquivo-fonte não podem ser
+  atribuídas e reprovam a capacidade.
+
+### 8.8. Referências
+
+- Task T07 do [plano de implementação](temporal-analysis-implementation-plan-pt-br.md)
+  e Seções 4.3 e 5.1 da [proposta do piloto](temporal-analysis-pilot-pt-br.md).
+- [Guia técnico da T07](../../tools/temporal-analysis/docs/t07-jacoco-coverage-pt-br.md).
 
 ## 9. Testes de mutação
 

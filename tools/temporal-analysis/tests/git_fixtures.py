@@ -10,6 +10,7 @@ import io
 import os
 import shutil
 import subprocess
+import tarfile
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime
@@ -100,6 +101,14 @@ def clone(origin: Path, target: Path, *options: str) -> Path:
         origin.as_uri(),
         str(target),
     )
+    return target
+
+
+def export_tree(repository: Path, sha: str, target: Path) -> Path:
+    """The files of a commit, as a checkout would write them, without the .git folder."""
+    archive = git(repository, "archive", "--format=tar", sha)
+    with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
+        tar.extractall(target, filter="data")
     return target
 
 

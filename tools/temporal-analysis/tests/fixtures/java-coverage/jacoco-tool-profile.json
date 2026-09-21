@@ -1,0 +1,57 @@
+{
+  "tool_profile_id": "java-fixture-jacoco",
+  "tool": "jacoco",
+  "tool_version": "0.8.15",
+  "track": "coverage",
+  "install_command": {
+    "argv": ["java", "-XX:-UsePerfData", "-jar", "/opt/jacoco/jacococli.jar", "version"],
+    "cwd": "repo-root",
+    "env": {},
+    "timeout_seconds": 120,
+    "expected_exit_codes": [0],
+    "expected_artifacts": []
+  },
+  "baseline_command": {
+    "argv": ["/opt/coverage/coverage.sh", "{repo}", "{output}"],
+    "cwd": "repo-root",
+    "env": {},
+    "timeout_seconds": 900,
+    "expected_exit_codes": [0],
+    "expected_artifacts": ["execinfo.txt", "jacoco.exec", "jacoco.xml", "junit/TEST-junit-jupiter.xml"]
+  },
+  "restricted_probe_command": {
+    "argv": ["/opt/coverage/coverage.sh", "{repo}", "{output}", "{filter}"],
+    "cwd": "repo-root",
+    "env": {},
+    "timeout_seconds": 900,
+    "expected_exit_codes": [0],
+    "expected_artifacts": ["execinfo.txt", "jacoco.exec", "jacoco.xml", "junit/TEST-junit-jupiter.xml"]
+  },
+  "run_command": {
+    "argv": ["/opt/coverage/coverage.sh", "{repo}", "{output}", "{filter}"],
+    "cwd": "repo-root",
+    "env": {},
+    "timeout_seconds": 900,
+    "expected_exit_codes": [0],
+    "expected_artifacts": ["execinfo.txt", "jacoco.exec", "jacoco.xml", "junit/TEST-junit-jupiter.xml"]
+  },
+  "native_format": "jacoco-xml-1.1",
+  "native_schema_path": "jacoco-report-1.1.dtd",
+  "filter_contract": {
+    "native_entity_type": "jvm-class",
+    "application_stage": "instrumentation",
+    "serialization": "One JVM binary class name per line, such as fixture.Outer$1, sorted, in UTF-8 with LF: every class that the baseline report traces to a file of the window.",
+    "argument_binding": "coverage.sh joins the lines with ':' into the agent option includes and passes the class file of each line to jacococli report as --classfiles.",
+    "observability_check": "jacococli execinfo of the run lists only classes of the filter, the report lists exactly those classes, and the log prints the effective agent options."
+  },
+  "status_mapping": {},
+  "evidence_paths": [
+    "native/baseline/TEST-junit-jupiter.xml",
+    "native/baseline/execinfo.txt",
+    "native/baseline/jacoco.xml",
+    "native/outer/execinfo.txt",
+    "native/outer/jacoco.xml",
+    "native/probe/execinfo.txt",
+    "native/probe/jacoco.xml"
+  ]
+}

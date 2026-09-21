@@ -5,12 +5,12 @@ Python package for the temporal-analysis pilot described in the
 It exposes the `temporal-analysis` command with the four pilot stages:
 `preflight -> prepare -> run -> report`.
 
-> **Status:** tasks T01 to T06 implemented. The command line and its arguments
+> **Status:** tasks T01 to T07 implemented. The command line and its arguments
 > are in place, but no stage is implemented yet: every stage reports that it is
 > not implemented and exits with code `2`. The JSON Schemas, the semantic rules,
 > the eight CSV contracts, the artifact store with its attempt recovery, the
-> container executor and the history mining exist and are not yet used by any
-> stage.
+> container executor, the history mining and the JaCoCo coverage adapter exist
+> and are not yet used by any stage.
 
 ## Requirements
 
@@ -71,20 +71,27 @@ temporal-analysis pilot report    --manifest <path> --artifacts <path>
 - `temporal_analysis/git_history.py` and `temporal_analysis/temporal_scopes.py`:
   reading of the first-parent history, production inventory and the five
   temporal scopes of a unit.
+- `temporal_analysis/coverage_results.py`: reconciliation of native coverage
+  with the baseline inventory and rows of `coverage-results.csv`, shared by the
+  coverage tools.
+- `temporal_analysis/jacoco_adapter.py`: JaCoCo reports and execution data,
+  mapping from source files to classes, filters and normalization.
 - `temporal_analysis/schemas/`: JSON Schemas (Draft 2020-12) of the 18 pilot
   documents and common definitions, installed with the package.
 - `examples/pilot-input.json`: structural example of the preliminary manifest.
   The six project profiles it references do not exist yet.
 - `tests/`: unit tests for this package.
-- `tests/fixtures/`: fictitious documents used only by the tests; they are not
-  qualified profiles.
+- `tests/fixtures/`: documents used only by the tests. Most are fictitious;
+  `java-coverage/` holds the verified JaCoCo environment of the Java fixture
+  repository, which is not a candidate of the real queues.
 - `docs/`: review guides for each implemented task, in Portuguese:
   [`t01-command-line-pt-br.md`](docs/t01-command-line-pt-br.md),
   [`t02-json-schemas-pt-br.md`](docs/t02-json-schemas-pt-br.md),
   [`t03-csv-contracts-pt-br.md`](docs/t03-csv-contracts-pt-br.md),
   [`t04-artifacts-and-recovery-pt-br.md`](docs/t04-artifacts-and-recovery-pt-br.md),
-  [`t05-container-execution-pt-br.md`](docs/t05-container-execution-pt-br.md)
-  and [`t06-history-mining-pt-br.md`](docs/t06-history-mining-pt-br.md).
+  [`t05-container-execution-pt-br.md`](docs/t05-container-execution-pt-br.md),
+  [`t06-history-mining-pt-br.md`](docs/t06-history-mining-pt-br.md)
+  and [`t07-jacoco-coverage-pt-br.md`](docs/t07-jacoco-coverage-pt-br.md).
 
 ## Tests
 
@@ -95,6 +102,9 @@ virtual environment, from the repository root:
 ..\temporal-analysis-venv\Scripts\python -m unittest discover tools/temporal-analysis/tests
 ```
 
-The container tests build a small image and run it with no network; they are
-skipped when no container runtime answers. The history tests build small Git
-repositories with `git fast-import`; they are skipped when Git is not installed.
+The container tests build small images and run them with no network; they are
+skipped when no container runtime answers. The JaCoCo tests build the Java
+environment of `tests/fixtures/java-coverage/recipe/`, so their first run
+downloads the pinned Temurin image (about 211 MB compressed) and three jars from
+Maven Central (about 4 MB). The history tests build small Git repositories with
+`git fast-import`; they are skipped when Git is not installed.

@@ -1,0 +1,7 @@
+[INFO] Loading exec file /workspace/output/jacoco.exec.
+CLASS ID         HITS/PROBES   CLASS NAME
+Session "unknownhost-b9239579": Fri Sep 18 22:40:16 UTC 2026 - Fri Sep 18 22:40:18 UTC 2026
+827153e88f9b721a    2 of   2   fixture/Outer$Inner
+3be82c9f9d8beb55    2 of   2   fixture/Outer$1
+fd58418fe09754aa    7 of   7   fixture/Outer
+
