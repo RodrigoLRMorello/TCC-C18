@@ -19,6 +19,8 @@ from temporal_analysis.csv_documents import format_timestamp
 REPOSITORY_PATH = "/workspace/repo"
 OUTPUT_PATH = "/workspace/output"
 FILTER_PATH = "/workspace/filter"
+# Section 5: the only writable place outside the mounts, in memory and bounded.
+TEMPORARY_MOUNT = "/tmp:rw,nosuid,size=1g"
 STDOUT_LOG = "stdout.log"
 STDERR_LOG = "stderr.log"
 RECEIPT_RECORD = "native-exit.json"
@@ -222,6 +224,11 @@ def _create_arguments(
         "--user", environment["user"],
         "--network", environment["network"],
         "--read-only",
+        # A read-only root leaves a test suite with nowhere to write a temporary file, and the
+        # bind mounts cannot replace it: an unlinked temporary file, which is what the standard
+        # libraries create, fails on them. This private in-memory folder is discarded with the
+        # container, is shared with nothing and is bounded, so it changes no result.
+        "--tmpfs", TEMPORARY_MOUNT,
         "--workdir", workdir,
         "--env", f"TZ={environment['timezone']}",
         "--env", f"LANG={environment['locale']}",

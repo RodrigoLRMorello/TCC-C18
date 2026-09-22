@@ -23,10 +23,10 @@ from temporal_analysis.coverage_results import (
     FileCoverage,
     FileLines,
     NativeEvidence,
+    probe_target,
     reconcile,
     suite_summary,
 )
-from temporal_analysis.temporal_scopes import TemporalScopes
 
 TOOL = "jacoco"
 NATIVE_ENTITY_TYPE = "jvm-class"
@@ -311,17 +311,6 @@ def normalize_run(
     )
 
 
-def probe_target(scopes: TemporalScopes, inventory: Mapping[str, Any]) -> str:
-    """The smallest covered file of the 3-month window (plan, Section 6.5)."""
-    covered = {
-        file["source_path"] for file in inventory["files"] if file["covered_line_numbers"]
-    }
-    candidates = [file for path, file in scopes.windows["3"].items() if path in covered]
-    if not candidates:
-        raise CoverageError("no-probe-target", "no file of the 3-month window is covered")
-    return min(candidates, key=lambda file: (file.loc, file.path)).path
-
-
 def mapping_rows(
     context: ConditionContext, mapping: WindowMapping, filter_config_path: str
 ) -> list[dict[str, Any]]:
@@ -527,11 +516,17 @@ def _number(element: ElementTree.Element, name: str, minimum: int = 0) -> int:
     return int(text)
 
 
+def baseline_scope(unit: CoverageUnit) -> None:
+    """The baseline needs no scope file: the agent instruments every class it loads."""
+    return None
+
+
 ADAPTER = CoverageAdapter(
     tool=TOOL,
     native_report=REPORT_FILE,
     read_evidence=read_evidence,
     qualify=qualify,
+    baseline_scope=baseline_scope,
     probe_target=probe_target,
     map_window=map_window,
     check_filter=check_filter,

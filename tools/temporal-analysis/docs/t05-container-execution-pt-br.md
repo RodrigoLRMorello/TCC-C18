@@ -29,7 +29,7 @@ roda em um contêiner que não tem interface de rede nenhuma.
 | Processo sem privilégios | `--user` recebe o usuário do manifesto (`1000:1000`); o teste de integração lê `id -u` dentro do contêiner |
 | `UTC` e locale fixo | `--env TZ`, `LANG` e `LC_ALL` vêm do ambiente declarado, antes das variáveis da ferramenta |
 | Rede desabilitada na execução | `--network none`; o contêiner enxerga apenas `lo` e uma tentativa de sair falha com `Network is unreachable` |
-| Somente workspace e saída graváveis | `--read-only` na raiz da imagem; só três montagens existem, e a do filtro é `readonly` |
+| Somente workspace e saída graváveis | `--read-only` na raiz da imagem; só três montagens existem, e a do filtro é `readonly`. Desde a T10 há também `/tmp` privado em memória (veja §12) |
 | Comando usa argv sem shell implícito | O comando é uma lista de argumentos passada direto ao `docker create`; nenhum `sh -c` é montado |
 | Duração exclui preparação e coleta | Os instantes vêm de `StartedAt`/`FinishedAt` do próprio runtime, não do relógio do piloto |
 | Timeout encerra a tentativa como falha técnica | Estourado o orçamento, o contêiner é morto e `timed_out` chega ao selo da T04 |
@@ -61,6 +61,7 @@ arguments = [
     "--user", environment["user"],          # sem privilégios
     "--network", environment["network"],    # "none" nas 30 condições
     "--read-only",                          # a imagem não pode ser alterada
+    "--tmpfs", TEMPORARY_MOUNT,             # /tmp privado, em memória (T10)
     "--workdir", workdir,
     "--env", f"TZ={environment['timezone']}",
     "--env", f"LANG={environment['locale']}",
@@ -263,6 +264,7 @@ que o isolamento existe de fato.
 |---|---|---|
 | Sem privilégios | `id -u` | imprime `1000` |
 | Raiz somente leitura | `touch /forbidden` | falha com `Read-only file system` |
+| Pasta temporária | `echo scratch > /tmp/file` | funciona: é o único ponto gravável fora das montagens |
 | Sem rede | `ls /sys/class/net` | só existe `lo` |
 | Sem rede (tentativa real) | `wget http://1.1.1.1/` | falha com `Network is unreachable` |
 | Ambiente declarado | `env` | `TZ=UTC`, `LANG`/`LC_ALL=C.UTF-8` |
@@ -298,6 +300,7 @@ rodada e expuseram falhas dos **testes**, não do código:
 | `busybox:1.37` na fixture de teste | Imagem própria das trilhas | Teste de executor não deve depender de JDK ou de PyPI; as imagens reais chegam com as tasks de integração |
 | Substituto do Docker nos testes de unidade | Só testes de integração | Casos como "o `start` falhou" são difíceis de provocar no Docker real e triviais no substituto |
 | Runtime ausente vira "indisponível" | Deixar `FileNotFoundError` subir | Uma máquina sem Docker deve pular os testes, não quebrar a suíte |
+| `/tmp` privado em memória (acrescentado na T10) | Deixar a raiz sem ponto gravável | Sem ele uma suíte Python não executa, e uma pasta montada não serve: o arquivo temporário desvinculado que as bibliotecas padrão criam falha nela |
 
 ---
 
@@ -345,3 +348,11 @@ A saída mostra, um a um, os nove cenários da tabela da Seção 9.
   controlado.
 - **A fixture usa `busybox`.** As imagens reais das trilhas Java e Python chegam
   com as tasks de integração (T07 em diante), que vão usar este mesmo executor.
+- **`/tmp` privado, acrescentado na T10.** O contêiner recebe
+  `--tmpfs /tmp:rw,nosuid,size=1g`: uma pasta em memória, descartada com o
+  contêiner, não compartilhada e limitada. Foi necessária porque, com a raiz
+  somente leitura e sem ela, uma suíte Python não roda — o executor de testes
+  cria arquivos temporários — e porque apontar `TMPDIR` para uma montagem do
+  hospedeiro não resolve: o padrão de criar e desvincular o arquivo falha nessas
+  montagens. O limite de tamanho não é pedido pelo plano; é um teto para que um
+  teste descontrolado não consuma a memória da máquina.

@@ -131,6 +131,12 @@ class TestTheIsolation(IntegrationTestCase):
         self.assertNotEqual(outcome.native_exit_code, 0)
         self.assertIn("Read-only file system", outcome.stderr)
 
+    def test_only_the_temporary_folder_is_writable_outside_the_mounts(self) -> None:
+        outcome = self.run_tool(["sh", "-c", "echo scratch > /tmp/file && cat /tmp/file"])
+
+        self.assertEqual(outcome.native_exit_code, 0)
+        self.assertEqual(outcome.stdout.strip(), "scratch")
+
     def test_the_container_sees_no_network_interface(self) -> None:
         outcome = self.run_tool(["ls", "/sys/class/net"])
 

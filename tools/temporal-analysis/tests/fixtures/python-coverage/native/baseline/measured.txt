@@ -1,0 +1,16 @@
+-- data ------------------------------------------------------
+path: /workspace/output/coverage.data
+has_arcs: True
+12 files:
+src/fixture/__init__.py: 0 lines
+src/fixture/counter.py: 9 lines
+src/fixture/generated/__init__.py: 0 lines
+src/fixture/generated/stub.py: 3 lines
+src/fixture/helpers.py: 4 lines
+src/fixture/old.py: 5 lines
+src/fixture/outer.py: 11 lines
+src/fixture/partial.py: 5 lines
+src/fixture/recent.py: 3 lines
+src/fixture/shape.py: 4 lines
+src/fixture/tiny.py: 0 lines
+src/fixture/uncovered.py: 0 lines

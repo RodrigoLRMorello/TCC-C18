@@ -1,0 +1,4 @@
+# The recipe runs inside a Linux container: its files keep LF even in a Windows checkout.
+recipe/** text eol=lf
+# Native examples stay byte for byte as the tool wrote them.
+native/** -text

@@ -51,6 +51,7 @@ BASELINE_STAGE = "coverage"
 PROBE_STAGE = "scope-mapping"
 SCOPES_STAGE = "history-scopes"
 FILTER_FILE = "filter.txt"
+SCOPE_FILE = "scope.txt"
 MAPPING_FILE = "tool-scope-mappings.csv"
 INVENTORY_FILE = "coverage.json"
 # Plan, Section 4.3: the tool ran and produced no valid native result, so the status is not
@@ -176,6 +177,12 @@ def qualify_coverage(
     baseline_key = unit.qualification_key(BASELINE_STAGE)
     baseline_folder = root.qualification_attempt(baseline_key, 1)
     report_path = root.relative(baseline_folder / RAW_FOLDER / adapter.native_report)
+    # A tool that only measures what it is pointed at needs the roots of the unit; one that
+    # instruments everything it loads needs nothing, and then the baseline has no filter.
+    scope_text = adapter.baseline_scope(unit)
+    scope_file = None if scope_text is None else root.write_text(
+        root.relative(baseline_folder / SCOPE_FILE), scope_text
+    )
 
     def qualify(raw: Path, expected: Sequence[str]) -> Baseline:
         evidence = adapter.read_evidence(raw, expected)
@@ -191,11 +198,11 @@ def qualify_coverage(
         identity={"qualification_key": baseline_key},
         manifest_path=manifest_path,
         mapping_path=None,
-        filter_config_path=None,
+        filter_config_path=None if scope_file is None else root.relative(scope_file),
         tool_profile_id=profile["tool_profile_id"],
         command=profile["baseline_command"],
         environment=environment,
-        filter_file=None,
+        filter_file=scope_file,
         normalize=qualify,
         now=now,
     )
@@ -236,6 +243,7 @@ def qualify_coverage(
     evidence_paths = (
         *baseline.result["raw_artifact_paths"],
         *probe.result["raw_artifact_paths"],
+        *([] if scope_file is None else [root.relative(scope_file)]),
         root.relative(filter_path),
         inventory_path,
     )

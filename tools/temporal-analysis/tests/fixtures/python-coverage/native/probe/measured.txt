@@ -1,0 +1,5 @@
+-- data ------------------------------------------------------
+path: /workspace/output/coverage.data
+has_arcs: True
+1 file:
+src/fixture/recent.py: 3 lines

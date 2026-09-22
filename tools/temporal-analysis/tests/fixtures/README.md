@@ -51,3 +51,23 @@ test fixture and never a candidate of the real queues.
 | `java-coverage/native/probe/` | Real restricted probe of `Recent.java`: only its class was instrumented |
 | `java-coverage/native/outer/` | Real run filtered to `Outer.java` and its nested classes |
 | `java-coverage/.gitattributes` | Keeps LF in the recipe and the native examples byte for byte |
+
+## Python coverage environment (task T10)
+
+`python-coverage/` is **verified** as well: it runs the small Python fixture
+repository of `../python_fixture.py` under coverage.py 7.16.1. That repository
+has the dates of the Java one, so both produce the same five windows, and it is
+never a candidate of the real queues.
+
+| File | Content |
+|---|---|
+| `python-coverage/recipe/python-coverage.Dockerfile` | Python 3.12 image pinned by digest; every wheel installed with its SHA-256 |
+| `python-coverage/recipe/requirements.txt` | coverage.py, pytest and their transitive dependencies, pinned by version and hash |
+| `python-coverage/recipe/coveragerc` | Frozen configuration: branch measurement, relative paths and the exclusion pattern |
+| `python-coverage/recipe/coverage.sh` | Driver: runs the whole suite, with `--source` in the baseline and `--include` in a restricted run |
+| `python-coverage/coverage-py-tool-profile.json` | Tool profile of coverage.py for the fixture |
+| `python-coverage/coverage-py-json-3.schema.json` | The JSON report format the adapter relies on; coverage.py publishes no schema |
+| `python-coverage/native/baseline/` | Real baseline output: report, measured files and JUnit report |
+| `python-coverage/native/probe/` | Real restricted probe of `recent.py`: only that file was collected |
+| `python-coverage/native/window9/` | Real run filtered to the nine-month window; `tiny.py` is absent because the suite never imports it |
+| `python-coverage/.gitattributes` | Keeps LF in the recipe and the native examples byte for byte |

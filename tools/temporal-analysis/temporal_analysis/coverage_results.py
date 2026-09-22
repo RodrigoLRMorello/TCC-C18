@@ -159,6 +159,9 @@ class CoverageAdapter:
     native_report: str
     read_evidence: Callable[[Path, Sequence[str]], NativeEvidence]
     qualify: Callable[..., Baseline]
+    # The scope the baseline needs in the filter slot, or None when it measures everything by
+    # itself; coverage.py has to be told the roots, or it never analyses an unimported file.
+    baseline_scope: Callable[[CoverageUnit], str | None]
     probe_target: Callable[[TemporalScopes, Mapping[str, Any]], str]
     map_window: Callable[[Any, Collection[str]], Any]
     check_filter: Callable[[bytes, Any], None]
@@ -300,18 +303,44 @@ def cross_check(
 
 
 def suite_summary(reports: Iterable[bytes]) -> SuiteSummary:
-    """Totals of the JUnit XML reports of one run; each engine writes one."""
+    """Totals of the JUnit XML reports of one run.
+
+    A runner writes either one <testsuite> or a <testsuites> element with one per engine; both
+    are read, and anything else is refused instead of counted as zero.
+    """
     totals = {"tests": 0, "failures": 0, "errors": 0, "skipped": 0}
     for data in reports:
         try:
-            suite = ElementTree.fromstring(data)
+            root = ElementTree.fromstring(data)
         except ElementTree.ParseError as error:
             raise CoverageError("malformed-report", f"invalid test report: {error}") from error
-        if suite.tag != "testsuite":
-            raise CoverageError("malformed-report", f"unexpected test report <{suite.tag}>")
-        for name in totals:
-            totals[name] += _count(suite, name)
+        if root.tag == "testsuites":
+            suites = root.findall("testsuite")
+            if not suites:
+                raise CoverageError("malformed-report", "<testsuites> has no <testsuite>")
+        elif root.tag == "testsuite":
+            suites = [root]
+        else:
+            raise CoverageError("malformed-report", f"unexpected test report <{root.tag}>")
+        for suite in suites:
+            for name in totals:
+                totals[name] += _count(suite, name)
     return SuiteSummary(**totals)
+
+
+def probe_target(scopes: TemporalScopes, inventory: Mapping[str, Any]) -> str:
+    """The smallest covered file of the three-month window (plan, Section 6.5).
+
+    The baseline proves the file is reachable by the suite, and the smallest one keeps the
+    restricted proof cheap; the tie is broken by the path, so the choice is deterministic.
+    """
+    covered = {
+        file["source_path"] for file in inventory["files"] if file["covered_line_numbers"]
+    }
+    candidates = [file for path, file in scopes.windows["3"].items() if path in covered]
+    if not candidates:
+        raise CoverageError("no-probe-target", "no file of the 3-month window is covered")
+    return min(candidates, key=lambda file: (file.loc, file.path)).path
 
 
 def check_suite_passed(summary: SuiteSummary) -> None:

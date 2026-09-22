@@ -5,14 +5,14 @@ Python package for the temporal-analysis pilot described in the
 It exposes the `temporal-analysis` command with the four pilot stages:
 `preflight -> prepare -> run -> report`.
 
-> **Status:** tasks T01 to T09 implemented. The command line and its arguments
+> **Status:** tasks T01 to T10 implemented. The command line and its arguments
 > are in place, but no stage is implemented yet: every stage reports that it is
 > not implemented and exits with code `2`. The JSON Schemas, the semantic rules,
 > the eight CSV contracts, the artifact store with its attempt recovery, the
-> container executor, the history mining, the JaCoCo coverage adapter, the
-> offline diagnostic and the services of the pilot flow exist and are not yet
-> called by any stage. The flow has been validated end to end, with real
-> containers, over the Java fixture of the tests.
+> container executor, the history mining, the two coverage adapters, the offline
+> diagnostic and the services of the pilot flow exist and are not yet called by
+> any stage. The flow has been validated end to end, with real containers, over
+> the Java and the Python fixtures of the tests.
 
 ## Requirements
 
@@ -78,6 +78,8 @@ temporal-analysis pilot report    --manifest <path> --artifacts <path>
   from `full` and the adapter contract, shared by the coverage tools.
 - `temporal_analysis/jacoco_adapter.py`: JaCoCo reports and execution data,
   mapping from source files to classes, filters and normalization.
+- `temporal_analysis/coverage_py_adapter.py`: coverage.py reports and measured
+  files, statements and frozen exclusions, filters and normalization.
 - `temporal_analysis/pilot_report.py` and `temporal_analysis/pilot_summary.py`:
   the offline diagnostic, its validation rules and the fixed summary of the
   pilot.
@@ -90,8 +92,8 @@ temporal-analysis pilot report    --manifest <path> --artifacts <path>
   The six project profiles it references do not exist yet.
 - `tests/`: unit tests for this package.
 - `tests/fixtures/`: documents used only by the tests. Most are fictitious;
-  `java-coverage/` holds the verified JaCoCo environment of the Java fixture
-  repository, which is not a candidate of the real queues.
+  `java-coverage/` and `python-coverage/` hold the verified environments of the
+  two fixture repositories, which are not candidates of the real queues.
 - `docs/`: review guides for each implemented task, in Portuguese:
   [`t01-command-line-pt-br.md`](docs/t01-command-line-pt-br.md),
   [`t02-json-schemas-pt-br.md`](docs/t02-json-schemas-pt-br.md),
@@ -100,8 +102,9 @@ temporal-analysis pilot report    --manifest <path> --artifacts <path>
   [`t05-container-execution-pt-br.md`](docs/t05-container-execution-pt-br.md),
   [`t06-history-mining-pt-br.md`](docs/t06-history-mining-pt-br.md),
   [`t07-jacoco-coverage-pt-br.md`](docs/t07-jacoco-coverage-pt-br.md),
-  [`t08-offline-report-pt-br.md`](docs/t08-offline-report-pt-br.md)
-  and [`t09-first-complete-flow-pt-br.md`](docs/t09-first-complete-flow-pt-br.md).
+  [`t08-offline-report-pt-br.md`](docs/t08-offline-report-pt-br.md),
+  [`t09-first-complete-flow-pt-br.md`](docs/t09-first-complete-flow-pt-br.md)
+  and [`t10-coverage-py-pt-br.md`](docs/t10-coverage-py-pt-br.md).
 
 ## Tests
 
@@ -113,8 +116,10 @@ virtual environment, from the repository root:
 ```
 
 The container tests build small images and run them with no network; they are
-skipped when no container runtime answers. The JaCoCo tests build the Java
-environment of `tests/fixtures/java-coverage/recipe/`, so their first run
-downloads the pinned Temurin image (about 211 MB compressed) and three jars from
-Maven Central (about 4 MB). The history tests build small Git repositories with
+skipped when no container runtime answers. The coverage tests build the
+environments of `tests/fixtures/java-coverage/recipe/` and of
+`tests/fixtures/python-coverage/recipe/`, so their first run downloads the
+pinned Temurin image (about 211 MB compressed) and three jars from Maven Central
+(about 4 MB), plus the pinned Python image (about 45 MB) and six wheels from
+PyPI (about 3 MB). The history tests build small Git repositories with
 `git fast-import`; they are skipped when Git is not installed.

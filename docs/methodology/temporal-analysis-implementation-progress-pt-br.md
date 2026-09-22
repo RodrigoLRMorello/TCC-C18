@@ -790,9 +790,11 @@ o do quinto experimento exploratório.
 
 ## 8. Cobertura de testes
 
-**Situação:** em andamento. A integração do JaCoCo foi concluída em 18/09/2026
-(task T07); o primeiro fluxo completo com cobertura Java (task T09) e a
-integração do coverage.py (task T10) estão pendentes.
+**Situação:** concluída. A integração do JaCoCo foi concluída em 18/09/2026
+(task T07) e a do coverage.py em 21/09/2026 (task T10); o primeiro fluxo
+completo com cobertura Java, registrado na Seção 11, foi validado em 21/09/2026
+(task T09). As duas ferramentas da trilha de cobertura estão integradas e
+comprovadas em execuções reais.
 
 ### 8.1. Objetivo da etapa
 
@@ -804,6 +806,13 @@ execução completa filtrada depois produziria números aparentemente restritos 
 que a ferramenta tivesse sido restringida. O objetivo da primeira parte desta
 etapa foi integrar o JaCoCo, ferramenta de cobertura da trilha Java, e comprovar
 em uma execução real que a restrição acontece e pode ser demonstrada.
+
+A segunda parte integrou o coverage.py, ferramenta da trilha Python. O objetivo
+não foi repetir o trabalho em outra linguagem, mas verificar se o mesmo contrato
+de dados suporta uma ferramenta com semântica diferente: o JaCoCo mede classes
+compiladas e o coverage.py mede instruções de arquivos interpretados, com
+exclusões declaradas no próprio código-fonte e com um comportamento distinto
+para arquivos que a suíte nunca importa.
 
 ### 8.2. Descrição da abordagem
 
@@ -843,6 +852,35 @@ que a versão utilizada do JaCoCo lista toda classe recebida, inclusive as nunca
 executadas e as sem código; por isso, para o JaCoCo, a ausência de um arquivo no
 relatório invalida a condição.
 
+No coverage.py a entidade nativa é o próprio arquivo, de modo que o mapeamento é
+direto e o filtro é a lista de arquivos da janela. O denominador vem da análise
+que a ferramenta faz de cada arquivo, que informa quais instruções existem,
+quais foram executadas e quais a configuração excluiu; nenhum número é inferido
+do nome de um contador, e o adaptador ainda confere se o resumo do relatório
+concorda com as listas que ele resume.
+
+Três comportamentos da versão fixada foram medidos na fixture e determinaram o
+desenho. Primeiro, um arquivo que a suíte nunca importa é omitido do relatório
+de uma execução restrita, ao contrário do JaCoCo; esse é exatamente o caso em
+que a proposta admite o zero validado, obtido pela reconciliação com o
+inventário. Segundo, a execução de referência precisa receber as raízes de
+produção da unidade para analisar também os arquivos que a suíte nunca importa;
+sem isso o inventário perderia esses arquivos silenciosamente. Terceiro, quando
+as duas opções são passadas juntas, a opção de raízes prevalece e a lista de
+arquivos é ignorada, o que anularia a restrição sem qualquer mensagem de erro;
+por isso o roteiro de execução usa uma ou outra, nunca as duas.
+
+As exclusões são congeladas na imagem, e não lidas do repositório analisado: o
+roteiro sempre aponta para o arquivo de configuração da imagem, de modo que um
+repositório não possa alterar o que conta como linha executável. As linhas
+excluídas de cada arquivo são registradas no inventário e comparadas a cada
+execução restrita; uma divergência invalida a condição. Ao escrever essa
+configuração descobriu-se um efeito silencioso: o caractere de comentário do
+formato de configuração consome o padrão de exclusão quando ele inicia a linha,
+o que esvaziaria a lista e desligaria as exclusões sem erro. O padrão é escrito
+com uma classe de caracteres para evitá-lo, e há teste que verifica tanto o
+arquivo de configuração quanto o número de linhas excluídas na execução real.
+
 ### 8.3. O que foi implementado
 
 - o ambiente de execução do repositório de teste, com o JDK, o executor de
@@ -866,13 +904,43 @@ detectadas; duas delas, no roteiro que executa o JaCoCo, simulam um filtro
 ignorado e um relatório não restrito, e só são percebidas pelas evidências
 nativas da execução real.
 
+Da integração do coverage.py foram implementados:
+
+- um segundo repositório de teste, em Python, com as mesmas datas do primeiro,
+  de modo que as duas linguagens produzam as mesmas cinco janelas;
+- o ambiente de execução com o interpretador fixado por digest e todas as
+  bibliotecas fixadas por soma de verificação, incluindo as transitivas;
+- a configuração congelada das exclusões e o roteiro que aplica o filtro na
+  coleta e preserva a listagem dos arquivos efetivamente medidos;
+- o perfil da ferramenta, o inventário de instruções e exclusões, o mapeamento
+  direto de arquivo para entidade e o normalizador;
+- a descrição da estrutura do relatório nativo, que a ferramenta não publica,
+  como documento de referência do formato.
+
+Essa parte conta com 37 testes automatizados: 30 sobre saídas reais preservadas
+no repositório e 7 que executam a ferramenta em contêineres reais, cobrindo a
+execução de referência, a prova restrita, as cinco janelas, a comparação com o
+resultado derivado da janela completa e a retomada. A capacidade de detectar
+defeitos foi verificada com 24 alterações deliberadas, todas detectadas; duas
+delas só foram detectadas após corrigir um teste que aceitava a rejeição pela
+regra errada e após remover uma verificação redundante do adaptador.
+
+A integração exigiu uma correção no executor em contêiner: com o sistema de
+arquivos somente leitura, e sem uma pasta temporária gravável, uma suíte Python
+não executa, porque o executor de testes cria arquivos temporários. Verificou-se
+também que as pastas montadas do hospedeiro não substituem essa necessidade, já
+que o padrão usado pelas bibliotecas padrão, criar e imediatamente desvincular o
+arquivo, falha nelas. O executor passou a fornecer uma pasta temporária privada,
+em memória, descartada com o contêiner.
+
 ### 8.4. Ferramentas e componentes utilizados
 
 - JaCoCo 0.8.15, agente e interface de linha de comando;
 - Eclipse Temurin 21.0.12, como JDK;
 - JUnit Platform Console 6.1.3, como executor de testes;
-- os escopos da etapa de extração temporal, o executor em contêiner e a raiz de
-  artefatos das etapas anteriores.
+- coverage.py 7.16.1 e pytest 9.1.1, sobre Python 3.12.14;
+- os escopos da etapa de extração temporal, o executor em contêiner, a raiz de
+  artefatos e os serviços do fluxo das etapas anteriores.
 
 ### 8.5. Decisões e justificativas
 
@@ -885,27 +953,47 @@ nativas da execução real.
 | Contagem de linhas por arquivo-fonte | A soma por classe contaria duas vezes linhas compartilhadas |
 | Arquivo ausente do relatório invalida a condição | A versão fixada do JaCoCo nunca omite uma classe recebida |
 | Compilação direta e executor de testes em linha de comando no repositório de teste | Ambiente pequeno, sem acesso à rede durante a execução |
+| Arquivo ausente do relatório do coverage.py conta como zero validado | A versão fixada omite o arquivo que a suíte nunca importa, situação que a proposta prevê |
+| Execução de referência com as raízes da unidade e execução restrita com a lista de arquivos | São opções distintas da ferramenta, e passá-las juntas anula a restrição |
+| Exclusões congeladas na imagem | O repositório analisado não pode alterar o que conta como linha executável |
+| Estrutura do relatório do coverage.py descrita no repositório | A ferramenta não publica um esquema, e o formato precisa de um documento de referência |
+| Pasta temporária privada no contêiner | Sem ela uma suíte Python não executa com sistema de arquivos somente leitura, e as pastas montadas não servem para arquivos temporários desvinculados |
 
 ### 8.6. Dados produzidos
 
-Esta etapa não produziu dados do piloto. As saídas reais do JaCoCo sobre o
-repositório de teste foram preservadas como exemplos nativos e evidência do
-perfil da ferramenta.
+Esta etapa não produziu dados do piloto. As saídas reais das duas ferramentas
+sobre os repositórios de teste foram preservadas como exemplos nativos e
+evidência dos perfis correspondentes.
+
+Como verificação, as cinco janelas de cada repositório de teste foram medidas em
+execuções reais. No repositório Java, a janela completa tem 10 arquivos e 24
+linhas executáveis, com 19 cobertas, e a janela de 3 meses tem 3 arquivos e 7
+linhas, com 5 cobertas. No repositório Python, com a mesma estrutura de janelas,
+a janela completa tem 10 arquivos e 41 instruções, com 33 cobertas, e a de 3
+meses tem 3 arquivos e 12 instruções, com 10 cobertas. Os números não são
+comparáveis entre linguagens, porque as unidades contadas são diferentes, e não
+sustentam conclusão alguma: os repositórios são artificiais e existem para
+exercitar casos difíceis de mapeamento.
 
 ### 8.7. Limitações conhecidas
 
 - A integração com projetos compilados por Maven, caso dos candidatos Java da
   fila, será exercitada no perfil real do projeto selecionado.
-- A comparação entre o resultado derivado da execução completa e cada execução
-  restrita pertence ao primeiro fluxo completo.
+- O roteiro de execução do repositório Python conhece o layout desse
+  repositório, como a pasta do pacote; o perfil do projeto real precisará de um
+  roteiro correspondente.
 - Classes cujo pacote não corresponde à pasta do arquivo-fonte não podem ser
   atribuídas e reprovam a capacidade.
+- As duas ferramentas contam unidades diferentes, linhas com instruções e
+  instruções analisadas, de modo que os percentuais não são comparáveis entre as
+  linguagens; o piloto compara janelas dentro de uma mesma unidade.
 
 ### 8.8. Referências
 
-- Task T07 do [plano de implementação](temporal-analysis-implementation-plan-pt-br.md)
+- Tasks T07 e T10 do [plano de implementação](temporal-analysis-implementation-plan-pt-br.md)
   e Seções 4.3 e 5.1 da [proposta do piloto](temporal-analysis-pilot-pt-br.md).
 - [Guia técnico da T07](../../tools/temporal-analysis/docs/t07-jacoco-coverage-pt-br.md).
+- [Guia técnico da T10](../../tools/temporal-analysis/docs/t10-coverage-py-pt-br.md).
 
 ## 9. Testes de mutação
 
