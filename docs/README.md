@@ -4,6 +4,10 @@ This directory contains the human-maintained documentation for the research proj
 
 ## Contents
 
+- [`tracks/mutation/status-pt-br.md`](tracks/mutation/status-pt-br.md): current mutation implementation, real Werkzeug evidence, qualification blockers and execution limits.
+- [`tracks/mutation/protocol-proposal-pt-br.md`](tracks/mutation/protocol-proposal-pt-br.md): independent Java/PIT and Python/Cosmic Ray research protocol.
+- [`tracks/mutation/implementation-plan-pt-br.md`](tracks/mutation/implementation-plan-pt-br.md): M01–M16 architecture and acceptance criteria.
+
 - [`research/full-specification.md`](research/full-specification.md): complete academic specification and research scope.
 - [`methodology/repository-selection.md`](methodology/repository-selection.md): repository selection methodology and current progress.
 - [`methodology/temporal-analysis-pilot-pt-br.md`](methodology/temporal-analysis-pilot-pt-br.md): methodology, selected units, execution rules, and completion criteria for the temporal-analysis pilot.

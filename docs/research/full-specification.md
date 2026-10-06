@@ -177,7 +177,16 @@ Thus, the goal is to compare the application of the mutation technique to the co
 
 ### 2.4.2. Tools
 
-Mutation tests can be generated using the PiTest tool for the Java language and MutPy for the Python language. Both tools are used to generate mutants from the original source code and execute the test suite over these modified versions. In the context of this work, they will be applied both to the complete repository and to code sections selected by a temporal window, allowing comparison of the results obtained in each scenario. From these executions, it will be possible to observe metrics such as number of generated mutants, number of killed mutants, number of surviving mutants, mutation score, and the computational cost associated with the process of generating and executing mutants.
+The independent mutation track uses PIT 1.24.0 for Java and Cosmic Ray 8.7.0
+for Python, with separate selected native operator profiles. MutPy belongs to
+the historical integrated pilot and is not an active tool or fallback. The
+[mutation protocol](../tracks/mutation/protocol-proposal-pt-br.md) defines the
+methodology; the [operation guide](../../tools/mutation-analysis/README.md)
+documents the independent CLI. The same anchor SHA, full original suite,
+dependencies, image and profile are used for `full` and the 3, 6, 9 and 12-month
+windows. Only the eligible production-file filter changes, before native
+mutation generation and execution. Profiles and real candidates require
+qualification; parser fixtures and local or native fixture checks do not grant it.
 
 ---
 
@@ -195,15 +204,23 @@ Where:
 - **M(P):** total number of generated mutants;
 - **EM(P):** number of mutants equivalent to `P`.
 
-Mutation tools do not determine `EM(P)` automatically. They first report a raw
-score with an explicit denominator. The temporal-analysis pilot keeps that raw
-score as its primary deterministic result and validates an exploratory,
-stratified manual-review procedure over surviving mutants. The pilot review
-does not alter quality gates or produce a confirmatory equivalence-adjusted
-score. Before the main experiment, the review evidence must be used to freeze
-whether and how `EM(P)` will be estimated, including sampling, independent
-review, disagreement handling, and uncertainty. An unresolved mutant must never
-be silently counted as equivalent.
+The theoretical equivalence-adjusted formula above remains a reference. In
+the independent mutation protocol, `EM(P)` is unknown (`null`), and no adjusted
+score or automatic equivalence estimate is produced. The raw score is
+`killed / (killed + survived + uncovered)`, or undefined when the denominator
+is zero. Mutant timeouts, invalid, error and excluded outcomes remain separate
+and outside that denominator; uncovered requires native evidence. Command
+timeout makes a condition incomplete. Cosmic Ray timeout normalization requires
+the authorized structured per-job observer evidence, never stdout text.
+Survival alone proves neither equivalence nor a test gap.
+
+Temporal reports compare structural mutant identities within each project,
+showing killed/surviving mutants retained or lost and status changes alongside
+time savings. Empty scopes have no score or measured duration. Official
+measurement requires three independent complete stable repetitions per nonempty
+condition, retaining raw durations, median, minimum, maximum and range.
+Development uses one repetition and is explicitly non-official. Java and Python
+scores are reported separately, without a universal acceptance threshold.
 
 ---
 
@@ -260,14 +277,28 @@ states. Final datasets reference both the planned condition and the accepted
 attempt, preventing retries or partially processed artifacts from entering the
 analysis.
 
-Pilot execution completion and main-study readiness are separate decisions. The
-pilot may be execution-complete after every planned condition reaches an
+The preceding attempt rule describes the historical integrated pilot. The
+independent mutation track instead preserves three independent repetitions for
+official conditions and one for development. Its immutable per-project evidence
+and rebuildable reports follow the mutation protocol, without resuming or
+overwriting partial sessions.
+
+For the historical integrated pilot, execution completion and main-study
+readiness were separate decisions. The pilot could be execution-complete after
+every planned condition reached an
 accepted or documented terminal state, including blocked or invalid tracks.
-The original main experiment receives a `go` decision only when pilot execution
-is complete and all required Java and Python coverage, mutation, and SFL tracks
-are validated. A blocked or invalid required track produces `no-go` until the
-affected stage passes or a formal research-protocol amendment defines and
-validates a changed study.
+The original integrated main experiment required a `go` decision only when
+pilot execution was complete and all required Java and Python coverage,
+mutation, and SFL tracks were validated. A blocked or invalid required track
+produced `no-go` until the affected stage passed or a formal research-protocol
+amendment defined and validated a changed study.
+
+That integrated `go`/`no-go` gate does not govern the independent mutation
+track. Mutation does not wait for coverage or SFL; it requires its own frozen
+environment, complete original suite, native profile/candidate qualification
+and Java/Python end-to-end development proof. Official collection needs a
+subsequent explicit task. No profile is currently research-qualified by the
+fixture evidence, and scientific validation remains pending.
 
 ---
 

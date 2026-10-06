@@ -18,7 +18,7 @@ it manually when needed.
 
 This repository contains the ongoing development, automated pipelines, and predictive models for our Graduation Project (TCC) in Computer Engineering at the Escola Politécnica of the University of São Paulo (USP).
 
-The current Python implementation under [`tools/repository-screening/`](tools/repository-screening/) is auxiliary research tooling used to construct the dataset. It is not the implementation of the main temporal-analysis experiments. The temporal-analysis pilot will be implemented as an independent package under `tools/temporal-analysis/`, as defined by the [`implementation plan`](docs/methodology/temporal-analysis-implementation-plan-pt-br.md). Research data, human-maintained documentation, the static website, and the dashboard are kept in `data/`, `docs/`, `website/`, and `dashboard/` respectively.
+The current Python implementation under [`tools/repository-screening/`](tools/repository-screening/) is auxiliary research tooling used to construct the dataset. It is not the implementation of the main temporal-analysis experiments. The integrated temporal-analysis pilot under `tools/temporal-analysis/` is historical for mutation. The active mutation front is independent under `tools/mutation-analysis/`; its [current status](docs/tracks/mutation/status-pt-br.md) separates implementation evidence from incomplete real qualification. Research data, human-maintained documentation, the static website, and the dashboard are kept in `data/`, `docs/`, `website/`, and `dashboard/` respectively.
 
 ---
 
@@ -44,7 +44,7 @@ The project is built around three parallel automated validation tracks applied t
 ┌──────────────────┐    ┌──────────────────┐    ┌──────────────────┐
 │ Fault Loc. (SFL) │    │  Test Coverage   │    │ Mutation Testing │
 │  Java: Jaguar    │    │   Java: JaCoCo   │    │   Java: pitest   │
-│  Python: CharmFL │    │ Python: coverage │    │  Python: mutpy   │
+│  Python: CharmFL │    │ Python: coverage │    │ Python: Cosmic Ray│
 └──────────────────┘    └──────────────────┘    └──────────────────┘
          │                        │                        │
          └────────────────────────┼────────────────────────┘
@@ -69,7 +69,9 @@ Monitors test suites to identify which parts of the source code are exercised, f
 ### C. Mutation Testing
 Evaluates the quality and robustness of an existing test suite by injecting small, artificial syntactic faults (mutants) into the source code and verifying if the test suite is capable of detecting ("killing") them.
 * **Java Framework:** `pitest`.
-* **Python Tool:** `mutpy`.
+* **Python Tool:** Cosmic Ray 8.7.0. MutPy belongs to the historical pilot.
+
+The independent mutation implementation is in [`tools/mutation-analysis/`](tools/mutation-analysis/), with PIT 1.24.0 for Java and direct Git temporal extraction. See the [current track status](docs/tracks/mutation/status-pt-br.md): M16 remains blocked; implementation and fixture evidence do not establish scientific qualification.
 
 ### D. Mining Software Repositories (MSR)
 * **Framework:** `PyDriller` (Python). Used to clone repositories and programmatically extract structured Git metadata, including commit hashes, timestamps, authors, modified files, and lines added/deleted. This framework handles the segmentation of code into different time windows.

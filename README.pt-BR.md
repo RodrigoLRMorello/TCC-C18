@@ -18,7 +18,7 @@ regeneração manual quando necessário.
 
 Este repositório armazena o desenvolvimento, scripts de automação e modelos preditivos desenvolvidos para o nosso Trabalho de Conclusão de Curso (TCC) em Engenharia de Computação na Escola Politécnica da Universidade de São Paulo (USP).
 
-A implementação Python atual em [`tools/repository-screening/`](tools/repository-screening/) é uma ferramenta auxiliar de pesquisa usada para construir o conjunto de dados. Ela não é a implementação dos experimentos principais de análise temporal. O piloto de análise temporal será implementado como um pacote independente em `tools/temporal-analysis/`, conforme o [`plano de implementação`](docs/methodology/temporal-analysis-implementation-plan-pt-br.md). Dados da pesquisa, documentação mantida manualmente, site estático e dashboard ficam separados em `data/`, `docs/`, `website/` e `dashboard/`, respectivamente.
+A implementação Python atual em [`tools/repository-screening/`](tools/repository-screening/) é uma ferramenta auxiliar de pesquisa usada para construir o conjunto de dados. Ela não é a implementação dos experimentos principais de análise temporal. O piloto integrado em `tools/temporal-analysis/` é histórico para mutação. A frente ativa de mutação é independente em `tools/mutation-analysis/`; seu [estado atual](docs/tracks/mutation/status-pt-br.md) separa evidência de implementação da qualificação real ainda incompleta. Dados da pesquisa, documentação mantida manualmente, site estático e dashboard ficam separados em `data/`, `docs/`, `website/` e `dashboard/`, respectivamente.
 
 ---
 
@@ -45,7 +45,7 @@ O estudo avalia a hipótese inicial em três frentes de testes e depuração aut
 ┌──────────────────┐    ┌──────────────────┐    ┌──────────────────┐
 │  Loc. Falhas SFL │    │    Cobertura     │    │Teste de Mutação  │
 │  Java: Jaguar    │    │   Java: JaCoCo   │    │   Java: pitest   │
-│  Python: CharmFL │    │ Python: coverage │    │  Python: mutpy   │
+│  Python: CharmFL │    │ Python: coverage │    │ Python: Cosmic Ray│
 └──────────────────┘    └──────────────────┘    └──────────────────┘
          │                        │                        │
          └────────────────────────┼────────────────────────┘
@@ -70,7 +70,9 @@ Mapeia quais partes do código-fonte são exercitadas por uma suíte de testes, 
 ### C. Testes de Mutação
 Avalia a qualidade das suítes de testes introduzindo falhas sintáticas artificiais voluntárias (mutantes) no código para checar se os testes conseguem detectá-las e eliminá-las ("matar os mutantes").
 * **Ferramenta Java:** `pitest`.
-* **Ferramenta Python:** `mutpy`.
+* **Ferramenta Python:** Cosmic Ray 8.7.0. MutPy pertence ao piloto histórico.
+
+A implementação independente está em [`tools/mutation-analysis/`](tools/mutation-analysis/), com PIT 1.24.0 para Java e extração temporal por Git direto. Consulte o [estado atual da trilha](docs/tracks/mutation/status-pt-br.md): M16 permanece bloqueada; implementação e evidência em fixtures não constituem qualificação científica.
 
 ### D. Mineração de Repositórios de Software (MSR)
 * **Biblioteca Principal:** `PyDriller` (Python). Utilizada para clonar repositórios e extrair de forma estruturada o histórico de commits, autores, datas, arquivos modificados e linhas adicionadas/removidas, permitindo realizar os recortes temporais do código.
