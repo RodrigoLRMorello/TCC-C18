@@ -224,6 +224,10 @@ def _create_arguments(
         "--user", environment["user"],
         "--network", environment["network"],
         "--read-only",
+        # Without this, the kernel lets an unprivileged user bind the privileged ports, which the
+        # container inherits as 0. The suite of tornado checks that such a bind fails for a user
+        # without privileges, so the isolation must hold the same boundary as the host.
+        "--sysctl", "net.ipv4.ip_unprivileged_port_start=1024",
         # A read-only root leaves a test suite with nowhere to write a temporary file, and the
         # bind mounts cannot replace it: an unlinked temporary file, which is what the standard
         # libraries create, fails on them. This private in-memory folder is discarded with the

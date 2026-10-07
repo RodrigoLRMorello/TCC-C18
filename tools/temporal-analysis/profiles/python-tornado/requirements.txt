@@ -1,0 +1,4 @@
+# Installed with --no-deps --require-hashes. coverage 7.16.1 has no dependencies of its own,
+# so this file lists the whole environment. The tornado suite itself runs on the standard library.
+coverage==7.16.1 \
+    --hash=sha256:e82e10b9d290f60b63459cfb245a841aec347603997206296b93881463a93dcf

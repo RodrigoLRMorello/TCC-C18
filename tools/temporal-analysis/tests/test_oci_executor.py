@@ -112,6 +112,9 @@ class TestIsolation(ExecutorTestCase):
         self.assertEqual(create[create.index("--user") + 1], "1000:1000")
         self.assertEqual(create[create.index("--network") + 1], "none")
         self.assertIn("--read-only", create)
+        self.assertEqual(
+            create[create.index("--sysctl") + 1], "net.ipv4.ip_unprivileged_port_start=1024"
+        )
         self.assertEqual(create[create.index("--tmpfs") + 1], "/tmp:rw,nosuid,size=1g")
         self.assertEqual(create[create.index("--workdir") + 1], "/workspace/repo")
         environment = [create[index + 1] for index, item in enumerate(create) if item == "--env"]
