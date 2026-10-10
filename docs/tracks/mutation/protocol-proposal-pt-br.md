@@ -149,6 +149,17 @@ excluída sem executar testes sobre ela; esses casos permanecem nas contagens,
 com o status nativo preservado. A seleção de operadores não depende de uma
 correspondência entre Java e Python.
 
+**Revisão autorizada em 6 de outubro de 2026:** o
+[fluxo otimizado](optimized-flow-pt-br.md) substitui a exigência operacional de
+qualificação integral seguida de desenvolvimento integral antes da coleta.
+O novo contrato separa amostra técnica, autorização de coleta e aceitação após
+execuções oficiais completas e estáveis. Mantém operadores, produção elegível,
+suíte disponível e evidência estruturada de timeout. Acrescenta interrupção na
+primeira falha por mutante, paralelismo isolado com recursos congelados,
+referências explícitas para conjuntos idênticos e medição de tempo decorrido.
+As decisões datadas acima documentam a evolução; seus requisitos substituídos
+não se aplicam aos novos artefatos `mutation-flow-v2`.
+
 ## 3. Medidas propostas
 
 Registrar por condição o total de mutantes gerados, mortos, sobreviventes, não
@@ -208,9 +219,10 @@ em cada perfil.
 A geração, execução e normalização nativas têm provas de implementação em
 fixtures Java/Python; a rastreabilidade temporal e a detecção de instabilidade
 estão implementadas. Isso não substitui a qualificação em candidatos reais.
-Antes das medições oficiais, ainda faltam a conclusão da prova real M16 nas
-duas linguagens, aceite individual do corpus e aprovação de pesquisa vinculada
-a SHA, imagem, suíte, perfil e evidência completa. A tentativa Werkzeug com
+No fluxo revisado, antes da coleta ainda faltam validação técnica real e
+autorização individual vinculada a SHA, imagem, suíte, perfil e triagem. O aceite
+final do corpus depende da coleta completa e estável, posteriormente auditada.
+A tentativa Werkzeug com
 timeout de 600 segundos terminou bloqueada; consulte o [estado atual](status-pt-br.md).
 
 A [especificação geral](../../research/full-specification.md) já descreve a

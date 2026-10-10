@@ -6,6 +6,15 @@ library. Methodology: [protocol proposal](../../docs/tracks/mutation/protocol-pr
 
 Scope: [M01–M15](../../docs/tracks/mutation/implementation-plan-pt-br.md).
 
+**Operational revision, 6 October 2026:** new executions use
+[`mutation-flow-v2`](../../docs/tracks/mutation/optimized-flow-pt-br.md).
+Technical qualification enumerates the full production inventory and tests a
+deterministic sample. Responsible collection approval precedes three complete,
+independent repetitions per distinct file set; final corpus acceptance follows
+native audit of those runs. Complete development runs are optional. Identical
+conditions use explicit references, not additional measurements. The dated
+acceptance sections below describe historical contracts and evidence.
+
 **Current status, verified 6 October 2026:** see the [track status](../../docs/tracks/mutation/status-pt-br.md). M16 remains incomplete. The real Werkzeug attempt with a 600-second per-mutant limit passed baseline/scopes but stopped on 5 October at session 39 with Docker exit 125 (`unexpected EOF`); 38 of 54 sessions were audited. Its native decision is `blocked`, with `qualified=false`. No five-scope development or official measurement was completed. The dated acceptance sections below are historical snapshots; their pending/running statements do not supersede this status.
 
 Profile/configuration validation, immutable persistence, Git scopes, Docker
@@ -18,7 +27,7 @@ Cosmic Ray 8.7.0 fixture evidence with an explicitly authorized pre-init adapter
 M11 structural normalization and M12 condition/repetition execution are implemented.
 Python status normalization now requires the explicitly authorized structured
 timeout observer. Historical unobserved sessions remain blocked. Official execution
-still requires a research-qualified profile. M13 corpus consolidation is implemented;
+requires responsible collection approval for the new flow. M13 corpus consolidation is implemented;
 real acceptance remains blocked without supplied candidates, individual screening
 links and qualified profiles. Temporal reporting reconstructs mode-specific
 results without executing tools or granting qualification.
@@ -60,10 +69,13 @@ These templates are not accepted candidates or executed results.
 Local relative filesystem inputs resolve beside `PROJECT.json`. Source and
 class paths are literal relative POSIX paths, without globs or traversal;
 only `production_roots` permits `.`. No exclusion is inferred from a name.
-Argument vectors remain unchanged and are never executed by validation.
+Validation never executes project commands. Baseline preserves its argument
+vector; mutation tests add the supported runner's fail-fast flag.
 `validate` only invokes read-only Git object inspection to require an existing
 full 40-digit commit SHA. Clean HEAD and complete history checks belong to M04.
 All timeouts are positive integer seconds, excluding booleans.
+Optional `workers` is a positive integer, default `1`. It controls isolated
+Python file sessions or PIT native threads and is frozen before baseline.
 
 Java requires `build_system`, `build_argv`, nonempty `class_output_paths`,
 and `pit_argv`. Exactly one standalone `{filter}` follows `--settings`
@@ -111,8 +123,9 @@ mutation-analysis validate --config PROJECT.json
 mutation-analysis scopes --config PROJECT.json --output OUTPUT
 mutation-analysis baseline --config PROJECT.json --output OUTPUT
 mutation-analysis qualify --config PROJECT.json --output OUTPUT
-mutation-analysis run --config PROJECT.json --output OUTPUT --mode development
-mutation-analysis report --config PROJECT.json --output OUTPUT --mode development
+# Supply the responsible schema-v2 collection approval after reviewing qualify:
+mutation-analysis run --config PROJECT.json --output OUTPUT --mode official
+mutation-analysis report --config PROJECT.json --output OUTPUT --mode official
 mutation-analysis corpus --configs PROJECT-LIST.json --output OUTPUT
 ```
 
@@ -165,8 +178,9 @@ core/ReplaceBinaryOperator_Sub_Add
 
 They implement `<`/`<=`, `>`/`>=`, `==`/`!=`, `and`/`or` and `+`/`-` in both
 directions. These expressions illustrate operators; they are not executed
-candidate results. Python's TOML keeps the full `baseline_argv` as
-`test-command`. PIT keeps the available full suite and fixes native
+candidate results. Python's TOML uses the full available suite with `-x`
+for pytest or `-f` for unittest; custom runner commands remain unchanged.
+PIT keeps the available full suite, fixes `fullMutationMatrix=false` and native
 `timeoutFactor=1.25` and `timeoutConstant=4000` ms. These differ from the overall
 command timeout. Python's per-mutant timeout is likewise separate. Its structured
 observer distinguishes actual timeout from a failing test printing `timeout`.
@@ -186,6 +200,8 @@ OUTPUT/<project_id>/
     native/
     mutants.jsonl
     result.json
+    timing.json
+  # An identical noncanonical scope contains only reference.json.
   report.json
   report.md
 OUTPUT/corpus/mutation-corpus.json
@@ -228,17 +244,20 @@ prerequisite failure. Development reports retain non-comparable states and
 reasons; official reports refuse blocked, incomplete or unstable data.
 Malformed or missing artifacts cause an error rather than invented results.
 
-Development has one repetition and is visibly **não oficial**. Official measurement
-requires a research-qualified profile and three independent complete stable
-repetitions per nonempty scope; empty scopes use one marker. Reports show raw
+Development has one repetition and is visibly **não oficial**. New official measurement
+requires responsible collection approval and three independent complete stable
+repetitions per distinct nonempty file set; empty scopes use one marker. Reports show raw
 durations, median, minimum, maximum and range (`maximum - minimum`) for those
-three stable repetitions. Preparation, baseline, auxiliary dump/audit work and
-report generation remain separate from native mutation duration. PIT measures
-its complete mutation command; Cosmic Ray sums each session's `init + exec`.
+three stable repetitions. New `duration_seconds` measures elapsed wall time
+including condition setup, generation, execution, dump/audit and normalization.
+Image preparation, baseline, qualification and report generation stay outside
+that measurement. `timing.json` preserves native effort separately: PIT command
+time or summed Cosmic Ray `init + exec`. Shared conditions name their canonical
+source and never claim independent observations.
 Time savings accompany identity/status losses within one project; Java/Python
 scores are never added or directly ranked, and no universal threshold is imposed.
 
-Only after real qualification and M16, and a subsequent explicit collection task,
+After technical validation and responsible collection authorization,
 the corresponding commands are:
 
 ```powershell
@@ -1525,7 +1544,8 @@ fields, without accepting extra fields or duplicate JSON keys:
 
 | Approval field | Required value |
 | --- | --- |
-| `schema_version` | Integer `1`, not a boolean. |
+| `schema_version` | Integer `2` for `mutation-flow-v2`; integer `1` only for historical flow evidence. |
+| `purpose`, `mutation_argv`, `workers` | New flow: `collection`, exact mutation test vector and frozen positive worker count. |
 | `evidence_kind`, `decision` | `real-project`, `approved`. Other decisions block acceptance. |
 | `responsible`, `decided_at` | Nonempty researcher identification and ISO 8601 timestamp with timezone. |
 | `project_id`, `anchor_sha`, `image_digest` | Exact project, full SHA and frozen image digest. |
@@ -1543,21 +1563,23 @@ fixture. A declaration alone cannot bypass missing, partial, failed, inconsisten
 or tampered native evidence. The existing native audit still checks full inventory,
 suite/environment, PIT XML or Cosmic Ray SQLite/dumps and structured timeout events.
 
-`corpus` now marks a candidate `accepted` only after complete audited native
-checks, complete audited five-scope development results and valid responsible
-approval with its individual screening record. It preserves the approval object
+For the new flow, `corpus` marks `ready-for-collection` after complete technical
+checks and responsible authorization, writing `collection-readiness.json`.
+It marks `accepted` only after complete stable official runs are independently
+audited against native evidence, writing `mutation-corpus.json`. Development is
+optional. Historical evidence retains its previous audit rules. It preserves the approval object
 and reference paths in the immutable corpus decision. Languages remain independent;
 one accepted Python project does not make a Java/Python corpus ready.
 
 `run --mode official` additionally requires responsible approval, even if someone
 sets a native profile's qualification flag. It audits native prerequisites before
-launching a condition, derives the approved effective profile in memory and records
+launching a condition and records
 the complete approval in each immutable official `input.json`. Locks, native
 profiles and decisions retain their original bytes. New official reports require
 the preserved approval snapshot to match the referenced responsible decision;
 changed/missing approvals block reconstruction without replacing the old projection.
-Development continues using selected profiles and remains explicitly nonofficial.
-This capability does not authorize official collection during M16.
+Profiles remain selected in immutable native evidence. Collection authorization
+does not itself constitute scientific acceptance. Development remains nonofficial.
 
 Implementation changes are limited to configuration/reference normalization,
 `research_approval.py`, corpus acceptance, approval consumption in the existing
@@ -1623,124 +1645,72 @@ All 15 paths produced empty diagnostics (`whitespace-retry.json`/`.log`).
 Each exit 1 denotes the difference against an empty file, not a whitespace
 finding. No runtime/test code changed after the successful full suite.
 
-## Real Werkzeug preparation — 3 October 2026
+## Werkzeug technical validation — verified 8 October 2026
 
-The responsible researcher selected Werkzeug at
-`594452f6a4fe4de38a544962fbf04bfc9d37fbc2` and authorized native qualification.
-This selection does not approve a research profile or candidate. The complete,
-clean, non-shallow checkout has 3,128 first-parent commits. The original source
-archive, project-specific image preparation, configuration and test commands are
-preserved in `qualification-harnesses/mutation-werkzeug-2026-10-03/`.
+The preserved real-project attempt is
+[`werkzeug-2026-10-06-short-214807`](../../qualification-artifacts/mutation-m16/werkzeug-2026-10-06-short-214807/launch/result.json).
+It completed on 6 October 2026 at 22:31 São Paulo time with exit 0 under
+`mutation-flow-v2`. The anchor is `594452f6a4fe4de38a544962fbf04bfc9d37fbc2`.
+The current inputs are
+[`project-with-package-lf-timeout-600.json`](../../qualification-harnesses/mutation-werkzeug-2026-10-03/project-with-package-lf-timeout-600.json)
+and `Dockerfile-package-installation` in the same harness. The original source
+archive, frozen upstream dependencies, installed distribution and disposable
+source import priority are retained. Candidate production and tests are unchanged.
 
-Actual native preparation and diagnostics are preserved in
-`qualification-artifacts/mutation-m16/werkzeug-2026-10-03/`. Its README maps the
-commands and results to the still-incomplete M16 criteria. The first full-suite
-attempt failed (1,038 passed, 18 failed, 9 errors) because the image imported
-source without the installed distribution metadata required by the server.
-The upstream tox configuration installs a wheel; the corrected image installs
-that original wheel without changing candidate production or tests, and gives
-the disposable checkout import priority, including in child processes.
+| Stage | Preserved result |
+|---|---|
+| Validate and scopes | Exit 0; full=54, 3=47, 6=47, 9=48, 12=48 files. |
+| Full original baseline | Exit 0; 1,064 tests passed in 44.10 seconds. |
+| Complete enumeration | 744 opportunities across 54 production files; all ten operators available. |
+| Short technical sample | Ten mutants: six killed, three survived and one 600-second timeout. |
+| Technical decision | `state=complete`, `reason=null`; native receipts, SQLite, dumps and observer events audited. |
+| Entire launcher | Exit 0; 43 minutes 20 seconds elapsed, including preparation. |
+| Complete development / official collection | Not started; scientific acceptance remains pending. |
 
-The corrected supplementary native full-suite command
-`python -m pytest -v --tb=short` reports **1,064 passed in 47.98 seconds**, exit 0,
-with no skips. Its complete Docker argv, image, timeout, wall duration and output
-are preserved in `preflight-tests-2.json` and its stdout/stderr logs. Import
-inspection confirms Python 3.11.17, Cosmic Ray 8.7.0, pytest 9.1.1 and imports
-from `/workspace/repo/src/werkzeug/__init__.py`. This is environment evidence,
-not the subsequent frozen CLI baseline, mutation qualification or scientific
-validation. Initial failures and a rebuild syntax error remain preserved.
+The [technical decision](../../qualification-artifacts/mutation-m16/werkzeug-2026-10-06-short-214807/output/werkzeug/qualification/decision.json)
+and [project lock](../../qualification-artifacts/mutation-m16/werkzeug-2026-10-06-short-214807/output/werkzeug/project.lock.json)
+preserve the selected environment and sample. `profile.qualified=false` is
+expected at this stage. The sample adapter forwards positional and keyword
+arguments, including the native `on_task_complete` callback. The baseline uses
+the supplied full-suite command; mutant execution adds pytest `-x`.
 
-The actual project also exposed a history-verification bottleneck: twenty
-separate parent-object checks took 3.4215748 seconds, projecting about nine
-minutes per complete pass. An independent read-only batch check validated all
-3,128 exact commit identities/types in 0.2102898999582976 seconds. Both commands
-and results are preserved. The researcher was offered a prior correction with
-regression tests or continuation with unchanged serial checks; the agent has
-not selected either or edited the core implementation.
+The three distinct conditions are full, 3 months (also representing 6) and
+9 months (also representing 12). Optional development runs each once; official
+collection runs each three times after a separately supplied bound approval.
+No full development prerequisite, research approval or official execution is
+inferred from the successful sample. See the
+[current status](../../docs/tracks/mutation/status-pt-br.md),
+[optimized flow](../../docs/tracks/mutation/optimized-flow-pt-br.md) and
+[harness guide](../../qualification-harnesses/mutation-werkzeug-2026-10-03/README.md).
 
-The original scopes/baseline invocations continue auditing unchanged history.
-Their output root must remain preserved; the original baseline image lacked
-package metadata. A corrected baseline needs `project-with-package.json` and
-a fresh output root. Native mutation sessions, all five development conditions,
-identity/filter audit, report, explicit research approval and Java candidate
-evidence remain pending. No research approval, qualification override, official
-collection or commit was created.
+## Git history and lineage handling
 
-## Authorized Git audit correction — 3 October 2026
+The authorized history audit uses one
+`git cat-file --batch-check=%(objectname) %(objecttype)` process for all
+first-parent commits. Returned identities/types, continuity to the real root,
+UTC dates, complete history and the clean anchored checkout remain audited.
+Each operation performs a fresh audit; there is no persistent history cache.
+The executor separately verifies exact regular-file bytes with blob batch reads.
 
-The responsible researcher authorized the recommended history-audit correction.
-`history_scopes.py` now verifies all first-parent commit objects with one
-`git cat-file --batch-check=%(objectname) %(objecttype)` process. Every returned
-identity/type must match exactly, including anchor and root; exit zero alone
-does not prove that an object exists. Continuity, real root, dates, shallow and
-grafted history, clean checkout and fixed HEAD remain audited. Duplicate history
-traversal within one operation is removed; each later operation performs a fresh
-audit, without a persistent cache. Rename/copy policy and scope calculations
-are unchanged.
+The selectively reused T06 approach reads first-parent raw diffs in one Git
+log and moves production lineages together. It uses
+`-M50% -C50% --find-copies-harder -l0 --no-rename-empty`. Empty files do not form
+rename/copy pairs; copies begin independent destination lineages. Equal rename
+alternatives block rather than silently assigning history. Raw blob identities
+distinguish content changes from permission-only edits. Portable paths, literal
+roots, exclusions and nesting remain enforced. No pilot mutation or coverage
+adapter was imported into the standalone front.
 
-The original implementation fails the new batching regression. The final
-focused suite reports 35 tests, OK, two optional native skips, exit 0. The full
-suite reports **185 tests, OK, 12 optional native skips, exit 0**, 596.137 seconds.
-Commands, initial failures, final results, source whitespace and compilation
-checks are preserved in the Werkzeug evidence README and `history-*.log/json`.
-Real Werkzeug checkout audit now completes in **1.6707617999054492 seconds**;
-this measures checkout integrity, not complete temporal diff/lineage mining.
+## Cleanup authorized on 8 October 2026
 
-The first CLI baseline separately blocked because the original working tree
-converted `.devcontainer/devcontainer.json` to CRLF. Its clean Git status does
-not prove exact blob bytes. That checkout and blocked lock remain intact. A
-fresh checkout persists `core.autocrlf=false` and `core.eol=lf`; the corrected
-wheel/checkout configuration is
-`qualification-harnesses/mutation-werkzeug-2026-10-03/project-with-package-lf.json`.
-Its actual CLI baseline in `output-2/werkzeug` passed **1,064 tests in 113.61
-seconds**, exit 0, with full command/image/configuration and non-root offline OCI
-receipts. The selected Cosmic Ray profile remains `qualified=false`.
+The researcher requested deletion without archiving of three superseded
+Werkzeug attempts: initial preparation, the old Docker-blocked qualification
+and the first short attempt blocked by the sample adapter. Their raw logs and
+receipts were removed and are no longer cited as available implementation proof.
+The complete short qualification, candidate-selection records and harness
+inputs remain available. `/qualification-artifacts/` is ignored by Git; the
+ignore rule does not delete local evidence or hide source/configuration changes.
 
-The original scope mining then exposed a distinct methodological block. In
-commit `ea3d34cf4a25020bf1ed8e5048011b1bfd296ebd` (26 January 2019), Git reports a
-`C100` copy to `werkzeug/middleware/__init__.py`. Its empty blob matches five
-paths in the first parent; the current auditor rejects a non-unique copy origin.
-`ambiguous-copy-evidence.json` preserves the exact commit, parent, bytes, matching
-paths and full native diff. The researcher was offered explicit clarification
-that copies begin independent destination lineages while rename continuity
-remains strict, or continuation of the current rule with investigation of another
-candidate. The reply requested an explanation, without selecting either.
-No method change or production exclusion was applied. Native qualification,
-five-condition development, report and research approval therefore remain pending;
-M16 also still needs Java candidate evidence. No official collection or commit
-was made.
-
-## Selective T06 extraction reuse — 3 October 2026
-
-The responsible operator authorized the recommended extraction scope from
-`feat/temporal-extractor`, commit `a9c8e86d1a711a78735d3a7bd967d66faae85c83`.
-Only the Git extraction approach, additional regression cases and their
-methodological explanation are adapted. The existing real temporary Git
-fixture is reused; no duplicate fixture package, pilot dependency, coverage
-adapter, retry machine or CSV contract is imported.
-
-Scope mining now reads all first-parent raw diffs in one Git log and moves
-all production lineages together. Raw blob identities distinguish content
-edits from permission changes without additional per-file Git lookups.
-`-M50% -C50% --find-copies-harder -l0 --no-rename-empty` is explicit. Empty
-files do not form rename/copy pairs. Copies begin at their destination event
-and never inherit source history, so equal alternatives that are both copies
-do not block. Equal reported similarity involving a rename still blocks,
-including rename-versus-copy; the alternative is measured by the same Git
-diff with the selected source excluded. These rules apply to every candidate.
-
-Existing anchor/clean-checkout checks, fresh ordered commit-object audits,
-Git timeout, literal roots (including `.`), exclusions, empty/equal windows,
-portable paths and JSON output contracts remain in force. Inherited `GIT_*`
-variables and global/system Git configuration cannot redirect extraction.
-Partial clones and warnings that rename detection was skipped block the
-operation. New tests cover those cases, nonidentical rename ties, empty
-files and the absence of inherited copy history. Test fixture clones set LF
-explicitly instead of depending on the host's global checkout conversion.
-
-The real Werkzeug extraction completed in 10.6605628 seconds at
-`594452f6a4fe4de38a544962fbf04bfc9d37fbc2`: `full=54`, `3=47`, `6=47`,
-`9=48`, `12=48`. All five path sets match the independently executed T06
-reference and satisfy nesting. Evidence and exact commands are recorded in
-[the Werkzeug attempt](../../qualification-artifacts/mutation-m16/werkzeug-2026-10-03/README.md).
-This extraction result does not qualify a mutation profile or candidate.
+The frozen configuration retains its original reserved approval path, whose
+file has not been supplied. The cleanup does not change that configuration,
+rewrite the successful lock or authorize a complete validation/official run.

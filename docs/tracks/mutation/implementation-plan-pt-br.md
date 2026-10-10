@@ -216,6 +216,14 @@ mutation-analysis report --config PROJECT.json --output OUTPUT --mode developmen
 mutation-analysis corpus --configs PROJECT-LIST.json --output OUTPUT
 ```
 
+**Revisão de 6 de outubro de 2026:** para novos artefatos `mutation-flow-v2`,
+seguir o [fluxo otimizado](optimized-flow-pt-br.md). `qualify` executa uma amostra
+técnica após enumeração completa; `official` exige autorização externa de coleta,
+e o aceite final exige auditoria das três repetições completas de cada conjunto
+distinto. Desenvolvimento completo é opcional. Condições idênticas usam
+`reference.json`; `timing.json` separa tempo decorrido e soma nativa. As descrições
+e evidências datadas de M08/M10/M12/M13/M16 abaixo preservam o fluxo anterior.
+
 Os seis comandos por projeto recebem os mesmos dados; `baseline` cria o
 registro congelado do ambiente, `qualify` exige esse registro,
 `run --mode development` exige checks nativos completos e `run --mode official`
