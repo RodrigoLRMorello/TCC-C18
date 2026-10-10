@@ -45,8 +45,11 @@ def contained_path(root: Path, relative_path: str) -> Path:
 
 def _is_junction(path: Path) -> bool:
     """Use reparse metadata also available on supported Python 3.11 hosts."""
+    mount_point_tag = getattr(stat, "IO_REPARSE_TAG_MOUNT_POINT", None)
+    if mount_point_tag is None:
+        return False
     try:
         metadata = path.lstat()
     except FileNotFoundError:
         return False
-    return getattr(metadata, "st_reparse_tag", 0) == stat.IO_REPARSE_TAG_MOUNT_POINT
+    return getattr(metadata, "st_reparse_tag", 0) == mount_point_tag

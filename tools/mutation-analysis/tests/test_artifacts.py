@@ -9,6 +9,7 @@ import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from mutation_analysis.artifacts import (
@@ -27,6 +28,13 @@ class ArtifactTests(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.directory = Path(temporary.name)
         self.root = self.directory / "output" / "example"
+
+    def test_artifacts_publish_without_windows_reparse_constants(self) -> None:
+        # POSIX stat has no IO_REPARSE_TAG_MOUNT_POINT constant.
+        with patch("mutation_analysis.paths.stat", SimpleNamespace()):
+            destination = write_json_once(self.root, "input.json", {"platform": "posix"})
+        self.assertEqual(json.loads(destination.read_text(encoding="utf-8")),
+                         {"platform": "posix"})
 
     def test_second_write_preserves_original_bytes(self) -> None:
         for relative_path in (
