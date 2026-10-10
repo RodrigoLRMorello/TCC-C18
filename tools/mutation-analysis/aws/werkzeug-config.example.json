@@ -1,0 +1,18 @@
+{
+  "project_id": "werkzeug",
+  "language": "python",
+  "repository_path": "/home/ubuntu/mutation-targets/werkzeug",
+  "anchor_sha": "594452f6a4fe4de38a544962fbf04bfc9d37fbc2",
+  "production_roots": ["src/werkzeug"],
+  "excluded_paths": [],
+  "dockerfile": "../../../qualification-harnesses/mutation-werkzeug-2026-10-03/Dockerfile-package-installation",
+  "build_context": "../../../qualification-harnesses/mutation-werkzeug-2026-10-03",
+  "container_user": "65532:65532",
+  "baseline_argv": ["python", "-m", "pytest", "-v", "--tb=short"],
+  "baseline_timeout_seconds": 1800,
+  "mutation_timeout_seconds": 172800,
+  "mutant_timeout_seconds": 600,
+  "workers": 1,
+  "screening_reference": "../../../data/processed/repository-test-validation-results.csv",
+  "research_approval": "../../../qualification-artifacts/aws-werkzeug/research-approval.json"
+}

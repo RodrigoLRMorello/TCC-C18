@@ -6,6 +6,13 @@ library. Methodology: [protocol proposal](../../docs/tracks/mutation/protocol-pr
 
 Scope: [M01–M15](../../docs/tracks/mutation/implementation-plan-pt-br.md).
 
+AWS EC2 Linux VM execution: [Portuguese operational guide](../../docs/tracks/mutation/aws-vm-pt-br.md).
+`python -m mutation_analysis.aws_vm` orchestrates technical preparation and,
+after existing responsible approval checks, official collection. Docker runs
+on the instance; operational metadata uses IMDSv2 without AWS SDK dependencies
+or IAM credentials. The integration does not execute development runs or
+provision cloud resources; the real EC2 trial remains pending.
+
 **Operational revision, 6 October 2026:** new executions use
 [`mutation-flow-v2`](../../docs/tracks/mutation/optimized-flow-pt-br.md).
 Technical qualification enumerates the full production inventory and tests a
