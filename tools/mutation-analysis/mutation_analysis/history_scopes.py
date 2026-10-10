@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import io
 import os
 import re
 import subprocess
@@ -242,6 +243,31 @@ class _GitRepository:
     def file_bytes(self, commit_sha: str, path: str) -> bytes:
         """Read one anchor-tree file without consulting the working tree."""
         return self._run("show", f"{commit_sha}:{path}")
+
+    def blob_bytes(self, identities: Sequence[str]) -> dict[str, bytes]:
+        """Read exact immutable blobs in one checked batch, without filters or textconv."""
+        ordered = sorted(set(identities))
+        if not all(re.fullmatch(r"[0-9a-f]{40}", identity) for identity in ordered):
+            raise HistoryScopesError("batch blob IDs must be complete Git object IDs")
+        if not ordered:
+            return {}
+        stream = io.BytesIO(self._run("cat-file", "--batch", input_data=(
+            "\n".join(ordered) + "\n"
+        ).encode("ascii")))
+        contents = {}
+        for identity in ordered:
+            header = stream.readline().rstrip(b"\n").split(b" ")
+            if (len(header) != 3 or header[0] != identity.encode("ascii")
+                    or header[1] != b"blob" or not header[2].isdigit()):
+                raise HistoryScopesError("batch blob identity, type or size differs")
+            size = int(header[2])
+            content = stream.read(size)
+            if len(content) != size or stream.read(1) != b"\n":
+                raise HistoryScopesError("batch blob content is truncated")
+            contents[identity] = content
+        if stream.read():
+            raise HistoryScopesError("unexpected trailing batch blob data")
+        return contents
 
     def _text(self, *arguments: str) -> str:
         output = self._run(*arguments)

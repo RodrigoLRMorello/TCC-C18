@@ -182,7 +182,7 @@ class ConfigTests(unittest.TestCase):
         for example in self.examples:
             data = self.fill_example(example)
             for field in data:
-                if field in {"screening_reference", "research_approval"}:
+                if field in {"screening_reference", "research_approval", "workers"}:
                     continue
                 invalid = dict(data)
                 del invalid[field]
@@ -279,6 +279,18 @@ class ConfigTests(unittest.TestCase):
         ):
             for value in (0, -1, True, 1.5, "30", None):
                 self.assert_invalid(field, value)
+
+    def test_workers_are_optional_positive_integers_and_do_not_change_baseline(self) -> None:
+        data = dict(self.data)
+        data.pop("workers")
+        config = load_config(self.write(data))
+        self.assertEqual(config.workers, 1)
+        configured = load_config(self.write({**data, "workers": 2}))
+        self.assertEqual(configured.workers, 2)
+        self.assertEqual(configured.baseline_argv, config.baseline_argv)
+        self.assertEqual(configured.mutation_argv, (*config.baseline_argv, "-x"))
+        for value in (0, -1, True, 1.5, "2", None):
+            self.assert_invalid("workers", value)
 
     def test_removed_container_sysctls_is_an_unknown_field_before_native_calls(self) -> None:
         for example in self.examples:

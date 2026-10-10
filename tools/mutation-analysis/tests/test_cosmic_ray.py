@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import ast
 import copy
 import io
 import json
@@ -12,6 +13,7 @@ import unittest
 from contextlib import closing, redirect_stderr
 from dataclasses import replace
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 from mutation_analysis.artifacts import ImmutableArtifactError
@@ -86,6 +88,45 @@ class CosmicRayTests(unittest.TestCase):
         self.assertNotIn("cr-filter", source)
         with self.assertRaises(ImmutableArtifactError):
             materialize_cosmic_adapter(self.root)
+
+    def test_sample_distributor_forwards_native_callback_and_filters_only_selected_jobs(self):
+        path = materialize_cosmic_adapter(self.root)
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        wrapper = next(node for node in ast.walk(tree)
+                       if isinstance(node, ast.FunctionDef) and node.name == "selected_call")
+        distributor = object()
+        options = {"native-option": "unchanged"}
+        pending = [SimpleNamespace(job_id=f"job-{index}") for index in range(4)]
+        callback = Mock()
+        result = object()
+
+        def observed_call(instance, pending_work, command, limit, distributor_config, on_task_complete):
+            self.assertIs(instance, distributor)
+            self.assertEqual(command, "python -m pytest -x")
+            self.assertEqual(limit, 600)
+            self.assertIs(distributor_config, options)
+            self.assertIs(on_task_complete, callback)
+            for work in pending_work:
+                on_task_complete(work.job_id, work)
+            return result
+
+        native_arguments = ("python -m pytest -x", 600, options)
+        calls = (
+            ("positional", (*native_arguments, callback), {}),
+            ("keyword-callback", native_arguments, {"on_task_complete": callback}),
+            ("all-keywords", (), {"command": native_arguments[0], "limit": 600,
+                                  "distributor_config": options, "on_task_complete": callback}),
+        )
+        for selected in ({"job-1", "job-3"}, set()):
+            namespace = {"selected": selected, "observed_call": observed_call}
+            exec(compile(ast.Module(body=[wrapper], type_ignores=[]), str(path), "exec"), namespace)
+            for style, args, kwargs in calls:
+                with self.subTest(style=style, selected=selected):
+                    callback.reset_mock()
+                    returned = namespace["selected_call"](distributor, iter(pending), *args, **kwargs)
+                    self.assertIs(returned, result)
+                    self.assertEqual(callback.call_args_list,
+                                     [((work.job_id, work), {}) for work in pending if work.job_id in selected])
 
     def test_empty_scope_does_not_materialize_or_execute(self):
         executor = Mock()
@@ -171,7 +212,7 @@ class CosmicRayTests(unittest.TestCase):
         executor = DockerOciExecutor()
         with patch.object(executor, "_run", side_effect=FakeDocker().run):
             prepare_baseline(self.config, output, executor=executor)
-        with patch("mutation_analysis.cosmic_ray.probe_cosmic_ray", side_effect=CosmicRayBlockedError("native failure")):
+        with patch("mutation_analysis.qualification.probe_cosmic_ray", side_effect=CosmicRayBlockedError("native failure")):
             with self.assertRaises(CosmicRayBlockedError):
                 qualify_cosmic_ray(self.config, output)
         decision = json.loads((output / self.config.project_id / "qualification/decision.json").read_text())
@@ -204,13 +245,13 @@ class RealCosmicRayTests(unittest.TestCase):
             self.assertEqual(decision["tool_version"], "8.7.0")
             self.assertEqual(decision["native_catalog_count"], 213)
             checks = decision["native_checks"]
-            self.assertEqual([item["source_path"] for item in checks], [SOURCE, "production/support.py"])
+            self.assertEqual([item["source_path"] for item in checks], [SOURCE])
             self.assertEqual(checks[0]["mutation_count"], 10)
             self.assertTrue(all(check["audit_duration_seconds"] >= 0 for check in checks))
             self.assertTrue(all(item["opportunity_count"] == 1 and item["executed_count"] == 1
                                 for item in checks[0]["operator_observations"]))
-            self.assertEqual(sum(item["opportunity_count"] == 0 for item in checks[1]["operator_observations"]), 9)
-            self.assertEqual(decision["duration_seconds"], sum(item["duration_seconds"] for item in checks))
+            self.assertEqual(decision["sample"]["enumerated_counts"]["production/support.py"], 1)
+            self.assertEqual(len(decision["sample"]["selected"]), 10)
             restricted = execute_cosmic_sessions(
                 config, decision["image_digest"], (SOURCE,), (SOURCE, "production/support.py"),
                 root / "qualification/native/restricted",
@@ -226,7 +267,7 @@ class RealCosmicRayTests(unittest.TestCase):
             initial = read_cosmic_dump(selected_dir / "initial-dump/stdout.log", SOURCE, completed=False)
             self.assertEqual({mutation["module_path"] for mutation, _ in initial.values()}, {SOURCE})
             self.assertEqual({mutation["operator_name"] for mutation, _ in initial.values()}, set(config.profile.operators))
-            full = read_cosmic_dump(full_dir / "final-dump/stdout.log", SOURCE, completed=True)
+            full = read_cosmic_dump(full_dir / "final-dump/stdout.log", SOURCE, completed=True, allow_pending=True)
             selected = read_cosmic_dump(selected_dir / "final-dump/stdout.log", SOURCE, completed=True)
             self.assertEqual(sorted(json.dumps(item[0], sort_keys=True) for item in full.values()),
                              sorted(json.dumps(item[0], sort_keys=True) for item in selected.values()))

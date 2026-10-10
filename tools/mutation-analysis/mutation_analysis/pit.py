@@ -10,11 +10,9 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 from mutation_analysis.artifacts import write_immutable_bytes, write_json_once
-from mutation_analysis.baseline import require_baseline
 from mutation_analysis.config import ProjectConfig
-from mutation_analysis.history_scopes import _GitRepository, build_temporal_scopes, validate_checkout
-from mutation_analysis.java_mapping import build_java_mapping, selected_classes, validate_binary_name
-from mutation_analysis.oci_executor import DockerOciExecutor, OciExecutionError
+from mutation_analysis.java_mapping import selected_classes, validate_binary_name
+from mutation_analysis.oci_executor import DockerOciExecutor
 from mutation_analysis.paths import contained_path
 from mutation_analysis.profiles import load_profile
 
@@ -58,7 +56,7 @@ class PitMutation:
 
 
 def materialize_pit_filter(
-    output_dir: Path, build_system: str, classes: Sequence[str], *, dry_run: bool,
+    output_dir: Path, build_system: str, classes: Sequence[str], *, dry_run: bool, workers: int = 1,
 ) -> Path:
     """Emit exact targets with the entire test suite available in both build systems."""
     if isinstance(classes, (str, bytes)) or not classes:
@@ -69,11 +67,11 @@ def materialize_pit_filter(
         raise PitBlockedError("unknown PIT build system")
     if type(dry_run) is not bool:
         raise PitBlockedError("dry_run must be boolean")
+    if type(workers) is not int or workers < 1:
+        raise PitBlockedError("workers must be a positive integer")
     profile = load_profile("java")
     if build_system == "gradle":
-        if dry_run:
-            raise PitBlockedError("Gradle enumeration uses complete execution XML; no dry-run API assumed")
-        return write_immutable_bytes(output_dir, "filter", _gradle_filter(classes))
+        return write_immutable_bytes(output_dir, "filter", _gradle_filter(classes, dry_run=dry_run, workers=workers))
     root = ElementTree.Element("settings")
     profiles = ElementTree.SubElement(root, "profiles")
     selected = ElementTree.SubElement(profiles, "profile")
@@ -87,7 +85,8 @@ def materialize_pit_filter(
         "targetClasses": targets, "mutators": operators,
         "pitest.targetClasses": targets, "pitest.mutators": operators,
         "reportsDirectory": "/output/raw", "pitest.reportDirectory": "/output/raw",
-        "outputFormats": "XML", "timestampedReports": "false", "threads": "1",
+        "outputFormats": "XML", "timestampedReports": "false", "threads": str(workers),
+        "fullMutationMatrix": "false",
         "timeoutFactor": "1.25", "timeoutConstant": "4000",
         "pit.dryRun": str(dry_run).lower(), "verbose": "true",
     }
@@ -101,7 +100,7 @@ def materialize_pit_filter(
     ) + b"\n")
 
 
-def _gradle_filter(classes: Sequence[str]) -> bytes:
+def _gradle_filter(classes: Sequence[str], *, dry_run: bool = False, workers: int = 1) -> bytes:
     """Configure extension after evaluation and record task properties before JavaExec."""
     targets = ", ".join("'" + name.replace("\\", "\\\\").replace("'", "\\'") + "'"
                         for name in sorted(set(classes)))
@@ -120,11 +119,13 @@ gradle.projectsEvaluated {
             extension.outputFormats.set(['XML'])
             extension.timestampedReports.set(false)
             extension.reportDir.set(new File('/output/raw'))
-            extension.threads.set(1)
+            extension.threads.set(WORKERS)
+            extension.fullMutationMatrix.set(false)
             extension.timeoutFactor.set(new BigDecimal('1.25'))
             extension.timeoutConstInMillis.set(4000)
             extension.verbosity.set('VERBOSE_NO_SPINNER')
             project.tasks.named('pitest').configure { task ->
+                DRY_RUN_ARGUMENTS
                 task.doFirst {
                     def artifacts = project.configurations.getByName('pitest')
                         .resolvedConfiguration.resolvedArtifacts
@@ -157,7 +158,12 @@ gradle.projectsEvaluated {
     }
 }
 """
-    return script.replace("OPERATORS", operators).replace("TARGETS", targets).encode("utf-8")
+    dry_arguments = ("task.argumentProviders.add({ ['--dryRun', 'true'] } as "
+                     "org.gradle.process.CommandLineArgumentProvider)") if dry_run else ""
+    replacements = {"OPERATORS": operators, "TARGETS": targets,
+                    "WORKERS": str(workers), "DRY_RUN_ARGUMENTS": dry_arguments}
+    return re.sub(r"\b(?:OPERATORS|TARGETS|WORKERS|DRY_RUN_ARGUMENTS)\b",
+                  lambda match: replacements[match.group()], script).encode("utf-8")
 
 
 def parse_pit_xml(
@@ -249,7 +255,7 @@ def execute_pit(
     classes = selected_classes(mapping, source_paths)
     if not classes:
         return ()
-    filter_path = materialize_pit_filter(output_dir, config.build_system, classes, dry_run=dry_run)
+    filter_path = materialize_pit_filter(output_dir, config.build_system, classes, dry_run=dry_run, workers=config.workers)
     argv = tuple("/input/filter" if item == "{filter}" else item for item in config.pit_argv)
     write_json_once(output_dir, "request.json", {
         "anchor_sha": config.anchor_sha, "image_digest": image_digest,
@@ -257,6 +263,7 @@ def execute_pit(
         "profile": {"tool": config.profile.tool, "version": config.profile.version,
                     "operators": list(config.profile.operators), "qualified": False},
         "timeout_factor": 1.25, "timeout_constant_milliseconds": 4000,
+        "workers": config.workers, "full_mutation_matrix": False,
     })
     runner = executor or DockerOciExecutor(user=config.container_user)
     native = runner.execute(
@@ -307,13 +314,15 @@ def audit_pit_execution(
         return values[0].strip().strip("'")
 
     expected = {
-        "numberOfThreads": "1", "timeoutFactor": "1.25", "timeoutConstant": "4000",
+        "numberOfThreads": str(config.workers), "timeoutFactor": "1.25", "timeoutConstant": "4000",
         "shouldCreateTimestampedReports": "false", "reportDir": "/output/raw",
         "mode": "DRY_RUN" if dry_run else "NORMAL", "skipFailingTests": "false",
     }
     for key, value in expected.items():
         if scalar(key) != value:
             raise PitBlockedError(f"PIT ignored or overrode fixed option: {key}")
+    if "full_mutation_matrix" in request and scalar("fullMutationMatrix") != "false":
+        raise PitBlockedError("PIT must stop testing a mutant after detection")
     if set(collection("targetClasses")) != set(classes):
         raise PitBlockedError("PIT ignored exact class filter")
     if set(collection("mutators")) != set(config.profile.operators) or collection("outputs") != ["XML"]:
@@ -369,89 +378,8 @@ def _read_json(root: Path, relative: str) -> dict[str, object]:
 def qualify_pit(
     config: ProjectConfig, output: Path, *, executor: DockerOciExecutor | None = None,
 ) -> Path:
-    """Preserve project-native capability checks, keeping corpus qualification separate."""
+    """Validate distinct native filters and a representative technical sample."""
     if config.language != "java":
-        raise PitBlockedError("PIT native checks require Java")
-    lock = require_baseline(config, output)
-    root = contained_path(output, config.project_id)
-    if (root / "qualification").exists():
-        raise PitBlockedError("qualification evidence already exists; use a fresh baseline/output")
-    profile = {"tool": config.profile.tool, "version": config.profile.version,
-               "operators": list(config.profile.operators), "qualified": False}
-    write_json_once(root, "qualification/profile.json", profile)
-    state, reason = "blocked", None
-    evidence: list[dict[str, object]] = []
-    observations: list[dict[str, object]] = []
-    try:
-        scopes = build_temporal_scopes(
-            config.repository_path, config.anchor_sha, config.production_roots,
-            config.excluded_paths, config.language,
-        )
-        mapping = build_java_mapping(config, output, executor=executor, scopes=scopes)
-        full_paths = scopes.source_paths("full")
-        windows = ["full"]
-        if scopes.source_paths("3") and scopes.source_paths("3") != full_paths:
-            windows.append("3")
-        full_tests = None
-        full_records: tuple[PitMutation, ...] = ()
-        for window in windows:
-            paths = scopes.source_paths(window)
-            classes = selected_classes(mapping, paths)
-            enumerated = None
-            if config.build_system == "maven":
-                directory = root / f"qualification/native/{window}/enumeration"
-                enumerated = execute_pit(config, lock["image_digest"], mapping, paths,
-                                         directory, dry_run=True, executor=executor)
-                audit = audit_pit_execution(config, directory, classes, enumerated, dry_run=True)
-                audit.update(window=window, stage="enumeration",
-                             evidence_directory=f"qualification/native/{window}/enumeration")
-                evidence.append(audit)
-            directory = root / f"qualification/native/{window}/mutation"
-            records = execute_pit(config, lock["image_digest"], mapping, paths,
-                                  directory, dry_run=False, executor=executor)
-            audit = audit_pit_execution(config, directory, classes, records, dry_run=False)
-            audit.update(window=window, stage="mutation",
-                         enumeration_separate=enumerated is not None,
-                         evidence_directory=f"qualification/native/{window}/mutation")
-            evidence.append(audit)
-            if enumerated is not None and {
-                item.native_mutant_key for item in enumerated
-            } != {item.native_mutant_key for item in records}:
-                raise PitBlockedError("PIT enumeration/execution native identities disagree")
-            if window == "full":
-                full_tests, full_records = audit["target_tests"], records
-            elif audit["target_tests"] != full_tests:
-                raise PitBlockedError("PIT changed available tests when restricting production")
-        git = _GitRepository(config.repository_path)
-        for native_id, selected_id in _NATIVE_OPERATORS.items():
-            matches = [item for item in full_records if item.operator_native == native_id]
-            executed = [item for item in matches if item.number_of_tests_run > 0
-                        and item.native_status in {"KILLED", "SURVIVED", "TIMED_OUT"}]
-            if not matches or not executed:
-                raise PitBlockedError(f"operator lacks native opportunity/execution: {selected_id}")
-            sample = executed[0]
-            lines = git.file_bytes(config.anchor_sha, sample.source_path).decode("utf-8").splitlines()
-            if sample.line_number > len(lines):
-                raise PitBlockedError("PIT source line falls outside the canonical source")
-            observations.append({
-                "selected_id": selected_id, "operator_native": native_id,
-                "opportunity_count": len(matches), "executed_count": len(executed),
-                "source_path": sample.source_path, "line_number": sample.line_number,
-                "source_line": lines[sample.line_number - 1], "native_description": sample.description,
-                "native_mutant_key": sample.native_mutant_key, "native_status": sample.native_status,
-            })
-        validate_checkout(config.repository_path, config.anchor_sha)
-        state = "complete"
-    except (ValueError, OSError, OciExecutionError) as error:
-        reason = str(error)
-    path = write_json_once(root, "qualification/decision.json", {
-        "state": state, "reason": reason, "anchor_sha": config.anchor_sha,
-        "image_digest": lock["image_digest"], "profile": profile,
-        "tool_version": config.profile.version if state == "complete" else None,
-        "native_checks": evidence, "operator_observations": observations,
-        "candidate_acceptance": "not-evaluated; corpus decision belongs to M13",
-        "limitations": ["Native implementation proof does not qualify a research profile or corpus candidate."],
-    })
-    if state != "complete":
-        raise PitBlockedError(f"{reason}; evidence: {path}")
-    return path
+        raise PitBlockedError("PIT requires a Java configuration")
+    from mutation_analysis.qualification import qualify_java
+    return qualify_java(config, output, executor=executor)

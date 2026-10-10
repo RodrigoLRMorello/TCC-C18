@@ -87,10 +87,13 @@ class PitTests(unittest.TestCase):
         self.assertIn("extension.timeoutConstInMillis.set(4000)", text)
         self.assertIn("resolvedConfiguration.resolvedArtifacts", text)
         self.assertNotIn("excludedTest", text)
-        literal = materialize_pit_filter(self.root / "literal", "gradle", ("a.OPERATORS",), dry_run=False)
-        self.assertIn("extension.targetClasses.set(['a.OPERATORS'])", literal.read_text(encoding="utf-8"))
-        with self.assertRaisesRegex(PitBlockedError, "no dry-run API"):
-            materialize_pit_filter(self.root / "dry", "gradle", ("a.Foo",), dry_run=True)
+        literal = materialize_pit_filter(self.root / "literal", "gradle",
+                                        ("a.OPERATORS", "a.WORKERS", "a.DRY_RUN_ARGUMENTS"), dry_run=False)
+        for name in ("a.OPERATORS", "a.WORKERS", "a.DRY_RUN_ARGUMENTS"):
+            self.assertIn("'" + name + "'", literal.read_text(encoding="utf-8"))
+        dry = materialize_pit_filter(self.root / "dry", "gradle", ("a.Foo",), dry_run=True)
+        self.assertIn("argumentProviders.add", dry.read_text(encoding="utf-8"))
+        self.assertIn("['--dryRun', 'true']", dry.read_text(encoding="utf-8"))
 
     def test_identity_native_status_and_math_scope_are_preserved_without_text_filtering(self):
         descriptions = ("addition", "subtraction", "multiplication", "division", "modulus",
@@ -270,14 +273,16 @@ class PitExecutionTests(unittest.TestCase):
     def test_native_failure_preserves_blocked_decision_and_never_qualifies_profile(self):
         from mutation_analysis.pit import qualify_pit
 
-        with patch("mutation_analysis.pit.require_baseline", return_value={
-            "image_digest": "sha256:" + "a" * 64,
-        }), patch("mutation_analysis.pit.build_java_mapping", return_value={
+        profile = {"tool": self.config.profile.tool, "version": self.config.profile.version,
+                   "operators": list(self.config.profile.operators), "qualified": False}
+        lock = {"image_digest": "sha256:" + "a" * 64, "profile": profile}
+        with patch("mutation_analysis.qualification.require_baseline", return_value=lock), \
+                patch("mutation_analysis.qualification.build_java_mapping", return_value={
             "src/main/java/a/Foo.java": ("a.Foo", "a.Foo$Inner"),
             "src/main/java/a/Foobar.java": ("a.Foobar",),
             "src/main/java/b/Foo.java": ("b.Foo",),
         }), \
-                patch("mutation_analysis.pit.execute_pit", side_effect=PitBlockedError("native failure")), \
+                patch("mutation_analysis.qualification.execute_pit", side_effect=PitBlockedError("native failure")), \
                 self.assertRaisesRegex(PitBlockedError, "native failure"):
             qualify_pit(self.config, self.output)
         decision = json.loads((self.output / self.config.project_id / "qualification/decision.json").read_text())
@@ -285,7 +290,7 @@ class PitExecutionTests(unittest.TestCase):
         self.assertFalse(decision["profile"]["qualified"])
         self.assertIsNone(decision["tool_version"])
         original = (self.output / self.config.project_id / "qualification/decision.json").read_bytes()
-        with patch("mutation_analysis.pit.require_baseline", return_value={}), \
+        with patch("mutation_analysis.qualification.require_baseline", return_value=lock), \
                 self.assertRaisesRegex(PitBlockedError, "already exists"):
             qualify_pit(self.config, self.output)
         self.assertEqual((self.output / self.config.project_id / "qualification/decision.json").read_bytes(), original)
@@ -368,20 +373,17 @@ class RealPitTests(unittest.TestCase):
         self.assertEqual(decision["state"], "complete")
         self.assertFalse(decision["profile"]["qualified"])
         self.assertEqual(decision["tool_version"], "1.24.0")
-        self.assertEqual({item["selected_id"] for item in decision["operator_observations"]},
-                         {"MATH", "NEGATE_CONDITIONALS", "CONDITIONALS_BOUNDARY"})
-        self.assertTrue(all(item["executed_count"] > 0 for item in decision["operator_observations"]))
+        self.assertEqual(set(decision["sample"]["operator_sources"]), {MATH, NEGATE, BOUNDARY})
         checks = decision["native_checks"]
-        full = next(item for item in checks if item["stage"] == "mutation" and item["window"] == "full")
-        selected = next(item for item in checks if item["stage"] == "mutation" and item["window"] == "3")
+        full = next(item for item in checks if item["stage"] == "enumeration" and item["window"] == "full")
+        selected = next(item for item in checks if item["stage"] == "mutation" and item["window"] == "sample")
         self.assertEqual(full["target_tests"], selected["target_tests"])
         self.assertEqual(selected["target_classes"], ["a.Foo", "a.Foo$Inner"])
         self.assertEqual(set(full["target_classes"]), {"a.Foo", "a.Foo$Inner", "a.Foobar", "b.Foo"})
         self.assertEqual(selected["mutation_count"], 22)
         self.assertGreater(full["mutation_count"], selected["mutation_count"])
-        self.assertEqual(selected["enumeration_separate"], system == "maven")
         mapping = json.loads((root / "qualification/native/java-mapping.json").read_text(encoding="utf-8"))
-        records = parse_pit_xml(root / "qualification/native/3/mutation/execution/native/output/raw/mutations.xml",
+        records = parse_pit_xml(root / "qualification/native/sample/mutation/execution/native/output/raw/mutations.xml",
                                 mapping["source_classes"], (source,))
         math = [item for item in records if item.operator_native == MATH]
         self.assertEqual(len(math), 19)

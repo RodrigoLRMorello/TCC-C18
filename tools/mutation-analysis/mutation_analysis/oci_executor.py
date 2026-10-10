@@ -375,13 +375,17 @@ class DockerOciExecutor:
     ) -> tuple[str, ...]:
         repository = _GitRepository(repository_path)
         executable: list[str] = []
-        for entry in repository.tree_entries(sha):
+        entries = repository.tree_entries(sha)
+        contents = repository.blob_bytes([
+            entry.object_sha for entry in entries if entry.mode in {"100644", "100755"}
+        ])
+        for entry in entries:
             if entry.mode == "160000":
                 raise OciExecutionError("submodule checkout requires explicit support")
             if entry.mode not in {"100644", "100755"}:
                 continue
             path = contained_path(workspace, entry.path)
-            if not path.is_file() or path.read_bytes() != repository.file_bytes(sha, entry.path):
+            if not path.is_file() or path.read_bytes() != contents[entry.object_sha]:
                 raise OciExecutionError(f"Git bytes (including LF) were not preserved: {entry.path}")
             if entry.mode == "100755":
                 executable.append(entry.path)

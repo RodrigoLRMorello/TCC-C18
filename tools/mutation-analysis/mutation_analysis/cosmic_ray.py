@@ -7,19 +7,19 @@ import json
 import shlex
 import sqlite3
 import time
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from collections.abc import Mapping
 from contextlib import closing
 from pathlib import Path
 
 from mutation_analysis.artifacts import write_immutable_bytes, write_json_once
-from mutation_analysis.baseline import require_baseline
 from mutation_analysis.config import ProjectConfig
 from mutation_analysis.cosmic_timeout import TIMEOUT_CONTRACT, observer_digest, read_timeout_evidence
 from mutation_analysis.history_scopes import validate_checkout
-from mutation_analysis.oci_executor import DockerOciExecutor, OciExecutionError
+from mutation_analysis.oci_executor import DockerOciExecutor
 from mutation_analysis.paths import contained_path
 from mutation_analysis.profiles import load_profile
-from mutation_analysis.python_mapping import PythonSession, build_python_mapping, map_python_sessions
+from mutation_analysis.python_mapping import PythonSession, map_python_sessions
 
 
 class CosmicRayBlockedError(ValueError):
@@ -56,7 +56,7 @@ def materialize_cosmic_config(
     lines = [
         "[cosmic-ray]", f"module-path = {quote(session.source_path)}",
         f"timeout = {config.mutant_timeout_seconds}",
-        f"test-command = {quote(shlex.join(config.baseline_argv))}", "",
+        f"test-command = {quote(shlex.join(config.mutation_argv))}", "",
         "[cosmic-ray.distributor]", 'name = "local"', "",
         "[cosmic-ray.operators]",
         "# Argument-free operators cannot have native parameterization entries in 8.7.0.",
@@ -193,6 +193,15 @@ elif stage == "exec":
     from timeout_observer import install_timeout_observer
     install_timeout_observer(config["cosmic-ray"]["module-path"],
                              config["cosmic-ray"]["test-command"], config["cosmic-ray"]["timeout"])
+    selection = Path("/input/selection.json")
+    if selection.exists():
+        import json
+        from cosmic_ray.distribution.local import LocalDistributor
+        selected = set(json.loads(selection.read_text(encoding="utf-8"))["job_ids"])
+        observed_call = LocalDistributor.__call__
+        def selected_call(self, pending_work, *args, **kwargs):
+            return observed_call(self, (work for work in pending_work if work.job_id in selected), *args, **kwargs)
+        LocalDistributor.__call__ = selected_call
     argv = ["exec", "/input/config.toml", str(session)]
 elif stage == "dump":
     argv = ["dump", str(session)]
@@ -207,7 +216,7 @@ raise SystemExit(cosmic_ray.cli.main(argv))
 
 
 def read_cosmic_dump(
-    path: Path, source_path: str, *, completed: bool,
+    path: Path, source_path: str, *, completed: bool, allow_pending: bool = False,
 ) -> dict[str, tuple[dict[str, object], dict[str, object] | None]]:
     """Audit exact scope/profile and complete results without normalizing statuses."""
     map_python_sessions((source_path,), (source_path,))
@@ -262,6 +271,9 @@ def read_cosmic_dump(
                 if identity in identities:
                     raise CosmicRayBlockedError("duplicate native mutation")
                 identities.add(identity)
+                if completed and result is None and allow_pending:
+                    jobs[job] = (mutation, None)
+                    continue
                 if completed:
                     if not isinstance(result, dict):
                         raise CosmicRayBlockedError("native mutation result is pending")
@@ -296,9 +308,12 @@ def audit_cosmic_dumps(initial_path: Path, final_path: Path, source_path: str) -
     return len(final)
 
 
-def audit_cosmic_sqlite(session_path: Path, dump_path: Path, source_path: str, *, completed: bool) -> None:
+def audit_cosmic_sqlite(
+    session_path: Path, dump_path: Path, source_path: str, *, completed: bool,
+    allow_pending: bool = False,
+) -> None:
     """Cross-check every preserved native job, mutation and result against SQLite."""
-    dumped = read_cosmic_dump(dump_path, source_path, completed=completed)
+    dumped = read_cosmic_dump(dump_path, source_path, completed=completed, allow_pending=allow_pending)
     if session_path.is_symlink() or not session_path.is_file():
         raise CosmicRayBlockedError("session SQLite must be a preserved regular file")
     try:
@@ -347,22 +362,42 @@ def audit_cosmic_sqlite(session_path: Path, dump_path: Path, source_path: str, *
 
 def execute_cosmic_session(
     config: ProjectConfig, image_digest: str, session: PythonSession, output_dir: Path,
-    *, executor: DockerOciExecutor | None = None,
+    *, executor: DockerOciExecutor | None = None, enumerate_only: bool = False,
+    selected_jobs: tuple[str, ...] | None = None, prepared: bool = False,
 ) -> dict[str, object]:
     """Run restricted native generation and execution in independent disposable copies."""
-    config_path = materialize_cosmic_config(config, session, output_dir)
-    adapter = materialize_cosmic_adapter(output_dir)
-    observer = write_immutable_bytes(output_dir, "timeout_observer.py",
-                                     Path(__file__).with_name("cosmic_timeout.py").read_bytes())
+    if prepared:
+        config_path, adapter, observer = (output_dir / name for name in (
+            "config.toml", "adapter.py", "timeout_observer.py",
+        ))
+    else:
+        config_path = materialize_cosmic_config(config, session, output_dir)
+        adapter = materialize_cosmic_adapter(output_dir)
+        observer = write_immutable_bytes(output_dir, "timeout_observer.py",
+                                         Path(__file__).with_name("cosmic_timeout.py").read_bytes())
+    selection = None
+    if selected_jobs is not None:
+        selection = write_json_once(output_dir, "selection.json", {"job_ids": list(selected_jobs)})
     runner = executor or DockerOciExecutor(user=config.container_user)
-    previous = None
-    durations = {}
+    previous = output_dir / "init/native/output/raw/session.sqlite" if prepared else None
+    durations = ({stage: json.loads((output_dir / stage / "receipt.json").read_text(encoding="utf-8"))["duration_seconds"]
+                  for stage in ("operators", "init", "initial-dump")} if prepared else {})
     audit_duration = 0.0
     for stage, command in (("operators", "operators"), ("init", "init"),
                            ("initial-dump", "dump"), ("exec", "exec"), ("final-dump", "dump")):
+        if prepared and stage in {"operators", "init", "initial-dump"}:
+            continue
+        if enumerate_only and stage == "exec":
+            records = read_cosmic_dump(output_dir / "initial-dump/stdout.log", session.source_path, completed=False)
+            audit = {"source_path": session.source_path, "session_name": session.session_name,
+                     "mutation_count": len(records), "stage_durations_seconds": durations}
+            write_json_once(output_dir, "enumeration-audit.json", audit)
+            return audit
         inputs = {"config.toml": config_path, "adapter.py": adapter}
         if command == "exec":
             inputs["timeout_observer.py"] = observer
+            if selection is not None:
+                inputs["selection.json"] = selection
         if command in {"exec", "dump"}:
             if previous is None:
                 raise CosmicRayBlockedError("native session is missing before execution or dump")
@@ -392,15 +427,25 @@ def execute_cosmic_session(
             audit_duration += (time.perf_counter_ns() - started) / 1_000_000_000
         elif stage == "final-dump":
             started = time.perf_counter_ns()
-            audit_cosmic_dumps(output_dir / "initial-dump/stdout.log", directory / "stdout.log", session.source_path)
-            audit_cosmic_sqlite(previous, directory / "stdout.log", session.source_path, completed=True)
+            if selected_jobs is None:
+                audit_cosmic_dumps(output_dir / "initial-dump/stdout.log", directory / "stdout.log", session.source_path)
+            audit_cosmic_sqlite(previous, directory / "stdout.log", session.source_path,
+                                completed=True, allow_pending=selected_jobs is not None)
             audit_duration += (time.perf_counter_ns() - started) / 1_000_000_000
     started = time.perf_counter_ns()
-    records = read_cosmic_dump(output_dir / "final-dump/stdout.log", session.source_path, completed=True)
+    all_records = read_cosmic_dump(output_dir / "final-dump/stdout.log", session.source_path,
+                                  completed=True, allow_pending=selected_jobs is not None)
+    records = all_records
+    if selected_jobs is not None:
+        initial = read_cosmic_dump(output_dir / "initial-dump/stdout.log", session.source_path, completed=False)
+        if ({job: item[0] for job, item in initial.items()} != {job: item[0] for job, item in all_records.items()}
+                or {job for job, item in all_records.items() if item[1] is not None} != set(selected_jobs)):
+            raise CosmicRayBlockedError("qualification sample differs from preserved opportunities or selection")
+        records = {job: all_records[job] for job in selected_jobs}
     events_path = "exec/native/output/raw/test-events.jsonl"
     statuses = read_timeout_evidence(
         contained_path(output_dir, events_path), records, session.source_path,
-        timeout=config.mutant_timeout_seconds, test_command=shlex.join(config.baseline_argv),
+        timeout=config.mutant_timeout_seconds, test_command=shlex.join(config.mutation_argv),
     )
     observations = []
     for operator in config.profile.operators:
@@ -427,6 +472,9 @@ def execute_cosmic_session(
         "observed_status_counts": {status: list(statuses.values()).count(status)
                                    for status in ("killed", "survived", "timeout")},
     }
+    if selected_jobs is not None:
+        audit["selected_jobs"] = list(selected_jobs)
+        audit["enumerated_mutation_count"] = len(all_records)
     write_json_once(output_dir, "audit.json", audit)
     return audit
 
@@ -434,11 +482,37 @@ def execute_cosmic_session(
 def execute_cosmic_sessions(
     config: ProjectConfig, image_digest: str, source_paths: tuple[str, ...],
     eligible_paths: tuple[str, ...], output_dir: Path, *, executor: DockerOciExecutor | None = None,
+    enumerate_only: bool = False,
 ) -> tuple[dict[str, object], ...]:
     """An empty scope does not materialize configuration or call Cosmic Ray."""
-    return tuple(execute_cosmic_session(
-        config, image_digest, session, output_dir / session.session_name, executor=executor,
-    ) for session in map_python_sessions(source_paths, eligible_paths))
+    sessions = map_python_sessions(source_paths, eligible_paths)
+    def execute(session: PythonSession) -> dict[str, object]:
+        return execute_cosmic_session(config, image_digest, session,
+                                      output_dir / session.session_name, executor=executor,
+                                      **({"enumerate_only": True} if enumerate_only else {}))
+    if config.workers == 1:
+        return tuple(map(execute, sessions))
+    pool = ThreadPoolExecutor(max_workers=config.workers)
+    try:
+        remaining = iter(enumerate(sessions))
+        pending = {}
+        for _ in range(min(config.workers, len(sessions))):
+            index, session = next(remaining)
+            pending[pool.submit(execute, session)] = index
+        results = {}
+        while pending:
+            completed, _ = wait(pending, return_when=FIRST_COMPLETED)
+            for future in sorted(completed, key=pending.get):
+                results[pending.pop(future)] = future.result()
+            for _ in completed:
+                next_session = next(remaining, None)
+                if next_session is not None:
+                    index, session = next_session
+                    pending[pool.submit(execute, session)] = index
+        return tuple(results[index] for index in range(len(sessions)))
+    finally:
+        # Running native attempts finish cleanup; a failure cancels work not started yet.
+        pool.shutdown(wait=True, cancel_futures=True)
 
 
 def qualify_cosmic_ray(
@@ -447,53 +521,5 @@ def qualify_cosmic_ray(
     """Preserve project-native adapter checks, keeping research qualification separate."""
     if config.language != "python":
         raise CosmicRayBlockedError("Cosmic Ray requires a Python configuration")
-    lock = require_baseline(config, output)
-    root = contained_path(output, config.project_id)
-    profile = {"tool": config.profile.tool, "version": config.profile.version,
-               "operators": list(config.profile.operators), "qualified": False}
-    write_json_once(root, "qualification/profile.json", profile)
-    reason = None
-    capabilities = {}
-    checks = []
-    state = "blocked"
-    try:
-        sessions = build_python_mapping(config, output)
-        capabilities = probe_cosmic_ray(
-            config, lock["image_digest"], root / "qualification/native", executor=executor,
-        )
-        validate_checkout(config.repository_path, config.anchor_sha)
-        require_supported_profile(capabilities)
-        for session in sessions:
-            check = execute_cosmic_session(
-                config, lock["image_digest"], session,
-                root / f"qualification/native/sessions/{session.session_name}", executor=executor,
-            )
-            check["native_evidence_directory"] = f"qualification/native/sessions/{session.session_name}"
-            checks.append(check)
-        if not any(observation["executed_count"] > 0 for check in checks
-                   for observation in check["operator_observations"]):
-            raise CosmicRayBlockedError("profile has no natively executed mutant")
-        state = "complete"
-    except (ValueError, OSError, OciExecutionError) as error:
-        reason = str(error)
-    path = write_json_once(root, "qualification/decision.json", {
-        "state": state, "reason": reason, "anchor_sha": config.anchor_sha,
-        "image_digest": lock["image_digest"], "profile": profile,
-        "tool_version": capabilities.get("version"),
-        "native_catalog_count": len(capabilities.get("operators", [])),
-        "native_evidence_directory": "qualification/native",
-        "native_checks": checks,
-        "duration_seconds": sum(check["duration_seconds"] for check in checks),
-        "adapter_contract": "provider restriction before init; native subprocess timeout observation during exec",
-        "timeout_observer_contract": TIMEOUT_CONTRACT,
-        "timeout_observer_sha256": observer_digest(),
-        "adapter_sha256": checks[0]["adapter_sha256"] if checks else None,
-        "candidate_acceptance": "not-evaluated; corpus decision belongs to M13",
-        "limitations": [
-            "Native implementation proof does not qualify a research profile or corpus candidate.",
-            "Structured timeout receipts require this observer contract; historical unobserved sessions cannot qualify it.",
-        ],
-    })
-    if state != "complete":
-        raise CosmicRayBlockedError(f"{reason}; evidence: {path}")
-    return path
+    from mutation_analysis.qualification import qualify_python
+    return qualify_python(config, output, executor=executor)

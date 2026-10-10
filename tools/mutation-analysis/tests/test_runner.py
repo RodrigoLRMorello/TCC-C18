@@ -115,7 +115,7 @@ class FixturePitExecutor:
             "reportDir='/output/raw', classPathElements=[/cache/pitest-1.24.0.jar], "
             "mutators=[CONDITIONALS_BOUNDARY, NEGATE_CONDITIONALS, MATH], numberOfThreads=1, "
             "timeoutFactor=1.25, timeoutConstant=4000, targetTests=[^tests.*$], "
-            "skipFailingTests=false, outputs=[XML], excludedGroups=[], includedGroups=[], "
+            "fullMutationMatrix=false, skipFailingTests=false, outputs=[XML], excludedGroups=[], includedGroups=[], "
             "shouldCreateTimestampedReports=false, excludedRunners=[], includedTestMethods=[]]"
         )
         (output / "stderr.log").write_text(options, encoding="utf-8")
@@ -488,8 +488,11 @@ class NativeRunnerTests(unittest.TestCase):
             project = output / config.project_id
             decision = json.loads((project / "qualification/decision.json").read_text())
             self.assertFalse(decision["profile"]["qualified"])
+            from mutation_analysis.qualification import resolve_window
+            scopes = json.loads((project / "scopes.json").read_text())
             for window in ("full", "3", "6", "9", "12"):
-                result = json.loads((project / f"runs/{window}/development/rep-1/result.json").read_text())
+                canonical = resolve_window(project, scopes, window, "development")
+                result = json.loads((project / f"runs/{canonical}/development/rep-1/result.json").read_text())
                 self.assertEqual(result["state"], "complete")
                 self.assertGreater(result["counts"]["generated"], 0)
                 self.assertGreater(result["duration_seconds"], 0)

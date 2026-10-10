@@ -16,6 +16,7 @@ from mutation_analysis.paths import contained_path, is_relative_posix_path
 from mutation_analysis.research_approval import read_research_approval
 from mutation_analysis.results import ordered_mutants, repetitions_stable, summarize_mutants
 from mutation_analysis.runner import WINDOWS
+from mutation_analysis.qualification import FLOW_CONTRACT, resolve_window
 
 
 class ReportBlockedError(ValueError):
@@ -86,6 +87,7 @@ def _attempt(
             or type(result.get("repetition")) is not int):
         raise ReportBlockedError(f"result/input context differs from directory: {prefix}")
     profile = condition_input.get("profile")
+    optimized = lock.get("flow_contract") == FLOW_CONTRACT
     if mode == "official" and config.research_approval is not None:
         approval = read_research_approval(config, root, lock)
         if condition_input.get("research_approval") != approval:
@@ -99,6 +101,10 @@ def _attempt(
             or result.get("tool_version") != config.profile.version
             or result.get("input_path") != input_path or result.get("mutants_path") != mutants_path):
         raise ReportBlockedError(f"result/input differs from frozen environment: {prefix}")
+    if optimized and (condition_input.get("flow_contract") != FLOW_CONTRACT
+                      or condition_input.get("mutation_argv") != list(config.mutation_argv)
+                      or profile != lock["profile"]):
+        raise ReportBlockedError("optimized input differs from technical collection policy")
     paths = condition_input.get("source_paths")
     if (not isinstance(paths, list) or not all(is_relative_posix_path(path) for path in paths)
             or paths != sorted(set(paths))):
@@ -146,7 +152,7 @@ def _attempt(
     elif state != "empty-scope" and not isinstance(result.get("reason"), str):
         raise ReportBlockedError("non-comparable result requires its preserved reason")
     if mode == "official" and (
-        state not in {"complete", "empty-scope"} or not profile["qualified"]
+        state not in {"complete", "empty-scope"} or (not optimized and not profile["qualified"])
         or (state == "complete" and result.get("official_comparable") is not True)
     ):
         raise ReportBlockedError(f"official report refuses non-comparable condition: {prefix}")
@@ -159,6 +165,12 @@ def _attempt(
 def _condition(
     config: ProjectConfig, root: Path, lock: dict[str, object], mode: str, window: str,
 ) -> tuple[dict[str, object], tuple[dict[str, object], ...] | None]:
+    if lock.get("flow_contract") == FLOW_CONTRACT:
+        canonical = resolve_window(root, _read(root, "scopes.json"), window, mode)
+        if canonical != window:
+            condition, records = _condition(config, root, lock, mode, canonical)
+            return {**condition, "window": window, "canonical_window": canonical,
+                    "shared_measurement": True, "independent_condition": False}, records
     directory = contained_path(root, f"runs/{window}/{mode}")
     names = {item.name for item in directory.iterdir()}
     if names not in ({"rep-1"}, {"rep-1", "rep-2", "rep-3"}):
@@ -189,6 +201,8 @@ def _condition(
         "counts": results[0]["counts"] if stable or state == "empty-scope" else None,
         "raw_score": results[0]["raw_score"] if stable else None,
         "equivalent_mutants": None,
+        **({"canonical_window": window, "shared_measurement": False, "independent_condition": True}
+           if lock.get("flow_contract") == FLOW_CONTRACT else {}),
     }, attempts[0][1] if stable or state == "empty-scope" else None
 
 
@@ -275,6 +289,14 @@ def _document(config: ProjectConfig, output: Path, mode: str) -> dict[str, objec
     scopes = _read(root, "scopes.json")
     if scopes.get("project_id") != config.project_id or scopes.get("anchor_sha") != config.anchor_sha:
         raise ReportBlockedError("scopes differ from project/anchor")
+    decision_path = root / "qualification/decision.json"
+    contract = _read(root, "qualification/decision.json").get("flow_contract") if decision_path.is_file() else None
+    if contract not in {None, FLOW_CONTRACT}:
+        raise ReportBlockedError("unknown qualification flow contract")
+    if contract == FLOW_CONTRACT:
+        lock = {**lock, "flow_contract": FLOW_CONTRACT}
+        if mode == "official":
+            read_research_approval(config, root, lock)
     attempts = [_condition(config, root, lock, mode, window) for window in WINDOWS]
     for window, (condition, _) in zip(WINDOWS, attempts):
         paths = [item["source_path"] for item in scopes["windows"][window]["files"]]
@@ -289,6 +311,10 @@ def _document(config: ProjectConfig, output: Path, mode: str) -> dict[str, objec
         "equivalent_mutants": None, "source_paths": ["project.lock.json", "scopes.json"],
         "comparison_rule": "Complete conditions use structural identity; unavailable conditions are non-mappable.",
         "conditions": [item[0] for item in attempts],
+        **({"flow_contract": FLOW_CONTRACT, "duration_basis": "condition wall elapsed",
+            "independent_conditions": sorted({item[0]["canonical_window"] for item in attempts}),
+            "acceptance": "requires separate native corpus audit"}
+           if lock.get("flow_contract") == FLOW_CONTRACT else {}),
     }
 
 
@@ -319,6 +345,8 @@ def _markdown(document: dict[str, object]) -> str:
                       f"Raw score: {value(condition['raw_score'])}.", "",
                       "| Repetition | State | Duration (s) | Result source |",
                       "| --- | --- | --- | --- |"])
+        if condition.get("shared_measurement"):
+            lines[-2:-2] = [f"Shared measurement of scope {condition['canonical_window']}; no independent execution.", ""]
         for result in condition["repetitions"]:
             relative = result["result_path"]
             lines.append(f"| {result['repetition']} | {result['state']} | {value(result['duration_seconds'])} | [{relative}]({relative}) |")

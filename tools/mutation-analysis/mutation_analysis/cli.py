@@ -48,7 +48,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.command == "corpus":
             path = consolidate_corpus(args.configs, args.output)
-            print(f"Corpus decisions preserved: {path}; no official collection is authorized.")
+            print(f"Corpus decisions preserved: {path}; responsible approval is consumed, never generated.")
             return 0
         config = load_config(args.config)
         if args.command == "scopes":

@@ -31,12 +31,16 @@ def read_research_approval(
                           object_pairs_hook=_unique_object)
         screening = config.screening_reference.read_bytes()
         native = contained_path(root, "qualification/decision.json").read_bytes()
+        native_decision = json.loads(native, object_pairs_hook=_unique_object)
+        if not isinstance(native_decision, dict):
+            raise ValueError("native decision must be a JSON object")
     except (OSError, UnicodeError, ValueError) as error:
         raise ResearchApprovalError(f"cannot read research approval/evidence: {error}") from error
     profile = {"tool": config.profile.tool, "version": config.profile.version,
                "operators": list(config.profile.operators)}
+    optimized = native_decision.get("flow_contract") == "mutation-flow-v2"
     expected = {
-        "schema_version": 1, "evidence_kind": "real-project",
+        "schema_version": 2 if optimized else 1, "evidence_kind": "real-project",
         "project_id": config.project_id, "anchor_sha": config.anchor_sha,
         "config": lock["config"],
         "image_digest": lock["image_digest"], "profile": profile,
@@ -47,11 +51,13 @@ def read_research_approval(
         "screening_sha256": hashlib.sha256(screening).hexdigest(),
         "native_decision_sha256": hashlib.sha256(native).hexdigest(),
     }
+    if optimized:
+        expected.update(purpose="collection", mutation_argv=list(config.mutation_argv), workers=config.workers)
     fields = set(expected) | {"decision", "responsible", "decided_at", "screening_record"}
     if not isinstance(data, dict) or set(data) != fields:
         raise ResearchApprovalError("research approval: missing or unknown fields")
     if type(data["schema_version"]) is not int:
-        raise ResearchApprovalError("research approval: schema_version must be integer 1")
+        raise ResearchApprovalError("research approval: schema_version must be an integer")
     for key, value in expected.items():
         if data[key] != value:
             raise ResearchApprovalError(f"research approval: {key} differs from frozen evidence")

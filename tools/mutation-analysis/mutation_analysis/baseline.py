@@ -93,6 +93,7 @@ def prepare_baseline(
         "image_digest": digest, "state": state, "reason": reason,
         "baseline_argv": list(config.baseline_argv),
         "suite_contract": "complete original suite supplied by responsible operator",
+        "mutation_argv": list(config.mutation_argv),
         "profile": _selected_profile(config),
         "baseline_receipt_path": "baseline/receipt.json",
         "image_build_receipt_path": "image-build/receipt.json" if (
@@ -170,6 +171,7 @@ def require_baseline(config: ProjectConfig, output: Path) -> dict[str, object]:
             or lock["profile"] != _selected_profile(config)
             or lock["anchor_sha"] != config.anchor_sha
             or lock["baseline_argv"] != list(config.baseline_argv)
+            or ("mutation_argv" in lock and lock["mutation_argv"] != list(config.mutation_argv))
         ):
             raise BaselineBlockedError("baseline lock is blocked or inconsistent")
         _require_native_baseline(config, root, lock["image_digest"])

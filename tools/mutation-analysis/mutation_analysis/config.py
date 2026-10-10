@@ -25,6 +25,7 @@ _COMMON = {
 _JAVA = {"build_system", "build_argv", "class_output_paths", "pit_argv"}
 _PYTHON = {"mutant_timeout_seconds"}
 _RESEARCH_REFERENCES = {"screening_reference", "research_approval"}
+_EXECUTION_OPTIONS = {"workers"}
 
 
 @dataclass(frozen=True)
@@ -48,6 +49,22 @@ class ProjectConfig:
     mutant_timeout_seconds: int | None = None
     screening_reference: Path | None = None
     research_approval: Path | None = None
+    workers: int = 1
+
+    @property
+    def mutation_argv(self) -> tuple[str, ...]:
+        """Keep the supplied test selection; add only the runner's fail-fast flag."""
+        argv = self.baseline_argv
+        if self.language != "python":
+            return argv
+        if Path(argv[0]).stem in {"pytest", "py.test"} or argv[1:3] == ("-m", "pytest"):
+            if "-x" in argv or "--exitfirst" in argv:
+                return argv
+            boundary = argv.index("--") if "--" in argv else len(argv)
+            return (*argv[:boundary], "-x", *argv[boundary:])
+        if argv[1:3] == ("-m", "unittest"):
+            return argv if "-f" in argv or "--failfast" in argv else (*argv, "-f")
+        return argv
 
     @property
     def profile(self) -> MutationProfile:
@@ -59,7 +76,7 @@ class ProjectConfig:
         if language not in {"java", "python"}:
             raise ConfigValidationError("language: expected java or python")
         required = _COMMON | (_JAVA if language == "java" else _PYTHON)
-        extra = set(data) - required - _RESEARCH_REFERENCES
+        extra = set(data) - required - _RESEARCH_REFERENCES - _EXECUTION_OPTIONS
         missing = required - set(data)
         if missing:
             raise ConfigValidationError(f"{sorted(missing)[0]}: required field is missing")
@@ -77,6 +94,9 @@ class ProjectConfig:
         if not re.fullmatch(r"[0-9a-fA-F]{40}", sha):
             raise ConfigValidationError("anchor_sha: expected a complete 40-digit commit SHA")
         _require_commit(repository, sha)
+        workers = data.get("workers", 1)
+        if type(workers) is not int or workers <= 0:
+            raise ConfigValidationError("workers: expected a positive integer")
         build_system = None
         build_argv = None
         class_output_paths = None
@@ -118,6 +138,7 @@ class ProjectConfig:
             mutant_timeout_seconds=mutant_timeout_seconds,
             screening_reference=_reference_path(data, "screening_reference", base_path),
             research_approval=_reference_path(data, "research_approval", base_path),
+            workers=workers,
         )
         load_profile(language)
         return config

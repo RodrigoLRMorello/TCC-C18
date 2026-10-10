@@ -18,6 +18,7 @@ from mutation_analysis.python_mapping import map_python_sessions
 from mutation_analysis.research_approval import read_research_approval
 from mutation_analysis.results import normalize_cosmic, normalize_pit, ordered_mutants, summarize_mutants
 from mutation_analysis.runner import WINDOWS, _duration, _read, _receipt, require_run_prerequisites
+from mutation_analysis.qualification import FLOW_CONTRACT, resolve_window, scope_groups
 
 
 class CorpusBlockedError(ValueError):
@@ -64,10 +65,13 @@ def corpus_document(
     for language in ("java", "python"):
         matching = [item for item in candidates if item.get("language") == language]
         accepted = [item["project_id"] for item in matching if item.get("decision") == "accepted"]
+        collectable = [item["project_id"] for item in matching
+                       if item.get("decision") in {"accepted", "ready-for-collection"}]
         languages[language] = {
-            "state": "ready" if accepted else "blocked",
+            "state": "ready" if collectable else "blocked",
             "accepted_project_ids": accepted,
-            "blockers": [] if accepted else ([list_blocker] if list_blocker else [
+            "collection_ready_project_ids": collectable,
+            "blockers": [] if collectable else ([list_blocker] if list_blocker else [
                 {"config_path": item["config_path"], "reasons": item["reasons"]}
                 for item in matching
             ] or [f"No responsible-supplied {language} candidate."]),
@@ -92,31 +96,35 @@ def corpus_document(
 def audit_development(
     config: ProjectConfig, output: Path, lock: Mapping[str, object],
     scopes: Mapping[str, object], mapping: Mapping[str, Sequence[str]],
+    *, mode: str = "development", repetition: int = 1, windows: Sequence[str] = WINDOWS,
 ) -> tuple[str, ...]:
-    """Reconcile five preserved development conditions; never launch a project."""
+    """Reconcile preserved attempts with native evidence; never launch a project."""
     root = contained_path(output, config.project_id)
     evidence = []
     eligible = tuple(item["source_path"] for item in scopes["production_files"])
-    for window in WINDOWS:
-        prefix = f"runs/{window}/development/rep-1"
+    optimized = lock.get("flow_contract") == FLOW_CONTRACT
+    for window in windows:
+        prefix = f"runs/{window}/{mode}/rep-{repetition}"
         paths = tuple(item["source_path"] for item in scopes["windows"][window]["files"])
         expected_input = {
             "project_id": config.project_id, "anchor_sha": config.anchor_sha,
-            "window": window, "mode": "development", "repetition": 1,
+            "window": window, "mode": mode, "repetition": repetition,
             "source_paths": list(paths), "config": lock["config"],
             "image_digest": lock["image_digest"], "profile": lock["profile"],
             "baseline_argv": lock["baseline_argv"],
             "qualification_decision_path": "qualification/decision.json",
+            **({"flow_contract": FLOW_CONTRACT, "mutation_argv": list(config.mutation_argv)} if optimized else {}),
+            **({"research_approval": lock["research_approval"]} if "research_approval" in lock else {}),
         }
         if _read(root, f"{prefix}/input.json") != expected_input:
             raise CorpusBlockedError(f"development input differs from frozen condition: {window}")
         result = _read(root, f"{prefix}/result.json")
         expected_result = {
             "project_id": config.project_id, "anchor_sha": config.anchor_sha,
-            "window": window, "mode": "development", "repetition": 1,
+            "window": window, "mode": mode, "repetition": repetition,
             "state": "complete" if paths else "empty-scope", "reason": None,
             "tool_version": config.profile.version, "status_limitations": [],
-            "official_comparable": False, "input_path": f"{prefix}/input.json",
+            "official_comparable": bool(mode == "official" and paths), "input_path": f"{prefix}/input.json",
             "mutants_path": f"{prefix}/mutants.jsonl",
             "native_evidence_directory": f"{prefix}/native" if paths else None,
         }
@@ -136,16 +144,21 @@ def audit_development(
         native_records = []
         duration = None if not paths else 0.0
         context = dict(project_id=config.project_id, anchor_sha=config.anchor_sha,
-                       window=window, repetition=1)
+                       window=window, repetition=repetition)
         if paths and config.language == "java":
             native = contained_path(root, f"{prefix}/native/pit")
             relative = f"{prefix}/native/pit/execution/native/output/raw/mutations.xml"
             xml = contained_path(root, relative)
             parsed = parse_pit_xml(xml, mapping, paths)
+            if optimized:
+                request = _read(native, "request.json")
+                if (request.get("workers") != config.workers or request.get("full_mutation_matrix") is not False
+                        or request.get("dry_run") is not False):
+                    raise CorpusBlockedError("PIT request differs from frozen collection policy")
             audit = audit_pit_execution(config, native, selected_classes(mapping, paths), parsed, dry_run=False)
             decision = _read(root, "qualification/decision.json")
             full = next(check for check in decision["native_checks"]
-                        if check["window"] == "full" and check["stage"] == "mutation")
+                        if check["stage"] == "mutation")
             if audit["target_tests"] != full["target_tests"]:
                 raise CorpusBlockedError("development PIT suite differs from qualification")
             duration = _duration(_receipt(config, native, "execution/receipt.json",
@@ -167,13 +180,22 @@ def audit_development(
                                     dump, session.source_path, completed=True)
                 read_timeout_evidence(events, read_cosmic_dump(dump, session.source_path, completed=True),
                                       session.source_path, timeout=config.mutant_timeout_seconds,
-                                      test_command=shlex.join(config.baseline_argv))
+                                      test_command=shlex.join(config.mutation_argv if optimized else config.baseline_argv))
                 native_records.extend(normalize_cosmic(
                     dump, session.source_path, **context, evidence_path=f"{relative}/final-dump/stdout.log",
                     timeout_evidence=events, timeout_evidence_path=f"{relative}/{events_relative}",
                 ))
         if records != ordered_mutants(native_records):
             raise CorpusBlockedError(f"development mutants differ from native evidence: {window}")
+        if optimized and paths:
+            timing = _read(root, f"{prefix}/timing.json")
+            elapsed = _duration(timing.get("wall_seconds"))
+            if (timing.get("contract") != "condition-wall-v1" or timing.get("workers") != config.workers
+                    or timing.get("native_sum_seconds") != duration
+                    or result.get("auxiliary_durations_seconds", {}).get("native_sum") != duration
+                    or result.get("auxiliary_durations_seconds", {}).get("wall") != elapsed):
+                raise CorpusBlockedError("wall timing differs from preserved native effort")
+            duration = elapsed
         if result.get("duration_seconds") != duration:
             raise CorpusBlockedError(f"development duration differs from native receipts: {window}")
         summary = summarize_mutants(records, state=expected_result["state"])
@@ -195,6 +217,28 @@ def audit_candidate(config: ProjectConfig, output: Path) -> dict[str, object]:
     try:
         lock, scopes, mapping = require_run_prerequisites(config, output, "development")
         result["native_checks_complete"] = True
+        if lock.get("flow_contract") == FLOW_CONTRACT:
+            root = contained_path(output, config.project_id)
+            # Technical evidence was just audited; only the collection authorization remains.
+            lock = {**lock, "research_approval": read_research_approval(config, root, lock)}
+            result.update(collection_ready=True, collection_complete=False,
+                          collection_started=any(root.glob("runs/*/official")),
+                          research_approval=lock["research_approval"], flow_contract=FLOW_CONTRACT)
+            if not result["collection_started"]:
+                return result
+            groups = scope_groups(scopes)
+            for window in WINDOWS:
+                resolve_window(root, scopes, window, "official")
+            evidence = []
+            for window in dict.fromkeys(groups.values()):
+                count = 3 if scopes["windows"][window]["files"] else 1
+                for repetition in range(1, count + 1):
+                    evidence.extend(audit_development(config, output, lock, scopes, mapping,
+                        mode="official", repetition=repetition, windows=(window,)))
+            from mutation_analysis.report import build_report
+            build_report(config, output, "official")
+            result.update(collection_complete=True, profile_qualified=True, official_paths=evidence)
+            return result
         result["development_paths"] = list(audit_development(config, output, lock, scopes, mapping))
         result["development_complete"] = True
         if config.screening_reference is not None and config.research_approval is not None:
@@ -240,8 +284,12 @@ def _candidate(path: Path, output: Path) -> dict[str, object]:
     candidate["reasons"] = list(audit["reasons"])
     if config.screening_reference is None or config.research_approval is None:
         candidate["reasons"].insert(0, _SCREENING_BLOCKER)
-    if audit["profile_qualified"] and audit["development_complete"]:
+    optimized = audit.get("flow_contract") == FLOW_CONTRACT
+    if audit["profile_qualified"] and (audit["development_complete"] or audit.get("collection_complete")):
         candidate["decision"] = "accepted"
+    elif optimized and audit.get("collection_ready") and not audit.get("collection_started"):
+        candidate["decision"] = "ready-for-collection"
+    if candidate["decision"] in {"accepted", "ready-for-collection"}:
         candidate["screening"] = {
             "individual_link": str(config.screening_reference), "state": "linked",
             "record": audit["research_approval"]["screening_record"],
@@ -257,6 +305,7 @@ def _candidate(path: Path, output: Path) -> dict[str, object]:
             "baseline/receipt.json", "baseline/verification/receipt.json",
             "qualification/profile.json", "qualification/decision.json",
             *audit["development_paths"],
+            *audit.get("official_paths", []),
         ):
             reference = contained_path(root, relative)
             if reference.is_file():
@@ -298,7 +347,10 @@ def consolidate_corpus(configs_path: Path, output: Path) -> Path:
                 identifiers[identifier] = candidate
         candidates.append(candidate)
     document = corpus_document(configs_path, candidates, list_blocker=list_blocker)
-    path = write_json_once(output, "corpus/mutation-corpus.json", document)
+    readiness = any(item.get("qualification", {}).get("flow_contract") == FLOW_CONTRACT
+                    and not item["qualification"].get("collection_started") for item in candidates)
+    relative = "corpus/collection-readiness.json" if readiness else "corpus/mutation-corpus.json"
+    path = write_json_once(output, relative, {**document, "phase": "collection-readiness" if readiness else "acceptance"})
     if not document["official_batch_ready"]:
         raise CorpusBlockedError(f"corpus blocked; Java/Python prerequisites and decisions preserved: {path}")
     return path

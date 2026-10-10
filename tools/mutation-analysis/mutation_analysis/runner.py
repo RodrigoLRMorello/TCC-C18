@@ -25,6 +25,7 @@ from mutation_analysis.paths import contained_path
 from mutation_analysis.pit import audit_pit_execution, execute_pit, parse_pit_xml
 from mutation_analysis.research_approval import ResearchApprovalError, read_research_approval
 from mutation_analysis.python_mapping import map_python_sessions
+from mutation_analysis.qualification import FLOW_CONTRACT, audit_technical, scope_groups
 from mutation_analysis.results import (
     normalize_cosmic, normalize_pit, ordered_mutants,
     repetitions_stable, summarize_mutants, write_mutants,
@@ -102,6 +103,8 @@ def _run_prerequisites(
     if scopes != scopes_document(config.project_id, actual):
         raise RunBlockedError("scopes.json differs from the frozen canonical Git history")
     decision = _read(root, "qualification/decision.json")
+    if decision.get("flow_contract") not in {None, FLOW_CONTRACT}:
+        raise RunBlockedError("unknown qualification flow contract")
     profile = decision.get("profile")
     if (decision.get("state") != "complete" or decision.get("reason") is not None
             or decision.get("anchor_sha") != config.anchor_sha
@@ -119,7 +122,8 @@ def _run_prerequisites(
             approval = read_research_approval(config, root, lock)
         except ResearchApprovalError as error:
             raise RunBlockedError(f"official run requires a research-qualified profile and responsible approval: {error}") from error
-        profile = {**profile, "qualified": True}
+        if decision.get("flow_contract") != FLOW_CONTRACT:
+            profile = {**profile, "qualified": True}
     mapping = {}
     if config.language == "java":
         document = _read(root, "qualification/native/java-mapping.json")
@@ -140,6 +144,14 @@ def _run_prerequisites(
         )
         if mapping != canonical:
             raise RunBlockedError("Java mapping differs from preserved bytecode and canonical sources")
+    if decision.get("flow_contract") == FLOW_CONTRACT:
+        if profile != lock["profile"] or lock.get("mutation_argv") != list(config.mutation_argv):
+            raise RunBlockedError("optimized qualification must retain the frozen selected profile and test command")
+        audit_technical(config, root, lock, scopes, mapping, decision)
+        effective = {**lock, "profile": profile, "flow_contract": FLOW_CONTRACT}
+        if approval is not None:
+            effective["research_approval"] = approval
+        return effective, scopes, mapping
     checks = decision.get("native_checks")
     if not isinstance(checks, list) or not checks:
         raise RunBlockedError("qualification has no preserved native checks")
@@ -212,6 +224,7 @@ def _execute_condition(
     paths: tuple[str, ...], eligible: tuple[str, ...], directory: Path, *,
     window: str, repetition: int, prefix: str, executor: DockerOciExecutor | None,
 ) -> tuple[tuple[dict[str, object], ...], float, dict[str, float]]:
+    wall_started = time.perf_counter_ns()
     context = dict(project_id=config.project_id, anchor_sha=config.anchor_sha,
                    window=window, repetition=repetition)
     records = []
@@ -251,7 +264,16 @@ def _execute_condition(
                                             timeout_evidence=contained_path(native / session["session_name"], session["test_events_path"]),
                                             timeout_evidence_path=f"{prefix}/native/cosmic/{session['session_name']}/{session['test_events_path']}"))
             timings["normalization"] += (time.perf_counter_ns() - started) / 1_000_000_000
-    return ordered_mutants(records), measured, timings
+    records = ordered_mutants(records)
+    if lock.get("flow_contract") == FLOW_CONTRACT:
+        elapsed = (time.perf_counter_ns() - wall_started) / 1_000_000_000
+        timings.update(native_sum=measured, wall=elapsed)
+        write_json_once(directory, "timing.json", {
+            "contract": "condition-wall-v1", "wall_seconds": elapsed,
+            "native_sum_seconds": measured, "workers": config.workers,
+        })
+        measured = elapsed
+    return records, measured, timings
 
 
 def run_project(
@@ -266,14 +288,22 @@ def run_project(
     if config.language == "java":
         decision = _read(root, "qualification/decision.json")
         full_check = next(check for check in decision["native_checks"]
-                          if check["window"] == "full" and check["stage"] == "mutation")
+                          if check["stage"] == "mutation")
         lock = {**lock, "pit_target_tests": full_check["target_tests"]}
     eligible = tuple(item["source_path"] for item in scopes["production_files"])
     problems = []
+    groups = scope_groups(scopes) if lock.get("flow_contract") == FLOW_CONTRACT else {window: window for window in WINDOWS}
     for window in WINDOWS:
         paths = tuple(item["source_path"] for item in scopes["windows"][window]["files"])
         group = contained_path(root, f"runs/{window}/{mode}")
         group.mkdir(parents=True, exist_ok=False)
+        if groups[window] != window:
+            write_json_once(group, "reference.json", {
+                "flow_contract": FLOW_CONTRACT, "window": window, "mode": mode,
+                "canonical_window": groups[window], "source_paths": list(paths),
+                "shared_measurement": True,
+            })
+            continue
         attempts = []
         interrupted = False
         for repetition in range(1, (3 if mode == "official" and paths else 1) + 1):
@@ -286,6 +316,8 @@ def run_project(
                 "image_digest": lock["image_digest"], "profile": lock["profile"],
                 "baseline_argv": lock["baseline_argv"],
                 "qualification_decision_path": "qualification/decision.json",
+                **({"flow_contract": FLOW_CONTRACT, "mutation_argv": list(config.mutation_argv)}
+                   if lock.get("flow_contract") == FLOW_CONTRACT else {}),
                 **({"research_approval": lock["research_approval"]} if "research_approval" in lock else {}),
             })
             records, duration, timings = (), None, None
