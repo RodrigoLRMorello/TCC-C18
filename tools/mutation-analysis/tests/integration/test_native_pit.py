@@ -18,8 +18,10 @@ from mutation_analysis.oci_executor import DockerOciExecutor, NativeExecution
 @unittest.skipUnless(os.environ.get("MUTATION_JAVA_TEST_IMAGE"),
                      "native PIT attempt not executed: set MUTATION_JAVA_TEST_IMAGE")
 class RealPitPrerequisiteTests(unittest.TestCase):
+    def setUp(self):
+        java_tests.JavaBuildFixture.setUp(self)
+
     def test_cached_image_missing_pit_preserves_native_failure(self):
-        java_tests.BuildMappingTests.setUp(self)
         from dataclasses import replace
 
         fixture = FIXTURES / "java-maven"

@@ -20,7 +20,7 @@ from support.history_scopes import GitFixture
                      "native class compilation not executed: set MUTATION_JAVA_TEST_IMAGE")
 class RealJavaMappingTests(unittest.TestCase):
     def setUp(self):
-        BuildMappingTests.setUp(self)
+        JavaBuildFixture.setUp(self)
         fixture = FIXTURES / "java-maven/src/main/java"
         self.native_sources = {}
         for path in sorted(fixture.rglob("*.java")):

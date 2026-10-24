@@ -23,6 +23,7 @@ class RealDockerTests(unittest.TestCase):
             git = GitFixture(root)
             git.write("source.py", "value = 1\n")
             git.write("script.sh", "#!/bin/sh\nprintf 'executable-ok\\n'\n")
+            (git.repository / "script.sh").chmod(0o755)
             git.run("add", "--all")
             git.run("update-index", "--chmod=+x", "script.sh")
             git.commit("2026-01-01T00:00:00Z", stage=False)
