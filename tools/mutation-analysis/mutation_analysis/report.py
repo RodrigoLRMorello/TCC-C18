@@ -10,7 +10,7 @@ from pathlib import Path
 from statistics import median
 
 from mutation_analysis.evidence.artifacts import write_report_projection
-from mutation_analysis.baseline import normalized_config
+from mutation_analysis.execution.baseline import normalized_config
 from mutation_analysis.configuration.config import ProjectConfig
 from mutation_analysis.evidence.paths import contained_path, is_relative_posix_path
 from mutation_analysis.research_approval import read_research_approval
@@ -18,8 +18,8 @@ from mutation_analysis.results import (
     CONSENSUS_POLICY, INSTABILITY_REASON, ResultValidationError, conclusive_consensus,
     ordered_mutants, repetitions_stable, summarize_mutants,
 )
-from mutation_analysis.runner import WINDOWS
-from mutation_analysis.qualification import FLOW_CONTRACT, resolve_window
+from mutation_analysis.history.models import WINDOWS
+from mutation_analysis.execution.contracts import FLOW_CONTRACT, resolve_window
 
 
 class ReportBlockedError(ValueError):

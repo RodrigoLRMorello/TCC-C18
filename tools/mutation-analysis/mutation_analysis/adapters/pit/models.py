@@ -10,7 +10,7 @@ class PitBlockedError(ValueError):
     """Native evidence or a pending methodological decision prevents PIT progress."""
 
 
-_NATIVE_OPERATORS = {
+NATIVE_OPERATORS = {
     "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator": "CONDITIONALS_BOUNDARY",
     "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator": "NEGATE_CONDITIONALS",
     "org.pitest.mutationtest.engine.gregor.mutators.MathMutator": "MATH",

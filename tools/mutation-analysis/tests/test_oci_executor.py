@@ -211,7 +211,7 @@ class OciExecutorTests(unittest.TestCase):
                 self.executor._check_links(self.git.repository)
 
     def test_all_host_subprocesses_use_argv_and_shell_false(self) -> None:
-        with patch("mutation_analysis.oci_executor.subprocess.run") as run:
+        with patch("mutation_analysis.execution.oci_executor.subprocess.run") as run:
             self.executor._run(["docker", "info"])
         self.assertEqual(run.call_args.args[0], ["docker", "info"])
         self.assertFalse(run.call_args.kwargs["shell"])

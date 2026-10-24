@@ -517,7 +517,7 @@ class ReportTests(unittest.TestCase):
         replacements = {"PROJECT.json": str(config_path), "PROJECT-LIST.json": str(project_list), "OUTPUT": str(output)}
         with patch("mutation_analysis.oci_executor.DockerOciExecutor._run", side_effect=FakeDocker().run), \
                 patch("mutation_analysis.cli.qualify_cosmic_ray", side_effect=qualification), \
-                patch("mutation_analysis.runner.execute_cosmic_sessions", side_effect=execute):
+                patch("mutation_analysis.execution.conditions.execute_cosmic_sessions", side_effect=execute):
             for command in commands:
                 arguments = [replacements.get(item, item) for item in command]
                 expected = 1 if command[0] == "corpus" or "official" in command else 0

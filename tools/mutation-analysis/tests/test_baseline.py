@@ -133,7 +133,7 @@ class BaselineTests(unittest.TestCase):
 
     def test_dirty_checkout_blocks_before_build(self) -> None:
         self.git.write("untracked", "data\n")
-        with patch("mutation_analysis.baseline.DockerOciExecutor") as executor:
+        with patch("mutation_analysis.execution.baseline.DockerOciExecutor") as executor:
             with self.assertRaises(BaselineBlockedError):
                 prepare_baseline(self.config, self.output)
             executor.assert_not_called()
@@ -157,7 +157,7 @@ class BaselineTests(unittest.TestCase):
     def test_cli_baseline_uses_executor_and_reports_selected_not_qualified(self) -> None:
         executor = DockerOciExecutor()
         with patch.object(executor, "_run", side_effect=FakeDocker().run), \
-                patch("mutation_analysis.baseline.DockerOciExecutor", return_value=executor):
+                patch("mutation_analysis.execution.baseline.DockerOciExecutor", return_value=executor):
             stdout = io.StringIO()
             with redirect_stdout(stdout):
                 self.assertEqual(main(["baseline", "--config", str(self.config_path),

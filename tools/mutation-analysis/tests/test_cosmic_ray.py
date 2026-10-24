@@ -212,7 +212,7 @@ class CosmicRayTests(unittest.TestCase):
         executor = DockerOciExecutor()
         with patch.object(executor, "_run", side_effect=FakeDocker().run):
             prepare_baseline(self.config, output, executor=executor)
-        with patch("mutation_analysis.qualification.probe_cosmic_ray", side_effect=CosmicRayBlockedError("native failure")):
+        with patch("mutation_analysis.execution.qualification.probe_cosmic_ray", side_effect=CosmicRayBlockedError("native failure")):
             with self.assertRaises(CosmicRayBlockedError):
                 qualify_cosmic_ray(self.config, output)
         decision = json.loads((output / self.config.project_id / "qualification/decision.json").read_text())

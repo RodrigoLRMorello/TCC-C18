@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from pathlib import Path
 from mutation_analysis.configuration.config import ProjectConfig
-from mutation_analysis.oci_executor import DockerOciExecutor
+from mutation_analysis.execution.oci_executor import DockerOciExecutor
 from mutation_analysis.adapters.pit.models import PitBlockedError
 from mutation_analysis.adapters.cosmic_ray.models import CosmicRayBlockedError
-from mutation_analysis.qualification import qualify_java, qualify_python
+from mutation_analysis.execution.qualification import qualify_java, qualify_python
 
 
 def qualify_pit(

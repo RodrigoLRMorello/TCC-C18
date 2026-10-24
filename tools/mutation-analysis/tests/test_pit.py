@@ -273,7 +273,7 @@ class PitExecutionTests(unittest.TestCase):
 
     def test_original_exclusions_bind_anchor_effective_baseline_and_pit_filters(self):
         root, native, image, pom, baseline = self.original_exclusion_evidence()
-        with patch("mutation_analysis.baseline.require_baseline", return_value={"image_digest": image}) as gate, \
+        with patch("mutation_analysis.execution.baseline.require_baseline", return_value={"image_digest": image}) as gate, \
                 patch("mutation_analysis.adapters.pit.audit._GitRepository") as git:
             git.return_value.file_bytes.return_value = pom
             audit = _original_suite_exclusions(self.config, native, image, [r"^(?:.*\.)*perf\.PerformanceTest$"])
@@ -313,7 +313,7 @@ class PitExecutionTests(unittest.TestCase):
             (pom.replace(b"**/perf/PerformanceTest.java", b"**/*Test.java"), baseline, [r"^(?:.*\.)*perf\.PerformanceTest$"]),
             (pom.replace(b"**/perf/PerformanceTest.java", b"OtherTest.java"), baseline, [r"^(?:.*\.)*perf\.PerformanceTest$"]),
         )
-        with patch("mutation_analysis.baseline.require_baseline", return_value={"image_digest": image}), \
+        with patch("mutation_analysis.execution.baseline.require_baseline", return_value={"image_digest": image}), \
                 patch("mutation_analysis.adapters.pit.audit._GitRepository") as git:
             for original, effective, actual in changes:
                 with self.subTest(effective=effective, actual=actual), self.assertRaises(PitBlockedError):
@@ -324,10 +324,10 @@ class PitExecutionTests(unittest.TestCase):
     def test_exclusions_cannot_bypass_failed_baseline_or_image_binding(self):
         from mutation_analysis.baseline import BaselineBlockedError
         root, native, image, pom, baseline = self.original_exclusion_evidence()
-        with patch("mutation_analysis.baseline.require_baseline", side_effect=BaselineBlockedError("failed baseline")), \
+        with patch("mutation_analysis.execution.baseline.require_baseline", side_effect=BaselineBlockedError("failed baseline")), \
                 self.assertRaises(BaselineBlockedError):
             _original_suite_exclusions(self.config, native, image, [r"^(?:.*\.)*perf\.PerformanceTest$"])
-        with patch("mutation_analysis.baseline.require_baseline", return_value={"image_digest": "sha256:" + "b" * 64}), \
+        with patch("mutation_analysis.execution.baseline.require_baseline", return_value={"image_digest": "sha256:" + "b" * 64}), \
                 self.assertRaisesRegex(PitBlockedError, "image differ"):
             _original_suite_exclusions(self.config, native, image, [r"^(?:.*\.)*perf\.PerformanceTest$"])
 
@@ -337,13 +337,13 @@ class PitExecutionTests(unittest.TestCase):
         profile = {"tool": self.config.profile.tool, "version": self.config.profile.version,
                    "operators": list(self.config.profile.operators), "qualified": False}
         lock = {"image_digest": "sha256:" + "a" * 64, "profile": profile}
-        with patch("mutation_analysis.qualification.require_baseline", return_value=lock), \
-                patch("mutation_analysis.qualification.build_java_mapping", return_value={
+        with patch("mutation_analysis.execution.qualification.require_baseline", return_value=lock), \
+                patch("mutation_analysis.execution.qualification.build_java_mapping", return_value={
             "src/main/java/a/Foo.java": ("a.Foo", "a.Foo$Inner"),
             "src/main/java/a/Foobar.java": ("a.Foobar",),
             "src/main/java/b/Foo.java": ("b.Foo",),
         }), \
-                patch("mutation_analysis.qualification.execute_pit", side_effect=PitBlockedError("native failure")), \
+                patch("mutation_analysis.execution.qualification.execute_pit", side_effect=PitBlockedError("native failure")), \
                 self.assertRaisesRegex(PitBlockedError, "native failure"):
             qualify_pit(self.config, self.output)
         decision = json.loads((self.output / self.config.project_id / "qualification/decision.json").read_text())
@@ -351,7 +351,7 @@ class PitExecutionTests(unittest.TestCase):
         self.assertFalse(decision["profile"]["qualified"])
         self.assertIsNone(decision["tool_version"])
         original = (self.output / self.config.project_id / "qualification/decision.json").read_bytes()
-        with patch("mutation_analysis.qualification.require_baseline", return_value=lock), \
+        with patch("mutation_analysis.execution.qualification.require_baseline", return_value=lock), \
                 self.assertRaisesRegex(PitBlockedError, "already exists"):
             qualify_pit(self.config, self.output)
         self.assertEqual((self.output / self.config.project_id / "qualification/decision.json").read_bytes(), original)

@@ -6,7 +6,7 @@ import json
 from collections.abc import Mapping
 from pathlib import Path
 from mutation_analysis.configuration.config import ProjectConfig
-from mutation_analysis.oci_executor import DockerOciExecutor
+from mutation_analysis.execution.oci_executor import DockerOciExecutor
 from mutation_analysis.evidence.paths import contained_path
 from mutation_analysis.configuration.profiles import load_profile
 from mutation_analysis.adapters.cosmic_ray.models import (

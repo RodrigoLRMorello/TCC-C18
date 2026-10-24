@@ -15,7 +15,7 @@ from mutation_analysis.adapters.pit.filters import (
 from mutation_analysis.adapters.pit.models import (
     PitBlockedError,
     PitMutation,
-    _NATIVE_OPERATORS,
+    NATIVE_OPERATORS as _NATIVE_OPERATORS,
     _STATUSES,
 )
 from mutation_analysis.adapters.pit.parser import (

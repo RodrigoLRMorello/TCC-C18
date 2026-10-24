@@ -12,7 +12,8 @@ from types import SimpleNamespace
 from urllib.error import HTTPError
 from unittest.mock import patch
 
-from mutation_analysis import aws_vm
+from mutation_analysis.infrastructure import launcher as aws_vm
+from mutation_analysis.infrastructure import environment as aws_environment
 
 
 class AwsPhaseTests(unittest.TestCase):
@@ -195,13 +196,13 @@ class AwsEnvironmentTests(unittest.TestCase):
         def probe(argv, **kwargs):
             output = endpoint if argv[1:3] == ["context", "inspect"] else json.dumps(docker)
             return subprocess.CompletedProcess(argv, 0, output)
-        with patch.object(aws_vm.platform, "system", return_value="Linux"), \
-                patch.object(aws_vm.platform, "machine", return_value="x86_64"), \
-                patch.dict(aws_vm.os.environ, values, clear=True), \
-                patch.object(aws_vm, "build_opener", return_value=opener) as factory, \
-                patch.object(aws_vm.subprocess, "run", side_effect=probe):
+        with patch.object(aws_environment.platform, "system", return_value="Linux"), \
+                patch.object(aws_environment.platform, "machine", return_value="x86_64"), \
+                patch.dict(aws_environment.os.environ, values, clear=True), \
+                patch.object(aws_environment, "build_opener", return_value=opener) as factory, \
+                patch.object(aws_environment.subprocess, "run", side_effect=probe):
             self.factory = factory
-            return aws_vm.read_environment()
+            return aws_environment.read_environment()
 
     def test_only_operational_metadata_is_saved(self):
         evidence = self.environment()
@@ -223,10 +224,10 @@ class AwsEnvironmentTests(unittest.TestCase):
             self.assertEqual(headers["x-aws-ec2-metadata-token"], "private-imds-token")
             self.assertEqual(kwargs["timeout"], 5)
         self.assertEqual(self.factory.call_args.args[0].proxies, {})
-        self.assertIsInstance(self.factory.call_args.args[1], aws_vm.NoMetadataRedirect)
+        self.assertIsInstance(self.factory.call_args.args[1], aws_environment.NoMetadataRedirect)
 
     def test_metadata_redirect_is_refused(self):
-        self.assertIsNone(aws_vm.NoMetadataRedirect().redirect_request(
+        self.assertIsNone(aws_environment.NoMetadataRedirect().redirect_request(
             None, None, 302, "Found", {}, "https://another-host/",
         ))
 
@@ -237,15 +238,15 @@ class AwsEnvironmentTests(unittest.TestCase):
             self.assertEqual(len(self.requests), 1)
 
     def test_metadata_failure_never_falls_back_to_imdsv1(self):
-        with patch.object(aws_vm.platform, "system", return_value="Linux"), \
-                patch.object(aws_vm.platform, "machine", return_value="x86_64"), \
-                patch.object(aws_vm, "build_opener") as factory, \
-                patch.object(aws_vm.subprocess, "run") as docker:
+        with patch.object(aws_environment.platform, "system", return_value="Linux"), \
+                patch.object(aws_environment.platform, "machine", return_value="x86_64"), \
+                patch.object(aws_environment, "build_opener") as factory, \
+                patch.object(aws_environment.subprocess, "run") as docker:
             factory.return_value.open.side_effect = HTTPError(
-                aws_vm.IMDS_URL, 403, "Forbidden", None, None,
+                aws_environment.IMDS_URL, 403, "Forbidden", None, None,
             )
             with self.assertRaises(HTTPError):
-                aws_vm.read_environment()
+                aws_environment.read_environment()
         self.assertEqual(factory.return_value.open.call_count, 1)
         docker.assert_not_called()
 
@@ -272,16 +273,16 @@ class AwsEnvironmentTests(unittest.TestCase):
             self.environment(docker=[])
 
     def test_local_windows_host_is_rejected_before_network(self):
-        with patch.object(aws_vm.platform, "system", return_value="Windows"), \
-                patch.object(aws_vm, "build_opener") as opener, self.assertRaises(ValueError):
-            aws_vm.read_environment()
+        with patch.object(aws_environment.platform, "system", return_value="Windows"), \
+                patch.object(aws_environment, "build_opener") as opener, self.assertRaises(ValueError):
+            aws_environment.read_environment()
         opener.assert_not_called()
 
     def test_arm_host_is_rejected_before_network(self):
-        with patch.object(aws_vm.platform, "system", return_value="Linux"), \
-                patch.object(aws_vm.platform, "machine", return_value="aarch64"), \
-                patch.object(aws_vm, "build_opener") as opener, self.assertRaises(ValueError):
-            aws_vm.read_environment()
+        with patch.object(aws_environment.platform, "system", return_value="Linux"), \
+                patch.object(aws_environment.platform, "machine", return_value="aarch64"), \
+                patch.object(aws_environment, "build_opener") as opener, self.assertRaises(ValueError):
+            aws_environment.read_environment()
         opener.assert_not_called()
 
 

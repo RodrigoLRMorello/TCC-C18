@@ -7,7 +7,7 @@ from pathlib import Path
 from mutation_analysis.evidence.artifacts import write_json_once
 from mutation_analysis.configuration.config import ProjectConfig
 from mutation_analysis.adapters.pit.mapping import selected_classes
-from mutation_analysis.oci_executor import DockerOciExecutor
+from mutation_analysis.execution.oci_executor import DockerOciExecutor
 from mutation_analysis.evidence.paths import contained_path
 from mutation_analysis.adapters.pit.filters import materialize_pit_filter
 from mutation_analysis.adapters.pit.models import PitBlockedError, PitMutation

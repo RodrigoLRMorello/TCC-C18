@@ -166,3 +166,23 @@ módulo otimizado. Todos os casos afetados passaram nas reexecuções registrada
 os demais casos passaram na execução completa. Instalação normal incluiu os
 subpacotes e o observador realocado. O probe usa a API de limpeza disponível
 no Python 3.11, versão mínima declarada pelo pacote.
+
+## Etapa 4: execução e infraestrutura
+
+Baseline, pré-requisitos, execução de condição, repetições, contratos, seleção
+técnica e auditoria técnica têm módulos próprios em `execution/`. `WINDOWS`
+possui uma única definição, em `history/models.py`. `DockerOciExecutor` conserva
+estado e ciclo de vida; verificações do checkout e captura de arquivos ficam
+em `execution/workspace.py`, mantendo os aliases estáticos anteriores.
+
+O lançador EC2 e a leitura de ambiente/IMDSv2 ficam em `infrastructure/`.
+`python -m mutation_analysis.aws_vm` continua válido. A extração não executou
+operações AWS, não alterou comandos nativos e não mudou repetições ou aliases
+de condições equivalentes.
+
+A comparação diferencial da etapa 4 coincide com a referência v3. A análise
+estática encontrou 66 módulos sem ciclos. A suíte executou 251 testes, com 13
+opcionais ignorados. As falhas se limitaram a destinos antigos de mocks PIT/OCI;
+os módulos completos afetados passaram na reexecução: 20 testes PIT e oito OCI.
+Os demais módulos passaram na execução completa, incluindo instalação normal.
+Os 23 testes AWS também passaram na execução dirigida.

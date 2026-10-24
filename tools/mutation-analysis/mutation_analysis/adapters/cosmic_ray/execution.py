@@ -16,7 +16,7 @@ from mutation_analysis.adapters.cosmic_ray.timeout_observer import (
     read_timeout_evidence,
 )
 from mutation_analysis.history.git import validate_checkout
-from mutation_analysis.oci_executor import DockerOciExecutor
+from mutation_analysis.execution.oci_executor import DockerOciExecutor
 from mutation_analysis.evidence.paths import contained_path
 from mutation_analysis.adapters.cosmic_ray.mapping import (
     PythonSession,

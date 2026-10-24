@@ -7,7 +7,11 @@ import sys
 from pathlib import Path
 
 from mutation_analysis.evidence.artifacts import ImmutableArtifactError, write_json_once
-from mutation_analysis.baseline import BaselineBlockedError, prepare_baseline, require_baseline
+from mutation_analysis.execution.baseline import (
+    BaselineBlockedError,
+    prepare_baseline,
+    require_baseline,
+)
 from mutation_analysis.configuration.config import ConfigValidationError, load_config
 from mutation_analysis.corpus import CorpusBlockedError, consolidate_corpus
 from mutation_analysis.adapters.cosmic_ray.models import CosmicRayBlockedError
@@ -20,7 +24,7 @@ from mutation_analysis.execution.qualification_entrypoints import qualify_pit
 from mutation_analysis.configuration.profiles import ProfileValidationError
 from mutation_analysis.report import ReportBlockedError, generate_report
 from mutation_analysis.evidence.run_receipts import RunBlockedError
-from mutation_analysis.runner import run_project
+from mutation_analysis.execution.runner import run_project
 
 
 _TASKS = {

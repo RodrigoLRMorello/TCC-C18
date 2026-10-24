@@ -106,7 +106,7 @@ class CorpusTests(unittest.TestCase):
                 result.append(session)
             return tuple(result)
 
-        with patch("mutation_analysis.runner.execute_cosmic_sessions", side_effect=execute):
+        with patch("mutation_analysis.execution.conditions.execute_cosmic_sessions", side_effect=execute):
             run_project(self.config, self.output, "development")
 
     def test_no_supplied_list_publishes_explicit_language_blockers_and_cli_exit_one(self):
@@ -299,7 +299,7 @@ class CorpusTests(unittest.TestCase):
         config, lock, scopes, mapping = self.helper.java()
         for window in ("3", "6", "9", "12"):
             scopes["windows"][window]["files"] = []
-        with patch("mutation_analysis.runner.require_run_prerequisites", return_value=(lock, scopes, mapping)):
+        with patch("mutation_analysis.execution.runner.require_run_prerequisites", return_value=(lock, scopes, mapping)):
             run_project(config, self.output, "development", executor=runner_fixture.FixturePitExecutor(config))
         with patch("mutation_analysis.corpus.require_run_prerequisites", return_value=(lock, scopes, mapping)):
             audit = audit_candidate(config, self.output)
@@ -321,7 +321,7 @@ class CorpusTests(unittest.TestCase):
         lock["config"] = normalized_config(config)
         for window in ("3", "6", "9", "12"):
             scopes["windows"][window]["files"] = []
-        with patch("mutation_analysis.runner.require_run_prerequisites", return_value=(lock, scopes, mapping)):
+        with patch("mutation_analysis.execution.runner.require_run_prerequisites", return_value=(lock, scopes, mapping)):
             run_project(config, self.output, "development", executor=runner_fixture.FixturePitExecutor(config))
         write_approval(config, self.helper.project, lock)
         with patch("mutation_analysis.corpus.require_run_prerequisites", return_value=(lock, scopes, mapping)):

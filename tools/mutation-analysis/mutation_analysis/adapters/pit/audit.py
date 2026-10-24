@@ -18,7 +18,7 @@ def _original_suite_exclusions(
     config: ProjectConfig, output_dir: Path, image_digest: str, excluded_tests: Sequence[str],
 ) -> dict[str, object]:
     """Bind Maven exclusions to anchor POM and successful effective baseline options."""
-    from mutation_analysis.baseline import require_baseline
+    from mutation_analysis.execution.baseline import require_baseline
 
     if config.build_system != "maven":
         raise PitBlockedError("original test exclusions require supported Maven baseline evidence")

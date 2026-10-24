@@ -270,7 +270,7 @@ class RunnerTests(unittest.TestCase):
             return tuple(write_session(directory / f"session-{index:04d}", source)
                          for index, source in enumerate(sorted(paths), 1))
 
-        with patch("mutation_analysis.runner.execute_cosmic_sessions", side_effect=execute):
+        with patch("mutation_analysis.execution.conditions.execute_cosmic_sessions", side_effect=execute):
             run_project(self.config, self.output, "official")
         inputs = list(self.project.glob("runs/*/official/rep-*/input.json"))
         self.assertEqual(len(inputs), 15)
@@ -288,7 +288,7 @@ class RunnerTests(unittest.TestCase):
             return tuple(write_session(directory / f"session-{index:04d}", path)
                          for index, path in enumerate(sorted(paths), 1))
 
-        with patch("mutation_analysis.runner.execute_cosmic_sessions", side_effect=execute):
+        with patch("mutation_analysis.execution.conditions.execute_cosmic_sessions", side_effect=execute):
             run_project(self.config, self.output, "development")
         self.assertEqual([item[4].parents[2].parent.name for item in seen], ["full", "3", "6", "9", "12"])
         self.assertTrue(all(item[0] == self.config and item[1] == DIGEST for item in seen))
@@ -309,7 +309,7 @@ class RunnerTests(unittest.TestCase):
     def test_official_three_independent_directories_and_exact_pit_filters(self):
         config, lock, scopes, mapping = self.java()
         executor = FixturePitExecutor(config)
-        with patch("mutation_analysis.runner.require_run_prerequisites", return_value=(lock, scopes, mapping)):
+        with patch("mutation_analysis.execution.runner.require_run_prerequisites", return_value=(lock, scopes, mapping)):
             run_project(config, self.output, "official", executor=executor)
         self.assertEqual(len(executor.calls), 15)
         self.assertEqual(len({call["output_dir"] for call in executor.calls}), 15)
@@ -338,7 +338,7 @@ class RunnerTests(unittest.TestCase):
         for window in ("3", "6", "9", "12"):
             scopes["windows"][window]["files"] = []
         executor = FixturePitExecutor(config)
-        with patch("mutation_analysis.runner.require_run_prerequisites", return_value=(lock, scopes, mapping)):
+        with patch("mutation_analysis.execution.runner.require_run_prerequisites", return_value=(lock, scopes, mapping)):
             run_project(config, self.output, "official", executor=executor)
         self.assertEqual(len(executor.calls), 3)
         self.assertEqual(len(self.results("official")), 7)
@@ -367,7 +367,7 @@ class RunnerTests(unittest.TestCase):
 
             if failure == "interrupt":
                 executor.execute = interrupt
-            with patch("mutation_analysis.runner.require_run_prerequisites", return_value=(lock, scopes, mapping)):
+            with patch("mutation_analysis.execution.runner.require_run_prerequisites", return_value=(lock, scopes, mapping)):
                 with self.assertRaises(RunBlockedError):
                     run_project(config, output, "development", executor=executor)
                 directory = project / "runs/full/development/rep-1"
@@ -392,7 +392,7 @@ class RunnerTests(unittest.TestCase):
                 "native_checks": [{"window": "full", "stage": "mutation", "target_tests": ["^tests.*$"]}],
             })
             executor = FixturePitExecutor(config, unstable=difference)
-            with patch("mutation_analysis.runner.require_run_prerequisites", return_value=(lock, scopes, mapping)):
+            with patch("mutation_analysis.execution.runner.require_run_prerequisites", return_value=(lock, scopes, mapping)):
                 if difference == "missing":
                     with self.assertRaisesRegex(RunBlockedError, "non-comparable"):
                         run_project(config, output, "official", executor=executor)
