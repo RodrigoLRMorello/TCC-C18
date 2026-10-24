@@ -186,3 +186,26 @@ opcionais ignorados. As falhas se limitaram a destinos antigos de mocks PIT/OCI;
 os módulos completos afetados passaram na reexecução: 20 testes PIT e oito OCI.
 Os demais módulos passaram na execução completa, incluindo instalação normal.
 Os 23 testes AWS também passaram na execução dirigida.
+
+## Etapa 5: resultados, relatórios e aceitação
+
+`results/` separa registros, normalização, estatísticas e consenso. `reporting/`
+separa leitura estrita, condições, comparação, resumo, renderização e publicação.
+`acceptance/` organiza autorização, auditoria de condições, auditoria individual
+e corpus. `audit_condition` atende ambos os modos; `corpus.audit_development`
+continua como alias compatível, assim como os imports usados pelos harnesses.
+
+Não houve unificação de leitores com regras de rejeição diferentes. O pacote
+`results` preserva o caminho de import anterior. As projeções e a árvore de
+evidências mantêm seus formatos e caminhos.
+
+A suíte completa passou na primeira execução da etapa: 251 testes, 13 opcionais
+ignorados e nenhuma falha ou erro. A captura diferencial coincide byte a byte
+com a referência v3. A análise estática encontrou 85 módulos sem ciclos.
+
+Uma comparação AST complementar avaliou os corpos de 187 funções da referência,
+normalizando apenas imports realocados, nomes internos explicitamente renomeados
+e docstrings. Não encontrou diferenças de cálculo inesperadas. As três diferenças
+intencionais são o inventário recursivo do controlador, a raiz explícita do
+contexto de screening e o carregamento do observador como recurso instalável.
+Essa análise complementa os testes; não substitui a execução nativa.

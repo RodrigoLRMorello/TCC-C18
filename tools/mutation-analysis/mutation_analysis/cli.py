@@ -13,7 +13,8 @@ from mutation_analysis.execution.baseline import (
     require_baseline,
 )
 from mutation_analysis.configuration.config import ConfigValidationError, load_config
-from mutation_analysis.corpus import CorpusBlockedError, consolidate_corpus
+from mutation_analysis.acceptance.models import CorpusBlockedError
+from mutation_analysis.acceptance.corpus import consolidate_corpus
 from mutation_analysis.adapters.cosmic_ray.models import CosmicRayBlockedError
 from mutation_analysis.execution.qualification_entrypoints import qualify_cosmic_ray
 from mutation_analysis.history.models import HistoryScopesError
@@ -22,7 +23,8 @@ from mutation_analysis.evidence.paths import PathValidationError, contained_path
 from mutation_analysis.adapters.pit.models import PitBlockedError
 from mutation_analysis.execution.qualification_entrypoints import qualify_pit
 from mutation_analysis.configuration.profiles import ProfileValidationError
-from mutation_analysis.report import ReportBlockedError, generate_report
+from mutation_analysis.reporting.models import ReportBlockedError
+from mutation_analysis.reporting.report import generate_report
 from mutation_analysis.evidence.run_receipts import RunBlockedError
 from mutation_analysis.execution.runner import run_project
 

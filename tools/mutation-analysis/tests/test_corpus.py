@@ -301,7 +301,7 @@ class CorpusTests(unittest.TestCase):
             scopes["windows"][window]["files"] = []
         with patch("mutation_analysis.execution.runner.require_run_prerequisites", return_value=(lock, scopes, mapping)):
             run_project(config, self.output, "development", executor=runner_fixture.FixturePitExecutor(config))
-        with patch("mutation_analysis.corpus.require_run_prerequisites", return_value=(lock, scopes, mapping)):
+        with patch("mutation_analysis.acceptance.candidate.require_run_prerequisites", return_value=(lock, scopes, mapping)):
             audit = audit_candidate(config, self.output)
         self.assertTrue(audit["development_complete"])
         self.assertFalse(audit["profile_qualified"])
@@ -310,7 +310,7 @@ class CorpusTests(unittest.TestCase):
         result = json.loads(path.read_text())
         result["duration_seconds"] = 0
         runner_fixture.write_json(path, result)
-        with patch("mutation_analysis.corpus.require_run_prerequisites", return_value=(lock, scopes, mapping)):
+        with patch("mutation_analysis.acceptance.candidate.require_run_prerequisites", return_value=(lock, scopes, mapping)):
             self.assertFalse(audit_candidate(config, self.output)["development_complete"])
 
     def test_java_complete_development_requires_separate_bound_responsible_approval(self):
@@ -324,7 +324,7 @@ class CorpusTests(unittest.TestCase):
         with patch("mutation_analysis.execution.runner.require_run_prerequisites", return_value=(lock, scopes, mapping)):
             run_project(config, self.output, "development", executor=runner_fixture.FixturePitExecutor(config))
         write_approval(config, self.helper.project, lock)
-        with patch("mutation_analysis.corpus.require_run_prerequisites", return_value=(lock, scopes, mapping)):
+        with patch("mutation_analysis.acceptance.candidate.require_run_prerequisites", return_value=(lock, scopes, mapping)):
             audit = audit_candidate(config, self.output)
         self.assertTrue(audit["development_complete"])
         self.assertTrue(audit["profile_qualified"])

@@ -11,14 +11,10 @@ from mutation_analysis.execution.oci_executor import DockerOciExecutor
 from mutation_analysis.execution.models import OciExecutionError
 from mutation_analysis.evidence.paths import contained_path
 from mutation_analysis.execution.contracts import FLOW_CONTRACT, scope_groups
-from mutation_analysis.results import (
-    INSTABILITY_REASON,
-    ResultValidationError,
-    conclusive_consensus,
-    repetitions_stable,
-    summarize_mutants,
-    write_mutants,
-)
+from mutation_analysis.results.models import INSTABILITY_REASON, ResultValidationError
+from mutation_analysis.results.consensus import conclusive_consensus
+from mutation_analysis.results.statistics import repetitions_stable, summarize_mutants
+from mutation_analysis.results.records import write_mutants
 from mutation_analysis.evidence.run_receipts import (
     RunBlockedError,
     read_run_evidence as _read,

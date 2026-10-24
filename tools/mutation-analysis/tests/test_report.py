@@ -248,7 +248,7 @@ class ReportTests(unittest.TestCase):
                 raise OSError("synthetic publication failure")
             return write_report_projection(root, name, content)
 
-        with patch("mutation_analysis.report.write_report_projection", side_effect=publish):
+        with patch("mutation_analysis.reporting.report.write_report_projection", side_effect=publish):
             with self.assertRaises(OSError):
                 generate_report(self.config, self.output, "official")
         self.assertFalse((self.root / "summary.json").exists())

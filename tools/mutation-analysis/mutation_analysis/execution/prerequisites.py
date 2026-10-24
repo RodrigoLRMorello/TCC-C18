@@ -23,7 +23,7 @@ from mutation_analysis.adapters.pit.mapping import map_java_classes, selected_cl
 from mutation_analysis.evidence.paths import contained_path
 from mutation_analysis.adapters.pit.audit import audit_pit_execution
 from mutation_analysis.adapters.pit.parser import parse_pit_xml
-from mutation_analysis.research_approval import (
+from mutation_analysis.acceptance.approval import (
     ResearchApprovalError,
     read_research_approval,
 )

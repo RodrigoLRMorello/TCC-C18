@@ -14,7 +14,8 @@ from mutation_analysis.evidence.paths import contained_path
 from mutation_analysis.adapters.pit.audit import audit_pit_execution
 from mutation_analysis.adapters.pit.execution import execute_pit
 from mutation_analysis.execution.contracts import FLOW_CONTRACT
-from mutation_analysis.results import normalize_cosmic, normalize_pit, ordered_mutants
+from mutation_analysis.results.normalization import normalize_cosmic, normalize_pit
+from mutation_analysis.results.records import ordered_mutants
 from mutation_analysis.evidence.run_receipts import (
     RunBlockedError,
     native_duration as _duration,
