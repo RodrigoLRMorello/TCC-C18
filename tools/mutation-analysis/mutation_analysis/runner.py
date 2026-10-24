@@ -27,6 +27,7 @@ from mutation_analysis.research_approval import ResearchApprovalError, read_rese
 from mutation_analysis.python_mapping import map_python_sessions
 from mutation_analysis.qualification import FLOW_CONTRACT, audit_technical, scope_groups
 from mutation_analysis.results import (
+    INSTABILITY_REASON, ResultValidationError, conclusive_consensus,
     normalize_cosmic, normalize_pit, ordered_mutants,
     repetitions_stable, summarize_mutants, write_mutants,
 )
@@ -351,9 +352,17 @@ def run_project(
         unstable = mode == "official" and paths and complete and len(attempts) == 3 and not repetitions_stable(
             [item[1] for item in attempts]
         )
+        accepted_consensus = False
+        if mode == "official" and paths and complete and len(attempts) == 3:
+            try:
+                conclusive_consensus([item[1] for item in attempts])
+                accepted_consensus = True
+            except ResultValidationError:
+                # Retain raw instability; reports and corpus replay this check.
+                pass
         for directory, records, result in attempts:
             if unstable:
-                result.update(state="unstable", reason="identity set or native/canonical status differs between repetitions")
+                result.update(state="unstable", reason=INSTABILITY_REASON)
             result["official_comparable"] = bool(mode == "official" and len(attempts) == 3 and complete and not unstable)
             result.update(summarize_mutants(records, state=result["state"]))
             if result["state"] == "incomplete":
@@ -361,7 +370,7 @@ def run_project(
                 result["counts"] = None
             write_mutants(directory, records)
             write_json_once(directory, "result.json", result)
-            if result["state"] in {"incomplete", "unstable", "blocked"}:
+            if result["state"] in {"incomplete", "blocked"} or (result["state"] == "unstable" and not accepted_consensus):
                 problems.append(f"{window}/rep-{result['repetition']}: {result['reason']}")
         if interrupted:
             break

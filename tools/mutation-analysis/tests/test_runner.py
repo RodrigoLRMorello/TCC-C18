@@ -392,9 +392,12 @@ class RunnerTests(unittest.TestCase):
                 "native_checks": [{"window": "full", "stage": "mutation", "target_tests": ["^tests.*$"]}],
             })
             executor = FixturePitExecutor(config, unstable=difference)
-            with patch("mutation_analysis.runner.require_run_prerequisites", return_value=(lock, scopes, mapping)), \
-                    self.assertRaisesRegex(RunBlockedError, "non-comparable"):
-                run_project(config, output, "official", executor=executor)
+            with patch("mutation_analysis.runner.require_run_prerequisites", return_value=(lock, scopes, mapping)):
+                if difference == "missing":
+                    with self.assertRaisesRegex(RunBlockedError, "non-comparable"):
+                        run_project(config, output, "official", executor=executor)
+                else:
+                    run_project(config, output, "official", executor=executor)
             for path in project.glob("runs/*/official/rep-*/result.json"):
                 result = json.loads(path.read_text())
                 self.assertEqual(result["state"], "unstable")

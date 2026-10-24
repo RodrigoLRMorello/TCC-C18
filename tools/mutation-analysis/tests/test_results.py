@@ -13,7 +13,7 @@ from mutation_analysis.cosmic_ray import CosmicRayBlockedError
 from mutation_analysis.pit import PitBlockedError
 from mutation_analysis.results import (
     COSMIC_TIMEOUT_LIMITATION, PIT_STATUSES, ResultValidationError, normalize_cosmic,
-    normalize_pit, ordered_mutants, repetitions_stable, summarize_mutants, write_mutants,
+    conclusive_consensus, normalize_pit, ordered_mutants, repetitions_stable, summarize_mutants, write_mutants,
 )
 from test_cosmic_ray import SOURCE, dump_record
 from test_cosmic_timeout import write_events
@@ -162,6 +162,38 @@ class ResultsTests(unittest.TestCase):
             self.assertFalse(repetitions_stable([first, different, first]))
         with self.assertRaises(ResultValidationError):
             repetitions_stable([first])
+
+    def test_consensus_recovers_conclusive_status_and_preserves_support(self):
+        for status in ("KILLED", "SURVIVED"):
+            with self.subTest(status=status):
+                runs = [self.pit(mutation_xml(status=s), repetition=r)
+                        for r, s in enumerate(("TIMED_OUT", status, "MEMORY_ERROR"), 1)]
+                original = copy.deepcopy(runs)
+                records, policy = conclusive_consensus(runs)
+                self.assertEqual(runs, original)
+                self.assertEqual(records[0]["native_status"], status)
+                self.assertEqual(policy["recovered_count"], 1)
+                self.assertEqual(policy["mutants"][0]["support_count"], 1)
+                self.assertEqual(len(policy["mutants"][0]["observations"]), 3)
+
+    def test_consensus_separates_conflicts_and_inconclusive_without_score(self):
+        for statuses, classification in [(("KILLED", "SURVIVED", "TIMED_OUT"), "conflicting"),
+                                         (("TIMED_OUT", "MEMORY_ERROR", "TIMED_OUT"), "inconclusive")]:
+            runs = [self.pit(mutation_xml(status=s), repetition=r)
+                    for r, s in enumerate(statuses, 1)]
+            records, policy = conclusive_consensus(runs)
+            self.assertEqual(policy["mutants"][0]["classification"], classification)
+            self.assertEqual(policy[classification + "_count"], 1)
+            self.assertIsNone(summarize_mutants(records)["raw_score"])
+
+    def test_consensus_refuses_missing_identity_or_nonindependent_context(self):
+        runs = [self.pit(mutation_xml(), repetition=r) for r in (1, 2, 3)]
+        records, policy = conclusive_consensus(runs)
+        self.assertEqual(policy["mutants"][0]["support_count"], 3)
+        self.assertEqual(summarize_mutants(records)["raw_score"], 1)
+        for invalid in ([runs[0], runs[1], ()], [runs[0]] * 3, runs[:2]):
+            with self.assertRaises(ResultValidationError):
+                conclusive_consensus(invalid)
 
 
 @unittest.skipUnless(os.environ.get("MUTATION_RESULTS_EVIDENCE"),
