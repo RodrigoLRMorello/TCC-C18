@@ -11,8 +11,9 @@ requires-python = ">=3.11"
 [project.scripts]
 mutation-analysis = "mutation_analysis.cli:main"
 
-[tool.setuptools]
-packages = ["mutation_analysis"]
+[tool.setuptools.packages.find]
+include = ["mutation_analysis*"]
+namespaces = false
 
 [tool.setuptools.package-data]
 mutation_analysis = ["profiles/*.json"]

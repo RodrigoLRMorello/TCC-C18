@@ -19,10 +19,10 @@ from mutation_analysis.config import load_config
 from mutation_analysis.paths import contained_path
 from mutation_analysis.qualification import FLOW_CONTRACT, WINDOWS
 from mutation_analysis.runner import require_run_prerequisites
+from mutation_analysis.resources import COMPONENT_ROOT as COMPONENT, controller_digest
 
 
 IMDS_URL = "http://169.254.169.254/latest"
-COMPONENT = Path(__file__).resolve().parents[1]
 
 
 class NoMetadataRedirect(HTTPRedirectHandler):
@@ -37,16 +37,6 @@ class NoMetadataRedirect(HTTPRedirectHandler):
 
 def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
-
-
-def controller_digest() -> str:
-    """Identify runtime source and profiles, including uncommitted changes."""
-    digest = hashlib.sha256()
-    package = COMPONENT / "mutation_analysis"
-    for path in sorted([*package.glob("*.py"), *package.glob("profiles/*.json")]):
-        digest.update(path.relative_to(COMPONENT).as_posix().encode("utf-8") + b"\0")
-        digest.update(path.read_bytes() + b"\0")
-    return digest.hexdigest()
 
 
 def read_environment() -> dict[str, object]:

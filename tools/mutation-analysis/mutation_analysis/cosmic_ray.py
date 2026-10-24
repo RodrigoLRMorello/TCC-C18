@@ -20,6 +20,7 @@ from mutation_analysis.oci_executor import DockerOciExecutor
 from mutation_analysis.paths import contained_path
 from mutation_analysis.profiles import load_profile
 from mutation_analysis.python_mapping import PythonSession, map_python_sessions
+from mutation_analysis.resources import timeout_observer_bytes
 
 
 class CosmicRayBlockedError(ValueError):
@@ -374,7 +375,7 @@ def execute_cosmic_session(
         config_path = materialize_cosmic_config(config, session, output_dir)
         adapter = materialize_cosmic_adapter(output_dir)
         observer = write_immutable_bytes(output_dir, "timeout_observer.py",
-                                         Path(__file__).with_name("cosmic_timeout.py").read_bytes())
+                                         timeout_observer_bytes())
     selection = None
     if selected_jobs is not None:
         selection = write_json_once(output_dir, "selection.json", {"job_ids": list(selected_jobs)})

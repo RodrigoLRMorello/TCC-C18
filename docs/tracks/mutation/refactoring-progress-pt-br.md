@@ -90,3 +90,29 @@ A prova do executor bloqueou na verificação anterior ao comando do candidato:
 em `native-reference-oci/success/verification/receipt.json`, dentro do diretório
 novo da refatoração. Não há resultados de PIT ou Cosmic Ray nessa tentativa.
 Não ampliar timeouts nem relaxar isolamento para obter aprovação da refatoração.
+
+## Etapa 1: instalação e identificação
+
+Descoberta recursiva de subpacotes configurada no setuptools. O módulo
+`resources.py` explicita leitura do observador, identificação recursiva e contexto
+opcional do checkout. O corpus não infere mais contexto de pesquisa a partir de
+`parents[3]` de um pacote instalado. As referências gerais continuam apenas como
+contexto, sem conceder aceitação.
+
+Os três testes novos de instalação e recursos passaram. Uma instalação normal,
+offline, em venv temporário, executou os entry points, todos os imports e os
+perfis fora dos fontes e sem `PYTHONPATH`. Um subpacote somente da cópia de build
+comprovou a descoberta recursiva. Alterar código aninhado, nome ou recurso muda
+o digest; caches não o alteram. O observador preserva seu hash.
+
+A captura diferencial da etapa 1 coincide byte a byte com a referência v3.
+A suíte completa executou 251 testes, com 13 opcionais ignorados. Ela detectou
+uma referência restante a `COMPONENT` no lançador AWS. A raiz foi restaurada
+como import explícito de `COMPONENT_ROOT`; os 23 testes AWS passaram na
+reexecução. Os outros 17 módulos passaram na execução completa. Não houve
+alteração de regra científica para corrigir a extração.
+
+A tentativa de instalação Linux por cópia para container, sem bind mounts,
+também bloqueou em `docker create`, antes da instalação. Foi interrompida;
+instalação Linux e integrações nativas continuam pendentes. Nenhum timeout do
+produto foi alterado.

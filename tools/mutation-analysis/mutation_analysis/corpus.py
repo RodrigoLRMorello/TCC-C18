@@ -20,6 +20,7 @@ from mutation_analysis.research_approval import read_research_approval
 from mutation_analysis.results import INSTABILITY_REASON, normalize_cosmic, normalize_pit, ordered_mutants, summarize_mutants
 from mutation_analysis.runner import WINDOWS, _duration, _read, _receipt, require_run_prerequisites
 from mutation_analysis.qualification import FLOW_CONTRACT, resolve_window, scope_groups
+from mutation_analysis.resources import checkout_root
 
 
 class CorpusBlockedError(ValueError):
@@ -282,8 +283,10 @@ def _candidate(path: Path, output: Path) -> dict[str, object]:
         "screening": {"individual_link": None, "state": "blocked", "references": []},
     })
     # General references are context only. Never match a candidate by an inferred name/URL.
-    repository_root = Path(__file__).resolve().parents[3]
+    repository_root = checkout_root()
     for relative in _SCREENING_FILES:
+        if repository_root is None:
+            break
         reference = contained_path(repository_root, relative)
         if reference.is_file():
             candidate["screening"]["references"].append(str(reference))
