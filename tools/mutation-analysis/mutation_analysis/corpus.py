@@ -8,17 +8,32 @@ import shlex
 from pathlib import Path
 from typing import Mapping, Sequence
 
-from mutation_analysis.artifacts import write_json_once
-from mutation_analysis.config import ConfigValidationError, ProjectConfig, load_config
+from mutation_analysis.evidence.artifacts import write_json_once
+from mutation_analysis.configuration.config import (
+    ConfigValidationError,
+    ProjectConfig,
+    load_config,
+)
 from mutation_analysis.cosmic_ray import audit_cosmic_dumps, audit_cosmic_sqlite, read_cosmic_dump
 from mutation_analysis.cosmic_timeout import read_timeout_evidence
 from mutation_analysis.java_mapping import selected_classes
-from mutation_analysis.paths import contained_path
+from mutation_analysis.evidence.paths import contained_path
 from mutation_analysis.pit import audit_pit_execution, parse_pit_xml
 from mutation_analysis.python_mapping import map_python_sessions
 from mutation_analysis.research_approval import read_research_approval
-from mutation_analysis.results import INSTABILITY_REASON, normalize_cosmic, normalize_pit, ordered_mutants, summarize_mutants
-from mutation_analysis.runner import WINDOWS, _duration, _read, _receipt, require_run_prerequisites
+from mutation_analysis.results import (
+    INSTABILITY_REASON,
+    normalize_cosmic,
+    normalize_pit,
+    ordered_mutants,
+    summarize_mutants,
+)
+from mutation_analysis.runner import WINDOWS, require_run_prerequisites
+from mutation_analysis.evidence.run_receipts import (
+    native_duration as _duration,
+    read_run_evidence as _read,
+    require_native_receipt as _receipt,
+)
 from mutation_analysis.qualification import FLOW_CONTRACT, resolve_window, scope_groups
 from mutation_analysis.resources import checkout_root
 

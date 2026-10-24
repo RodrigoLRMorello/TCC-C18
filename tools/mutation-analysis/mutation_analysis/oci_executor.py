@@ -15,9 +15,9 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
-from mutation_analysis.artifacts import write_immutable_bytes, write_json_once
-from mutation_analysis.history_scopes import _GitRepository, validate_checkout
-from mutation_analysis.paths import contained_path, is_relative_posix_path
+from mutation_analysis.evidence.artifacts import write_immutable_bytes, write_json_once
+from mutation_analysis.history.git import GitRepository as _GitRepository, validate_checkout
+from mutation_analysis.evidence.paths import contained_path, is_relative_posix_path
 
 
 class OciExecutionError(RuntimeError):

@@ -116,3 +116,23 @@ A tentativa de instalação Linux por cópia para container, sem bind mounts,
 também bloqueou em `docker create`, antes da instalação. Foi interrompida;
 instalação Linux e integrações nativas continuam pendentes. Nenhum timeout do
 produto foi alterado.
+
+## Etapa 2: configuração, evidências e histórico
+
+Implementações de configuração e perfis ficam em `configuration/`; publicação
+imutável, proteção de caminhos e leitores de recibos ficam em `evidence/`.
+`history/models.py` contém registros imutáveis, `history/git.py` contém processos
+e parsers Git, e `history/scopes.py` calcula inventário, linhagens e janelas.
+Os módulos anteriores preservam imports de compatibilidade.
+
+`GitRepository`, `read_run_evidence`, `native_duration`,
+`require_native_receipt` e `unique_config_object` fornecem interfaces explícitas.
+Corpus e qualificação deixaram de importar leitores privados do orquestrador.
+As validações de JSON do relatório continuam separadas: elas têm contratos de
+rejeição diferentes e não foram tornadas mais permissivas.
+
+A comparação diferencial da etapa 2 coincide byte a byte com a referência v3.
+Os 24 testes de histórico passaram, incluindo cópia, rename, merges, calendário,
+datas fora de ordem, objetos ausentes, limites de similaridade e bytes Git.
+A suíte completa da etapa 2 passou: 251 testes, 13 opcionais ignorados e nenhum
+erro ou falha. Instalação normal e imports de compatibilidade continuam cobertos.

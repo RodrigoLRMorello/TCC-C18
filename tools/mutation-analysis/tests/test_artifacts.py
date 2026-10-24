@@ -31,7 +31,7 @@ class ArtifactTests(unittest.TestCase):
 
     def test_artifacts_publish_without_windows_reparse_constants(self) -> None:
         # POSIX stat has no IO_REPARSE_TAG_MOUNT_POINT constant.
-        with patch("mutation_analysis.paths.stat", SimpleNamespace()):
+        with patch("mutation_analysis.evidence.paths.stat", SimpleNamespace()):
             destination = write_json_once(self.root, "input.json", {"platform": "posix"})
         self.assertEqual(json.loads(destination.read_text(encoding="utf-8")),
                          {"platform": "posix"})
@@ -89,7 +89,7 @@ class ArtifactTests(unittest.TestCase):
         self.assertEqual(list(self.root.glob("*.tmp")), [])
 
     def test_failed_publication_leaves_no_destination_or_temporary_file(self) -> None:
-        with patch("mutation_analysis.artifacts.os.link", side_effect=OSError("failed link")):
+        with patch("mutation_analysis.evidence.artifacts.os.link", side_effect=OSError("failed link")):
             with self.assertRaises(OSError):
                 write_immutable_bytes(self.root, "native.bin", b"evidence")
         self.assertFalse((self.root / "native.bin").exists())

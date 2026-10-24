@@ -7,10 +7,10 @@ import re
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 
-from mutation_analysis.artifacts import write_immutable_bytes
+from mutation_analysis.evidence.artifacts import write_immutable_bytes
 from mutation_analysis.cosmic_ray import read_cosmic_dump
 from mutation_analysis.cosmic_timeout import TimeoutEvidenceError, read_timeout_evidence
-from mutation_analysis.paths import is_relative_posix_path
+from mutation_analysis.evidence.paths import is_relative_posix_path
 from mutation_analysis.pit import PitMutation, parse_pit_xml
 
 

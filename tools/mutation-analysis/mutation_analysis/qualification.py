@@ -8,18 +8,28 @@ import time
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 
-from mutation_analysis.artifacts import write_json_once
+from mutation_analysis.evidence.artifacts import write_json_once
+from mutation_analysis.evidence.run_receipts import (
+    RunBlockedError,
+    read_run_evidence as _read,
+    require_native_receipt as _receipt,
+)
 from mutation_analysis.baseline import require_baseline
-from mutation_analysis.config import ProjectConfig
+from mutation_analysis.configuration.config import ProjectConfig
 from mutation_analysis.cosmic_ray import (
     CosmicRayBlockedError, audit_cosmic_sqlite, execute_cosmic_session, execute_cosmic_sessions,
     probe_cosmic_ray, read_cosmic_dump, require_supported_profile,
 )
-from mutation_analysis.cosmic_timeout import TIMEOUT_CONTRACT, observer_digest, read_timeout_evidence
-from mutation_analysis.history_scopes import build_temporal_scopes, scopes_document, validate_checkout
+from mutation_analysis.cosmic_timeout import (
+    TIMEOUT_CONTRACT,
+    observer_digest,
+    read_timeout_evidence,
+)
+from mutation_analysis.history.scopes import build_temporal_scopes, scopes_document
+from mutation_analysis.history.git import validate_checkout
 from mutation_analysis.java_mapping import build_java_mapping, selected_classes
 from mutation_analysis.oci_executor import DockerOciExecutor, OciExecutionError
-from mutation_analysis.paths import contained_path
+from mutation_analysis.evidence.paths import contained_path
 from mutation_analysis.pit import (
     _NATIVE_OPERATORS, PitBlockedError, PitMutation, audit_pit_execution, execute_pit, parse_pit_xml,
 )
@@ -42,7 +52,6 @@ def scope_groups(scopes: Mapping[str, object]) -> dict[str, str]:
 
 def resolve_window(root: Path, scopes: dict, window: str, mode: str) -> str:
     """Only explicit, exact, immutable aliases may share a native measurement."""
-    from mutation_analysis.runner import _read, RunBlockedError
     canonical = scope_groups(scopes)[window]
     directory = contained_path(root, f"runs/{window}/{mode}")
     if canonical == window:
@@ -213,7 +222,6 @@ def audit_technical(
     mapping: Mapping[str, Sequence[str]], decision: Mapping[str, object],
 ) -> None:
     """Rebuild the sample and audit preserved native evidence before any collection."""
-    from mutation_analysis.runner import _read, _receipt, RunBlockedError
     if decision.get("mutation_argv") != list(config.mutation_argv) or decision.get("workers") != config.workers:
         raise RunBlockedError("technical policy differs from frozen configuration")
     paths = tuple(item["source_path"] for item in scopes["production_files"])

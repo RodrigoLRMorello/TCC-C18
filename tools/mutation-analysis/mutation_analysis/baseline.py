@@ -8,11 +8,12 @@ from collections.abc import Mapping
 from dataclasses import fields
 from pathlib import Path
 
-from mutation_analysis.artifacts import write_json_once
-from mutation_analysis.config import ProjectConfig
-from mutation_analysis.history_scopes import HistoryScopesError, validate_checkout
+from mutation_analysis.evidence.artifacts import write_json_once
+from mutation_analysis.configuration.config import ProjectConfig
+from mutation_analysis.history.models import HistoryScopesError
+from mutation_analysis.history.git import validate_checkout
 from mutation_analysis.oci_executor import DockerOciExecutor, OciExecutionError
-from mutation_analysis.paths import contained_path
+from mutation_analysis.evidence.paths import contained_path
 
 
 class BaselineBlockedError(ValueError):

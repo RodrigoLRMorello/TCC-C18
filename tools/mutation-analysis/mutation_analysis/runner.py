@@ -1,80 +1,58 @@
-"""Five frozen conditions, independent OCI attempts and immutable results."""
+"""runner."""
 
 from __future__ import annotations
 
-import json
-import math
 import shlex
 import time
 from collections.abc import Mapping, Sequence
 from pathlib import Path
-
-from mutation_analysis.artifacts import write_json_once
+from mutation_analysis.evidence.artifacts import write_json_once
 from mutation_analysis.baseline import require_baseline
-from mutation_analysis.config import ProjectConfig
+from mutation_analysis.configuration.config import ProjectConfig
 from mutation_analysis.cosmic_ray import (
-    audit_cosmic_dumps, audit_cosmic_sqlite, execute_cosmic_sessions, read_cosmic_dump,
+    audit_cosmic_dumps,
+    audit_cosmic_sqlite,
+    execute_cosmic_sessions,
+    read_cosmic_dump,
 )
 from mutation_analysis.cosmic_timeout import (
-    TIMEOUT_CONTRACT, TimeoutEvidenceError, observer_digest, read_timeout_evidence,
+    TIMEOUT_CONTRACT,
+    TimeoutEvidenceError,
+    observer_digest,
+    read_timeout_evidence,
 )
-from mutation_analysis.history_scopes import _GitRepository, build_temporal_scopes, scopes_document, validate_checkout
+from mutation_analysis.history.git import GitRepository as _GitRepository, validate_checkout
+from mutation_analysis.history.scopes import build_temporal_scopes, scopes_document
 from mutation_analysis.java_mapping import map_java_classes, selected_classes
 from mutation_analysis.oci_executor import DockerOciExecutor, OciExecutionError
-from mutation_analysis.paths import contained_path
+from mutation_analysis.evidence.paths import contained_path
 from mutation_analysis.pit import audit_pit_execution, execute_pit, parse_pit_xml
-from mutation_analysis.research_approval import ResearchApprovalError, read_research_approval
+from mutation_analysis.research_approval import (
+    ResearchApprovalError,
+    read_research_approval,
+)
 from mutation_analysis.python_mapping import map_python_sessions
 from mutation_analysis.qualification import FLOW_CONTRACT, audit_technical, scope_groups
 from mutation_analysis.results import (
-    INSTABILITY_REASON, ResultValidationError, conclusive_consensus,
-    normalize_cosmic, normalize_pit, ordered_mutants,
-    repetitions_stable, summarize_mutants, write_mutants,
+    INSTABILITY_REASON,
+    ResultValidationError,
+    conclusive_consensus,
+    normalize_cosmic,
+    normalize_pit,
+    ordered_mutants,
+    repetitions_stable,
+    summarize_mutants,
+    write_mutants,
+)
+from mutation_analysis.evidence.run_receipts import (
+    RunBlockedError,
+    native_duration as _duration,
+    read_run_evidence as _read,
+    require_native_receipt as _receipt,
 )
 
 
 WINDOWS = ("full", "3", "6", "9", "12")
-
-
-class RunBlockedError(ValueError):
-    """A frozen prerequisite or a complete comparable condition is unavailable."""
-
-
-def _unique_object(pairs: list[tuple[str, object]]) -> dict[str, object]:
-    data = {}
-    for key, value in pairs:
-        if key in data:
-            raise RunBlockedError(f"duplicate evidence JSON field: {key}")
-        data[key] = value
-    return data
-
-
-def _read(root: Path, relative: str) -> dict[str, object]:
-    try:
-        data = json.loads(contained_path(root, relative).read_text(encoding="utf-8"),
-                          object_pairs_hook=_unique_object)
-        if not isinstance(data, dict):
-            raise RunBlockedError(f"evidence must be a JSON object: {relative}")
-        return data
-    except (OSError, ValueError) as error:
-        raise RunBlockedError(f"evidence {relative}: {error}") from error
-
-
-def _duration(value: object) -> float:
-    if type(value) not in (int, float) or not math.isfinite(value) or value < 0:
-        raise RunBlockedError("native duration is missing or invalid")
-    return float(value)
-
-
-def _receipt(config: ProjectConfig, root: Path, relative: str, digest: str) -> dict[str, object]:
-    receipt = _read(root, relative)
-    if (receipt.get("state") != "completed" or receipt.get("native_exit_code") != 0
-            or receipt.get("timed_out") is not False or receipt.get("errors") != []
-            or receipt.get("anchor_sha") != config.anchor_sha
-            or receipt.get("image_digest") != digest):
-        raise RunBlockedError(f"native receipt is incomplete or inconsistent: {relative}")
-    _duration(receipt.get("duration_seconds"))
-    return receipt
 
 
 def require_run_prerequisites(

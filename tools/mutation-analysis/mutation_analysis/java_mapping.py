@@ -7,14 +7,14 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
-from mutation_analysis.artifacts import write_json_once
+from mutation_analysis.evidence.artifacts import write_json_once
 from mutation_analysis.baseline import require_baseline
-from mutation_analysis.config import ProjectConfig
-from mutation_analysis.history_scopes import (
-    TemporalScopes, _GitRepository, build_temporal_scopes, validate_checkout,
-)
+from mutation_analysis.configuration.config import ProjectConfig
+from mutation_analysis.history.models import TemporalScopes
+from mutation_analysis.history.git import GitRepository as _GitRepository, validate_checkout
+from mutation_analysis.history.scopes import build_temporal_scopes
 from mutation_analysis.oci_executor import DockerOciExecutor
-from mutation_analysis.paths import contained_path, is_relative_posix_path
+from mutation_analysis.evidence.paths import contained_path, is_relative_posix_path
 
 
 class JavaMappingError(ValueError):

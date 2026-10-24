@@ -12,13 +12,17 @@ from collections.abc import Mapping
 from contextlib import closing
 from pathlib import Path
 
-from mutation_analysis.artifacts import write_immutable_bytes, write_json_once
-from mutation_analysis.config import ProjectConfig
-from mutation_analysis.cosmic_timeout import TIMEOUT_CONTRACT, observer_digest, read_timeout_evidence
-from mutation_analysis.history_scopes import validate_checkout
+from mutation_analysis.evidence.artifacts import write_immutable_bytes, write_json_once
+from mutation_analysis.configuration.config import ProjectConfig
+from mutation_analysis.cosmic_timeout import (
+    TIMEOUT_CONTRACT,
+    observer_digest,
+    read_timeout_evidence,
+)
+from mutation_analysis.history.git import validate_checkout
 from mutation_analysis.oci_executor import DockerOciExecutor
-from mutation_analysis.paths import contained_path
-from mutation_analysis.profiles import load_profile
+from mutation_analysis.evidence.paths import contained_path
+from mutation_analysis.configuration.profiles import load_profile
 from mutation_analysis.python_mapping import PythonSession, map_python_sessions
 from mutation_analysis.resources import timeout_observer_bytes
 

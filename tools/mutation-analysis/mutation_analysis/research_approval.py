@@ -8,8 +8,11 @@ from datetime import datetime
 from pathlib import Path
 from typing import Mapping
 
-from mutation_analysis.config import ProjectConfig, _unique_object
-from mutation_analysis.paths import contained_path
+from mutation_analysis.configuration.config import (
+    ProjectConfig,
+    unique_config_object as _unique_object,
+)
+from mutation_analysis.evidence.paths import contained_path
 
 
 class ResearchApprovalError(ValueError):

@@ -14,9 +14,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
-from mutation_analysis.artifacts import write_immutable_bytes, write_json_once
-from mutation_analysis.config import load_config
-from mutation_analysis.paths import contained_path
+from mutation_analysis.evidence.artifacts import write_immutable_bytes, write_json_once
+from mutation_analysis.configuration.config import load_config
+from mutation_analysis.evidence.paths import contained_path
 from mutation_analysis.qualification import FLOW_CONTRACT, WINDOWS
 from mutation_analysis.runner import require_run_prerequisites
 from mutation_analysis.resources import COMPONENT_ROOT as COMPONENT, controller_digest

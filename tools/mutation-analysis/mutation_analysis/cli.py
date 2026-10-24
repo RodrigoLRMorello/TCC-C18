@@ -6,19 +6,19 @@ import argparse
 import sys
 from pathlib import Path
 
-from mutation_analysis.artifacts import ImmutableArtifactError, write_json_once
+from mutation_analysis.evidence.artifacts import ImmutableArtifactError, write_json_once
 from mutation_analysis.baseline import BaselineBlockedError, prepare_baseline, require_baseline
-from mutation_analysis.config import ConfigValidationError, load_config
+from mutation_analysis.configuration.config import ConfigValidationError, load_config
 from mutation_analysis.corpus import CorpusBlockedError, consolidate_corpus
 from mutation_analysis.cosmic_ray import CosmicRayBlockedError, qualify_cosmic_ray
-from mutation_analysis.history_scopes import (
-    HistoryScopesError, build_temporal_scopes, scopes_document,
-)
-from mutation_analysis.paths import PathValidationError, contained_path
+from mutation_analysis.history.models import HistoryScopesError
+from mutation_analysis.history.scopes import build_temporal_scopes, scopes_document
+from mutation_analysis.evidence.paths import PathValidationError, contained_path
 from mutation_analysis.pit import PitBlockedError, qualify_pit
-from mutation_analysis.profiles import ProfileValidationError
+from mutation_analysis.configuration.profiles import ProfileValidationError
 from mutation_analysis.report import ReportBlockedError, generate_report
-from mutation_analysis.runner import RunBlockedError, run_project
+from mutation_analysis.evidence.run_receipts import RunBlockedError
+from mutation_analysis.runner import run_project
 
 
 _TASKS = {

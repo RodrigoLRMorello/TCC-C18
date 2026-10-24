@@ -90,7 +90,7 @@ class ProfileTests(unittest.TestCase):
                         (root / "profiles" / filename).write_text(
                             json.dumps(data), encoding="utf-8"
                         )
-                        with patch("mutation_analysis.profiles.files", return_value=root):
+                        with patch("mutation_analysis.configuration.profiles.files", return_value=root):
                             with self.assertRaises(ProfileValidationError):
                                 load_profile(language)
 
@@ -296,7 +296,7 @@ class ConfigTests(unittest.TestCase):
         for example in self.examples:
             for value in ({}, {"net.ipv4.ip_unprivileged_port_start": "1024"}, [], None):
                 with self.subTest(project=example["project_id"], value=value):
-                    with patch("mutation_analysis.config.subprocess.run") as run:
+                    with patch("mutation_analysis.configuration.config.subprocess.run") as run:
                         self.assert_invalid(
                             "container_sysctls", value, data=self.fill_example(example),
                         )

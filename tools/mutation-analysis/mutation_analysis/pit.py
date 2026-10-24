@@ -10,13 +10,13 @@ from dataclasses import dataclass
 from pathlib import Path
 from xml.etree import ElementTree
 
-from mutation_analysis.artifacts import write_immutable_bytes, write_json_once
-from mutation_analysis.config import ProjectConfig
-from mutation_analysis.history_scopes import _GitRepository
+from mutation_analysis.evidence.artifacts import write_immutable_bytes, write_json_once
+from mutation_analysis.configuration.config import ProjectConfig
+from mutation_analysis.history.git import GitRepository as _GitRepository
 from mutation_analysis.java_mapping import selected_classes, validate_binary_name
 from mutation_analysis.oci_executor import DockerOciExecutor
-from mutation_analysis.paths import contained_path
-from mutation_analysis.profiles import load_profile
+from mutation_analysis.evidence.paths import contained_path
+from mutation_analysis.configuration.profiles import load_profile
 
 
 class PitBlockedError(ValueError):

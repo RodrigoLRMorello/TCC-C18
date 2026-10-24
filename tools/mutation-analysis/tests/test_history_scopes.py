@@ -236,7 +236,7 @@ class HistoryScopesTests(unittest.TestCase):
                                                    b"warning: rename detection was skipped")
             return result
 
-        with patch("mutation_analysis.history_scopes.subprocess.run", side_effect=warning):
+        with patch("mutation_analysis.history.git.subprocess.run", side_effect=warning):
             with self.assertRaisesRegex(HistoryScopesError, "skipped"):
                 self.scopes(sha)
 
@@ -294,7 +294,7 @@ class HistoryScopesTests(unittest.TestCase):
         self.git.commit("2025-01-01T00:00:00Z")
         sha = self.git.commit("2026-01-01T00:00:00Z")
         native_run = subprocess.run
-        with patch("mutation_analysis.history_scopes.subprocess.run", wraps=native_run) as run:
+        with patch("mutation_analysis.history.git.subprocess.run", wraps=native_run) as run:
             result = self.scopes(sha)
         self.assertEqual(result.source_paths("full"), ("a.py",))
         object_checks = [call for call in run.call_args_list if "cat-file" in call.args[0]]
@@ -349,7 +349,7 @@ class HistoryScopesTests(unittest.TestCase):
                 return native_run(argv, **kwargs)
 
             with self.subTest(response=response), \
-                    patch("mutation_analysis.history_scopes.subprocess.run", side_effect=altered_batch):
+                    patch("mutation_analysis.history.git.subprocess.run", side_effect=altered_batch):
                 with self.assertRaises(HistoryScopesError):
                     _GitRepository(self.git.repository).ensure_complete_first_parent_history(sha)
 
@@ -357,7 +357,7 @@ class HistoryScopesTests(unittest.TestCase):
         self.git.write("a.py", "a = 1\n")
         sha = self.git.commit("2026-01-01T00:00:00Z")
         native_run = subprocess.run
-        with patch("mutation_analysis.history_scopes.subprocess.run", wraps=native_run) as run:
+        with patch("mutation_analysis.history.git.subprocess.run", wraps=native_run) as run:
             self.assertEqual(validate_checkout(self.git.repository, sha), sha)
             self.assertEqual(validate_checkout(self.git.repository, sha), sha)
         checks = [call for call in run.call_args_list if "cat-file" in call.args[0]]
