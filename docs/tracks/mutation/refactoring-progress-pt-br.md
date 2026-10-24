@@ -238,3 +238,34 @@ será registrada separadamente, sem atribuir sucesso a um teste ignorado.
 A captura executada com os pacotes antigo e novo coincide byte a byte:
 496.831 bytes, SHA-256
 `441b74e827fc821e4321c4e9b1b3b1f5c122a54f325b8b49443f7dcc98fff86b`.
+
+## Etapa 7: documentação ativa e histórico
+
+O README ativo concentra instalação, operação, contratos, artefatos e testes.
+O conteúdo anterior foi arquivado integralmente em
+`historical-implementation-pt-br.md`, com aviso de contexto histórico e links
+relativos corrigidos. Uma comparação automatizada confirmou a preservação do
+texto completo, descontando somente o ajuste desses links e o novo prefácio.
+
+`architecture-pt-br.md` apresenta responsabilidades, dependências e mapa de
+imports antigos para os novos pacotes. O registro separado
+`refactoring-native-validation-pt-br.md` identifica tentativas, impedimentos,
+comandos e integrações ainda não executadas. Nenhuma evidência ou harness foi
+movido, excluído ou incluído nos commits.
+
+Os dois testes dos exemplos README passaram: parsing de todos os comandos e
+modos, e execução da sequência com fronteiras Docker/qualificação sintéticas.
+Foram conferidos os links locais do README e dos cinco documentos da
+refatoração, incluindo o arquivo histórico: nenhum destino ausente.
+
+No replay somente de leitura, as versões antiga e nova geraram a mesma saída
+de comparação de 9.852 bytes. Commons CSV teve relatório oficial validado,
+projeções com hashes iguais e auditoria completa sem razões de bloqueio.
+HTTPX bloqueou igualmente ao validar o commit âncora: seu caminho de entrada
+não é um repositório Git válido. Não se contornou essa verificação.
+
+Manifestos antes/depois conferiram 5.775 arquivos originais de evidência:
+igualdade integral, SHA-256 do manifesto
+`bf08296aa72dfdba6929133c2c11fc7603f9c973a0f078c613a266cd16cc9dbb`.
+Relatórios, resumos, decisões, SQLite e recibos históricos não foram regravados.
+Esse replay não constitui nova coleta nem novo aceite científico.
