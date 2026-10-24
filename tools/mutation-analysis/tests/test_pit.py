@@ -11,7 +11,7 @@ from xml.etree import ElementTree
 import test_java_mapping as java_tests
 from mutation_analysis.artifacts import ImmutableArtifactError
 from mutation_analysis.pit import (
-    PitBlockedError, audit_pit_execution, execute_pit, materialize_pit_filter, parse_pit_xml,
+    PitBlockedError, _original_suite_exclusions, audit_pit_execution, execute_pit, materialize_pit_filter, parse_pit_xml,
 )
 from mutation_analysis.oci_executor import DockerOciExecutor, NativeExecution
 
@@ -257,6 +257,7 @@ class PitExecutionTests(unittest.TestCase):
         for old, new in (("pitest-1.24.0", "pitest-1.19.0"),
                          ("numberOfThreads=1", "numberOfThreads=2"),
                          ("MATH]", "ALL]"), ("excludedClasses=[]", "excludedClasses=[a.Foo]"),
+                         ("excludedTestClasses=[]", "excludedTestClasses=[a.OtherTest]"),
                          ("ReportOptions[", "IgnoredOptions[")):
             with self.subTest(change=new), self.assertRaises(PitBlockedError):
                 (execution / "stderr.log").write_text(options.replace(old, new), encoding="utf-8")
@@ -269,6 +270,66 @@ class PitExecutionTests(unittest.TestCase):
         receipt_path.write_text(json.dumps({**receipt, "state": "blocked"}), encoding="utf-8")
         with self.assertRaisesRegex(PitBlockedError, "receipt"):
             audit_pit_execution(self.config, self.output, classes, records, dry_run=False)
+
+    def test_original_exclusions_bind_anchor_effective_baseline_and_pit_filters(self):
+        root, native, image, pom, baseline = self.original_exclusion_evidence()
+        with patch("mutation_analysis.baseline.require_baseline", return_value={"image_digest": image}) as gate, \
+                patch("mutation_analysis.pit._GitRepository") as git:
+            git.return_value.file_bytes.return_value = pom
+            audit = _original_suite_exclusions(self.config, native, image, [r"^(?:.*\.)*perf\.PerformanceTest$"])
+        gate.assert_called_once_with(self.config, root.parent)
+        git.return_value.file_bytes.assert_called_once_with(self.config.anchor_sha, "pom.xml")
+        self.assertEqual(audit["surefire_excludes"], ["**/perf/PerformanceTest.java"])
+        self.assertEqual(audit["anchor_sha"], self.config.anchor_sha)
+        self.assertEqual(audit["image_digest"], image)
+
+    def original_exclusion_evidence(self):
+        root = self.output / self.config.project_id
+        native = root / "qualification/native/full/enumeration"
+        native.mkdir(parents=True)
+        (root / "project.lock.json").write_text("{}", encoding="utf-8")
+        (root / "baseline").mkdir()
+        pom = b'''<project xmlns="http://maven.apache.org/POM/4.0.0"><build><plugins><plugin>
+            <artifactId>maven-surefire-plugin</artifactId><configuration><excludes>
+            <exclude>**/perf/PerformanceTest.java</exclude>
+            </excludes></configuration></plugin></plugins></build></project>'''
+        baseline = ("[DEBUG] (s) excludes = [unrelated-resource]\n"
+                    "[DEBUG] Configuring mojo execution 'org.apache.maven.plugins:maven-surefire-plugin:3.6.0:test:default-test'\n"
+                    "[DEBUG]   (s) excludes = [**/perf/PerformanceTest.java]\n"
+                    "[DEBUG] -- end configuration --\n")
+        (root / "baseline/stdout.log").write_text(baseline, encoding="utf-8")
+        (root / "baseline/stderr.log").write_text("", encoding="utf-8")
+        return root, native, "sha256:" + "a" * 64, pom, baseline
+
+    def test_additional_missing_or_changed_effective_exclusions_remain_blocked(self):
+        root, native, image, pom, baseline = self.original_exclusion_evidence()
+        changes = (
+            (pom, baseline, []),
+            (pom, baseline, [r"^(?:.*\.)*perf\.PerformanceTest$", "^OtherTest$"]),
+            (pom, baseline, ["^OtherTest$"]),
+            (pom, baseline.replace("[**/perf/PerformanceTest.java]", "[OtherTest.java]"), [r"^(?:.*\.)*perf\.PerformanceTest$"]),
+            (pom, "", [r"^(?:.*\.)*perf\.PerformanceTest$"]),
+            (pom, baseline + baseline, [r"^(?:.*\.)*perf\.PerformanceTest$"]),
+            (pom.replace(b"**/perf/PerformanceTest.java", b"**/*Test.java"), baseline, [r"^(?:.*\.)*perf\.PerformanceTest$"]),
+            (pom.replace(b"**/perf/PerformanceTest.java", b"OtherTest.java"), baseline, [r"^(?:.*\.)*perf\.PerformanceTest$"]),
+        )
+        with patch("mutation_analysis.baseline.require_baseline", return_value={"image_digest": image}), \
+                patch("mutation_analysis.pit._GitRepository") as git:
+            for original, effective, actual in changes:
+                with self.subTest(effective=effective, actual=actual), self.assertRaises(PitBlockedError):
+                    git.return_value.file_bytes.return_value = original
+                    (root / "baseline/stdout.log").write_text(effective, encoding="utf-8")
+                    _original_suite_exclusions(self.config, native, image, actual)
+
+    def test_exclusions_cannot_bypass_failed_baseline_or_image_binding(self):
+        from mutation_analysis.baseline import BaselineBlockedError
+        root, native, image, pom, baseline = self.original_exclusion_evidence()
+        with patch("mutation_analysis.baseline.require_baseline", side_effect=BaselineBlockedError("failed baseline")), \
+                self.assertRaises(BaselineBlockedError):
+            _original_suite_exclusions(self.config, native, image, [r"^(?:.*\.)*perf\.PerformanceTest$"])
+        with patch("mutation_analysis.baseline.require_baseline", return_value={"image_digest": "sha256:" + "b" * 64}), \
+                self.assertRaisesRegex(PitBlockedError, "image differ"):
+            _original_suite_exclusions(self.config, native, image, [r"^(?:.*\.)*perf\.PerformanceTest$"])
 
     def test_native_failure_preserves_blocked_decision_and_never_qualifies_profile(self):
         from mutation_analysis.pit import qualify_pit

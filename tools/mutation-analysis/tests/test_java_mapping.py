@@ -117,6 +117,54 @@ class JavaMappingTests(unittest.TestCase):
             with self.assertRaises(JavaMappingError):
                 map_java_classes({"Foo.java": content}, self.root, ("target/classes",))
 
+    def test_non_ascii_unicode_in_comments_and_literals_preserves_exact_package(self):
+        self.write_class("a/Foo")
+        bodies = (
+            br'String separator = "\u2028\u0085\u2029";',
+            br"char separator = '\u2028';",
+            br'/* Surrogates: \uD800-\uDBFF, \uDC00-\uDFFF. package b; */',
+            b'// Surrogate: \\uD800. package b;\r\n',
+            b'String text = """\n\\u2028 package b;\n""";',
+            br'String separator = "\uuuu2028";',
+        )
+        for body in bodies:
+            with self.subTest(body=body):
+                source = b"package a; class Foo { " + body + b" }"
+                self.assertEqual(map_java_classes({"Foo.java": source}, self.root, ("target/classes",)),
+                                 {"Foo.java": ("a.Foo",)})
+        source = b'/* \\u2028 */ package b; class Foo {}'
+        with self.assertRaisesRegex(JavaMappingError, "verified source"):
+            map_java_classes({"Foo.java": source}, self.root, ("target/classes",))
+
+    def test_ascii_unicode_escapes_block_before_comments_and_literals_are_removed(self):
+        self.write_class("a/Foo")
+        sources = (
+            br'\u0070ackage a; class Foo {}',
+            br'// \u000A package b;\u000D package a; class Foo {}',
+            br'/* \u002A\u002F package b; */ package a; class Foo {}',
+            br'package a; class Foo { String x = "\u0022"; }',
+            br"package a; class Foo { char x = '\u0027'; }",
+            br'package a; class Foo { String x = "\u005C\u2028"; }',
+            br'package a; class Foo { String x = "\uuuu0070"; }',
+            br'/* \u2028 */ package a; class Foo { String x = "\u000A"; }',
+        )
+        for source in sources:
+            with self.subTest(source=source), self.assertRaisesRegex(JavaMappingError, "Unicode-escaped"):
+                map_java_classes({"Foo.java": source}, self.root, ("target/classes",))
+
+    def test_non_ascii_unicode_in_source_tokens_remains_blocked(self):
+        self.write_class("a/Foo")
+        sources = (
+            br'package \u00E9; class Foo {}',
+            br'package a; class \u00E9 {}',
+            br'/* \u2028 */ package a; class Foo { int \u00E9; }',
+            b'package a; // comment\rclass Foo { int \\u00E9; }',
+            b'package a; class Foo { String text = """\n\\u2028\n"""; int \\u00E9; }',
+        )
+        for source in sources:
+            with self.subTest(source=source), self.assertRaisesRegex(JavaMappingError, "Unicode-escaped"):
+                map_java_classes({"Foo.java": source}, self.root, ("target/classes",))
+
     def test_empty_scope_never_becomes_a_glob_or_native_command(self):
         self.assertEqual(selected_classes({}, ()), ())
         self.assertEqual(selected_classes({"Foo.java": ("a.Foo",)}, ()), ())

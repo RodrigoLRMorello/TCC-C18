@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from collections.abc import Mapping, Sequence
@@ -11,6 +12,7 @@ from xml.etree import ElementTree
 
 from mutation_analysis.artifacts import write_immutable_bytes, write_json_once
 from mutation_analysis.config import ProjectConfig
+from mutation_analysis.history_scopes import _GitRepository
 from mutation_analysis.java_mapping import selected_classes, validate_binary_name
 from mutation_analysis.oci_executor import DockerOciExecutor
 from mutation_analysis.paths import contained_path
@@ -277,6 +279,71 @@ def execute_pit(
     return parse_pit_xml(report, mapping, source_paths, dry_run=dry_run)
 
 
+def _original_suite_exclusions(
+    config: ProjectConfig, output_dir: Path, image_digest: str, excluded_tests: Sequence[str],
+) -> dict[str, object]:
+    """Bind Maven exclusions to anchor POM and successful effective baseline options."""
+    from mutation_analysis.baseline import require_baseline
+
+    if config.build_system != "maven":
+        raise PitBlockedError("original test exclusions require supported Maven baseline evidence")
+    roots = [parent for parent in output_dir.resolve().parents
+             if parent.name == config.project_id and (parent / "project.lock.json").is_file()]
+    if len(roots) != 1:
+        raise PitBlockedError("original test exclusions lack an unambiguous baseline root")
+    root = roots[0]
+    lock = require_baseline(config, root.parent)
+    if lock["image_digest"] != image_digest:
+        raise PitBlockedError("test exclusions and baseline image differ")
+    pom_bytes = _GitRepository(config.repository_path).file_bytes(config.anchor_sha, "pom.xml")
+    try:
+        pom = ElementTree.fromstring(pom_bytes)
+    except ElementTree.ParseError as error:
+        raise PitBlockedError("original test exclusions require a valid anchor POM") from error
+    namespace = "{http://maven.apache.org/POM/4.0.0}"
+    plugins = [plugin for plugin in pom.findall(f"{namespace}build/{namespace}plugins/{namespace}plugin")
+               if plugin.findtext(f"{namespace}artifactId") == "maven-surefire-plugin"
+               and plugin.findtext(f"{namespace}groupId", "org.apache.maven.plugins") == "org.apache.maven.plugins"]
+    if not plugins and not excluded_tests:
+        return {}
+    if len(plugins) != 1:
+        raise PitBlockedError("original test exclusions require one explicit anchor Surefire configuration")
+    patterns = [node.text.strip() if node.text else "" for node in
+                plugins[0].findall(f"{namespace}configuration/{namespace}excludes/{namespace}exclude")]
+    if not patterns and not excluded_tests:
+        return {}
+    if not patterns or len(set(patterns)) != len(patterns):
+        raise PitBlockedError("original Surefire exclusions are absent or ambiguous")
+    # Conservative subset of Maven file patterns; never compare broad regexes
+    # by guessing their meaning or accepting a candidate-specific allowlist.
+    expected = []
+    for pattern in patterns:
+        if not re.fullmatch(r"(?:\*\*/)?(?:[A-Za-z_$][\w$]*/)*[A-Za-z_$][\w$]*\.java", pattern):
+            raise PitBlockedError(f"unsupported original Surefire exclusion pattern: {pattern}")
+        prefix = r"(?:.*\.)*" if pattern.startswith("**/") else ""
+        path = pattern[3:] if prefix else pattern
+        expected.append("^" + prefix + re.escape(path[:-5].replace("/", ".")) + "$")
+    baseline_logs = "\n".join(contained_path(root, f"baseline/{name}.log").read_text(encoding="utf-8")
+                              for name in ("stdout", "stderr"))
+    baseline_logs = re.sub(r"\x1b\[[0-9;]*m", "", baseline_logs)
+    configurations = re.findall(
+        r"\[DEBUG\] Configuring mojo[^\r\n]*maven-surefire-plugin:[^\r\n]*:test[^\r\n]*\r?\n"
+        r"(.*?)\[DEBUG\] -- end configuration --", baseline_logs, flags=re.DOTALL,
+    )
+    effective = (re.findall(r"\[DEBUG\]\s+\([sf]\) excludes = \[([^\]\r\n]*)\]", configurations[0])
+                 if len(configurations) == 1 else [])
+    if len(effective) != 1:
+        raise PitBlockedError("original test exclusions require one effective Surefire baseline excludes record; use Maven -X")
+    baseline_patterns = [item.strip() for item in effective[0].split(",") if item.strip()]
+    if sorted(baseline_patterns) != sorted(patterns) or sorted(excluded_tests) != sorted(expected):
+        raise PitBlockedError("PIT test exclusions differ from anchor POM or effective baseline")
+    return {"contract": "original-default-suite-v1", "anchor_sha": config.anchor_sha,
+            "image_digest": image_digest, "source_path": "pom.xml",
+            "source_sha256": hashlib.sha256(pom_bytes).hexdigest(),
+            "surefire_excludes": sorted(patterns), "pit_excluded_test_classes": sorted(expected),
+            "baseline_receipt_path": "baseline/receipt.json"}
+
+
 def audit_pit_execution(
     config: ProjectConfig, output_dir: Path, classes: Sequence[str],
     records: Sequence[PitMutation], *, dry_run: bool,
@@ -327,10 +394,15 @@ def audit_pit_execution(
         raise PitBlockedError("PIT ignored exact class filter")
     if set(collection("mutators")) != set(config.profile.operators) or collection("outputs") != ["XML"]:
         raise PitBlockedError("PIT ignored selected mutators or XML output")
-    for key in ("excludedMethods", "excludedClasses", "excludedTestClasses",
+    for key in ("excludedMethods", "excludedClasses",
                 "excludedGroups", "includedGroups", "excludedRunners", "includedTestMethods"):
         if collection(key):
             raise PitBlockedError(f"PIT candidate reduces the available suite or opportunities: {key}")
+    excluded_tests = collection("excludedTestClasses")
+    baseline_debug = config.build_system == "maven" and any(
+        argument in {"-X", "--debug"} for argument in config.baseline_argv)
+    suite_exclusions = (_original_suite_exclusions(config, output_dir, request["image_digest"], excluded_tests)
+                        if excluded_tests or baseline_debug else None)
     versions = set(re.findall(r"pitest-(\d+\.\d+\.\d+)\.jar", native))
     if versions != {config.profile.version}:
         raise PitBlockedError(f"effective PIT engine version differs: {sorted(versions)}")
@@ -362,6 +434,7 @@ def audit_pit_execution(
         "mutators": list(config.profile.operators), "mutation_count": len(records),
         "report_options": native, "receipt_path": "execution/receipt.json",
         "native_xml_path": "execution/native/output/raw/mutations.xml",
+        **({"original_suite_exclusions": suite_exclusions} if suite_exclusions else {}),
     }
 
 

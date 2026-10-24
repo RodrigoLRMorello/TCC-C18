@@ -161,11 +161,18 @@ def _source_package(content: bytes) -> str:
         text = content.decode("utf-8-sig")
     except UnicodeDecodeError as error:
         raise JavaMappingError("source package verification requires UTF-8") from error
-    if re.search(r"\\u+[0-9a-fA-F]{4}", text):
+    unicode_escape = r"\\u+([0-9a-fA-F]{4})"
+    # Java expands eligible Unicode escapes before lexing. Reject all ASCII
+    # escapes conservatively: they can introduce delimiters or line terminators.
+    # Non-ASCII escapes cannot change those delimiters, but are accepted only
+    # inside comments/literals, never in package names or other source tokens.
+    if any(int(match.group(1), 16) < 0x80 for match in re.finditer(unicode_escape, text)):
         raise JavaMappingError("Unicode-escaped Java source needs explicit package verification")
     # Remove comments and literals before recognizing a package declaration.
-    text = re.sub(r'/\*.*?\*/|//[^\n]*|""".*?"""|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'',
+    text = re.sub(r'/\*.*?\*/|//[^\r\n]*|"""(?:\\.|(?!""")[^\\])*"""|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'',
                   " ", text, flags=re.DOTALL)
+    if re.search(unicode_escape, text):
+        raise JavaMappingError("Unicode-escaped Java source needs explicit package verification")
     declarations = re.findall(r"\bpackage\s+([\w$]+(?:\s*\.\s*[\w$]+)*)\s*;", text)
     if len(declarations) > 1 or (not declarations and re.search(r"\bpackage\b", text)):
         raise JavaMappingError("source package declaration cannot be verified")
