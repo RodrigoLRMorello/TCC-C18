@@ -13,7 +13,7 @@ from unittest.mock import patch
 from mutation_analysis.baseline import normalized_config
 from mutation_analysis.cli import build_parser, main
 from mutation_analysis.report import ReportBlockedError, _condition, build_report, duration_summary, generate_report
-from mutation_analysis.results import summarize_mutants, write_mutants
+from mutation_analysis.results import INSTABILITY_REASON, summarize_mutants, write_mutants
 from test_oci_executor import DIGEST, FakeDocker
 from test_python_mapping import python_fixture
 from test_runner import write_session
@@ -193,6 +193,115 @@ class ReportTests(unittest.TestCase):
         self.assertIn("runs/full/development/rep-1/result.json", markdown)
         self.assertIn("absent=1", markdown)
 
+    def test_final_json_summary_requires_complete_official_report(self):
+        with self.assertRaises(ReportBlockedError):
+            generate_report(self.config, self.output, "official")
+        self.assertFalse((self.root / "summary.json").exists())
+        self.five_conditions("development")
+        generate_report(self.config, self.output, "development")
+        self.assertFalse((self.root / "summary.json").exists())
+        self.five_conditions("official")
+        generate_report(self.config, self.output, "official")
+        summary = json.loads((self.root / "summary.json").read_text())
+        self.assertEqual(summary["execution_state"], "complete")
+        self.assertEqual(summary["acceptance"]["state"], "not-evaluated")
+        self.assertEqual(summary["mode"], "official")
+        self.assertEqual(summary["execution"]["independent_condition_count"], 5)
+        self.assertEqual(summary["execution"]["completed_repetition_count"], 15)
+        self.assertEqual(summary["execution"]["conditions_duration_seconds"], 148)
+        self.assertEqual([item["window"] for item in summary["windows"]], ["full", "3", "6", "9", "12"])
+        full, recent = summary["windows"][:2]
+        self.assertEqual(full["timing_seconds"]["median_seconds"], 20)
+        self.assertEqual(full["timing_seconds"]["range_seconds"], 20)
+        self.assertEqual(full["counts"]["generated"], 4)
+        self.assertIsNone(full["comparison_with_full"])
+        self.assertTrue(recent["stable"])
+        comparison = recent["comparison_with_full"]
+        self.assertEqual(comparison["time_saved_fraction"], 0.6)
+        self.assertEqual(comparison["full_mutants_in_scope"]["killed"]["present_count"], 1)
+        self.assertEqual(comparison["full_mutants_in_scope"]["survived"]["full_count"], 1)
+        self.assertEqual(comparison["status_change_count"], 1)
+        self.assertEqual(comparison["new_mutant_count"], 1)
+        self.assertNotIn("present_identities", json.dumps(summary))
+        self.assertNotIn("native_evidence_paths", json.dumps(summary))
+
+    def test_final_summary_preserves_undefined_metrics_for_empty_scopes(self):
+        self.five_conditions("official", empty="3")
+        generate_report(self.config, self.output, "official")
+        summary = json.loads((self.root / "summary.json").read_text())
+        empty = summary["windows"][1]
+        self.assertEqual(empty["state"], "empty-scope")
+        self.assertEqual(empty["selected_file_count"], 0)
+        self.assertIsNone(empty["raw_score"])
+        self.assertIsNone(empty["stable"])
+        self.assertIsNone(empty["timing_seconds"]["median_seconds"])
+        self.assertIsNone(empty["comparison_with_full"]["time_saved_seconds"])
+        self.assertEqual(summary["execution"]["completed_repetition_count"], 12)
+
+    def test_final_summary_is_not_published_when_detailed_report_publication_fails(self):
+        from mutation_analysis.artifacts import write_report_projection
+
+        self.five_conditions("official")
+
+        def publish(root, name, content):
+            if name == "report.md":
+                raise OSError("synthetic publication failure")
+            return write_report_projection(root, name, content)
+
+        with patch("mutation_analysis.report.write_report_projection", side_effect=publish):
+            with self.assertRaises(OSError):
+                generate_report(self.config, self.output, "official")
+        self.assertFalse((self.root / "summary.json").exists())
+
+    def test_blocked_partial_unstable_or_corrupted_runs_never_publish_final_summary(self):
+        self.five_conditions("official")
+        directory = self.root / "runs/3/official/rep-1"
+        path = directory / "result.json"
+        original = path.read_bytes()
+        data = json.loads(original)
+        for state in ("blocked", "incomplete", "unstable"):
+            with self.subTest(state=state):
+                write_json(path, {**data, "state": state, "reason": "synthetic failure",
+                                  **({"counts": None, "raw_score": None} if state == "incomplete" else {})})
+                with self.assertRaises(ReportBlockedError):
+                    generate_report(self.config, self.output, "official")
+                self.assertFalse((self.root / "summary.json").exists())
+        path.write_bytes(original)
+        mutations = directory / "mutants.jsonl"
+        records = [json.loads(line) for line in mutations.read_text().splitlines()]
+        # Tamper only with temporary synthetic evidence to exercise the stability gate.
+        mutations.write_text("\n".join(json.dumps({**item, "native_status": {"changed": True}})
+                                       for item in records) + "\n", encoding="utf-8")
+        with self.assertRaisesRegex(ReportBlockedError, "unstable"):
+            generate_report(self.config, self.output, "official")
+        self.assertFalse((self.root / "summary.json").exists())
+        mutations.write_text("broken", encoding="utf-8")
+        with self.assertRaises(ReportBlockedError):
+            generate_report(self.config, self.output, "official")
+        self.assertFalse((self.root / "summary.json").exists())
+        path.unlink()
+        with self.assertRaises(ReportBlockedError):
+            generate_report(self.config, self.output, "official")
+        self.assertFalse((self.root / "summary.json").exists())
+
+    def test_final_summary_rebuild_is_deterministic_and_keeps_evidence_and_modes_separate(self):
+        self.five_conditions("official")
+        self.five_conditions("development")
+        before = {path: path.read_bytes() for path in self.root.rglob("*") if path.is_file()}
+        generate_report(self.config, self.output, "official")
+        path = self.root / "summary.json"
+        original = path.read_bytes()
+        generate_report(self.config, self.output, "official")
+        self.assertEqual(path.read_bytes(), original)
+        generate_report(self.config, self.output, "development")
+        self.assertEqual(path.read_bytes(), original)
+        (self.root / "runs/full/official/rep-1/result.json").write_text("broken", encoding="utf-8")
+        with self.assertRaises(ReportBlockedError):
+            generate_report(self.config, self.output, "official")
+        self.assertEqual(path.read_bytes(), original)
+        before.pop(self.root / "runs/full/official/rep-1/result.json")
+        self.assertTrue(all(path.read_bytes() == content for path, content in before.items()))
+
     def test_mode_isolation_replacing_projection_never_changes_other_runs(self):
         self.five_conditions("development")
         self.five_conditions("official")
@@ -239,6 +348,11 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(data["language"], "java")
         self.assertEqual(data["tool_version"], "1.24.0")
         self.assertEqual(data["conditions"][0]["counts"]["generated"], 4)
+        self.five_conditions("official")
+        generate_report(self.config, self.output, "official")
+        summary = json.loads((self.root / "summary.json").read_text())
+        self.assertEqual(summary["language"], "java")
+        self.assertEqual(summary["tool"], {"name": "pit", "version": "1.24.0"})
 
     def test_three_raw_durations_median_minimum_maximum_range_and_origin(self):
         for repetition, duration in enumerate((30, 10, 20), 1):
@@ -324,8 +438,31 @@ class ReportTests(unittest.TestCase):
             _condition(self.config, self.root, self.lock, "official", "full")
         self.attempt(mode="official", repetition=2, mutations=[("one", "survived", "production/selected.py")])
         self.attempt(mode="official", repetition=3)
-        with self.assertRaisesRegex(ReportBlockedError, "unstable"):
+        with self.assertRaisesRegex(ReportBlockedError, "identical mutant identities"):
             _condition(self.config, self.root, self.lock, "official", "full")
+
+    def test_official_reconciles_preserved_instability_without_rewriting_attempts(self):
+        self.five_conditions("official")
+        for repetition in (1, 2, 3):
+            directory = self.root / f"runs/full/official/rep-{repetition}"
+            path = directory / "mutants.jsonl"
+            records = [json.loads(line) for line in path.read_text().splitlines()]
+            if repetition == 1:
+                next(item for item in records if item["native_mutant_key"] == "one").update(canonical_status="timeout")
+                path.write_text("\n".join(json.dumps(item) for item in records) + "\n", encoding="utf-8")
+            self.edit(directory, "result.json", state="unstable", reason=INSTABILITY_REASON,
+                      official_comparable=False, **summarize_mutants(records, state="unstable"))
+        snapshots = {p: p.read_bytes() for p in (self.root / "runs").rglob("*") if p.is_file()}
+        report = build_report(self.config, self.output, "official")
+        condition = report["conditions"][0]
+        self.assertEqual(condition["state"], "complete")
+        self.assertFalse(condition["stable"])
+        self.assertEqual(condition["counts"]["killed"], 2)
+        self.assertEqual(condition["consensus"]["recovered_count"], 1)
+        self.assertEqual(next(item for item in condition["consensus"]["mutants"]
+                              if item["native_mutant_key"] == "one")["support_count"], 2)
+        self.assertEqual(condition["timing"]["raw_seconds"], [30.0, 10.0, 20.0])
+        self.assertTrue(all(path.read_bytes() == content for path, content in snapshots.items()))
 
     def test_readme_operation_examples_match_all_cli_commands_and_modes(self):
         readme = (Path(__file__).parents[1] / "README.md").read_text(encoding="utf-8")

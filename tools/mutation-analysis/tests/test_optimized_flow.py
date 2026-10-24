@@ -30,7 +30,7 @@ from mutation_analysis.history_scopes import _GitRepository, build_temporal_scop
 from mutation_analysis.oci_executor import DockerOciExecutor, NativeExecution
 from mutation_analysis.qualification import FLOW_CONTRACT
 from mutation_analysis.pit import qualify_pit
-from mutation_analysis.report import ReportBlockedError, build_report
+from mutation_analysis.report import ReportBlockedError, build_report, generate_report
 from mutation_analysis.runner import RunBlockedError, require_run_prerequisites, run_project
 from test_cosmic_ray import dump_record
 from test_cosmic_timeout import write_events
@@ -269,6 +269,30 @@ class OptimizedFlowTests(unittest.TestCase):
         self.assertFalse(decision["profile"]["qualified"])
         self.assertEqual(self.git.run("status", "--porcelain"), "")
 
+    def test_final_summary_counts_shared_measurements_only_once(self):
+        native, _ = self.approval()
+        run_project(self.config, self.output, "official", executor=native)
+        generate_report(self.config, self.output, "official")
+        summary_path = self.project / "summary.json"
+        summary = json.loads(summary_path.read_text())
+        self.assertEqual(summary["execution"]["independent_condition_count"], 2)
+        self.assertEqual(summary["execution"]["completed_repetition_count"], 6)
+        alias = summary["windows"][2]
+        self.assertTrue(alias["shared_measurement"])
+        self.assertEqual(alias["canonical_window"], "3")
+        self.assertEqual(alias["timing_seconds"], summary["windows"][1]["timing_seconds"])
+        report = build_report(self.config, self.output, "official")
+        independent = [item for item in report["conditions"] if item["independent_condition"]]
+        self.assertEqual(summary["execution"]["conditions_duration_seconds"],
+                         sum(duration for item in independent for duration in item["timing"]["raw_seconds"]))
+        original = summary_path.read_bytes()
+        reference = self.project / "runs/6/official/reference.json"
+        data = json.loads(reference.read_text())
+        write_json(reference, {**data, "canonical_window": "full"})
+        with self.assertRaises(ReportBlockedError):
+            generate_report(self.config, self.output, "official")
+        self.assertEqual(summary_path.read_bytes(), original)
+
     def test_sample_tamper_and_stale_workers_block_before_collection(self):
         _, decision = self.technical()
         changed = copy.deepcopy(decision)
@@ -301,6 +325,16 @@ class OptimizedFlowTests(unittest.TestCase):
         self.assertTrue(audit["collection_complete"])
         self.assertTrue(audit["profile_qualified"])
         self.assertFalse(audit["development_complete"])
+        # Historical runs retain their raw unstable state while a derived
+        # consensus is accepted only after replay against native evidence.
+        from mutation_analysis.results import INSTABILITY_REASON, summarize_mutants
+        for result_path in self.project.glob("runs/*/official/rep-*/result.json"):
+            result = json.loads(result_path.read_text())
+            records = [json.loads(line) for line in result_path.with_name("mutants.jsonl").read_text().splitlines()]
+            write_json(result_path, {**result, "state": "unstable", "reason": INSTABILITY_REASON,
+                                    "official_comparable": False,
+                                    **summarize_mutants(records, state="unstable")})
+        self.assertTrue(audit_candidate(self.config, self.output)["collection_complete"])
         reference = self.project / "runs/6/official/reference.json"
         data = json.loads(reference.read_text())
         write_json(reference, {**data, "canonical_window": "full"})
@@ -312,6 +346,30 @@ class OptimizedFlowTests(unittest.TestCase):
             connection.execute("DELETE FROM work_results WHERE job_id='job-0-0'")
             connection.commit()
         self.assertFalse(audit_candidate(self.config, self.output)["profile_qualified"])
+
+    def test_native_timing_roundoff_is_accepted_but_larger_or_invalid_differences_block(self):
+        native, _ = self.approval()
+        run_project(self.config, self.output, "official", executor=native)
+        prefix = self.project / "runs/full/official/rep-1"
+        for filename, field in (("timing.json", "native_sum_seconds"),
+                                ("result.json", "native_sum")):
+            path = prefix / filename
+            original = json.loads(path.read_text())
+            target = original if filename == "timing.json" else original["auxiliary_durations_seconds"]
+            expected = target[field]
+            for value, accepted in ((expected + 4.547473508864641e-13, True),
+                                    (expected + 5e-7, True),
+                                    (expected + 2e-6, False), (None, False),
+                                    (True, False), (float("nan"), False), (-1, False)):
+                with self.subTest(filename=filename, value=value):
+                    changed = copy.deepcopy(original)
+                    destination = changed if filename == "timing.json" else changed["auxiliary_durations_seconds"]
+                    destination[field] = value
+                    write_json(path, changed)
+                    audit = audit_candidate(self.config, self.output)
+                    self.assertEqual(audit["collection_complete"], accepted)
+                    self.assertEqual(audit["profile_qualified"], accepted)
+                    write_json(path, original)
 
     def test_parallel_sessions_overlap_and_use_disjoint_native_directories(self):
         self.config = replace(self.config, workers=2)

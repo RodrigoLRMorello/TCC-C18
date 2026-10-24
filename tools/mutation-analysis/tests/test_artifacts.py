@@ -160,16 +160,22 @@ class ArtifactTests(unittest.TestCase):
                 link.unlink()
 
     def test_only_root_reports_are_rebuildable(self) -> None:
-        for path in ("input.json", "native/stdout.log", "project.lock.json", "nested/report.json"):
+        for path in ("input.json", "native/stdout.log", "project.lock.json", "nested/report.json",
+                     "nested/summary.json"):
             with self.assertRaises(ValueError):
                 write_report_projection(self.root, path, {})
-        for path in ("report.json", "report.md"):
+        for path in ("report.json", "report.md", "summary.json"):
             with self.assertRaises(ValueError):
                 write_immutable_bytes(self.root, path, b"evidence")
         with self.assertRaises(ValueError):
             write_report_projection(self.root, "report.json", "not a JSON object")
         with self.assertRaises(ValueError):
             write_report_projection(self.root, "report.md", {})
+        with self.assertRaises(ValueError):
+            write_report_projection(self.root, "summary.json", "not a JSON object")
+        summary = write_report_projection(self.root, "summary.json", {"execution_state": "complete"})
+        write_report_projection(self.root, "summary.json", {"execution_state": "complete", "schema_version": 1})
+        self.assertEqual(json.loads(summary.read_text()), {"execution_state": "complete", "schema_version": 1})
 
     def test_reports_rebuild_from_preserved_inputs_without_changing_logs(self) -> None:
         input_path = write_json_once(

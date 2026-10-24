@@ -81,6 +81,8 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "report":
             path = generate_report(config, args.output, args.mode)
             print(f"Temporal report rebuilt: {path}; mode={args.mode}.")
+            if args.mode == "official":
+                print(f"Final execution summary rebuilt: {path.with_name('summary.json')}; corpus acceptance is separate.")
             return 0
         if args.command != "validate":
             print(f"blocked: {args.command} requires task {_TASKS[args.command]}", file=sys.stderr)

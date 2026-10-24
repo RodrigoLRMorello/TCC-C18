@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import shlex
 from pathlib import Path
 from typing import Mapping, Sequence
@@ -16,7 +17,7 @@ from mutation_analysis.paths import contained_path
 from mutation_analysis.pit import audit_pit_execution, parse_pit_xml
 from mutation_analysis.python_mapping import map_python_sessions
 from mutation_analysis.research_approval import read_research_approval
-from mutation_analysis.results import normalize_cosmic, normalize_pit, ordered_mutants, summarize_mutants
+from mutation_analysis.results import INSTABILITY_REASON, normalize_cosmic, normalize_pit, ordered_mutants, summarize_mutants
 from mutation_analysis.runner import WINDOWS, _duration, _read, _receipt, require_run_prerequisites
 from mutation_analysis.qualification import FLOW_CONTRACT, resolve_window, scope_groups
 
@@ -35,6 +36,8 @@ _SCREENING_BLOCKER = (
     "Individual screening linkage requires screening_reference and responsible research_approval. "
     "General screening references never establish acceptance."
 )
+# Native receipt sums may differ by floating-point grouping; never scale the tolerance.
+_TIMING_ABSOLUTE_TOLERANCE_SECONDS = 1e-6
 
 
 def load_project_list(path: Path) -> tuple[Path, ...]:
@@ -128,6 +131,10 @@ def audit_development(
             "mutants_path": f"{prefix}/mutants.jsonl",
             "native_evidence_directory": f"{prefix}/native" if paths else None,
         }
+        if (mode == "official" and result.get("state") == "unstable"
+                and result.get("reason") == INSTABILITY_REASON):
+            expected_result.update(state="unstable", reason=INSTABILITY_REASON,
+                                   official_comparable=False)
         if any(result.get(key) != value for key, value in expected_result.items()):
             raise CorpusBlockedError(f"development result is incomplete or inconsistent: {window}")
         if type(result.get("repetition")) is not int:
@@ -191,8 +198,10 @@ def audit_development(
             timing = _read(root, f"{prefix}/timing.json")
             elapsed = _duration(timing.get("wall_seconds"))
             if (timing.get("contract") != "condition-wall-v1" or timing.get("workers") != config.workers
-                    or timing.get("native_sum_seconds") != duration
-                    or result.get("auxiliary_durations_seconds", {}).get("native_sum") != duration
+                    or not math.isclose(_duration(timing.get("native_sum_seconds")), duration,
+                                        rel_tol=0.0, abs_tol=_TIMING_ABSOLUTE_TOLERANCE_SECONDS)
+                    or not math.isclose(_duration(result.get("auxiliary_durations_seconds", {}).get("native_sum")),
+                                        duration, rel_tol=0.0, abs_tol=_TIMING_ABSOLUTE_TOLERANCE_SECONDS)
                     or result.get("auxiliary_durations_seconds", {}).get("wall") != elapsed):
                 raise CorpusBlockedError("wall timing differs from preserved native effort")
             duration = elapsed
@@ -236,8 +245,9 @@ def audit_candidate(config: ProjectConfig, output: Path) -> dict[str, object]:
                     evidence.extend(audit_development(config, output, lock, scopes, mapping,
                         mode="official", repetition=repetition, windows=(window,)))
             from mutation_analysis.report import build_report
-            build_report(config, output, "official")
-            result.update(collection_complete=True, profile_qualified=True, official_paths=evidence)
+            report = build_report(config, output, "official")
+            result.update(collection_complete=True, profile_qualified=True, official_paths=evidence,
+                          acceptance_policy=report.get("acceptance_policy"))
             return result
         result["development_paths"] = list(audit_development(config, output, lock, scopes, mapping))
         result["development_complete"] = True

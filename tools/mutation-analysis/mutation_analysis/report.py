@@ -14,7 +14,10 @@ from mutation_analysis.baseline import normalized_config
 from mutation_analysis.config import ProjectConfig
 from mutation_analysis.paths import contained_path, is_relative_posix_path
 from mutation_analysis.research_approval import read_research_approval
-from mutation_analysis.results import ordered_mutants, repetitions_stable, summarize_mutants
+from mutation_analysis.results import (
+    CONSENSUS_POLICY, INSTABILITY_REASON, ResultValidationError, conclusive_consensus,
+    ordered_mutants, repetitions_stable, summarize_mutants,
+)
 from mutation_analysis.runner import WINDOWS
 from mutation_analysis.qualification import FLOW_CONTRACT, resolve_window
 
@@ -53,7 +56,7 @@ def _duration(value: object) -> float:
 
 
 def duration_summary(values: Sequence[float]) -> dict[str, object]:
-    """Keep raw durations; aggregate only the three stable official repetitions."""
+    """Keep raw durations; aggregate three accepted complete official repetitions."""
     durations = [_duration(value) for value in values]
     aggregate = len(durations) == 3
     return {
@@ -151,8 +154,13 @@ def _attempt(
             raise ReportBlockedError("complete result retains a failure or status limitation")
     elif state != "empty-scope" and not isinstance(result.get("reason"), str):
         raise ReportBlockedError("non-comparable result requires its preserved reason")
+    recoverable = (state == "unstable" and result.get("reason") == INSTABILITY_REASON
+                   and result.get("status_limitations") == []
+                   and result.get("official_comparable") is False)
+    if recoverable:
+        _duration(result.get("duration_seconds"))
     if mode == "official" and (
-        state not in {"complete", "empty-scope"} or (not optimized and not profile["qualified"])
+        (state not in {"complete", "empty-scope"} and not recoverable) or (not optimized and not profile["qualified"])
         or (state == "complete" and result.get("official_comparable") is not True)
     ):
         raise ReportBlockedError(f"official report refuses non-comparable condition: {prefix}")
@@ -187,23 +195,34 @@ def _condition(
         raise ReportBlockedError("empty scope requires one marker")
     if mode == "official" and states == {"complete"} and len(attempts) != 3:
         raise ReportBlockedError("official complete condition requires three repetitions")
-    complete = states == {"complete"}
+    complete = states <= {"complete", "unstable"} if mode == "official" else states == {"complete"}
     stable = complete and (len(attempts) == 1 or repetitions_stable([item[1] for item in attempts]))
-    if mode == "official" and not stable and states != {"empty-scope"}:
-        raise ReportBlockedError(f"official report refuses unstable condition: {window}")
+    consensus = None
+    records = attempts[0][1] if stable or states == {"empty-scope"} else None
+    if mode == "official" and states != {"empty-scope"}:
+        if not complete or len(attempts) != 3:
+            raise ReportBlockedError(f"official consensus requires three complete repetitions: {window}")
+        try:
+            records, consensus = conclusive_consensus([item[1] for item in attempts])
+        except ResultValidationError as error:
+            raise ReportBlockedError(str(error)) from error
     state = next(iter(states)) if len(states) == 1 else "incomplete"
-    if complete and not stable:
+    if consensus is not None:
+        state = "complete"
+    elif complete and not stable:
         state = "unstable"
-    timings = duration_summary([item["duration_seconds"] for item in results]) if stable else duration_summary([])
+    timings = duration_summary([item["duration_seconds"] for item in results]) if stable or consensus is not None else duration_summary([])
+    summary = summarize_mutants(records) if consensus is not None else None
     return {
         "window": window, "state": state, "repetitions": results,
         "stable": stable if len(attempts) == 3 else None, "timing": timings,
-        "counts": results[0]["counts"] if stable or state == "empty-scope" else None,
-        "raw_score": results[0]["raw_score"] if stable else None,
+        "counts": summary["counts"] if summary is not None else results[0]["counts"] if stable or state == "empty-scope" else None,
+        "raw_score": summary["raw_score"] if summary is not None else results[0]["raw_score"] if stable else None,
         "equivalent_mutants": None,
+        **({"consensus": consensus, "acceptance_policy": CONSENSUS_POLICY} if consensus is not None else {}),
         **({"canonical_window": window, "shared_measurement": False, "independent_condition": True}
            if lock.get("flow_contract") == FLOW_CONTRACT else {}),
-    }, attempts[0][1] if stable or state == "empty-scope" else None
+    }, records
 
 
 def _comparison(
@@ -311,6 +330,7 @@ def _document(config: ProjectConfig, output: Path, mode: str) -> dict[str, objec
         "equivalent_mutants": None, "source_paths": ["project.lock.json", "scopes.json"],
         "comparison_rule": "Complete conditions use structural identity; unavailable conditions are non-mappable.",
         "conditions": [item[0] for item in attempts],
+        **({"acceptance_policy": CONSENSUS_POLICY} if mode == "official" else {}),
         **({"flow_contract": FLOW_CONTRACT, "duration_basis": "condition wall elapsed",
             "independent_conditions": sorted({item[0]["canonical_window"] for item in attempts}),
             "acceptance": "requires separate native corpus audit"}
@@ -325,7 +345,82 @@ def generate_report(config: ProjectConfig, output: Path, mode: str) -> Path:
     root = contained_path(output, config.project_id)
     path = write_report_projection(root, "report.json", document)
     write_report_projection(root, "report.md", markdown)
+    if mode == "official":
+        write_report_projection(root, "summary.json", _final_summary(config, document))
     return path
+
+
+def _final_summary(config: ProjectConfig, document: dict[str, object]) -> dict[str, object]:
+    """Summarize a validated complete official report without granting acceptance."""
+    windows = []
+    canonical = []
+    for condition in document["conditions"]:
+        shared = condition.get("shared_measurement", False)
+        if not shared:
+            canonical.append(condition)
+        comparison = condition.get("comparison")
+        compact_comparison = None
+        if comparison is not None:
+            compact_comparison = {
+                "comparable": comparison["comparable"], "reason": comparison["reason"],
+                "time_saved_seconds": comparison["time_saved_seconds"],
+                "time_saved_fraction": comparison["time_saved_fraction"],
+                "full_mutants_in_scope": {
+                    status: {key: group[key] for key in (
+                        "full_count", "present_count", "absent_count", "retained_fraction",
+                    )}
+                    for status, group in comparison["groups"].items()
+                },
+                "new_mutant_count": len(comparison["new_identities"]),
+                "status_change_count": len(comparison["status_changes"]),
+            }
+        windows.append({
+            "window": condition["window"], "state": condition["state"],
+            "canonical_window": condition.get("canonical_window", condition["window"]),
+            "shared_measurement": shared,
+            "selected_file_count": len(condition["repetitions"][0]["source_paths"]),
+            "repetition_count": len(condition["repetitions"]), "stable": condition["stable"],
+            "counts": condition["counts"], "raw_score": condition["raw_score"],
+            **({"consensus": {key: value for key, value in condition["consensus"].items()
+                              if key != "mutants"}} if "consensus" in condition else {}),
+            "timing_seconds": {key: value for key, value in condition["timing"].items()
+                               if key != "raw_seconds"},
+            "comparison_with_full": compact_comparison,
+        })
+    return {
+        "schema_version": 1, "project_id": document["project_id"],
+        "anchor_sha": document["anchor_sha"], "language": document["language"],
+        "tool": {"name": document["tool"], "version": document["tool_version"]},
+        "mode": "official", "execution_state": "complete",
+        "acceptance_policy": CONSENSUS_POLICY,
+        "acceptance": {"state": "not-evaluated", "required_command": "corpus"},
+        "execution": {
+            "independent_condition_count": len(canonical),
+            "completed_repetition_count": sum(len(item["repetitions"]) for item in canonical
+                                              if item["state"] != "empty-scope"),
+            "conditions_duration_seconds": math.fsum(
+                duration for item in canonical for duration in item["timing"]["raw_seconds"]),
+            "duration_basis": document.get("duration_basis", "native effort sum"),
+        },
+        "configuration": {
+            "baseline_argv": list(config.baseline_argv),
+            "mutation_argv": list(config.mutation_argv), "workers": config.workers,
+            "production_roots": list(config.production_roots),
+            "excluded_production_paths": list(config.excluded_paths),
+        },
+        "windows": windows,
+        "limitations": [
+            "Execution completion does not establish scientific corpus acceptance.",
+            "Conclusive consensus preserves observations; it does not assert strict repetition stability.",
+            "Equivalent mutants are unknown; raw scores are uncorrected.",
+            "Surviving mutants do not establish real defects.",
+            "Test exclusions and image patches are not inferred from supplied commands.",
+            "Shared windows are not independent measurements.",
+        ],
+        "details": {"report_json": "report.json", "report_markdown": "report.md",
+                    "report_mode": "official", "frozen_configuration": "project.lock.json",
+                    "scopes": "scopes.json", "runs": "runs"},
+    }
 
 
 def _markdown(document: dict[str, object]) -> str:
@@ -351,6 +446,11 @@ def _markdown(document: dict[str, object]) -> str:
             relative = result["result_path"]
             lines.append(f"| {result['repetition']} | {result['state']} | {value(result['duration_seconds'])} | [{relative}]({relative}) |")
         lines.append("")
+        if "consensus" in condition:
+            consensus = condition["consensus"]
+            lines.extend([f"Acceptance policy: {CONSENSUS_POLICY}; strict stability: {condition['stable']}.",
+                          f"Conclusive={consensus['conclusive_count']}; inconclusive={consensus['inconclusive_count']}; "
+                          f"conflicting={consensus['conflicting_count']}; recovered={consensus['recovered_count']}.", ""])
         timing = condition["timing"]
         lines.extend([f"Raw durations (s): `{timing['raw_seconds']}`.",
                       f"Median/minimum/maximum/range (s): {value(timing['median_seconds'])} / "

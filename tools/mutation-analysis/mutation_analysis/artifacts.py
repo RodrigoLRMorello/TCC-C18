@@ -15,7 +15,7 @@ class ImmutableArtifactError(FileExistsError):
     """An artifact was already published and must not be replaced."""
 
 
-_REPORTS = {"report.json", "report.md"}
+_REPORTS = {"report.json", "report.md", "summary.json"}
 
 
 def _serialize_json(document: Mapping[str, object]) -> bytes:
@@ -77,12 +77,12 @@ def write_file_once(root: Path, relative_path: str, source: Path) -> Path:
 def write_report_projection(
     root: Path, relative_path: str, content: Mapping[str, object] | str,
 ) -> Path:
-    """Replace only the project-root report; generation belongs to M14."""
+    """Replace only project-root reporting projections; generation belongs to M14."""
     destination = contained_path(root, relative_path)
-    if relative_path == "report.json" and isinstance(content, Mapping):
+    if relative_path in {"report.json", "summary.json"} and isinstance(content, Mapping):
         encoded = _serialize_json(content)
     elif relative_path == "report.md" and isinstance(content, str):
         encoded = content.encode("utf-8")
     else:
-        raise ValueError("projection: only report.json objects and report.md text are allowed")
+        raise ValueError("projection: only report.json/summary.json objects and report.md text are allowed")
     return _publish(destination, encoded, replace=True)
