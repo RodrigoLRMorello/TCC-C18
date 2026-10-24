@@ -1,6 +1,9 @@
 # Plano de refatoração da trilha de mutação
 
-Data: 24 de outubro de 2026. Estado: proposto, sem execução da refatoração.
+Data: 24 de outubro de 2026. Estado: etapas 0–8 executadas para migração e
+auditoria local. Liberação nativa e replay HTTPX permanecem pendentes.
+Resultados: [registro da execução](refactoring-progress-pt-br.md) e
+[validações nativas](refactoring-native-validation-pt-br.md).
 
 O responsável escolheu uma reorganização ampla, priorizando legibilidade,
 manutenção e organização, com preservação do comportamento e dos resultados.

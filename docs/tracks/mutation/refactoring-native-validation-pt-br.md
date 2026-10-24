@@ -24,6 +24,19 @@ também ficou em `docker create`; foi interrompida antes da instalação. Não h
 sucesso de instalação Linux. O teste Windows de instalação normal, offline e
 fora do checkout passou e permanece na suíte padrão.
 
+Na retomada, a inspeção Docker respondeu e confirmou que os dois contêineres
+temporários das tentativas anteriores não existiam. Repetiu-se então a prova
+OCI com o controlador final, a mesma imagem e uma raiz nova:
+`qualification-artifacts/refactoring-2026-10-24/native-final-oci/`.
+O teste falhou na verificação inicial: `docker create` novamente excedeu
+30 segundos; a remoção do contêiner temporário também excedeu 30 segundos.
+O recibo em `success/verification/receipt.json` preserva ambos os erros.
+O log separado é `native-final-oci.log` na raiz da refatoração. Não houve
+execução do candidato, nem sucesso nas condições de saída não zero ou timeout.
+Essa falha não foi transformada em teste ignorado ou aprovação nativa.
+Uma inspeção posterior confirmou que o contêiner da última tentativa também
+não existia; resultado preservado em `native-final-container-inspection.json`.
+
 Uma execução posterior dos testes e do replay foi impedida pelo limite de uso
 da revisão automática de aprovação. Após retomada autorizada pelo usuário,
 essas verificações locais puderam executar. Esse impedimento não é resultado

@@ -269,3 +269,58 @@ igualdade integral, SHA-256 do manifesto
 `bf08296aa72dfdba6929133c2c11fc7603f9c973a0f078c613a266cd16cc9dbb`.
 Relatórios, resumos, decisões, SQLite e recibos históricos não foram regravados.
 Esse replay não constitui nova coleta nem novo aceite científico.
+
+## Etapa 8: matriz final e fechamento
+
+A última mudança funcional de produção foi validada pela suíte completa da
+etapa 5, sem falhas. A matriz final após reorganização e documentação descobriu
+251 casos distintos: 56 unitários, 123 de integração e 72 de regressão.
+Treze integrações nativas ficaram explicitamente ignoradas na suíte padrão.
+
+O lote final encontrou uma falha em 23 testes AWS: o teste de alteração da
+aprovação recebeu `WinError 5` na substituição de `control/status.tmp` por
+`control/status.json`, antes da mensagem esperada. O módulo completo passou
+na reexecução, sem alteração de código: 23 testes, nenhum erro ou falha.
+Não se confirmou a causa externa específica. O corpo do coordenador permanece
+equivalente à referência na comparação AST. O log original não foi substituído
+nem ocultado; o resultado local consolidado é **passou após reexecução do módulo**.
+Todos os demais módulos passaram no lote final, incluindo os 23 testes de
+relatórios e os três de instalação/recursos.
+
+| Verificação | Comando ou registro local | Resultado |
+|---|---|---|
+| Matriz completa por módulos isolados | `python qualification-artifacts/refactoring-2026-10-24/verify.py final-suite` | 251 casos, 13 ignorados; falha Windows original preservada. |
+| Reexecução AWS | `python -m unittest discover -s tools/mutation-analysis/tests/integration -p test_aws_vm.py -t tools/mutation-analysis/tests -v` | 23 passaram; `final-aws-rerun.log`. |
+| Exemplos README | Mesmo comando de descoberta em `tests/regression`, com `-p test_report.py -k readme` | Dois passaram; também passaram no lote final. |
+| Dependências | `check-architecture.py` na raiz ignorada da refatoração | 85 módulos sem ciclos, incluindo imports locais. |
+| Corpos de funções | `compare-functions.py` na mesma raiz | 187 funções; três mudanças explícitas de recursos, nenhuma diferença inesperada. |
+| Probe antigo/novo | `tests/reference_probe.py`, processos e `PYTHONPATH` separados | Bytes idênticos à referência v3; nenhum campo omitido. |
+| Instalação Windows | `tests/integration/test_installation.py` | Instalação normal offline, imports e entry points fora do checkout passaram. |
+| Observador executável | Hash do arquivo e do blob Git | Bytes e SHA-256 históricos preservados. |
+| Histórico e links | `final-audit.py` na raiz ignorada | README anterior integral e nenhum destino local ausente. |
+| Evidência científica | Manifestos antes/depois e replay em raiz nova | 5.775 arquivos intactos; Commons CSV equivalente; HTTPX bloqueado igualmente. |
+| OCI real e instalação Linux | Registro nativo separado | Pendente; criação de contêiner não concluiu. |
+
+Os comandos Python locais usaram `PYTHONPATH=tools/mutation-analysis` absoluto,
+TEMP/TMP próprios e `GIT_CEILING_DIRECTORIES` conforme descrito na etapa 0.
+Saídas e scripts auxiliares ficam em
+`qualification-artifacts/refactoring-2026-10-24/`; não integram os commits.
+`final-validation.json` consolida as verificações sem apagar a falha bruta.
+
+A nova prova OCI também falhou em `docker create` após 30 segundos, antes de
+executar o candidato. A tentativa e o timeout de limpeza permanecem nos recibos;
+a inspeção posterior confirmou ausência do contêiner temporário. Nenhum limite,
+isolamento ou regra científica foi relaxado. Detalhes e comandos futuros estão
+em [validações nativas](refactoring-native-validation-pt-br.md).
+
+O intervalo de commits foi auditado por allowlist: somente código/testes da
+ferramenta, documentação delimitada e a regra de bytes do observador em
+`.gitattributes`. `git diff --check` passou. Nenhuma execução científica,
+credencial, cache, harness ou `source.tar` foi incluído. Os changes preexistentes
+classificados na etapa 0 continuam preservados fora destes commits: documentação
+operacional, registro de limpeza, troca do exemplo AWS, `.gitignore` e harnesses.
+Não houve limpeza global, movimentação de evidências ou push.
+
+Migração estrutural e validação local encerradas. A liberação nativa segue
+pendente; o replay HTTPX exige insumos Git válidos sem regravar os originais.
+Nenhuma destas verificações concede novo aceite científico.
