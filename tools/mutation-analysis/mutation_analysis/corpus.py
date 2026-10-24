@@ -14,12 +14,17 @@ from mutation_analysis.configuration.config import (
     ProjectConfig,
     load_config,
 )
-from mutation_analysis.cosmic_ray import audit_cosmic_dumps, audit_cosmic_sqlite, read_cosmic_dump
-from mutation_analysis.cosmic_timeout import read_timeout_evidence
-from mutation_analysis.java_mapping import selected_classes
+from mutation_analysis.adapters.cosmic_ray.audit import (
+    audit_cosmic_dumps,
+    audit_cosmic_sqlite,
+    read_cosmic_dump,
+)
+from mutation_analysis.adapters.cosmic_ray.timeout_observer import read_timeout_evidence
+from mutation_analysis.adapters.pit.mapping import selected_classes
 from mutation_analysis.evidence.paths import contained_path
-from mutation_analysis.pit import audit_pit_execution, parse_pit_xml
-from mutation_analysis.python_mapping import map_python_sessions
+from mutation_analysis.adapters.pit.audit import audit_pit_execution
+from mutation_analysis.adapters.pit.parser import parse_pit_xml
+from mutation_analysis.adapters.cosmic_ray.mapping import map_python_sessions
 from mutation_analysis.research_approval import read_research_approval
 from mutation_analysis.results import (
     INSTABILITY_REASON,

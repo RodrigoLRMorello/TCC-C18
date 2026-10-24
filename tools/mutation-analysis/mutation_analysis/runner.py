@@ -9,13 +9,13 @@ from pathlib import Path
 from mutation_analysis.evidence.artifacts import write_json_once
 from mutation_analysis.baseline import require_baseline
 from mutation_analysis.configuration.config import ProjectConfig
-from mutation_analysis.cosmic_ray import (
+from mutation_analysis.adapters.cosmic_ray.audit import (
     audit_cosmic_dumps,
     audit_cosmic_sqlite,
-    execute_cosmic_sessions,
     read_cosmic_dump,
 )
-from mutation_analysis.cosmic_timeout import (
+from mutation_analysis.adapters.cosmic_ray.execution import execute_cosmic_sessions
+from mutation_analysis.adapters.cosmic_ray.timeout_observer import (
     TIMEOUT_CONTRACT,
     TimeoutEvidenceError,
     observer_digest,
@@ -23,15 +23,17 @@ from mutation_analysis.cosmic_timeout import (
 )
 from mutation_analysis.history.git import GitRepository as _GitRepository, validate_checkout
 from mutation_analysis.history.scopes import build_temporal_scopes, scopes_document
-from mutation_analysis.java_mapping import map_java_classes, selected_classes
+from mutation_analysis.adapters.pit.mapping import map_java_classes, selected_classes
 from mutation_analysis.oci_executor import DockerOciExecutor, OciExecutionError
 from mutation_analysis.evidence.paths import contained_path
-from mutation_analysis.pit import audit_pit_execution, execute_pit, parse_pit_xml
+from mutation_analysis.adapters.pit.audit import audit_pit_execution
+from mutation_analysis.adapters.pit.execution import execute_pit
+from mutation_analysis.adapters.pit.parser import parse_pit_xml
 from mutation_analysis.research_approval import (
     ResearchApprovalError,
     read_research_approval,
 )
-from mutation_analysis.python_mapping import map_python_sessions
+from mutation_analysis.adapters.cosmic_ray.mapping import map_python_sessions
 from mutation_analysis.qualification import FLOW_CONTRACT, audit_technical, scope_groups
 from mutation_analysis.results import (
     INSTABILITY_REASON,

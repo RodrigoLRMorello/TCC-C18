@@ -16,24 +16,41 @@ from mutation_analysis.evidence.run_receipts import (
 )
 from mutation_analysis.baseline import require_baseline
 from mutation_analysis.configuration.config import ProjectConfig
-from mutation_analysis.cosmic_ray import (
-    CosmicRayBlockedError, audit_cosmic_sqlite, execute_cosmic_session, execute_cosmic_sessions,
-    probe_cosmic_ray, read_cosmic_dump, require_supported_profile,
+from mutation_analysis.adapters.cosmic_ray.models import CosmicRayBlockedError
+from mutation_analysis.adapters.cosmic_ray.audit import (
+    audit_cosmic_sqlite,
+    read_cosmic_dump,
 )
-from mutation_analysis.cosmic_timeout import (
+from mutation_analysis.adapters.cosmic_ray.execution import (
+    execute_cosmic_session,
+    execute_cosmic_sessions,
+)
+from mutation_analysis.adapters.cosmic_ray.capabilities import (
+    probe_cosmic_ray,
+    require_supported_profile,
+)
+from mutation_analysis.adapters.cosmic_ray.timeout_observer import (
     TIMEOUT_CONTRACT,
     observer_digest,
     read_timeout_evidence,
 )
 from mutation_analysis.history.scopes import build_temporal_scopes, scopes_document
 from mutation_analysis.history.git import validate_checkout
-from mutation_analysis.java_mapping import build_java_mapping, selected_classes
+from mutation_analysis.adapters.pit.mapping import build_java_mapping, selected_classes
 from mutation_analysis.oci_executor import DockerOciExecutor, OciExecutionError
 from mutation_analysis.evidence.paths import contained_path
-from mutation_analysis.pit import (
-    _NATIVE_OPERATORS, PitBlockedError, PitMutation, audit_pit_execution, execute_pit, parse_pit_xml,
+from mutation_analysis.adapters.pit.models import (
+    _NATIVE_OPERATORS,
+    PitBlockedError,
+    PitMutation,
 )
-from mutation_analysis.python_mapping import build_python_mapping, map_python_sessions
+from mutation_analysis.adapters.pit.audit import audit_pit_execution
+from mutation_analysis.adapters.pit.execution import execute_pit
+from mutation_analysis.adapters.pit.parser import parse_pit_xml
+from mutation_analysis.adapters.cosmic_ray.mapping import (
+    build_python_mapping,
+    map_python_sessions,
+)
 
 
 FLOW_CONTRACT = "mutation-flow-v2"

@@ -379,7 +379,7 @@ class OptimizedFlowTests(unittest.TestCase):
             calls.append(directory)
             barrier.wait(timeout=5)
             return {"source_path": session.source_path}
-        with patch("mutation_analysis.cosmic_ray.execute_cosmic_session", side_effect=execute):
+        with patch("mutation_analysis.adapters.cosmic_ray.execution.execute_cosmic_session", side_effect=execute):
             result = execute_cosmic_sessions(self.config, DIGEST,
                 ("production/selected.py", "production/support.py"),
                 ("production/selected.py", "production/support.py"), self.root / "native")
@@ -395,7 +395,7 @@ class OptimizedFlowTests(unittest.TestCase):
             calls.append(session.source_path)
             barrier.wait(timeout=5)
             raise CosmicRayBlockedError("native execution failed")
-        with patch("mutation_analysis.cosmic_ray.execute_cosmic_session", side_effect=execute), \
+        with patch("mutation_analysis.adapters.cosmic_ray.execution.execute_cosmic_session", side_effect=execute), \
                 self.assertRaises(CosmicRayBlockedError):
             execute_cosmic_sessions(config, DIGEST, paths, paths, self.root / "native")
         self.assertEqual(len(calls), 2)

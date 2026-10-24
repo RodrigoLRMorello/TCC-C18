@@ -43,7 +43,9 @@ class ControllerResourceTests(unittest.TestCase):
             self.assertNotEqual(controller_digest(root), third)
 
     def test_packaged_observer_keeps_executed_bytes(self):
-        self.assertEqual(hashlib.sha256(timeout_observer_bytes()).hexdigest(), observer_digest())
+        expected = "9684cfa16e6fb20e466d45f2fac866d256d4b7e54b0256360f8e32a4718a98d9"
+        self.assertEqual(hashlib.sha256(timeout_observer_bytes()).hexdigest(), expected)
+        self.assertEqual(observer_digest(), expected)
 
 
 class InstalledPackageTests(unittest.TestCase):

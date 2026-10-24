@@ -239,7 +239,7 @@ class BuildMappingTests(unittest.TestCase):
             return NativeExecution(kwargs["image_digest"], "completed", 0, False, 1.0,
                                    kwargs["output_dir"] / "receipt.json")
 
-        with patch("mutation_analysis.java_mapping.require_baseline", return_value={
+        with patch("mutation_analysis.adapters.pit.mapping.require_baseline", return_value={
             "image_digest": "sha256:" + "a" * 64,
         }), patch.object(executor, "execute", side_effect=execute):
             mapping = build_java_mapping(self.config, self.output, executor=executor)
@@ -257,7 +257,7 @@ class BuildMappingTests(unittest.TestCase):
                                      ("blocked", 0, False)):
             result = NativeExecution("sha256:" + "a" * 64, state, code, timeout, 1.0,
                                      self.root / "receipt.json")
-            with patch("mutation_analysis.java_mapping.require_baseline", return_value={
+            with patch("mutation_analysis.adapters.pit.mapping.require_baseline", return_value={
                 "image_digest": result.image_digest,
             }), patch.object(executor, "execute", return_value=result), self.assertRaises(JavaMappingError):
                 build_java_mapping(self.config, self.output, executor=executor)
@@ -284,7 +284,7 @@ class RealJavaMappingTests(unittest.TestCase):
     def test_native_javac_metadata_exact_mapping_and_original_checkout(self):
         image = os.environ["MUTATION_JAVA_TEST_IMAGE"]
         evidence = Path(os.environ.get("MUTATION_JAVA_TEST_EVIDENCE", str(self.output)))
-        with patch("mutation_analysis.java_mapping.require_baseline", return_value={"image_digest": image}):
+        with patch("mutation_analysis.adapters.pit.mapping.require_baseline", return_value={"image_digest": image}):
             mapping = build_java_mapping(self.config, evidence)
         self.assertEqual(selected_classes(mapping, ("src/main/java/a/Foo.java",)),
                          ("a.Foo", "a.Foo$Inner"))

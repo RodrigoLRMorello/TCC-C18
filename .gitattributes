@@ -1,0 +1,2 @@
+# Preserve the executable observer bytes used by historical timeout evidence.
+tools/mutation-analysis/mutation_analysis/adapters/cosmic_ray/timeout_observer.py -text

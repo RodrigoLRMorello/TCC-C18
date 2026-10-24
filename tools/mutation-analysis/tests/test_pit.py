@@ -215,7 +215,7 @@ class PitExecutionTests(unittest.TestCase):
             result = NativeExecution("sha256:" + "a" * 64, state, code, timeout, 1.0,
                                      output / "execution/receipt.json")
             with patch.object(executor, "execute", return_value=result), \
-                    patch("mutation_analysis.pit.parse_pit_xml") as parse, \
+                    patch("mutation_analysis.adapters.pit.execution.parse_pit_xml") as parse, \
                     self.assertRaises(PitBlockedError):
                 execute_pit(self.config, result.image_digest, self.mapping,
                             tuple(self.mapping), output, dry_run=False, executor=executor)
@@ -274,7 +274,7 @@ class PitExecutionTests(unittest.TestCase):
     def test_original_exclusions_bind_anchor_effective_baseline_and_pit_filters(self):
         root, native, image, pom, baseline = self.original_exclusion_evidence()
         with patch("mutation_analysis.baseline.require_baseline", return_value={"image_digest": image}) as gate, \
-                patch("mutation_analysis.pit._GitRepository") as git:
+                patch("mutation_analysis.adapters.pit.audit._GitRepository") as git:
             git.return_value.file_bytes.return_value = pom
             audit = _original_suite_exclusions(self.config, native, image, [r"^(?:.*\.)*perf\.PerformanceTest$"])
         gate.assert_called_once_with(self.config, root.parent)
@@ -314,7 +314,7 @@ class PitExecutionTests(unittest.TestCase):
             (pom.replace(b"**/perf/PerformanceTest.java", b"OtherTest.java"), baseline, [r"^(?:.*\.)*perf\.PerformanceTest$"]),
         )
         with patch("mutation_analysis.baseline.require_baseline", return_value={"image_digest": image}), \
-                patch("mutation_analysis.pit._GitRepository") as git:
+                patch("mutation_analysis.adapters.pit.audit._GitRepository") as git:
             for original, effective, actual in changes:
                 with self.subTest(effective=effective, actual=actual), self.assertRaises(PitBlockedError):
                     git.return_value.file_bytes.return_value = original

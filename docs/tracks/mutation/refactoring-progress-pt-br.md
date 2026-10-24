@@ -136,3 +136,33 @@ Os 24 testes de histórico passaram, incluindo cópia, rename, merges, calendár
 datas fora de ordem, objetos ausentes, limites de similaridade e bytes Git.
 A suíte completa da etapa 2 passou: 251 testes, 13 opcionais ignorados e nenhum
 erro ou falha. Instalação normal e imports de compatibilidade continuam cobertos.
+
+## Etapa 3: adaptadores nativos
+
+PIT separa modelos, mapeamento de classes, filtros, XML, execução e auditoria.
+Cosmic Ray separa modelos, mapeamento de sessões, configuração e adaptador,
+sondagem de capacidades, dumps/SQLite e execução paralela. A coordenação da
+qualificação mantém validação de linguagem em `execution/qualification_entrypoints.py`.
+Imports históricos continuam disponíveis nas fachadas.
+
+O observador foi copiado sem alteração para
+`adapters/cosmic_ray/timeout_observer.py`. SHA-256 da referência, do recurso novo
+e do blob Git anterior: `9684cfa16e6fb20e466d45f2fac866d256d4b7e54b0256360f8e32a4718a98d9`.
+Uma regra específica em `.gitattributes` impede conversão de fim de linha nesse
+recurso. O teste de instalação verifica esse hash fixo, além de conferir a
+leitura do recurso e todos os imports no pacote instalado.
+
+A comparação diferencial da etapa 3 coincide byte a byte com a referência v3.
+A verificação estática encontrou 52 módulos sem ciclos, considerando também
+imports locais. Dois mocks de mapeamento Java ainda apontavam à fachada;
+foram corrigidos para a fronteira consumida pelo código. Os 15 testes de
+mapeamento e as duas execuções duplicadas desses testes passaram na reexecução.
+Nenhuma asserção foi removida. A prova nativa continua pendente pelo bloqueio
+Docker já registrado.
+
+A suíte da etapa 3 executou 251 testes, com 13 opcionais ignorados. Os únicos
+erros foram os dois mocks Java, também executados por import duplicado no
+módulo otimizado. Todos os casos afetados passaram nas reexecuções registradas;
+os demais casos passaram na execução completa. Instalação normal incluiu os
+subpacotes e o observador realocado. O probe usa a API de limpeza disponível
+no Python 3.11, versão mínima declarada pelo pacote.

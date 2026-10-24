@@ -32,7 +32,7 @@ def controller_digest(package_root: Path | None = None) -> str:
 
 def timeout_observer_bytes() -> bytes:
     """Load the executable observer independently of caller or checkout paths."""
-    return files("mutation_analysis").joinpath("cosmic_timeout.py").read_bytes()
+    return files("mutation_analysis.adapters.cosmic_ray").joinpath("timeout_observer.py").read_bytes()
 
 
 def checkout_root() -> Path | None:

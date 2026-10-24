@@ -55,14 +55,15 @@ def capture(root: Path) -> dict[str, object]:
             self.cleanup()
 
         def cleanup(self):
-            def writable_retry(function, path, error):
+            def writable_retry(function, path, error_info):
+                error = error_info[1]
                 if not isinstance(error, PermissionError):
                     raise error
                 os.chmod(path, stat.S_IWRITE)
                 function(path)
 
             if self.path.exists():
-                shutil.rmtree(self.path, onexc=writable_retry)
+                shutil.rmtree(self.path, onerror=writable_retry)
 
     result = {"profiles": {language: dataclasses.asdict(load_profile(language))
                            for language in ("java", "python")},
