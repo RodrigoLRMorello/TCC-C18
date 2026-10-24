@@ -1,0 +1,92 @@
+# Execução da refatoração de mutação
+
+Início: 24 de outubro de 2026. Plano governante:
+[refactoring-plan-pt-br.md](refactoring-plan-pt-br.md).
+
+## Etapa 0: referência
+
+A referência inclui a árvore de trabalho anterior às extrações, não apenas
+`HEAD`. Snapshot recuperável, manifesto SHA-256, diff binário e inventário Git:
+`qualification-artifacts/refactoring-2026-10-24/`. Esse diretório é ignorado e
+não integra os commits. O snapshot contém 73 arquivos de código, testes,
+fixtures e documentação; não copia credenciais, caches ou execuções científicas.
+
+Classificação dos changes encontrados:
+
+| Arquivos preexistentes | Classe e destino |
+|---|---|
+| `mutation_analysis/{results,report,runner,corpus}.py` e testes correspondentes | Funcional necessário: consenso autorizado, preservação da instabilidade bruta, resumo oficial e tolerância absoluta de tempo. Preservar e versionar antes das extrações. |
+| `mutation_analysis/{pit,java_mapping}.py` e testes correspondentes | Funcional necessário: compatibilidade Java e exclusões upstream vinculadas à evidência. Preservar e versionar separadamente. |
+| `mutation_analysis/{artifacts,cli}.py`, `test_artifacts.py` | Funcional necessário: projeção `summary.json` e comunicação da CLI. Preservar junto ao resumo. |
+| `README.md` | Documentação funcional e histórico. Preservar; corrigir exemplos e separar histórico na etapa 7. |
+| `docs/tracks/mutation/{aws-vm,optimized-flow,protocol-proposal,status}-pt-br.md` | Documentação preexistente de decisões e operação. Preservar fora dos commits estruturais. |
+| `docs/tracks/mutation/evidence-cleanup-2026-10-11.md` | Registro de reprodução e limpeza anterior. Preservar fora dos commits estruturais. |
+| `docs/tracks/mutation/refactoring-plan-pt-br.md` | Plano autorizado deste trabalho. Versionar como documentação. |
+| `qualification-harnesses/` | Reprodução: scripts, configurações, Dockerfiles e arquivos `source.tar`. Preservar nos caminhos históricos, sem incluir em commits. |
+| Exclusão de `aws/werkzeug-config.example.json` e novo `aws/httpx-config.example.json` | Troca preexistente de exemplo operacional. Preservar fora dos commits estruturais; não restaurar Werkzeug. |
+| `.gitignore` | Mudança não relacionada: remoção de `.obsidian`. Preservar fora dos commits deste trabalho. |
+
+Imports históricos usados pelos harnesses: `baseline.require_baseline`,
+`config.load_config`, `history_scopes.validate_checkout`,
+`qualification.FLOW_CONTRACT`, `runner.require_run_prerequisites`,
+`oci_executor.DockerOciExecutor`, `research_approval.read_research_approval`,
+`artifacts.write_json_once`, `corpus._candidate`, `corpus.corpus_document` e
+`corpus.consolidate_corpus`. Fachadas precisam preservar esses acessos.
+
+Recursos executáveis: observador `cosmic_timeout.py`, código do adaptador e
+sondagem Cosmic Ray, filtros Maven/Gradle e perfis JSON. Entradas públicas:
+`mutation-analysis`, `python -m mutation_analysis` e
+`python -m mutation_analysis.aws_vm`.
+
+### Verificação diferencial
+
+`tools/mutation-analysis/tests/reference_probe.py` roda em processos separados,
+com cada versão escolhida por `PYTHONPATH`. O diretório das fixtures é idêntico
+entre processos; datas Git, durações sintéticas e identidades são controladas.
+Não há lista de campos descartados. Comparar os arquivos JSON produzidos por
+igualdade de bytes. A captura inclui perfis, hash do observador, escopos Java e
+Python com rename, normalização, contagens, consenso, bytes de relatórios nos
+dois modos, resumo oficial e bloqueios do corpus sem candidatos.
+
+Fixtures não comprovam validação nativa nem aceitação científica.
+
+### Ambiente de testes
+
+O sandbox Windows rejeitou escrita no TEMP e criação de hard links com
+`WinError 5`. Não houve alteração da implementação para contornar a proteção.
+As execuções seguintes usam TEMP no diretório novo da refatoração e execução
+fora do sandbox. Logs das tentativas malsucedidas permanecem separados.
+
+Como esse TEMP fica dentro do checkout, a fixture que representa um diretório
+sem Git inicialmente descobriu o `.git` do repositório pai. O executor dos
+testes define `GIT_CEILING_DIRECTORIES` no TEMP para isolar essa descoberta.
+O módulo de configuração passou seus 26 testes com esse isolamento, sem
+mudança de código, teste ou contrato de validação.
+
+O README omitia `run` e `report` de desenvolvimento na sequência executável.
+As duas linhas foram restauradas, mantendo o teste da barreira de autorização
+oficial e a verificação de que o relatório de desenvolvimento foi publicado.
+
+Resultados locais: os 17 módulos executaram 248 testes, com 13 opcionais
+ignorados. Dezesseis módulos passaram; o módulo de configuração passou na
+reexecução com descoberta Git isolada. Os dois testes dos exemplos passaram
+após a correção. Logs: `stage-0-suite/`, `config-isolated.log` e
+`readme-fixed-tests.log`. As tentativas anteriores não foram sobrescritas.
+As capturas diferenciais v1 e v2 coincidiram byte a byte entre snapshot e árvore
+atual. A versão v3 também cobre fluxos oficiais sintéticos Java/Python com
+relógio fixo, sem descartar campos dos resultados.
+
+## Validação nativa
+
+Registrar os resultados nativos separadamente da suíte sintética. Testes
+ignorados não contam como execução nativa. Não iniciar coleta oficial ou
+reescrever evidências históricas para concluir esta refatoração.
+
+A prova OCI anterior às extrações usou a imagem local
+`sha256:03986f0003ee65f83f4cf1b5dc5c26d53074193fbe8b14b21c4a2bd328817370`.
+`docker info` confirmou Linux e um container sem montagens executou Python.
+A prova do executor bloqueou na verificação anterior ao comando do candidato:
+`docker create` excedeu 30 segundos ao montar diretórios Windows. O recibo está
+em `native-reference-oci/success/verification/receipt.json`, dentro do diretório
+novo da refatoração. Não há resultados de PIT ou Cosmic Ray nessa tentativa.
+Não ampliar timeouts nem relaxar isolamento para obter aprovação da refatoração.

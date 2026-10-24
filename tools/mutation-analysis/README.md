@@ -113,7 +113,7 @@ an ending LF and strict JSON numbers.
 Immutable evidence is written to a temporary file, flushed and published
 with an exclusive hard link. A second or concurrent publication cannot
 replace existing bytes. Filesystems without hard-link support fail rather
-than silently weaken publication. Only root `report.json` (a JSON object)
+than silently weaken publication. Only root `report.json`/`summary.json` (JSON objects)
 and `report.md` (text) can be atomically replaced. M03 tests reconstruct illustrative
 projections from preserved fixture inputs and logs.
 
@@ -130,6 +130,8 @@ mutation-analysis validate --config PROJECT.json
 mutation-analysis scopes --config PROJECT.json --output OUTPUT
 mutation-analysis baseline --config PROJECT.json --output OUTPUT
 mutation-analysis qualify --config PROJECT.json --output OUTPUT
+mutation-analysis run --config PROJECT.json --output OUTPUT --mode development
+mutation-analysis report --config PROJECT.json --output OUTPUT --mode development
 # Supply the responsible schema-v2 collection approval after reviewing qualify:
 mutation-analysis run --config PROJECT.json --output OUTPUT --mode official
 mutation-analysis report --config PROJECT.json --output OUTPUT --mode official
@@ -211,6 +213,7 @@ OUTPUT/<project_id>/
   # An identical noncanonical scope contains only reference.json.
   report.json
   report.md
+  summary.json  # Complete validated official execution only.
 OUTPUT/corpus/mutation-corpus.json
 ```
 
@@ -219,6 +222,34 @@ a new attempt; partial sessions are neither resumed nor overwritten. Reports
 are replaceable projections. Each generation reads only the requested mode;
 switching modes may replace `report.json`/`report.md`, never execution evidence.
 Both reports name the mode and identify input/result/normalized/native paths.
+
+### Final structured summary
+
+`report --mode official` publishes `summary.json` **after** the complete official
+report validates and both detailed projections are written. All five windows
+must be present; every distinct nonempty condition requires three complete
+repetitions accepted by the conclusive consensus policy. Empty scopes remain
+explicit markers. Missing, corrupt, blocked, incomplete or unsupported evidence prevents publication or replacement of
+the summary. `validate`, `scopes`, `baseline`, `qualify`, `run` and development
+reporting do not publish it. A later failed report keeps an earlier valid summary.
+
+The versioned JSON contains project/SHA/tool, frozen suite commands and production
+scope, completion and stability, counts and raw score per window, timing in
+seconds (median/minimum/maximum/range), time savings, counts of full killed/surviving
+mutants included or omitted, and counts of new identities/status changes.
+It keeps all five rows and marks shared measurements; aggregate condition time
+and repetition counts include canonical conditions only. Condition time excludes
+image preparation, baseline, qualification and reporting. Undefined values stay
+`null`; no ideal window or scientific acceptance is inferred.
+
+`acceptance.state="not-evaluated"` means this reporting step does not perform the
+separate `corpus` native audit. It is not a replacement for a corpus decision.
+Test exclusions and image patches are not inferred; consult frozen commands,
+responsible authorization and image evidence for such adaptations. Detailed
+identity lists and native paths remain in the existing reports and immutable
+execution tree. The summary references only these entry points. Development
+reporting can later replace `report.json`/`report.md`; `summary.json` remains bound
+to its stated official mode and immutable official runs.
 
 **M14 decision authorized on 3 October 2026:** the plan asks for non-mappable
 mutants without defining that category, while M11 rejects missing structural
@@ -248,31 +279,41 @@ saving. `incomplete` preserves failures/timeouts/interruption without an
 established native population or score. `unstable` records differing identity
 sets or native/canonical outcomes across repetitions. `blocked` records a
 prerequisite failure. Development reports retain non-comparable states and
-reasons; official reports refuse blocked, incomplete or unstable data.
+reasons; official reports refuse blocked/incomplete data and unsupported
+instability. Status instability covered by the consensus policy below is
+accepted only as a derived population, preserving raw unstable observations.
 Malformed or missing artifacts cause an error rather than invented results.
 
+**Decision authorized on 12 October 2026:** official reports use
+`conclusive-consensus-v1` after three complete repetitions with identical mutant
+identities. A unique killed or surviving outcome is retained despite timeout/error
+observations; killed/survived conflicts and timeout/error-only cases remain separate
+and outside the score. Uniform uncovered outcomes retain their existing treatment.
+Every consolidated mutant records its supporting observations and native paths.
+Raw `unstable` results and strict `stable=false` remain visible. Reports can
+reprocess complete historical evidence without executing tools; corpus acceptance
+still replays native evidence and frozen authorization. This retrospective policy
+was explicitly selected for Commons CSV; see the research protocol decision.
+
 Development has one repetition and is visibly **não oficial**. New official measurement
-requires responsible collection approval and three independent complete stable
+requires responsible collection approval and three independent complete
 repetitions per distinct nonempty file set; empty scopes use one marker. Reports show raw
 durations, median, minimum, maximum and range (`maximum - minimum`) for those
-three stable repetitions. New `duration_seconds` measures elapsed wall time
+three complete repetitions. New `duration_seconds` measures elapsed wall time
 including condition setup, generation, execution, dump/audit and normalization.
 Image preparation, baseline, qualification and report generation stay outside
 that measurement. `timing.json` preserves native effort separately: PIT command
 time or summed Cosmic Ray `init + exec`. Shared conditions name their canonical
 source and never claim independent observations.
+The acceptance audit compares native receipt sums with an absolute tolerance of
+one microsecond (`1e-6` seconds), with no relative tolerance, to accommodate
+floating-point grouping. Missing, nonfinite or negative durations remain blocked.
 Time savings accompany identity/status losses within one project; Java/Python
 scores are never added or directly ranked, and no universal threshold is imposed.
 
-After technical validation and responsible collection authorization,
-the corresponding commands are:
-
-```powershell
-mutation-analysis run --config PROJECT.json --output OUTPUT --mode official
-mutation-analysis report --config PROJECT.json --output OUTPUT --mode official
-```
-
-These are command examples, not authorization or evidence of official measurement.
+After technical validation and responsible collection authorization, use the
+official commands in “Reproduce one project”. Those examples do not constitute
+authorization or evidence of official measurement.
 
 ## Historical M01–M03 acceptance evidence
 
@@ -1319,10 +1360,11 @@ C1 passed **17 tests, zero skips, exit 0**, in 145.656 seconds. An earlier
 focused run passed 15 tests before adding Java native-boundary/empty-window and
 unsafe-evidence checks. All these projects and native boundaries are labelled
 synthetic fixtures, not research candidates.
-C2 returned **exit 1**, as required for a blocked corpus, and preserved
-[`mutation-corpus.json`](../../qualification-artifacts/mutation-m13/no-candidates-2026-10-03/corpus/mutation-corpus.json).
-Its candidates list is empty, Java and Python are individually `blocked`, and
-`official_batch_ready=false`. C4 commands returned **exit 0**.
+C2 returned **exit 1**, as required for a blocked corpus. Its candidates list
+was empty, Java and Python were individually `blocked`, and
+`official_batch_ready=false`. The raw blocked artifact was removed during the
+[11 October evidence cleanup](../../docs/tracks/mutation/evidence-cleanup-2026-10-11.md);
+the historical result remains recorded here. C4 commands returned **exit 0**.
 C3's final rerun passed **150 tests, 12 optional native skips, exit 0**, in
 354.397 seconds: 138 local tests executed successfully. The skipped native
 proofs were not executed in this task and are not qualification evidence.
@@ -1367,7 +1409,8 @@ the frozen config/profile/suite/image/selection, normalized records, counts,
 score, durations and referenced evidence paths; it consumes preserved normalized
 results rather than executing or requalifying native tools. Missing/malformed
 evidence fails before projection publication. Official reports also verify three
-stable identity/native/canonical-status sets. Empty scopes retain one marker.
+identical identity sets and conclusive consensus, while retaining strict native
+stability as a separate field. Empty scopes retain one marker.
 Negative time savings remain visible when a window took longer than full.
 
 Commands below ran from `tools/mutation-analysis/` with the existing interpreter.
@@ -1456,11 +1499,12 @@ the illustrative configuration templates. No candidate was selected, cloned,
 modified or executed, and no fixture was substituted for a real candidate.
 No runtime code or test was added for M16.
 
-Evidence is preserved in
-[`qualification-artifacts/mutation-m16/no-candidates-2026-10-03/`](../../qualification-artifacts/mutation-m16/no-candidates-2026-10-03/).
-`checks.json` records exact argument vectors, working directories, exit codes
-and log paths. The following commands ran from `tools/mutation-analysis/`,
-using the existing Python environment and `PYTHONPATH=tests` for local tests:
+The original evidence included exact argument vectors, working directories,
+exit codes and log paths. It was removed after a real HTTPX official collection
+was accepted; the cleanup decision is recorded in the
+[11 October evidence cleanup](../../docs/tracks/mutation/evidence-cleanup-2026-10-11.md).
+The following commands ran from `tools/mutation-analysis/`, using the existing
+Python environment and `PYTHONPATH=tests` for local tests:
 
 ```powershell
 # E1: missing real-candidate input; expected blocking exit, not success.
@@ -1572,9 +1616,10 @@ suite/environment, PIT XML or Cosmic Ray SQLite/dumps and structured timeout eve
 
 For the new flow, `corpus` marks `ready-for-collection` after complete technical
 checks and responsible authorization, writing `collection-readiness.json`.
-It marks `accepted` only after complete stable official runs are independently
+It marks `accepted` only after complete official runs and their consensus are independently
 audited against native evidence, writing `mutation-corpus.json`. Development is
-optional. Historical evidence retains its previous audit rules. It preserves the approval object
+optional. Complete historical runs can be reprocessed under the documented
+consensus decision without rewriting native evidence. It preserves the approval object
 and reference paths in the immutable corpus decision. Languages remain independent;
 one accepted Python project does not make a Java/Python corpus ready.
 
@@ -1652,43 +1697,31 @@ All 15 paths produced empty diagnostics (`whitespace-retry.json`/`.log`).
 Each exit 1 denotes the difference against an empty file, not a whitespace
 finding. No runtime/test code changed after the successful full suite.
 
-## Werkzeug technical validation — verified 8 October 2026
+## HTTPX official collection — accepted 11 October 2026
 
-The preserved real-project attempt is
-[`werkzeug-2026-10-06-short-214807`](../../qualification-artifacts/mutation-m16/werkzeug-2026-10-06-short-214807/launch/result.json).
-It completed on 6 October 2026 at 22:31 São Paulo time with exit 0 under
-`mutation-flow-v2`. The anchor is `594452f6a4fe4de38a544962fbf04bfc9d37fbc2`.
-The current inputs are
-[`project-with-package-lf-timeout-600.json`](../../qualification-harnesses/mutation-werkzeug-2026-10-03/project-with-package-lf-timeout-600.json)
-and `Dockerfile-package-installation` in the same harness. The original source
-archive, frozen upstream dependencies, installed distribution and disposable
-source import priority are retained. Candidate production and tests are unchanged.
+The preserved real-project evidence is
+[`httpx-official-equivalent-2026-10-10-200925`](../../qualification-artifacts/mutation-m16/httpx-official-equivalent-2026-10-10-200925/).
+It uses HTTPX at `b5addb64f0161ff6bfe94c124ef76f6a1fba5254`, Cosmic Ray
+8.7.0, the authorized network-free suite and the authorized HTTPcore iterator
+cleanup image.
 
-| Stage | Preserved result |
-|---|---|
-| Validate and scopes | Exit 0; full=54, 3=47, 6=47, 9=48, 12=48 files. |
-| Full original baseline | Exit 0; 1,064 tests passed in 44.10 seconds. |
-| Complete enumeration | 744 opportunities across 54 production files; all ten operators available. |
-| Short technical sample | Ten mutants: six killed, three survived and one 600-second timeout. |
-| Technical decision | `state=complete`, `reason=null`; native receipts, SQLite, dumps and observer events audited. |
-| Entire launcher | Exit 0; 43 minutes 20 seconds elapsed, including preparation. |
-| Complete development / official collection | Not started; scientific acceptance remains pending. |
+All five windows (`full`, `3`, `6`, `9`, `12`) have three complete, stable
+official repetitions. Full generated 285 mutants with 224 killed and 61
+surviving; the restricted windows generated 7, 21, 23 and 118 mutants,
+respectively. No official result contains timeout or error statuses.
 
-The [technical decision](../../qualification-artifacts/mutation-m16/werkzeug-2026-10-06-short-214807/output/werkzeug/qualification/decision.json)
-and [project lock](../../qualification-artifacts/mutation-m16/werkzeug-2026-10-06-short-214807/output/werkzeug/project.lock.json)
-preserve the selected environment and sample. `profile.qualified=false` is
-expected at this stage. The sample adapter forwards positional and keyword
-arguments, including the native `on_task_complete` callback. The baseline uses
-the supplied full-suite command; mutant execution adds pytest `-x`.
+The original corpus audit rejected a floating-point grouping difference in the
+native timing sum. The responsible operator authorized an absolute tolerance of
+one microsecond. The implementation uses `rel_tol=0` and `abs_tol=1e-6` and
+continues to reject missing, nonfinite, negative or larger differences. The
+[preserved revalidation](../../qualification-artifacts/mutation-m16/httpx-official-equivalent-2026-10-10-200925/revalidation-2026-10-11-one-microsecond/candidate-validation.json)
+records `decision=accepted`, no blocker reason and unchanged original evidence.
 
-The three distinct conditions are full, 3 months (also representing 6) and
-9 months (also representing 12). Optional development runs each once; official
-collection runs each three times after a separately supplied bound approval.
-No full development prerequisite, research approval or official execution is
-inferred from the successful sample. See the
-[current status](../../docs/tracks/mutation/status-pt-br.md),
-[optimized flow](../../docs/tracks/mutation/optimized-flow-pt-br.md) and
-[harness guide](../../qualification-harnesses/mutation-werkzeug-2026-10-03/README.md).
+This acceptance applies only to the authorized reduced suite and patched image;
+it does not claim validation of the original full suite. See the
+[current status](../../docs/tracks/mutation/status-pt-br.md), the
+[optimized flow](../../docs/tracks/mutation/optimized-flow-pt-br.md) and the
+[evidence cleanup record](../../docs/tracks/mutation/evidence-cleanup-2026-10-11.md).
 
 ## Git history and lineage handling
 
