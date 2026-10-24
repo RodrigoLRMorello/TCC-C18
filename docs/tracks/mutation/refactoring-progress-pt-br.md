@@ -324,3 +324,44 @@ Não houve limpeza global, movimentação de evidências ou push.
 Migração estrutural e validação local encerradas. A liberação nativa segue
 pendente; o replay HTTPX exige insumos Git válidos sem regravar os originais.
 Nenhuma destas verificações concede novo aceite científico.
+
+## Complemento: opção A e fechamento nativo
+
+Em 24/10/2026, o usuário autorizou a validação local obrigatória e, depois de
+constatada a ausência dos bundles M08/M09, a geração de novas referências
+nativas reproduzíveis. Também autorizou explicitamente o controlador Linux
+com acesso ao socket Docker, após o bloqueio da revisão automática para essa
+montagem. Código e dados foram congelados por tentativa em raízes novas.
+
+Corrigiram-se duas chamadas antigas ao construtor Java e o modo executável da
+fixture OCI. A investigação identificou `noexec` no `/tmp` da VM Docker; uma
+sondagem confirmou execução no volume Linux próprio, sem alterar as verificações
+ou os limites nativos. As consultas informativas que expiraram foram mantidas
+nos logs; a prontidão passou a inspecionar as próprias imagens Linux em cache,
+preservando a validação canônica de imagens/contêineres em cada execução.
+
+O novo `validate-native.py` exige todos os casos, sem skips. A preparação isolada
+não concede aprovação. A matriz agora inclui instalação Linux offline fora do
+checkout, totalizando 14 casos nativos. O gate integral da tentativa Linux 7
+passou: 14 executados, zero skips, zero falhas e zero erros, em 959,186 segundos.
+
+A suíte padrão final passou sem falhas: 258 descobertos, com os 14 nativos
+roteados para o gate. Assim, foram validados 244 casos não nativos e 14 nativos,
+258 distintos no total. Os seis testes do gate passaram. A auditoria AST
+confirmou todos os 13 casos nativos anteriores e suas asserções preservados.
+As fontes de produção permaneceram inalteradas neste complemento.
+
+O checkout HTTPX foi restaurado no commit congelado a partir dos objetos Git
+remanescentes. O TAR foi reproduzido byte a byte com o EOL original; o checkout
+LF está limpo. Nenhum arquivo existente foi substituído. Os replays HTTPX e
+Commons CSV validaram relatórios e auditorias nas duas versões, com igualdade
+de bytes na comparação. Os 5.775 arquivos científicos conservam seus hashes.
+
+Fontes, recibos, logs, manifestos e falhas anteriores estão em
+`qualification-artifacts/native-validation-2026-10-24/`, fora dos commits.
+`linux-attempt-7/validation.json` comprova o gate e `closure.json` consolida a
+auditoria. Comandos, limites e distinção entre referências novas e bundles
+históricos constam no [guia de validação nativa](native-validation-pt-br.md).
+
+Validação técnica local/nativa encerrada. As novas referências não recuperam
+os bundles históricos ausentes nem concedem novo aceite científico aos projetos.

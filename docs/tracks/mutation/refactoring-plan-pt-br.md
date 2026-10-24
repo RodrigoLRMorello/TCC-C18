@@ -1,7 +1,10 @@
 # Plano de refatoração da trilha de mutação
 
 Data: 24 de outubro de 2026. Estado: etapas 0–8 executadas para migração e
-auditoria local. Liberação nativa e replay HTTPX permanecem pendentes.
+auditoria local/nativa. A opção A encerrou a validação técnica: 14 casos nativos
+passaram sem skips; os replays HTTPX e Commons CSV coincidem entre versões.
+Os bundles M08/M09 ausentes foram substituídos, com autorização, por referências
+nativas novas e reproduzíveis; não são apresentados como evidência recuperada.
 Resultados: [registro da execução](refactoring-progress-pt-br.md) e
 [validações nativas](refactoring-native-validation-pt-br.md).
 

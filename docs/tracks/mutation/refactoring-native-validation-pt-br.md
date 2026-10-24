@@ -1,5 +1,12 @@
 # Validações nativas da refatoração
 
+**Atualização de fechamento, 24/10/2026:** a opção A foi executada. A rodada
+integral passou nos 14 casos nativos, sem skips, falhas ou erros. O replay HTTPX
+também foi concluído após recuperar seu insumo Git. Veja o
+[guia e resultado atual](native-validation-pt-br.md). As seções seguintes
+preservam as tentativas e pendências do estado anterior; não descrevem mais
+o estado final da validação técnica.
+
 Registro separado das verificações locais, em 24/10/2026. Nenhum resultado de
 fixture sintética ou teste ignorado comprova execução nativa ou aceite científico.
 Evidências históricas continuam válidas apenas para seus próprios contextos;
