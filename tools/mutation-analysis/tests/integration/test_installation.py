@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from support.paths import COMPONENT, FIXTURES, REPOSITORY_ROOT
+
 import hashlib
 import os
 import shutil
@@ -16,7 +18,7 @@ from mutation_analysis.resources import controller_digest, timeout_observer_byte
 from mutation_analysis.cosmic_timeout import observer_digest
 
 
-COMPONENT = Path(__file__).resolve().parents[1]
+
 
 
 class ControllerResourceTests(unittest.TestCase):

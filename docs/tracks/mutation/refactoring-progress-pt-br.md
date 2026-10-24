@@ -209,3 +209,32 @@ e docstrings. Não encontrou diferenças de cálculo inesperadas. As três difer
 intencionais são o inventário recursivo do controlador, a raiz explícita do
 contexto de screening e o carregamento do observador como recurso instalável.
 Essa análise complementa os testes; não substitui a execução nativa.
+
+## Etapa 6: descoberta, fixtures e testes
+
+Testes foram separados em `unit/`, `integration/` e `regression/`, com
+construtores pequenos em `support/`. Imports entre módulos de teste foram
+eliminados. Raízes de fixtures, componente e repositório agora são explícitas.
+Os 13 testes nativos continuam descobertos e condicionados às variáveis
+originais, em módulos `test_native_*.py` próprios.
+
+O inventário anterior tinha 251 execuções e 249 casos distintos: importar
+`BuildMappingTests` em outro módulo executava duas vezes seus dois métodos.
+Os 249 casos foram preservados; apenas essas duas execuções redundantes saíram.
+Dois testes novos verificam ausência de ciclos de produção e independência
+dos construtores/testes. Resultado: 251 casos distintos, sem perda de casos.
+Inventários antes/depois estão na raiz ignorada da refatoração.
+
+A execução completa encontrou uma chamada residual ao nome antigo da fixture
+Java nos testes PIT. Corrigida para `JavaBuildFixture`; os 17 testes desse
+módulo passaram na reexecução. Os demais módulos passaram, com os 13 opcionais
+ignorados. Não houve ajuste em código científico para corrigir o teste.
+
+O teste nativo de timeout foi adaptado para ler uma execução de desenvolvimento
+completa, em vez da amostra de qualificação. Continua exigindo os três estados,
+escore e bloqueio oficial sem autorização. Sua execução real está pendente e
+será registrada separadamente, sem atribuir sucesso a um teste ignorado.
+
+A captura executada com os pacotes antigo e novo coincide byte a byte:
+496.831 bytes, SHA-256
+`441b74e827fc821e4321c4e9b1b3b1f5c122a54f325b8b49443f7dcc98fff86b`.

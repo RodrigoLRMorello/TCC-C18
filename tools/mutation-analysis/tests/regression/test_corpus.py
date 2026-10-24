@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from support.paths import COMPONENT, FIXTURES, REPOSITORY_ROOT
+
 import io
 import json
 import subprocess
@@ -10,8 +12,8 @@ from dataclasses import replace
 from pathlib import Path
 from unittest.mock import patch
 
-import test_runner as runner_fixture
-from test_research_approval import write_approval
+import support.runner as runner_fixture
+from support.research_approval import write_approval
 
 from mutation_analysis.baseline import normalized_config
 from mutation_analysis.cli import main
@@ -70,7 +72,7 @@ class CorpusTests(unittest.TestCase):
     """All projects and native boundaries here are synthetic; none are qualified."""
 
     def setUp(self):
-        helper = runner_fixture.RunnerTests(methodName="runTest")
+        helper = runner_fixture.RunnerFixture(methodName="runTest")
         helper.setUp()
         self.addCleanup(helper.doCleanups)
         self.helper = helper

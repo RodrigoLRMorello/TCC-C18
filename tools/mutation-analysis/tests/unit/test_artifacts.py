@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from support.paths import COMPONENT, FIXTURES, REPOSITORY_ROOT
+
 import json
 import os
 import subprocess

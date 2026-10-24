@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from support.paths import COMPONENT, FIXTURES, REPOSITORY_ROOT
+
 import copy
 import io
 import json
@@ -20,7 +22,7 @@ from mutation_analysis.config import ConfigValidationError, load_config
 from mutation_analysis.profiles import ProfileValidationError, load_profile
 
 
-PACKAGE_ROOT = Path(__file__).resolve().parents[1]
+PACKAGE_ROOT = COMPONENT
 REPOSITORY_ROOT = PACKAGE_ROOT.parents[1]
 
 

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from support.paths import COMPONENT, FIXTURES, REPOSITORY_ROOT
+
+from support.python_mapping import python_fixture
+
 import json
 import tempfile
 import unittest
@@ -10,27 +14,10 @@ from mutation_analysis.baseline import prepare_baseline
 from mutation_analysis.config import ProjectConfig
 from mutation_analysis.oci_executor import DockerOciExecutor
 from mutation_analysis.python_mapping import PythonMappingError, build_python_mapping, map_python_sessions
-from test_history_scopes import GitFixture
-from test_oci_executor import FakeDocker
+from support.history_scopes import GitFixture
+from support.oci_executor import FakeDocker
 
 
-def python_fixture(root: Path) -> tuple[GitFixture, ProjectConfig]:
-    git = GitFixture(root)
-    fixture = (Path(__file__).parent / "fixtures/python-project").resolve()
-    for path in sorted(fixture.rglob("*")):
-        if path.is_file():
-            git.write(path.relative_to(fixture).as_posix(), path.read_text(encoding="utf-8"))
-    git.commit("2024-01-01T00:00:00Z")
-    source = "production/selected.py"
-    git.write(source, (git.repository / source).read_text(encoding="utf-8") + "\n")
-    sha = git.commit("2026-01-01T00:00:00Z")
-    config = ProjectConfig(
-        "python-fixture", "python", git.repository, sha, ("production",), (),
-        fixture / "Dockerfile", fixture, "65532:65532",
-        ("python", "-m", "unittest", "discover", "-s", "tests", "-v"), 120, 120,
-        mutant_timeout_seconds=10,
-    )
-    return git, config
 
 
 class PythonMappingTests(unittest.TestCase):

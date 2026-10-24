@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from support.paths import COMPONENT, FIXTURES, REPOSITORY_ROOT
+
+from support.results import SHA, context, ResultsFixture
+
 import copy
 import json
 import os
@@ -15,47 +19,20 @@ from mutation_analysis.results import (
     COSMIC_TIMEOUT_LIMITATION, PIT_STATUSES, ResultValidationError, normalize_cosmic,
     conclusive_consensus, normalize_pit, ordered_mutants, repetitions_stable, summarize_mutants, write_mutants,
 )
-from test_cosmic_ray import SOURCE, dump_record
-from test_cosmic_timeout import write_events
-from test_pit import MAPPING, mutation_xml
+from support.cosmic_ray import SOURCE, dump_record
+from support.cosmic_timeout import write_events
+from support.pit import MAPPING, mutation_xml
 
 
-SHA = "a" * 40
 
 
-def context(window="full", repetition=1):
-    return dict(project_id="fixture", anchor_sha=SHA, window=window, repetition=repetition,
-                evidence_path="native/output.xml")
 
 
-class ResultsTests(unittest.TestCase):
-    def setUp(self):
-        temporary = tempfile.TemporaryDirectory()
-        self.addCleanup(temporary.cleanup)
-        self.root = Path(temporary.name)
+class ResultsTests(ResultsFixture):
 
-    def xml(self, *items):
-        root = ElementTree.Element("mutations", partial="false")
-        root.extend(items)
-        path = self.root / "mutations.xml"
-        path.write_bytes(ElementTree.tostring(root))
-        return path
 
-    def dump(self, *items):
-        path = self.root / "dump.jsonl"
-        path.write_text("".join(json.dumps(item) + "\n" for item in items), encoding="utf-8")
-        return path
 
-    def pit(self, *items, **kwargs):
-        return normalize_pit(self.xml(*items), MAPPING, tuple(MAPPING), **context(**kwargs))
 
-    def cosmic(self, *items, **kwargs):
-        path = self.dump(*items)
-        events = self.root / "test-events.jsonl"
-        if all(isinstance(item[0], dict) and "mutations" in item[0] and isinstance(item[1], dict) for item in items):
-            write_events(events, items)
-        return normalize_cosmic(path, SOURCE, **context(**kwargs), timeout_evidence=events,
-                                timeout_evidence_path="native/test-events.jsonl")
 
     def test_pit_identity_is_equal_across_windows_repetitions_and_statuses(self):
         full = self.pit(mutation_xml())[0]
@@ -194,60 +171,3 @@ class ResultsTests(unittest.TestCase):
         for invalid in ([runs[0], runs[1], ()], [runs[0]] * 3, runs[:2]):
             with self.assertRaises(ResultValidationError):
                 conclusive_consensus(invalid)
-
-
-@unittest.skipUnless(os.environ.get("MUTATION_RESULTS_EVIDENCE"),
-                     "set MUTATION_RESULTS_EVIDENCE for preserved native XML/dump and OCI timeout proof")
-class NativeResultsTests(unittest.TestCase):
-    def test_preserved_native_pit_and_cosmic_structural_identity(self):
-        acceptance = Path(__file__).resolve().parents[1] / ".venv/acceptance"
-        for system in ("maven", "gradle"):
-            root = acceptance / f"m08-completion/proof-2/{system}/java-{system}-fixture"
-            mapping = json.loads((root / "qualification/native/java-mapping.json").read_text())["source_classes"]
-            full_path = root / "qualification/native/full/mutation/execution/native/output/raw/mutations.xml"
-            short_path = root / "qualification/native/3/mutation/execution/native/output/raw/mutations.xml"
-            full = normalize_pit(full_path, mapping, tuple(mapping), **context())
-            short = normalize_pit(short_path, mapping, ("src/main/java/a/Foo.java",), **context("3", 2))
-            self.assertEqual(len(full), 24)
-            self.assertEqual(len(short), 22)
-            self.assertLess({item["native_mutant_key"] for item in short},
-                            {item["native_mutant_key"] for item in full})
-        root = acceptance / "m09-m10/proof-2/python-fixture/qualification/native"
-        for relative in ("sessions/session-0001", "restricted/session-0001"):
-            with self.assertRaisesRegex(ResultValidationError, "Structured timeout evidence is required"):
-                normalize_cosmic(root / relative / "final-dump/stdout.log", SOURCE, **context())
-        evidence = Path(os.environ["MUTATION_RESULTS_EVIDENCE"])
-        write_mutants(evidence / "preserved-native/pit", normalize_pit(full_path, mapping, tuple(mapping), **context()))
-
-    def test_real_cosmic_timeout_and_test_stdout_are_indistinguishable(self):
-        from mutation_analysis.oci_executor import DockerOciExecutor
-        from test_python_mapping import python_fixture
-
-        acceptance = Path(__file__).resolve().parents[1] / ".venv/acceptance"
-        lock = json.loads((acceptance / "m09-m10/proof-2/python-fixture/project.lock.json").read_text())
-        script = '''import json
-import shlex
-from cosmic_ray.testing import run_tests
-results = []
-for source, timeout in [("import time; time.sleep(3)", 0.05),
-                        ("import sys; print('timeout', end=''); sys.exit(1)", 10)]:
-    outcome, output = run_tests(shlex.join(["python", "-c", source]), timeout)
-    results.append({"outcome": outcome.name, "output": output})
-print(json.dumps(results))
-assert results == [{"outcome": "KILLED", "output": "timeout"}] * 2
-'''
-        with tempfile.TemporaryDirectory() as temporary:
-            git, config = python_fixture(Path(temporary))
-            before = git.run("status", "--porcelain")
-            output = Path(os.environ["MUTATION_RESULTS_EVIDENCE"]) / "timeout-collision"
-            result = DockerOciExecutor(user=config.container_user).execute(
-                image_digest=lock["image_digest"], checkout_path=config.repository_path,
-                argv=("python", "-c", script), cwd=".", env={}, timeout=30,
-                input_files={}, capture_paths=(), output_dir=output,
-            )
-            self.assertEqual(result.state, "completed")
-            self.assertEqual(result.native_exit_code, 0)
-            self.assertEqual(json.loads((output / "stdout.log").read_text()),
-                             [{"outcome": "KILLED", "output": "timeout"}] * 2)
-            self.assertEqual(before, git.run("status", "--porcelain"))
-            self.assertIn("Structured timeout", COSMIC_TIMEOUT_LIMITATION)

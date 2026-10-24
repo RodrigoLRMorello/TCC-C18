@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from support.paths import COMPONENT, FIXTURES, REPOSITORY_ROOT
+
+from support.java_mapping import class_bytes, SOURCES, JavaBuildFixture
+
 import json
 import os
 import struct
@@ -15,29 +19,11 @@ from mutation_analysis.java_mapping import (
     selected_classes,
 )
 from mutation_analysis.oci_executor import DockerOciExecutor, NativeExecution
-from test_history_scopes import GitFixture
+from support.history_scopes import GitFixture
 
 
-def class_bytes(name="a/Foo", source="Foo.java", extra=b"", extra_slots=0):
-    def utf8(value):
-        raw = value.encode("utf-8")
-        return b"\x01" + struct.pack(">H", len(raw)) + raw
-
-    pool = utf8(name) + b"\x07\x00\x01" + utf8("SourceFile") + utf8(source)
-    header = struct.pack(">IHHH", 0xCAFEBABE, 0, 65, 5 + extra_slots)
-    body = struct.pack(">HHHHHHH", 0x21, 2, 0, 0, 0, 0, 1)
-    return header + pool + extra + body + struct.pack(">HIH", 3, 2, 4)
 
 
-SOURCES = {
-    "src/main/java/a/Foo.java": "package a; public class Foo {\n"
-    "    public static int value(int x) { return x < 3 ? x + 2 : x * 2; }\n"
-    "    public static class Inner { public int value(int x) { return x - 1; } }\n}\n",
-    "src/main/java/a/Foobar.java": "package a; public class Foobar {\n"
-    "    public int value(int x) { return x + 10; }\n}\n",
-    "src/main/java/b/Foo.java": "package b; public class Foo {\n"
-    "    public int value(int x) { return x + 20; }\n}\n",
-}
 
 
 class JavaMappingTests(unittest.TestCase):
@@ -207,22 +193,7 @@ class JavaMappingTests(unittest.TestCase):
             parse_class_metadata(bad)
 
 
-class BuildMappingTests(unittest.TestCase):
-    def setUp(self):
-        temporary = tempfile.TemporaryDirectory()
-        self.addCleanup(temporary.cleanup)
-        self.root = Path(temporary.name)
-        self.git = GitFixture(self.root)
-        for path, content in SOURCES.items():
-            self.git.write(path, content)
-        sha = self.git.commit("2026-01-01T00:00:00Z")
-        self.config = ProjectConfig(
-            "java-fixture", "java", self.git.repository, sha, ("src/main/java",), (),
-            self.root / "Dockerfile", self.root, "65532:65532", ("java", "-version"), 60, 120,
-            "maven", ("javac", "-g", "-d", "target/classes", *SOURCES),
-            ("target/classes",), ("mvn", "--settings", "{filter}", "mutationCoverage"),
-        )
-        self.output = self.root / "proof"
+class BuildMappingTests(JavaBuildFixture):
 
     def test_build_uses_frozen_image_commands_capture_and_preserves_map(self):
         executor = DockerOciExecutor()
@@ -264,32 +235,3 @@ class BuildMappingTests(unittest.TestCase):
         self.assertFalse((self.output / "java-fixture/qualification/native/java-mapping.json").exists())
         with self.assertRaises(JavaMappingError):
             build_java_mapping(replace(self.config, language="python"), self.output)
-
-
-@unittest.skipUnless(os.environ.get("MUTATION_JAVA_TEST_IMAGE"),
-                     "native class compilation not executed: set MUTATION_JAVA_TEST_IMAGE")
-class RealJavaMappingTests(unittest.TestCase):
-    def setUp(self):
-        BuildMappingTests.setUp(self)
-        fixture = Path(__file__).parent / "fixtures/java-maven/src/main/java"
-        self.native_sources = {}
-        for path in sorted(fixture.rglob("*.java")):
-            relative = "src/main/java/" + path.relative_to(fixture).as_posix()
-            content = path.read_text(encoding="utf-8")
-            self.native_sources[relative] = content
-            self.git.write(relative, content)
-        sha = self.git.commit("2026-01-02T00:00:00Z")
-        self.config = replace(self.config, anchor_sha=sha)
-
-    def test_native_javac_metadata_exact_mapping_and_original_checkout(self):
-        image = os.environ["MUTATION_JAVA_TEST_IMAGE"]
-        evidence = Path(os.environ.get("MUTATION_JAVA_TEST_EVIDENCE", str(self.output)))
-        with patch("mutation_analysis.adapters.pit.mapping.require_baseline", return_value={"image_digest": image}):
-            mapping = build_java_mapping(self.config, evidence)
-        self.assertEqual(selected_classes(mapping, ("src/main/java/a/Foo.java",)),
-                         ("a.Foo", "a.Foo$Inner"))
-        self.assertEqual(mapping["src/main/java/b/Foo.java"], ("b.Foo",))
-        self.assertEqual(mapping["src/main/java/a/Foobar.java"], ("a.Foobar",))
-        for path, content in self.native_sources.items():
-            self.assertEqual((self.git.repository / path).read_bytes(), content.encode("utf-8"))
-        self.assertEqual(self.git.run("status", "--porcelain"), "")

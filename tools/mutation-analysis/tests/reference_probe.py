@@ -18,6 +18,8 @@ import tempfile
 from pathlib import Path
 from unittest.mock import patch
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 from mutation_analysis.corpus import corpus_document
 from mutation_analysis.cosmic_ray import materialize_cosmic_adapter, materialize_cosmic_config
 from mutation_analysis.cosmic_timeout import observer_digest
@@ -28,12 +30,12 @@ from mutation_analysis.python_mapping import map_python_sessions
 from mutation_analysis.report import generate_report
 from mutation_analysis.results import conclusive_consensus, summarize_mutants
 from mutation_analysis.runner import _execute_condition, run_project
-from test_cosmic_ray import dump_record
-from test_history_scopes import GitFixture
-from test_pit import mutation_xml
-from test_report import ReportTests
-from test_results import ResultsTests
-from test_runner import FixturePitExecutor, RunnerTests, write_session
+from support.cosmic_ray import dump_record
+from support.history_scopes import GitFixture
+from support.pit import mutation_xml
+from support.report import ReportFixture
+from support.results import ResultsFixture
+from support.runner import FixturePitExecutor, RunnerFixture, write_session
 
 
 def capture(root: Path) -> dict[str, object]:
@@ -69,7 +71,7 @@ def capture(root: Path) -> dict[str, object]:
                            for language in ("java", "python")},
               "observer_sha256": observer_digest()}
     with patch.object(tempfile, "TemporaryDirectory", FixedTemporaryDirectory):
-        helper = ResultsTests()
+        helper = ResultsFixture()
         helper.setUp()
         try:
             java = helper.pit(mutation_xml())
@@ -94,7 +96,7 @@ def capture(root: Path) -> dict[str, object]:
                 histories[language] = scopes_document("fixture", scopes)
         result["histories"] = histories
 
-        ReportTests.setUpClass()
+        ReportFixture.setUpClass()
         try:
             resources = {}
             with FixedTemporaryDirectory() as directory:
@@ -107,13 +109,13 @@ def capture(root: Path) -> dict[str, object]:
                         resources[name] = path.read_bytes().hex()
                 session = map_python_sessions(("production/selected.py",), ("production/selected.py",))[0]
                 resources["cosmic_config"] = materialize_cosmic_config(
-                    ReportTests.config, session, destination / "config").read_bytes().hex()
+                    ReportFixture.config, session, destination / "config").read_bytes().hex()
                 resources["cosmic_adapter"] = materialize_cosmic_adapter(
                     destination / "adapter").read_bytes().hex()
             result["native_resources"] = resources
             reports = {}
             for mode in ("development", "official"):
-                helper = ReportTests()
+                helper = ReportFixture()
                 helper.setUp()
                 try:
                     helper.five_conditions(mode)
@@ -125,10 +127,10 @@ def capture(root: Path) -> dict[str, object]:
                     helper.doCleanups()
             result["reports"] = reports
         finally:
-            ReportTests.tearDownClass()
+            ReportFixture.tearDownClass()
         flows = {}
         for language in ("java", "python"):
-            helper = RunnerTests()
+            helper = RunnerFixture()
             helper.setUp()
             try:
                 if language == "java":
