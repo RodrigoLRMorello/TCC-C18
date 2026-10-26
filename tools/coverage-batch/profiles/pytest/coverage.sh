@@ -40,6 +40,7 @@ fi
 entries=$(tr '\n' ',' < "$scope" | sed 's/,*$//')
 mkdir -p "$output/junit"
 cd "$repo"
+cp /opt/coverage/generated/_version.py src/_pytest/_version.py 2>/dev/null || true
 export PYTHONPATH="$repo:$repo/src"
 export PYTHONDONTWRITEBYTECODE=1
 export COVERAGE_FILE="$output/coverage.data"

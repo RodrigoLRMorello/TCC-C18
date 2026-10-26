@@ -14,10 +14,11 @@
     "excluded": []
   },
   "params": {
-    "pytest_options": "-o addopts="
+    "pytest_options": "-o addopts=",
+    "install": "python -m pip install -q -U pip >/dev/null 2>&1 || true; pip install --no-cache-dir --group tests >/dev/null 2>&1 || true; AIOHTTP_NO_EXTENSIONS=1 pip install --no-cache-dir . || true; true"
   },
-  "notes": "Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: the project's pytest addopts load the pytest_cov plugin, which the image does not have; the image uses -o addopts= (the project's own options are not needed to run the suite).",
+  "notes": "Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: the project's pytest addopts load the pytest_cov plugin, which the image does not have; the image uses -o addopts= (the project's own options are not needed to run the suite). Adjustment 2: the C accelerators cannot be built from the Git tree (the generated .c files are missing), so the image installs aiohttp in pure Python (AIOHTTP_NO_EXTENSIONS=1); the runtime dependency multidict is then installed with it.",
   "slug": "aiohttp",
   "anchor": "003336f68e6314f03b5e9f71fd1c65163cf65f7c",
-  "adjust_rounds": 1
+  "adjust_rounds": 2
 }

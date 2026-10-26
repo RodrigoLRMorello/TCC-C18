@@ -14,7 +14,7 @@ RUN python -m venv /opt/venv \
 ENV PATH=/opt/venv/bin:$PATH
 
 ADD --keep-git-dir=false https://github.com/pytest-dev/pytest.git#41d12cdbb4a35a7877768d93d8dc50a9117a8d8c /tmp/anchor
-RUN cd /tmp/anchor && python -m pip install -q -U pip >/dev/null 2>&1 || true; pip install --no-cache-dir --group tests >/dev/null 2>&1 || true; pip install --no-cache-dir ".[test]" || pip install --no-cache-dir ".[tests]" || pip install --no-cache-dir ".[dev]" || pip install --no-cache-dir . || true; for f in requirements-dev.txt requirements_dev.txt requirements-test.txt test-requirements.txt requirements/test.txt requirements/dev.txt requirements/tests.txt requirements/tests-pinned.txt requirements/dev-pinned.txt; do [ -f "$f" ] && pip install --no-cache-dir -r "$f" || true; done; true ; status=$? ; cd / && rm -rf /tmp/anchor ; chmod -R a+rX /opt/venv ; exit $status
+RUN cd /tmp/anchor && python -m pip install -q -U pip >/dev/null 2>&1 || true; pip install --no-cache-dir --group tests >/dev/null 2>&1 || true; SETUPTOOLS_SCM_PRETEND_VERSION=9.1.1 pip install --no-cache-dir . || true; mkdir -p /opt/coverage/generated && cp src/_pytest/_version.py /opt/coverage/generated/ 2>/dev/null || true; true ; status=$? ; cd / && rm -rf /tmp/anchor ; chmod -R a+rX /opt/venv ; exit $status
 
 COPY --chmod=644 deselected-tests.txt /opt/coverage/deselected-tests.txt
 COPY --chmod=755 coverage.sh /opt/coverage/coverage.sh
