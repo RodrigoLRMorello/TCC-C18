@@ -1,0 +1,4 @@
+org.apache.commons.text.StringSubstitutorWithInterpolatorStringLookupTest
+org.apache.commons.text.lookup.DnsStringLookupTest
+org.apache.commons.text.lookup.InetAddressStringLookupLocalHostTest
+org.apache.commons.text.lookup.UrlStringLookupTest

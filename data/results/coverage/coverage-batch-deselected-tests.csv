@@ -29,3 +29,7 @@ spring-projects/spring-session,com.example.SpringSessionSampleBootReactiveMaxSes
 spring-projects/spring-session,com.example.SpringSessionSampleBootReactiveRedisIndexedApplicationTests,"failed in the isolated baseline run (no network, read-only root)"
 spring-projects/spring-session,sample.JdbcJsonAttributeTests,"failed in the isolated baseline run (no network, read-only root)"
 spring-projects/spring-session,sample.JdbcJsonSpecialCharsAttributeTests,"failed in the isolated baseline run (no network, read-only root)"
+apache/commons-text,org.apache.commons.text.StringSubstitutorWithInterpolatorStringLookupTest,"failed in the isolated baseline run (no network, read-only root)"
+apache/commons-text,org.apache.commons.text.lookup.DnsStringLookupTest,"failed in the isolated baseline run (no network, read-only root)"
+apache/commons-text,org.apache.commons.text.lookup.InetAddressStringLookupLocalHostTest,"failed in the isolated baseline run (no network, read-only root)"
+apache/commons-text,org.apache.commons.text.lookup.UrlStringLookupTest,"failed in the isolated baseline run (no network, read-only root)"

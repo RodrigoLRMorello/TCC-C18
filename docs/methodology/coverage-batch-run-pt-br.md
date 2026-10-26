@@ -83,8 +83,8 @@ executável ficam `not-applicable`, como no contrato do piloto.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **12 de 44** (6 concluídos, 5 bloqueados, 1 com falha).
-- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 6 concluídos: mínimo -0,49, mediana -0,01, máximo 0,68.
+- Repositórios processados: **13 de 44** (7 concluídos, 5 bloqueados, 1 com falha).
+- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 7 concluídos: mínimo -0,49, mediana -0,07, máximo 0,68.
 <!-- generated:summary:end -->
 
 ## 4. Situação por repositório
@@ -103,7 +103,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 8 | pallets/werkzeug | python | concluído | 54 / 49 | 79,27 | 79,19 | 1.018 | 3,9 |  |
 | 9 | apache/commons-codec | java | bloqueado | — / — | — | — | — | 2,5 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
 | 10 | tornadoweb/tornado | python | concluído | 35 / 23 | 83,92 | 84,60 | 1.440 | 7,0 |  |
-| 11 | apache/commons-text | java | pendente | — | — | — | — | — | |
+| 11 | apache/commons-text | java | concluído | 113 / 13 | 98,68 | 98,24 | 1.944 | 6,9 |  |
 | 12 | aio-libs/aiohttp | python | pendente | — | — | — | — | — | |
 | 13 | jhy/jsoup | java | pendente | — | — | — | — | — | |
 | 14 | spotify/luigi | python | pendente | — | — | — | — | — | |
@@ -187,6 +187,10 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 ### 10. tornadoweb/tornado
 
 Profile reused from the tornado check: official tornado.test.runtests runner, JUnit totals written by tornado_junit.py.
+
+### 11. apache/commons-text
+
+Default configuration of the queue: discovered roots, default exclusions. 4 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`).
 
 ### 15. mockito/mockito
 
