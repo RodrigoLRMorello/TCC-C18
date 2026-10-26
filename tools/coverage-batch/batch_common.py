@@ -1,0 +1,110 @@
+"""Shared helpers of the coverage batch: configuration, profile rendering and result folders."""
+from __future__ import annotations
+
+import json
+import shutil
+import subprocess
+from pathlib import Path
+from typing import Any
+
+BATCH_ROOT = Path(__file__).resolve().parent
+REPO_ROOT = BATCH_ROOT.parent.parent
+TEMPORAL_ANALYSIS = REPO_ROOT / "tools" / "temporal-analysis"
+WORKSPACE = Path.home() / "Repositories" / "pilot-repos"
+CLONES = WORKSPACE / "batch-clones"
+WORK = WORKSPACE / "batch-work"
+RAW = WORKSPACE / "batch-raw"
+PROFILES = BATCH_ROOT / "profiles"
+TEMPLATES = BATCH_ROOT / "templates"
+DATA = REPO_ROOT / "data" / "results" / "coverage"
+SUITE_TIMEOUT_SECONDS = 1800
+BUILD_SYSTEMS = {"maven": "java", "gradle": "java", "python": "python"}
+
+
+def load_config(path: str | Path) -> dict[str, Any]:
+    config = json.loads(Path(path).read_text(encoding="utf-8"))
+    config.setdefault("slug", config["id"].split("/")[-1].lower())
+    config.setdefault("roots", {})
+    for name in ("production", "tests", "excluded"):
+        config["roots"].setdefault(name, [])
+    config.setdefault("params", {})
+    config["language"] = BUILD_SYSTEMS[config["build"]]
+    config["url"] = f"https://github.com/{config['id']}.git"
+    return config
+
+
+def config_path(slug: str) -> Path:
+    return PROFILES / slug / "config.json"
+
+
+def save_config(config: dict[str, Any]) -> None:
+    saved = {key: value for key, value in config.items() if key not in ("url", "language")}
+    path = config_path(config["slug"])
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(saved, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def resolve_image_digest(reference: str) -> str:
+    """Pin a base image by digest, pulling it when it is not local."""
+    subprocess.run(["docker", "pull", "-q", reference], check=True, capture_output=True)
+    out = subprocess.run(
+        ["docker", "image", "inspect", "--format", "{{index .RepoDigests 0}}", reference],
+        check=True, capture_output=True, text=True,
+    ).stdout.strip()
+    return out
+
+
+def render_profile(config: dict[str, Any]) -> Path:
+    """Write the profile folder of a repository from the template of its build system."""
+    template = TEMPLATES / config["build"]
+    profile = PROFILES / config["slug"]
+    profile.mkdir(parents=True, exist_ok=True)
+    params = dict(config["params"])
+    reference = params.pop("base", None)
+    lock = template / "base-image.lock"
+    if reference is None:
+        if not lock.exists():
+            lock.write_text(resolve_image_digest((template / "base-image.txt").read_text().strip()) + "\n")
+        base = lock.read_text().strip()
+    else:
+        base = resolve_image_digest(reference)
+    values = {
+        "BASE": base,
+        "SLUG": config["slug"],
+        "REPO_ID": config["id"],
+        "URL": config["url"],
+        "ANCHOR": config["anchor"],
+        "TOOL_PROFILE_ID": f"{config['slug']}-coverage",
+        "TIMEOUT": str(SUITE_TIMEOUT_SECONDS),
+        "PRODUCTION_ROOTS": " ".join(config["roots"]["production"]),
+    }
+    defaults = {"MVN_OPTIONS": "", "PYTHONPATH_EXTRA": "", "TEST_PATHS": "tests", "PYTEST_OPTIONS": "", "INSTALL": "true"}
+    values.update(defaults)
+    for key, value in params.items():
+        if isinstance(value, list):
+            value = "\n".join(f"    {item}" for item in value) if key.lower() == "omit" else " ".join(value)
+        values[key.upper()] = str(value)
+    if config["build"] == "python" and "OMIT" not in values:
+        values["OMIT"] = "\n".join(f"    {root}/*" for root in config["roots"]["tests"])
+    for source in sorted(template.iterdir()):
+        if source.name.startswith("base-image"):
+            continue
+        target_name = source.name.removesuffix(".tmpl")
+        text = source.read_text(encoding="utf-8")
+        for key, value in values.items():
+            text = text.replace("{{" + key + "}}", value)
+        if "{{" in text and source.suffix == ".tmpl":
+            missing = sorted({part.split("}}")[0] for part in text.split("{{")[1:]})
+            raise ValueError(f"{source.name}: unresolved placeholders {missing}")
+        target = profile / target_name
+        target.write_text(text, encoding="utf-8")
+        if source.suffix == ".sh" or target_name.endswith(".sh"):
+            target.chmod(0o755)
+    deselected = profile / "deselected-tests.txt"
+    if not deselected.exists():
+        deselected.write_text("", encoding="utf-8")
+    return profile
+
+
+def disk_free_gb() -> float:
+    return shutil.disk_usage(Path.home()).free / 1e9

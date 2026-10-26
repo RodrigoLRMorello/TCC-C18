@@ -1,0 +1,16 @@
+{
+  "id": "apache/commons-csv",
+  "build": "maven",
+  "anchor": "26f2e869625ba102f5b6386d9799817e523637f7",
+  "roots": {
+    "production": [
+      "src/main/java"
+    ],
+    "tests": [
+      "src/test/java"
+    ],
+    "excluded": []
+  },
+  "params": {},
+  "notes": "Maven, single module. First run of the generalized tooling: reproduced the numbers of the earlier manual check exactly (1349/1356 lines, 876/896 branches). The coverage is capped near 99.5% because the project enforces 99% in its own build."
+}

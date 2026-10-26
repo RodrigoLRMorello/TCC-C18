@@ -1,0 +1,6 @@
+repo_id,language,window,files,loc,eligible_lines,covered_lines,line_coverage_pct,eligible_branches,covered_branches,branch_coverage_pct,duration_seconds,cross_check,condition_status
+apache/commons-csv,java,full,12,6626,1356,1349,99.4838,896,876,97.7679,27.518621,n/a,completed
+apache/commons-csv,java,12,10,6496,1354,1347,99.483,896,876,97.7679,28.176009,ok,completed
+apache/commons-csv,java,9,10,6496,1354,1347,99.483,896,876,97.7679,23.9019,ok,completed
+apache/commons-csv,java,6,8,6398,1344,1337,99.4792,896,876,97.7679,27.754548,ok,completed
+apache/commons-csv,java,3,7,6308,1342,1335,99.4784,896,876,97.7679,30.028921,ok,completed

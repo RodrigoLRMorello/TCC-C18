@@ -1,0 +1,13 @@
+{
+  "id": "tornadoweb/tornado",
+  "build": "python",
+  "anchor": "134305f454506cb707dd3b9f208a44623ef8fbc0",
+  "custom_profile": "profiles/python-tornado",
+  "roots": {
+    "production": ["tornado"],
+    "tests": ["tornado/test"],
+    "excluded": []
+  },
+  "params": {},
+  "notes": "Profile reused from the tornado check: official tornado.test.runtests runner, JUnit totals written by tornado_junit.py."
+}

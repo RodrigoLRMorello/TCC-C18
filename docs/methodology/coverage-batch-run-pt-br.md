@@ -1,0 +1,253 @@
+# Rodada de cobertura nos repositórios aprovados
+
+> **Situação:** em andamento (iniciada em 26/10/2026). Este documento é atualizado a cada
+> repositório processado. As seções "Resumo", "Situação por repositório" e "Observações por
+> repositório" são **geradas** dos arquivos de dados por
+> [`tools/coverage-batch/update-docs.py`](../../tools/coverage-batch/update-docs.py); o restante é
+> escrito à mão. Não é o resultado oficial do piloto (task T25): é uma varredura exploratória.
+
+## 1. Objetivo
+
+Rodar o fluxo de cobertura do piloto (coverage.py em Python, JaCoCo em Java) nos 44 repositórios
+aprovados na triagem de testes (`tests_approved = approved` em
+[`data/processed/repository-test-validation-results.csv`](../../data/processed/repository-test-validation-results.csv):
+24 Java e 20 Python), nas cinco janelas temporais (`full`, 12, 9, 6 e 3 meses), e guardar os
+resultados em arquivos fáceis de analisar. A pergunta de fundo é a da hipótese central: quanto a
+cobertura e o custo mudam quando a análise se restringe ao código modificado recentemente.
+
+Duas execuções anteriores serviram de prova do método:
+[tornado](tornado-coverage-check-pt-br.md) (coverage.py) e
+[commons-csv](commons-csv-coverage-check-pt-br.md) (JaCoCo com Maven).
+
+## 2. Método
+
+### 2.1. Fluxo por repositório
+
+Cada repositório passa pelos mesmos serviços do piloto (`pilot_flow.py`), um de cada vez:
+
+1. **Clone completo** e escolha da âncora: o topo da branch padrão no momento da execução, com o
+   SHA registrado. Clones rasos são recusados pela mineração.
+2. **Mineração** das cinco janelas a partir do histórico da linha principal
+   (`mine_unit`): cada janela contém os arquivos de produção modificados desde a data de corte
+   (3, 6, 9 e 12 meses antes do commit âncora), e `full` contém todos.
+3. **Imagem** do ambiente (única etapa com rede): base fixada por digest, ferramenta de cobertura
+   fixada por hash e dependências do projeto resolvidas uma vez a partir da âncora. A imagem é
+   construída com `--provenance=false`, para o ID não mudar a cada construção (achado do
+   [commons-csv](commons-csv-coverage-check-pt-br.md#52-o-id-da-imagem-muda-a-cada-construção)).
+4. **Qualificação:** execução de referência (inventário de linhas executáveis) e prova restrita a
+   um arquivo.
+5. **Cinco condições**, uma por janela, com a suíte original inteira em cada uma. Em todas as
+   execuções do projeto: **sem rede, sistema de arquivos somente leitura, usuário sem
+   privilégios**, fuso UTC e locale `C.UTF-8`.
+6. **Verificação cruzada:** o resultado de cada janela restrita deve ser igual ao resultado da
+   `full` recortado nos mesmos arquivos. Qualquer diferença marca a rodada como `failed`.
+
+### 2.2. Ordem
+
+Do menor para o maior número de **linhas de produção** na ponta da branch padrão (contadas com
+um clone raso por [`measure-order.py`](../../tools/coverage-batch/measure-order.py) e guardadas em
+`coverage-batch-order.csv`), **alternando Java e Python**. Quando uma linguagem acaba, a outra
+continua. A contagem serve só para ordenar; as linhas por janela vêm da mineração.
+
+### 2.3. Decisões e limites
+
+| Tema | Decisão |
+|---|---|
+| Escopo | 44 repositórios aprovados |
+| Repetições | **Uma** execução completa por repositório (a estabilidade das suítes aparece na verificação cruzada, não em repetições) |
+| Testes que falham no ambiente isolado | **Excluídos por ID** (classe, em Maven; teste, em pytest) em **todas** as janelas, para manter a mesma suíte. Lista e motivo em `coverage-batch-deselected-tests.csv` |
+| Tempo | **30 minutos** por execução da suíte (`timeout_seconds` do perfil) |
+| Ajustes | Até **2 rodadas** de ajuste do ambiente (dependência, build, configuração) por repositório. Acima disso o repositório fica `blocked`, com a etapa e o motivo |
+| Repetição automática | Nenhuma. Uma condição que falha continua falhada |
+| Memória e disco | Um repositório por vez; ao fim, clone, imagem e cache são apagados e os artefatos nativos ficam compactados em `batch-raw/` (fora do repositório). A rodada para se o disco livre cair abaixo de 10 GB |
+
+### 2.4. Desvios em relação à proposta do piloto
+
+- **Exclusão de testes.** A proposta exige a suíte original completa. Aqui, testes que já falham
+  na execução de referência dentro do ambiente isolado (por exemplo, os que dependem de rede) são
+  excluídos de todas as janelas, o que mantém a comparação entre janelas válida, mas **não** é a
+  suíte original completa. Cada exclusão está registrada.
+- **Uma execução por repositório** (e não as quatro dos registros de tornado e commons-csv).
+- **Âncora no dia da execução.** As âncoras são o topo da branch padrão em 26/10/2026 ou depois
+  (SHA em `coverage-batch-repositories.csv`), não a data da triagem.
+- **Não substitui a fila oficial do piloto** (Seção 3.2 da proposta): todos os 44 são tratados como
+  unidades gerais de cobertura, sem qualificar mutação nem localização de falhas.
+
+### 2.5. Resultado de uma condição
+
+Uma condição fica `completed` quando a suíte passou, o filtro foi comprovado e o relatório nativo
+foi reconciliado com o inventário. Arquivos da janela que a suíte nunca importa entram com
+cobertura zero validada (`report_status = validated-zero` no coverage.py) e arquivos sem código
+executável ficam `not-applicable`, como no contrato do piloto.
+
+## 3. Resumo
+
+<!-- generated:summary:start -->
+- Repositórios processados: **1 de 44** (1 concluídos, 0 bloqueados, 0 com falha).
+- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 1 concluídos: mínimo -0,01, mediana -0,01, máximo -0,01.
+<!-- generated:summary:end -->
+
+## 4. Situação por repositório
+
+<!-- generated:status:start -->
+| # | Repositório | Linguagem | Situação | Arquivos (full / 3m) | % linhas (full) | % linhas (3m) | Testes | Tempo (min) | Parada |
+|---:|---|---|---|---:|---:|---:|---:|---:|---|
+| 1 | apache/commons-csv | java | concluído | 12 / 7 | 99,48 | 99,48 | 985 | 4,8 |  |
+| 2 | nvbn/thefuck | python | pendente | — | — | — | — | — | |
+| 3 | FasterXML/jackson-dataformat-xml | java | pendente | — | — | — | — | — | |
+| 4 | encode/httpx | python | pendente | — | — | — | — | — | |
+| 5 | spring-projects/spring-session | java | pendente | — | — | — | — | — | |
+| 6 | pallets/jinja | python | pendente | — | — | — | — | — | |
+| 7 | google/gson | java | pendente | — | — | — | — | — | |
+| 8 | pallets/werkzeug | python | pendente | — | — | — | — | — | |
+| 9 | apache/commons-codec | java | pendente | — | — | — | — | — | |
+| 10 | tornadoweb/tornado | python | pendente | — | — | — | — | — | |
+| 11 | apache/commons-text | java | pendente | — | — | — | — | — | |
+| 12 | aio-libs/aiohttp | python | pendente | — | — | — | — | — | |
+| 13 | jhy/jsoup | java | pendente | — | — | — | — | — | |
+| 14 | spotify/luigi | python | pendente | — | — | — | — | — | |
+| 15 | mockito/mockito | java | pendente | — | — | — | — | — | |
+| 16 | fastapi/fastapi | python | pendente | — | — | — | — | — | |
+| 17 | apache/commons-configuration | java | pendente | — | — | — | — | — | |
+| 18 | sanic-org/sanic | python | pendente | — | — | — | — | — | |
+| 19 | FasterXML/jackson-core | java | pendente | — | — | — | — | — | |
+| 20 | scrapy/scrapy | python | pendente | — | — | — | — | — | |
+| 21 | apache/commons-collections | java | pendente | — | — | — | — | — | |
+| 22 | pytest-dev/pytest | python | pendente | — | — | — | — | — | |
+| 23 | apache/commons-compress | java | pendente | — | — | — | — | — | |
+| 24 | celery/celery | python | pendente | — | — | — | — | — | |
+| 25 | junit-team/junit-framework | java | pendente | — | — | — | — | — | |
+| 26 | pydantic/pydantic | python | pendente | — | — | — | — | — | |
+| 27 | apache/commons-lang | java | pendente | — | — | — | — | — | |
+| 28 | explosion/spaCy | python | pendente | — | — | — | — | — | |
+| 29 | spring-projects/spring-batch | java | pendente | — | — | — | — | — | |
+| 30 | ansible/ansible | python | pendente | — | — | — | — | — | |
+| 31 | apache/commons-math | java | pendente | — | — | — | — | — | |
+| 32 | django/django | python | pendente | — | — | — | — | — | |
+| 33 | FasterXML/jackson-databind | java | pendente | — | — | — | — | — | |
+| 34 | matplotlib/matplotlib | python | pendente | — | — | — | — | — | |
+| 35 | jfree/jfreechart | java | pendente | — | — | — | — | — | |
+| 36 | keras-team/keras | python | pendente | — | — | — | — | — | |
+| 37 | apache/maven | java | pendente | — | — | — | — | — | |
+| 38 | sqlalchemy/sqlalchemy | python | pendente | — | — | — | — | — | |
+| 39 | google/closure-compiler | java | pendente | — | — | — | — | — | |
+| 40 | pandas-dev/pandas | python | pendente | — | — | — | — | — | |
+| 41 | spring-projects/spring-security | java | pendente | — | — | — | — | — | |
+| 42 | google/guava | java | pendente | — | — | — | — | — | |
+| 43 | spring-projects/spring-boot | java | pendente | — | — | — | — | — | |
+| 44 | spring-projects/spring-framework | java | pendente | — | — | — | — | — | |
+<!-- generated:status:end -->
+
+## 5. Observações por repositório
+
+<!-- generated:notes:start -->
+### 1. apache/commons-csv
+
+Maven, single module. First run of the generalized tooling: reproduced the numbers of the earlier manual check exactly (1349/1356 lines, 876/896 branches). The coverage is capped near 99.5% because the project enforces 99% in its own build.
+<!-- generated:notes:end -->
+
+## 6. Arquivos de dados
+
+Ficam em [`data/results/coverage/`](../../data/results/coverage/). São CSV em UTF-8, separados por
+vírgula, com cabeçalho na primeira linha, datas em ISO 8601 (UTC), decimais com ponto e campo
+vazio para valor ausente. Leem direto com `pandas.read_csv` ou `read.csv`. Salvar o mesmo
+repositório de novo substitui as linhas dele.
+
+### 6.1. `coverage-batch-order.csv` (uma linha por repositório)
+
+| Coluna | Significado |
+|---|---|
+| `position` | Posição na fila |
+| `repo_id`, `slug` | `dono/nome` no GitHub e nome curto |
+| `language` | `java` ou `python` |
+| `source` | Origem na triagem: `GitHub`, `Defects4J` ou `BugsInPy` |
+| `production_loc` | Linhas de produção usadas para ordenar |
+| `test_case_count_screening` | Testes contados na triagem |
+| `measure_error` | Erro da contagem, se houve |
+
+### 6.2. `coverage-batch-repositories.csv` (uma linha por repositório processado)
+
+| Coluna | Significado |
+|---|---|
+| `position`, `repo_id`, `slug`, `language` | Como acima |
+| `build_system` | `maven`, `gradle` ou `python` |
+| `tool`, `tool_version` | `jacoco 0.8.15` ou `coverage.py 7.16.1` |
+| `status` | `completed`, `blocked` (parou antes de medir) ou `failed` (mediu, mas a verificação cruzada reprovou) |
+| `stop_stage`, `stop_reason` | Etapa em que parou (`clone`, `mining`, `build`, `qualify`, `consolidate`, `run`, `cross-check`) e o motivo |
+| `anchor_sha`, `anchor_date_utc` | Commit âncora e sua data |
+| `first_parent_commits` | Commits na linha principal |
+| `production_loc_order` | Linhas da contagem que definiu a ordem |
+| `image_digest` | Digest da imagem usada |
+| `tests_total`, `tests_skipped` | Testes executados e pulados na referência |
+| `tests_deselected` | Testes (ou classes) excluídos |
+| `deselect_rounds`, `adjust_rounds` | Rodadas de exclusão e de ajuste do ambiente |
+| `files_full` | Arquivos de produção na janela `full` |
+| `total_seconds` | Duração de todo o processamento do repositório |
+| `finished_at_utc` | Término |
+| `notes` | Observações |
+
+### 6.3. `coverage-batch-windows.csv` (repositório × janela)
+
+| Coluna | Significado |
+|---|---|
+| `repo_id`, `language` | Como acima |
+| `window` | `full`, `12`, `9`, `6` ou `3` (meses) |
+| `files` | Arquivos da janela |
+| `loc` | Linhas de código dos arquivos da janela |
+| `eligible_lines`, `covered_lines` | Linhas executáveis e cobertas |
+| `line_coverage_pct` | `covered_lines / eligible_lines × 100` |
+| `eligible_branches`, `covered_branches`, `branch_coverage_pct` | O mesmo para ramos |
+| `duration_seconds` | Duração do comando nativo (suíte com cobertura) |
+| `cross_check` | `ok`, `differences: …` ou `n/a` (a `full` é a referência) |
+| `condition_status` | Resultado da condição |
+
+**Atenção:** as unidades diferem entre ferramentas. JaCoCo conta linhas com instruções;
+coverage.py conta instruções analisadas. Compare janelas dentro de uma linguagem, não entre
+linguagens.
+
+### 6.4. `coverage-batch-files.csv` (repositório × janela × arquivo)
+
+As linhas do contrato `coverage-results.csv` do piloto, com `repo_id`: `window`, `source_path`,
+`report_status` (`reported`, `validated-zero` ou `not-applicable`), `eligible_lines`,
+`covered_lines`, `missed_lines`, `line_coverage`, as três colunas de ramos (`eligible_branches`,
+`covered_branches`, `missed_branches`, `branch_coverage`; vazio sem ramos), `validation_status`,
+`attempt_number` e `anchor_sha`. A soma por janela confere com `coverage-batch-windows.csv`
+(verificada em cada gravação).
+
+### 6.5. `coverage-batch-deselected-tests.csv`
+
+`repo_id`, `test_id` (classe, em Maven; identificador de nó do pytest) e `reason`.
+
+## 7. Limitações
+
+- **Uma execução por repositório**: suítes instáveis (como a corrida do `asyncio` no tornado) só
+  aparecem se a verificação cruzada pegar a diferença.
+- **Exclusão de testes**: veja a Seção 2.4.
+- **Processos filhos não são medidos** pelo coverage.py nem, sem configuração, pela JaCoCo;
+  arquivos testados só por subprocessos têm a cobertura subestimada.
+- **A contagem de linhas para ordenar é aproximada**; as raízes de produção de cada repositório
+  são escolhidas pelo layout dele e ficam em `tools/coverage-batch/profiles/<repo>/config.json`.
+- **Âncoras diferentes por repositório**: cada um foi medido no topo da branch padrão no dia da
+  execução.
+
+## 8. Reprodução
+
+```bash
+# ambiente (uma vez): venv do pacote e Docker com o buildx
+python3 -m venv ../temporal-analysis-venv
+../temporal-analysis-venv/bin/pip install -e tools/temporal-analysis
+
+# ordem (já gerada em data/results/coverage/coverage-batch-order.csv)
+python3 tools/coverage-batch/measure-order.py
+
+# um repositório (configuração em tools/coverage-batch/profiles/<slug>/config.json)
+cd tools/coverage-batch
+../../../temporal-analysis-venv/bin/python run-flow.py <slug>
+python3 save-results.py <slug> --cleanup
+python3 update-docs.py
+```
+
+O perfil de cada repositório (`Dockerfile`, roteiro, perfil da ferramenta, lista de exclusões e
+configuração) fica em [`tools/coverage-batch/profiles/`](../../tools/coverage-batch/profiles/),
+gerado a partir dos modelos em
+[`tools/coverage-batch/templates/`](../../tools/coverage-batch/templates/).
