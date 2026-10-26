@@ -1,0 +1,20 @@
+{
+  "id": "spotify/luigi",
+  "build": "python",
+  "roots": {
+    "production": [
+      "luigi"
+    ],
+    "tests": [
+      "test"
+    ],
+    "exclude": [
+      "benchmark"
+    ],
+    "excluded": []
+  },
+  "params": {},
+  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "slug": "luigi",
+  "anchor": "f5feb7a4655ad73ef56f0ab04d7903ab43b63e12"
+}

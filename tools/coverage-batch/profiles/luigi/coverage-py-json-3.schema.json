@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tcc-c18:temporal-analysis:coverage-py-json-3",
+  "title": "JSON report of coverage.py, format 3",
+  "description": "The structure the adapter of the coverage track relies on. coverage.py publishes no schema of its own, so this file plays the role the DTD plays for JaCoCo: it records the contract of the pinned version (7.16.1), written from its output and from the documented meaning of each field. Only what the adapter reads is described; the report also carries per function and per class blocks and display percentages, which the pilot recomputes instead of reading.",
+  "type": "object",
+  "required": ["meta", "files", "totals"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["format", "version", "timestamp", "branch_coverage", "show_contexts"],
+      "properties": {
+        "format": {"const": 3},
+        "version": {"type": "string"},
+        "timestamp": {"type": "string"},
+        "branch_coverage": {"const": true},
+        "show_contexts": {"type": "boolean"}
+      }
+    },
+    "files": {
+      "description": "One entry per measured file, keyed by its path relative to the run, because the frozen configuration sets relative_files.",
+      "type": "object",
+      "additionalProperties": {"$ref": "#/$defs/file"}
+    },
+    "totals": {"$ref": "#/$defs/summary"}
+  },
+  "$defs": {
+    "file": {
+      "type": "object",
+      "required": [
+        "executed_lines",
+        "missing_lines",
+        "excluded_lines",
+        "executed_branches",
+        "missing_branches",
+        "summary"
+      ],
+      "properties": {
+        "executed_lines": {"$ref": "#/$defs/line-numbers"},
+        "missing_lines": {"$ref": "#/$defs/line-numbers"},
+        "excluded_lines": {
+          "description": "Statements the frozen exclusion patterns removed from the denominator.",
+          "$ref": "#/$defs/line-numbers"
+        },
+        "executed_branches": {"$ref": "#/$defs/arcs"},
+        "missing_branches": {"$ref": "#/$defs/arcs"},
+        "summary": {"$ref": "#/$defs/summary"}
+      }
+    },
+    "summary": {
+      "description": "Counts of the lists above; the adapter checks them against those lists and never infers a statement from a counter.",
+      "type": "object",
+      "required": [
+        "covered_lines",
+        "num_statements",
+        "missing_lines",
+        "excluded_lines",
+        "num_branches",
+        "num_partial_branches",
+        "covered_branches",
+        "missing_branches"
+      ],
+      "properties": {
+        "covered_lines": {"type": "integer", "minimum": 0},
+        "num_statements": {"type": "integer", "minimum": 0},
+        "missing_lines": {"type": "integer", "minimum": 0},
+        "excluded_lines": {"type": "integer", "minimum": 0},
+        "num_branches": {"type": "integer", "minimum": 0},
+        "num_partial_branches": {"type": "integer", "minimum": 0},
+        "covered_branches": {"type": "integer", "minimum": 0},
+        "missing_branches": {"type": "integer", "minimum": 0}
+      }
+    },
+    "line-numbers": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "integer", "minimum": 1}
+    },
+    "arcs": {
+      "description": "Branch arcs as pairs of line numbers; a negative destination is an exit of the block.",
+      "type": "array",
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {"type": "integer"}
+      }
+    }
+  }
+}
