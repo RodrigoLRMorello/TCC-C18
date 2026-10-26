@@ -1,0 +1,23 @@
+{
+  "id": "matplotlib/matplotlib",
+  "build": "python",
+  "roots": {
+    "production": [
+      "lib/matplotlib"
+    ],
+    "tests": [
+      "lib/matplotlib/tests",
+      "lib/mpl_toolkits/axes_grid1/tests",
+      "lib/mpl_toolkits/axisartist/tests",
+      "lib/mpl_toolkits/mplot3d/tests"
+    ],
+    "exclude": [
+      "benchmark"
+    ],
+    "excluded": []
+  },
+  "params": {},
+  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "slug": "matplotlib",
+  "anchor": "39b27ddaafe636f06776a2044b5df05d07648dc4"
+}

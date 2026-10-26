@@ -83,7 +83,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **33 de 44** (8 concluídos, 20 bloqueados, 5 com falha).
+- Repositórios processados: **34 de 44** (8 concluídos, 21 bloqueados, 5 com falha).
 - Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 8 concluídos: mínimo -0,68, mediana -0,07, máximo 0,68.
 <!-- generated:summary:end -->
 
@@ -126,7 +126,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 31 | apache/commons-math | java | bloqueado | — / — | — | — | — | 17,4 | mining: HistoryError: ambiguous-provenance: src/java/org/apache/commons/math/a |
 | 32 | django/django | python | bloqueado | — / — | — | — | — | 6,1 | mining: HistoryError: ambiguous-provenance: django/conf/locale/fy/formats.py i |
 | 33 | FasterXML/jackson-databind | java | bloqueado | — / — | — | — | — | 4,5 | mining: HistoryError: ambiguous-provenance: src/main/java/tools/jackson/databi |
-| 34 | matplotlib/matplotlib | python | pendente | — | — | — | — | — | |
+| 34 | matplotlib/matplotlib | python | bloqueado | — / — | — | — | — | 4,1 | mining: HistoryError: ambiguous-provenance: lib/matplotlib/backends/qt_editor/ |
 | 35 | jfree/jfreechart | java | pendente | — | — | — | — | — | |
 | 36 | keras-team/keras | python | pendente | — | — | — | — | — | |
 | 37 | apache/maven | java | pendente | — | — | — | — | — | |
@@ -279,6 +279,10 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 ### 33. FasterXML/jackson-databind
 
 Default configuration of the queue: discovered roots, default exclusions. **Parada em `mining`:** HistoryError: ambiguous-provenance: src/main/java/tools/jackson/databind/ObjectMapper.java in 1b3a29ab27890a96f0d6adaeca9b6ce4e28763dc is as similar to backup/ObjectMapper.java as to src/main/java/com/fasterxml/jackson/databind/ObjectMapper.java
+
+### 34. matplotlib/matplotlib
+
+Default configuration of the queue: discovered roots, default exclusions. **Parada em `mining`:** HistoryError: ambiguous-provenance: lib/matplotlib/backends/qt_editor/__init__.py in b0dc1d51ac3541fd3121dc3a70a71bbdb726073a is as similar to lib/matplotlib/sphinxext/__init__.py as to lib/matplotlib/backends/qt4_editor/__init__.py
 <!-- generated:notes:end -->
 
 ## 6. Arquivos de dados
