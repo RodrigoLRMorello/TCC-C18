@@ -1,0 +1,2 @@
+org.apache.commons.configuration2.TestAbstractHierarchicalConfiguration
+org.apache.commons.configuration2.TestBaseConfiguration

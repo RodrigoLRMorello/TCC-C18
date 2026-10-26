@@ -83,7 +83,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **17 de 44** (7 concluídos, 9 bloqueados, 1 com falha).
+- Repositórios processados: **18 de 44** (7 concluídos, 9 bloqueados, 2 com falha).
 - Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 7 concluídos: mínimo -0,49, mediana -0,07, máximo 0,68.
 <!-- generated:summary:end -->
 
@@ -109,7 +109,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 14 | spotify/luigi | python | bloqueado | — / — | — | — | — | 0,8 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 15 | mockito/mockito | java | bloqueado | — / — | — | — | — | 1,8 | mining: ambiguous-provenance: src/org/mockito/exceptions/verification/Argument |
 | 16 | fastapi/fastapi | python | bloqueado | — / — | — | — | 34 | 1,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
-| 17 | apache/commons-configuration | java | pendente | — | — | — | — | — | |
+| 17 | apache/commons-configuration | java | falhou | 267 / 30 | 91,60 | 93,68 | 2.935 | 7,5 | cross-check: 6: differences: src/main/java/org/apache/commons/configuration2/tree/I |
 | 18 | sanic-org/sanic | python | pendente | — | — | — | — | — | |
 | 19 | FasterXML/jackson-core | java | pendente | — | — | — | — | — | |
 | 20 | scrapy/scrapy | python | pendente | — | — | — | — | — | |
@@ -211,6 +211,10 @@ Gradle build (Kotlin DSL, multi-module). Production roots discovered from the tr
 ### 16. fastapi/fastapi
 
 Default configuration of the queue: discovered roots, default exclusions. **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 2
+
+### 17. apache/commons-configuration
+
+Default configuration of the queue: discovered roots, default exclusions. **Parada em `cross-check`:** 6: differences: src/main/java/org/apache/commons/configuration2/tree/InMemoryNodeModel.java: covered_branches is 108 and the full result gives 107; src/main/java/org/apache/commons/configuration2/tree/InMemoryNodeModel.java: branch_coverage is 0.947368421053 and the full result gives 0.938596491228; src/main/java/org/apache/commons/configuration2/tree/ModelTransaction.java: covered_branches is 55 and the full result gives 54; 12: differences: src/main/java/org/apache/commons/configuration2/tree/ModelTransaction.java: covered_branches is 55 and the full result gives 54; src/main/java/org/apache/commons/configuration2/tree/ModelTransaction.java: branch_coverage is 0.948275862069 and the full result gives 0.931034482759 2 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`).
 
 ### 25. junit-team/junit-framework
 

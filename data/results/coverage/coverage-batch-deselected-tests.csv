@@ -33,3 +33,5 @@ apache/commons-text,org.apache.commons.text.StringSubstitutorWithInterpolatorStr
 apache/commons-text,org.apache.commons.text.lookup.DnsStringLookupTest,"failed in the isolated baseline run (no network, read-only root)"
 apache/commons-text,org.apache.commons.text.lookup.InetAddressStringLookupLocalHostTest,"failed in the isolated baseline run (no network, read-only root)"
 apache/commons-text,org.apache.commons.text.lookup.UrlStringLookupTest,"failed in the isolated baseline run (no network, read-only root)"
+apache/commons-configuration,org.apache.commons.configuration2.TestAbstractHierarchicalConfiguration,"failed in the isolated baseline run (no network, read-only root)"
+apache/commons-configuration,org.apache.commons.configuration2.TestBaseConfiguration,"failed in the isolated baseline run (no network, read-only root)"

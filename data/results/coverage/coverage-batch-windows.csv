@@ -39,3 +39,8 @@ apache/commons-text,java,12,94,28878,5879,5800,98.6562,3002,2912,97.002,56.68015
 apache/commons-text,java,9,81,27421,5482,5403,98.5589,2956,2866,96.9553,57.286315,ok,completed
 apache/commons-text,java,6,80,27311,5466,5387,98.5547,2934,2844,96.9325,56.563481,ok,completed
 apache/commons-text,java,3,13,9518,2051,2015,98.2448,1290,1248,96.7442,53.973758,ok,completed
+apache/commons-configuration,java,full,267,55815,9842,9015,91.5972,3752,3312,88.2729,53.617322,n/a,completed
+apache/commons-configuration,java,12,235,54746,9833,9008,91.6099,3752,3313,88.2996,53.998291,differences: src/main/java/org/apache/commons/configuration2/tree/ModelTransaction.java: covered_branches is 55 and the full result gives 54; src/main/java/org/apache/commons/configuration2/tree/ModelTransaction.java: branch_coverage is 0.948275862069 and the full result gives 0.931034482759,completed
+apache/commons-configuration,java,9,219,53733,9724,8925,91.7832,3738,3307,88.4698,53.674122,ok,completed
+apache/commons-configuration,java,6,213,53099,9529,8833,92.696,3642,3269,89.7584,55.278566,differences: src/main/java/org/apache/commons/configuration2/tree/InMemoryNodeModel.java: covered_branches is 108 and the full result gives 107; src/main/java/org/apache/commons/configuration2/tree/InMemoryNodeModel.java: branch_coverage is 0.947368421053 and the full result gives 0.938596491228; src/main/java/org/apache/commons/configuration2/tree/ModelTransaction.java: covered_branches is 55 and the full result gives 54,completed
+apache/commons-configuration,java,3,30,14092,2799,2622,93.6763,1076,965,89.684,50.248755,ok,completed
