@@ -64,3 +64,8 @@ apache/commons-lang,java,12,244,104431,17026,13057,76.6886,10492,7630,72.7221,80
 apache/commons-lang,java,9,243,104408,17026,13057,76.6886,10492,7628,72.703,81.102902,differences: src/main/java/org/apache/commons/lang3/concurrent/Memoizer.java: covered_branches is 5 and the full result gives 6; src/main/java/org/apache/commons/lang3/concurrent/Memoizer.java: branch_coverage is 0.833333333333 and the full result gives 1.000000000000,completed
 apache/commons-lang,java,6,242,104342,17010,13042,76.6725,10492,7629,72.7125,82.021356,ok,completed
 apache/commons-lang,java,3,186,99683,16582,12674,76.4323,10306,7484,72.6179,79.882721,differences: src/main/java/org/apache/commons/lang3/concurrent/Memoizer.java: covered_branches is 5 and the full result gives 6; src/main/java/org/apache/commons/lang3/concurrent/Memoizer.java: branch_coverage is 0.833333333333 and the full result gives 1.000000000000,completed
+jfree/jfreechart,java,full,666,211117,51394,29011,56.4482,21136,9605,45.4438,25.583212,n/a,completed
+jfree/jfreechart,java,12,638,211003,51394,29011,56.4482,21136,9605,45.4438,25.319127,ok,completed
+jfree/jfreechart,java,9,638,211003,51394,29011,56.4482,21136,9605,45.4438,26.302737,ok,completed
+jfree/jfreechart,java,6,638,211003,51394,29011,56.4482,21136,9605,45.4438,25.60969,ok,completed
+jfree/jfreechart,java,3,638,211003,51394,29011,56.4482,21136,9605,45.4438,26.175812,ok,completed

@@ -83,8 +83,8 @@ executável ficam `not-applicable`, como no contrato do piloto.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **34 de 44** (8 concluídos, 21 bloqueados, 5 com falha).
-- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 8 concluídos: mínimo -0,68, mediana -0,07, máximo 0,68.
+- Repositórios processados: **35 de 44** (9 concluídos, 21 bloqueados, 5 com falha).
+- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 9 concluídos: mínimo -0,68, mediana -0,07, máximo 0,68.
 <!-- generated:summary:end -->
 
 ## 4. Situação por repositório
@@ -127,7 +127,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 32 | django/django | python | bloqueado | — / — | — | — | — | 6,1 | mining: HistoryError: ambiguous-provenance: django/conf/locale/fy/formats.py i |
 | 33 | FasterXML/jackson-databind | java | bloqueado | — / — | — | — | — | 4,5 | mining: HistoryError: ambiguous-provenance: src/main/java/tools/jackson/databi |
 | 34 | matplotlib/matplotlib | python | bloqueado | — / — | — | — | — | 4,1 | mining: HistoryError: ambiguous-provenance: lib/matplotlib/backends/qt_editor/ |
-| 35 | jfree/jfreechart | java | pendente | — | — | — | — | — | |
+| 35 | jfree/jfreechart | java | concluído | 666 / 638 | 56,45 | 56,45 | 2.299 | 5,9 |  |
 | 36 | keras-team/keras | python | pendente | — | — | — | — | — | |
 | 37 | apache/maven | java | pendente | — | — | — | — | — | |
 | 38 | sqlalchemy/sqlalchemy | python | pendente | — | — | — | — | — | |
@@ -283,6 +283,10 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 ### 34. matplotlib/matplotlib
 
 Default configuration of the queue: discovered roots, default exclusions. **Parada em `mining`:** HistoryError: ambiguous-provenance: lib/matplotlib/backends/qt_editor/__init__.py in b0dc1d51ac3541fd3121dc3a70a71bbdb726073a is as similar to lib/matplotlib/sphinxext/__init__.py as to lib/matplotlib/backends/qt4_editor/__init__.py
+
+### 35. jfree/jfreechart
+
+Default configuration of the queue: discovered roots, default exclusions.
 <!-- generated:notes:end -->
 
 ## 6. Arquivos de dados
