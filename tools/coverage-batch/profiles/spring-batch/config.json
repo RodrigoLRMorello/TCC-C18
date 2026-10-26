@@ -1,0 +1,33 @@
+{
+  "id": "spring-projects/spring-batch",
+  "build": "maven",
+  "roots": {
+    "production": [
+      "spring-batch-core/src/main/java",
+      "spring-batch-infrastructure/src/main/java",
+      "spring-batch-test/src/main/java"
+    ],
+    "tests": [
+      "spring-batch-core/src/test/java",
+      "spring-batch-infrastructure/src/test/java",
+      "spring-batch-test/src/test/java"
+    ],
+    "exclude": [
+      "integration",
+      "samples",
+      "sample",
+      "example",
+      "benchmark",
+      "jmh",
+      "docs",
+      "buildSrc",
+      "android",
+      "graalvm"
+    ],
+    "excluded": []
+  },
+  "params": {},
+  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "slug": "spring-batch",
+  "anchor": "76750dd772401ba5039c54c4e1d584ef500f2f32"
+}
