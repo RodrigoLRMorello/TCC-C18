@@ -83,7 +83,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **20 de 44** (7 concluídos, 10 bloqueados, 3 com falha).
+- Repositórios processados: **21 de 44** (7 concluídos, 11 bloqueados, 3 com falha).
 - Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 7 concluídos: mínimo -0,49, mediana -0,07, máximo 0,68.
 <!-- generated:summary:end -->
 
@@ -112,7 +112,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 17 | apache/commons-configuration | java | falhou | 267 / 30 | 91,60 | 93,68 | 2.935 | 7,5 | cross-check: 6: differences: src/main/java/org/apache/commons/configuration2/tree/I |
 | 18 | sanic-org/sanic | python | bloqueado | — / — | — | — | 2 | 1,5 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 19 | FasterXML/jackson-core | java | falhou | 139 / 49 | 85,61 | 86,24 | 2.225 | 13,6 | cross-check: 3: differences: src/main/java/tools/jackson/core/json/WriterBasedJsonG |
-| 20 | scrapy/scrapy | python | pendente | — | — | — | — | — | |
+| 20 | scrapy/scrapy | python | bloqueado | — / — | — | — | — | 0,3 | mining: HistoryError: ambiguous-provenance: scrapy/command/commands/download.p |
 | 21 | apache/commons-collections | java | pendente | — | — | — | — | — | |
 | 22 | pytest-dev/pytest | python | pendente | — | — | — | — | — | |
 | 23 | apache/commons-compress | java | pendente | — | — | — | — | — | |
@@ -223,6 +223,10 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 ### 19. FasterXML/jackson-core
 
 Default configuration of the queue: discovered roots, default exclusions. **Parada em `cross-check`:** 3: differences: src/main/java/tools/jackson/core/json/WriterBasedJsonGenerator.java: covered_lines is 971 and the full result gives 978; src/main/java/tools/jackson/core/json/WriterBasedJsonGenerator.java: missed_lines is 221 and the full result gives 214; src/main/java/tools/jackson/core/json/WriterBasedJsonGenerator.java: line_coverage is 0.814597315436 and the full result gives 0.820469798658; 6: differences: src/main/java/tools/jackson/core/sym/ByteQuadsCanonicalizer.java: covered_lines is 474 and the full result gives 472; src/main/java/tools/jackson/core/sym/ByteQuadsCanonicalizer.java: missed_lines is 40 and the full result gives 42; src/main/java/tools/jackson/core/sym/ByteQuadsCanonicalizer.java: line_coverage is 0.922178988327 and the full result gives 0.918287937743; 9: differences: src/main/java/tools/jackson/core/json/WriterBasedJsonGenerator.java: covered_lines is 979 and the full result gives 978; src/main/java/tools/jackson/core/json/WriterBasedJsonGenerator.java: missed_lines is 213 and the full result gives 214; src/main/java/tools/jackson/core/json/WriterBasedJsonGenerator.java: line_coverage is 0.821308724832 and the full result gives 0.820469798658; 12: differences: src/main/java/tools/jackson/core/json/WriterBasedJsonGenerator.java: covered_lines is 971 and the full result gives 978; src/main/java/tools/jackson/core/json/WriterBasedJsonGenerator.java: missed_lines is 221 and the full result gives 214; src/main/java/tools/jackson/core/json/WriterBasedJsonGenerator.java: line_coverage is 0.814597315436 and the full result gives 0.820469798658
+
+### 20. scrapy/scrapy
+
+Default configuration of the queue: discovered roots, default exclusions. **Parada em `mining`:** HistoryError: ambiguous-provenance: scrapy/command/commands/download.py in ba69c29e37cfd2e752ae185abffb64c8a68e3796 is as similar to scrapy/trunk/scrapy/command/commands/download.py as to scrapy/branches/cluster-refactor/scrapy/command/commands/download.py
 
 ### 25. junit-team/junit-framework
 

@@ -1,0 +1,21 @@
+{
+  "id": "scrapy/scrapy",
+  "build": "python",
+  "roots": {
+    "production": [
+      "scrapy",
+      "tests"
+    ],
+    "tests": [
+      "tests"
+    ],
+    "exclude": [
+      "benchmark"
+    ],
+    "excluded": []
+  },
+  "params": {},
+  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "slug": "scrapy",
+  "anchor": "e1b3f4d75b99b4192a92fe34e9efefa11aad6e71"
+}
