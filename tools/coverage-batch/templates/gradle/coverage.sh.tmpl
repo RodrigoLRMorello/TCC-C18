@@ -79,6 +79,12 @@ stage=/tmp/report-classes
 rm -rf "$stage" && mkdir -p "$stage"
 find . -type d -path '*/build/classes/java/main' | LC_ALL=C sort > /tmp/report-dirs.txt
 while IFS= read -r dir; do
+    # Only the modules whose source folder is a production root: build logic (buildSrc) and the
+    # other folders outside the roots are not part of the unit, so their classes stay out.
+    rel=${dir#./}
+    case "$rel" in build/classes/java/main) module="" ;; *) module=${rel%/build/classes/java/main} ;; esac
+    if [ -n "$module" ]; then root="$module/src/main/java"; else root="src/main/java"; fi
+    case " {{PRODUCTION_ROOTS}} " in *" $root "*) ;; *) continue ;; esac
     (cd "$dir" && find . -name '*.class' -printf '%P\n') > /tmp/report-rel.txt
     if [ -n "$filter" ]; then
         # The binary name of each class file (nested classes keep their $ part), kept when listed.

@@ -25,3 +25,7 @@ encode/httpx,tests/client/test_proxies.py::test_async_proxy_close[asyncio],"fail
 encode/httpx,tests/client/test_proxies.py::test_async_proxy_close[trio],"failed in the isolated baseline run (no network, read-only root)"
 encode/httpx,tests/client/test_proxies.py::test_sync_proxy_close,"failed in the isolated baseline run (no network, read-only root)"
 encode/httpx,tests/test_main.py::test_download,"failed in the isolated baseline run (no network, read-only root)"
+spring-projects/spring-session,com.example.SpringSessionSampleBootReactiveMaxSessionsTests,"failed in the isolated baseline run (no network, read-only root)"
+spring-projects/spring-session,com.example.SpringSessionSampleBootReactiveRedisIndexedApplicationTests,"failed in the isolated baseline run (no network, read-only root)"
+spring-projects/spring-session,sample.JdbcJsonAttributeTests,"failed in the isolated baseline run (no network, read-only root)"
+spring-projects/spring-session,sample.JdbcJsonSpecialCharsAttributeTests,"failed in the isolated baseline run (no network, read-only root)"

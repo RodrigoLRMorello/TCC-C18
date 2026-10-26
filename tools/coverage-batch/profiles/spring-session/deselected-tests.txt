@@ -1,0 +1,4 @@
+com.example.SpringSessionSampleBootReactiveMaxSessionsTests
+com.example.SpringSessionSampleBootReactiveRedisIndexedApplicationTests
+sample.JdbcJsonAttributeTests
+sample.JdbcJsonSpecialCharsAttributeTests

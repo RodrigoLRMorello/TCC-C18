@@ -1,0 +1,44 @@
+{
+  "id": "junit-team/junit-framework",
+  "build": "gradle",
+  "roots": {
+    "production": [
+      "junit-jupiter-api/src/main/java",
+      "junit-jupiter-engine/src/main/java",
+      "junit-jupiter-migrationsupport/src/main/java",
+      "junit-jupiter-params/src/main/java",
+      "junit-jupiter/src/main/java",
+      "junit-platform-commons/src/main/java",
+      "junit-platform-configuration-api/src/main/java",
+      "junit-platform-configuration-processor/src/main/java",
+      "junit-platform-console/src/main/java",
+      "junit-platform-engine/src/main/java",
+      "junit-platform-launcher/src/main/java",
+      "junit-platform-reporting/src/main/java",
+      "junit-platform-suite-api/src/main/java",
+      "junit-platform-suite-engine/src/main/java",
+      "junit-platform-suite/src/main/java",
+      "junit-platform-testkit/src/main/java",
+      "junit-start/src/main/java",
+      "junit-vintage-engine/src/main/java"
+    ],
+    "tests": [
+      "junit-vintage-engine/src/test/java",
+      "jupiter-tests/src/test/java",
+      "platform-tests/src/test/java"
+    ],
+    "exclude": [
+      "documentation",
+      "platform-tooling-support-tests",
+      "graalvm",
+      "samples",
+      "buildSrc",
+      "gradle/"
+    ],
+    "excluded": []
+  },
+  "params": {},
+  "notes": "Gradle build (Kotlin DSL, multi-module). Build logic under gradle/ and the tooling tests are not production. Blocked at mining: identical package-info.java files are renamed and tie in their origin.",
+  "slug": "junit-framework",
+  "anchor": "fa76160671d042909c6cad7ff574233fe170594c"
+}

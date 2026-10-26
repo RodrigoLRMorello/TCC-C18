@@ -3,10 +3,28 @@
   "build": "gradle",
   "anchor": "645c5f6327cfe112633223dce44b78187c12bd67",
   "roots": {
-    "production": [],
-    "tests": [],
+    "production": [
+      "spring-session-core/src/main/java",
+      "spring-session-data-redis/src/main/java",
+      "spring-session-jdbc/src/main/java"
+    ],
+    "tests": [
+      "spring-session-core/src/test/java",
+      "spring-session-data-redis/src/test/java",
+      "spring-session-jdbc/src/test/java"
+    ],
+    "exclude": [
+      "samples",
+      "docs",
+      "buildSrc"
+    ],
     "excluded": []
   },
-  "params": {},
-  "notes": "Gradle multi-module build (spring-session-core, -data-redis, -jdbc, ...). The batch has no Gradle profile model yet: the plan (step 1.2) lists one, and it was not implemented. Stopped before the flow, so no window was measured. Stopped at the build stage, before any measurement: the Gradle profile model is not implemented."
+  "params": {
+    "base": "eclipse-temurin:25-jdk-noble"
+  },
+  "notes": "Gradle multi-module build (spring-session-core, -data-redis, -jdbc, ...). Production roots discovered from the tree of the anchor. Tests that need Docker/Redis may fail in the isolated environment and are deselected. Adjustment 1: the build compiles with a Java 25 toolchain and the offline build cannot download one, so the image base has JDK 25 installed. The sample tests that need Postgres and Redis (Testcontainers) fail in the isolated environment and are deselected by class in every window. Failed at cross-check in the 12-month window: RedisIndexedSessionRepository.java has 80 covered lines in the restricted run and 72 in the view derived from full, the same kind of run-to-run variation seen in tornado (tests that depend on Redis timing). Not repeated, by rule.",
+  "slug": "spring-session",
+  "adjust_rounds": 1,
+  "deselect_rounds": 1
 }
