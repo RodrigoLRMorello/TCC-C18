@@ -1,0 +1,29 @@
+{
+  "id": "apache/commons-codec",
+  "build": "maven",
+  "roots": {
+    "production": [
+      "src/main/java"
+    ],
+    "tests": [
+      "src/test/java"
+    ],
+    "exclude": [
+      "integration",
+      "samples",
+      "sample",
+      "example",
+      "benchmark",
+      "jmh",
+      "docs",
+      "buildSrc",
+      "android",
+      "graalvm"
+    ],
+    "excluded": []
+  },
+  "params": {},
+  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "slug": "commons-codec",
+  "anchor": "0e8564870d206fac24ea9df1b0c607cf6570c7b9"
+}
