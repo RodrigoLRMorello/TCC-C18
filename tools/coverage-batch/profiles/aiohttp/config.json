@@ -1,0 +1,20 @@
+{
+  "id": "aio-libs/aiohttp",
+  "build": "python",
+  "roots": {
+    "production": [
+      "aiohttp"
+    ],
+    "tests": [
+      "tests"
+    ],
+    "exclude": [
+      "benchmark"
+    ],
+    "excluded": []
+  },
+  "params": {},
+  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "slug": "aiohttp",
+  "anchor": "003336f68e6314f03b5e9f71fd1c65163cf65f7c"
+}

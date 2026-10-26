@@ -83,7 +83,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **13 de 44** (7 concluídos, 5 bloqueados, 1 com falha).
+- Repositórios processados: **14 de 44** (7 concluídos, 6 bloqueados, 1 com falha).
 - Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 7 concluídos: mínimo -0,49, mediana -0,07, máximo 0,68.
 <!-- generated:summary:end -->
 
@@ -104,7 +104,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 9 | apache/commons-codec | java | bloqueado | — / — | — | — | — | 2,5 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
 | 10 | tornadoweb/tornado | python | concluído | 35 / 23 | 83,92 | 84,60 | 1.440 | 7,0 |  |
 | 11 | apache/commons-text | java | concluído | 113 / 13 | 98,68 | 98,24 | 1.944 | 6,9 |  |
-| 12 | aio-libs/aiohttp | python | pendente | — | — | — | — | — | |
+| 12 | aio-libs/aiohttp | python | bloqueado | — / — | — | — | — | 1,3 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 13 | jhy/jsoup | java | pendente | — | — | — | — | — | |
 | 14 | spotify/luigi | python | pendente | — | — | — | — | — | |
 | 15 | mockito/mockito | java | bloqueado | — / — | — | — | — | 1,8 | mining: ambiguous-provenance: src/org/mockito/exceptions/verification/Argument |
@@ -191,6 +191,10 @@ Profile reused from the tornado check: official tornado.test.runtests runner, JU
 ### 11. apache/commons-text
 
 Default configuration of the queue: discovered roots, default exclusions. 4 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`).
+
+### 12. aio-libs/aiohttp
+
+Default configuration of the queue: discovered roots, default exclusions. **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 1
 
 ### 15. mockito/mockito
 
