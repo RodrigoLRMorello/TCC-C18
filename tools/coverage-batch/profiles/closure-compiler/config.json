@@ -1,0 +1,25 @@
+{
+  "id": "google/closure-compiler",
+  "build": "maven",
+  "roots": {
+    "production": [],
+    "tests": [],
+    "exclude": [
+      "integration",
+      "samples",
+      "sample",
+      "example",
+      "benchmark",
+      "jmh",
+      "docs",
+      "buildSrc",
+      "android",
+      "graalvm"
+    ],
+    "excluded": []
+  },
+  "params": {},
+  "notes": "Default configuration of the queue: discovered roots, default exclusions. Build system not identified by the listing; treated as Maven and may block.",
+  "slug": "closure-compiler",
+  "anchor": "d9148828a8cc98ab7ceb768c4a0d5dc35f97fbfd"
+}

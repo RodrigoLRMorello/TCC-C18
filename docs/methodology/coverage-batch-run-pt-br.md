@@ -83,7 +83,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **38 de 44** (9 concluídos, 24 bloqueados, 5 com falha).
+- Repositórios processados: **39 de 44** (9 concluídos, 25 bloqueados, 5 com falha).
 - Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 9 concluídos: mínimo -0,68, mediana -0,07, máximo 0,68.
 <!-- generated:summary:end -->
 
@@ -131,7 +131,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 36 | keras-team/keras | python | bloqueado | — / — | — | — | — | 6,7 | mining: HistoryError: ambiguous-provenance: keras_core/backend/torch/rnn.py in |
 | 37 | apache/maven | java | bloqueado | — / — | — | — | — | 3,4 | mining: HistoryError: ambiguous-provenance: impl/maven-testing/src/main/java/o |
 | 38 | sqlalchemy/sqlalchemy | python | bloqueado | — / — | — | — | — | 32,0 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
-| 39 | google/closure-compiler | java | pendente | — | — | — | — | — | |
+| 39 | google/closure-compiler | java | bloqueado | — / — | — | — | — | 0,3 | mining: HistoryError: empty-production: no production file matches the project |
 | 40 | pandas-dev/pandas | python | pendente | — | — | — | — | — | |
 | 41 | spring-projects/spring-security | java | pendente | — | — | — | — | — | |
 | 42 | google/guava | java | pendente | — | — | — | — | — | |
@@ -299,6 +299,10 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 ### 38. sqlalchemy/sqlalchemy
 
 Default configuration of the queue: discovered roots, default exclusions. **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 137
+
+### 39. google/closure-compiler
+
+Default configuration of the queue: discovered roots, default exclusions. Build system not identified by the listing; treated as Maven and may block. **Parada em `mining`:** HistoryError: empty-production: no production file matches the project profile
 <!-- generated:notes:end -->
 
 ## 6. Arquivos de dados
