@@ -105,7 +105,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 10 | tornadoweb/tornado | python | concluído | 35 / 23 | 83,92 | 84,60 | 1.440 | 7,0 |  |
 | 11 | apache/commons-text | java | concluído | 113 / 13 | 98,68 | 98,24 | 1.944 | 6,9 |  |
 | 12 | aio-libs/aiohttp | python | bloqueado | — / — | — | — | — | 1,3 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
-| 13 | jhy/jsoup | java | bloqueado | — / — | — | — | 2.631 | 1,5 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
+| 13 | jhy/jsoup | java | bloqueado | — / — | — | — | 2.631 | 1,7 | qualify: FlowError: the baseline of java-general is invalid: org/jsoup/helper/H |
 | 14 | spotify/luigi | python | bloqueado | — / — | — | — | — | 0,8 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 15 | mockito/mockito | java | bloqueado | — / — | — | — | — | 1,8 | mining: ambiguous-provenance: src/org/mockito/exceptions/verification/Argument |
 | 16 | fastapi/fastapi | python | bloqueado | — / — | — | — | 34 | 1,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
@@ -198,7 +198,7 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 
 ### 13. jhy/jsoup
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `qualify`:** FlowError: the baseline of java-general is failed-tool: the native command ended with 1
+Default configuration of the queue: discovered roots, default exclusions. **Parada em `qualify`:** FlowError: the baseline of java-general is invalid: org/jsoup/helper/HttpClientExecutor.java is not a file of the repository
 
 ### 14. spotify/luigi
 

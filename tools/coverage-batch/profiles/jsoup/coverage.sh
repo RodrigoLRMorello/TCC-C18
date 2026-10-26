@@ -44,10 +44,16 @@ if [ -s "$deselected" ]; then
 fi
 
 # The JaCoCo plugin of the project is skipped, so only this agent runs.
+# A pom may set <argLine> in its own configuration (for example the surefire plugin of jsoup), which
+# overrides -DargLine and would leave the agent out. Every <argLine> that does not already use a
+# property is made to include ${tcc.argLine}, which carries our agent and keeps the project options.
+# The rewrite is idempotent, so the baseline and the windows of the same copy get the same poms.
+find . -name pom.xml -not -path '*/target/*' -exec sed -i 's#<argLine>\([^$]\)#<argLine>${tcc.argLine} \1#g' {} +
+agent_option="-javaagent:$jacoco/jacocoagent.jar=$agent -XX:+EnableDynamicAgentLoading"
 status=0
 mvn -B -o -Dmaven.repo.local=/tmp/m2 -Dmaven.repo.local.tail=/opt/m2 -Djacoco.skip=true \
      $exclude_option \
-    "-DargLine=-javaagent:$jacoco/jacocoagent.jar=$agent -XX:+EnableDynamicAgentLoading" \
+    "-DargLine=$agent_option" "-Dtcc.argLine=$agent_option" \
     test || status=$?
 # Maven exits with 1 when tests fail; the adapter decides from the JUnit totals, so a failing suite
 # is reported there and the reports are still written. Any other code is a real failure of the build.
