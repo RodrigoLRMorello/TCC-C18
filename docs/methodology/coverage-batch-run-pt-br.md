@@ -83,7 +83,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **31 de 44** (8 concluídos, 18 bloqueados, 5 com falha).
+- Repositórios processados: **32 de 44** (8 concluídos, 19 bloqueados, 5 com falha).
 - Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 8 concluídos: mínimo -0,68, mediana -0,07, máximo 0,68.
 <!-- generated:summary:end -->
 
@@ -124,7 +124,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 29 | spring-projects/spring-batch | java | bloqueado | — / — | — | — | — | 7,1 | mining: HistoryError: ambiguous-provenance: spring-batch-infrastructure/src/ma |
 | 30 | ansible/ansible | python | bloqueado | — / — | — | — | — | 0,4 | mining: HistoryError: empty-production: no production file matches the project |
 | 31 | apache/commons-math | java | bloqueado | — / — | — | — | — | 17,4 | mining: HistoryError: ambiguous-provenance: src/java/org/apache/commons/math/a |
-| 32 | django/django | python | pendente | — | — | — | — | — | |
+| 32 | django/django | python | bloqueado | — / — | — | — | — | 6,1 | mining: HistoryError: ambiguous-provenance: django/conf/locale/fy/formats.py i |
 | 33 | FasterXML/jackson-databind | java | pendente | — | — | — | — | — | |
 | 34 | matplotlib/matplotlib | python | pendente | — | — | — | — | — | |
 | 35 | jfree/jfreechart | java | pendente | — | — | — | — | — | |
@@ -271,6 +271,10 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 ### 31. apache/commons-math
 
 Default configuration of the queue: discovered roots, default exclusions. **Parada em `mining`:** HistoryError: ambiguous-provenance: src/java/org/apache/commons/math/analysis/MultivariateRealFunction.java in 187dd35c9a6a4c727dbaa64ea4bf86a819621e42 is as similar to src/java/org/apache/commons/math/optimization/VectorialObjectiveFunction.java as to src/java/org/apache/commons/math/optimization/ScalarObjectiveFunction.java
+
+### 32. django/django
+
+Default configuration of the queue: discovered roots, default exclusions. **Parada em `mining`:** HistoryError: ambiguous-provenance: django/conf/locale/fy/formats.py in 0be7f57a9067c1596ece496e50a796b2529452bc is as similar to django/conf/locale/zh_CN/formats.py as to django/conf/locale/fy_NL/formats.py
 <!-- generated:notes:end -->
 
 ## 6. Arquivos de dados

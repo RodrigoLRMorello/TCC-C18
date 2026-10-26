@@ -1,0 +1,21 @@
+{
+  "id": "django/django",
+  "build": "python",
+  "roots": {
+    "production": [
+      "django"
+    ],
+    "tests": [
+      "django/test",
+      "tests"
+    ],
+    "exclude": [
+      "benchmark"
+    ],
+    "excluded": []
+  },
+  "params": {},
+  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "slug": "django",
+  "anchor": "45fe4636d8d147b87040170a6cee4ab036ed2324"
+}
