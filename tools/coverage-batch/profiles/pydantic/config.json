@@ -3,20 +3,18 @@
   "build": "python",
   "roots": {
     "production": [
-      "pydantic",
-      "tests"
+      "pydantic"
     ],
     "tests": [
-      "pydantic-core/tests",
       "tests"
     ],
-    "exclude": [
-      "benchmark"
-    ],
+    "exclude": [],
     "excluded": []
   },
-  "params": {},
-  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "params": {
+    "test_paths": "tests"
+  },
+  "notes": "Default configuration of the queue: discovered roots, default exclusions. Roots set by hand and the suite limited to tests/: pydantic-core/tests belongs to the Rust subproject and needs test tools that the image does not install (hypothesis).",
   "slug": "pydantic",
   "anchor": "8459f597aac7f86bf44338b7a140010f9471368f"
 }

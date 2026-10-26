@@ -1,0 +1,30 @@
+{
+  "id": "apache/commons-lang",
+  "build": "maven",
+  "roots": {
+    "production": [
+      "src/main/java"
+    ],
+    "tests": [
+      "src/test/java"
+    ],
+    "exclude": [
+      "integration",
+      "samples",
+      "sample",
+      "example",
+      "benchmark",
+      "jmh",
+      "docs",
+      "buildSrc",
+      "android",
+      "graalvm"
+    ],
+    "excluded": []
+  },
+  "params": {},
+  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "slug": "commons-lang",
+  "anchor": "34a3bd9b7d15f5aac5f30af1b5b1fd4dd9bbd7c3",
+  "deselect_rounds": 1
+}

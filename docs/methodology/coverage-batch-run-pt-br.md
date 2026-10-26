@@ -83,7 +83,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **26 de 44** (8 concluídos, 14 bloqueados, 4 com falha).
+- Repositórios processados: **27 de 44** (8 concluídos, 14 bloqueados, 5 com falha).
 - Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 8 concluídos: mínimo -0,68, mediana -0,07, máximo 0,68.
 <!-- generated:summary:end -->
 
@@ -119,7 +119,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 24 | celery/celery | python | bloqueado | — / — | — | — | 2 | 0,7 | qualify: FlowError: the baseline of python-general is invalid: the baseline did |
 | 25 | junit-team/junit-framework | java | bloqueado | — / — | — | — | — | 0,0 | mining: ambiguous-provenance: junit-jupiter-api/.../timeout/package-info.java  |
 | 26 | pydantic/pydantic | python | bloqueado | — / — | — | — | — | 1,5 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
-| 27 | apache/commons-lang | java | pendente | — | — | — | — | — | |
+| 27 | apache/commons-lang | java | falhou | 264 / 186 | 76,72 | 76,43 | 36.067 | 9,8 | cross-check: 3: differences: src/main/java/org/apache/commons/lang3/concurrent/Memo |
 | 28 | explosion/spaCy | python | pendente | — | — | — | — | — | |
 | 29 | spring-projects/spring-batch | java | pendente | — | — | — | — | — | |
 | 30 | ansible/ansible | python | pendente | — | — | — | — | — | |
@@ -251,6 +251,10 @@ Gradle build (Kotlin DSL, multi-module). Build logic under gradle/ and the tooli
 ### 26. pydantic/pydantic
 
 Default configuration of the queue: discovered roots, default exclusions. **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 4
+
+### 27. apache/commons-lang
+
+Default configuration of the queue: discovered roots, default exclusions. **Parada em `cross-check`:** 3: differences: src/main/java/org/apache/commons/lang3/concurrent/Memoizer.java: covered_branches is 5 and the full result gives 6; src/main/java/org/apache/commons/lang3/concurrent/Memoizer.java: branch_coverage is 0.833333333333 and the full result gives 1.000000000000; 9: differences: src/main/java/org/apache/commons/lang3/concurrent/Memoizer.java: covered_branches is 5 and the full result gives 6; src/main/java/org/apache/commons/lang3/concurrent/Memoizer.java: branch_coverage is 0.833333333333 and the full result gives 1.000000000000; 12: differences: src/main/java/org/apache/commons/lang3/concurrent/LazyInitializer.java: covered_branches is 6 and the full result gives 5; src/main/java/org/apache/commons/lang3/concurrent/LazyInitializer.java: branch_coverage is 1.000000000000 and the full result gives 0.833333333333 49 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`).
 <!-- generated:notes:end -->
 
 ## 6. Arquivos de dados
