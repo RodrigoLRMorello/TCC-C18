@@ -83,8 +83,8 @@ executável ficam `not-applicable`, como no contrato do piloto.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **2 de 44** (1 concluídos, 1 bloqueados, 0 com falha).
-- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 1 concluídos: mínimo -0,01, mediana -0,01, máximo -0,01.
+- Repositórios processados: **3 de 44** (2 concluídos, 1 bloqueados, 0 com falha).
+- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 2 concluídos: mínimo -0,49, mediana -0,01, máximo -0,01.
 <!-- generated:summary:end -->
 
 ## 4. Situação por repositório
@@ -94,7 +94,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 |---:|---|---|---|---:|---:|---:|---:|---:|---|
 | 1 | apache/commons-csv | java | concluído | 12 / 7 | 99,48 | 99,48 | 985 | 4,8 |  |
 | 2 | nvbn/thefuck | python | bloqueado | — / — | — | — | 1.881 | 0,3 | qualify: CoverageError: no-probe-target: no file of the 3-month window is cover |
-| 3 | FasterXML/jackson-dataformat-xml | java | pendente | — | — | — | — | — | |
+| 3 | FasterXML/jackson-dataformat-xml | java | concluído | 61 / 28 | 78,17 | 77,68 | 678 | 2,8 |  |
 | 4 | encode/httpx | python | pendente | — | — | — | — | — | |
 | 5 | spring-projects/spring-session | java | pendente | — | — | — | — | — | |
 | 6 | pallets/jinja | python | pendente | — | — | — | — | — | |
@@ -148,6 +148,10 @@ Maven, single module. First run of the generalized tooling: reproduced the numbe
 ### 2. nvbn/thefuck
 
 Python, plain package. The tests/functional folder needs Docker inside the container, so it is ignored at collection. Adjustment 1: the code imports distutils, removed in Python 3.12, so the image uses python:3.11. Adjustment 2: pytest 9 rejects marks on fixtures, which the conftest uses, so pytest 8 is installed for this repository. Production roots: thefuck/rules/test.py.py is excluded because coverage.py only discovers never-imported files whose name is a valid identifier, and 'test.py' is not, so the baseline cannot analyse it (a tool limitation, handled as a root definition, not as an adjustment round). 22 tests fail in the isolated environment and are deselected. Blocked: the last commit of the default branch is from 2024-01-25, so the 3-month and 6-month windows are empty (full 209 files, 12m and 9m 2 files); the pilot does not accept an empty restricted scope, and no file of the 3-month window exists for the restricted probe. The repository no longer meets the recent-activity criterion of the screening. **Parada em `qualify`:** CoverageError: no-probe-target: no file of the 3-month window is covered 22 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`). Rodadas de ajuste do ambiente: 2.
+
+### 3. FasterXML/jackson-dataformat-xml
+
+Maven, single module. Default branch 3.x (Jackson 3, 3.3.0-SNAPSHOT). The build generates PackageVersion.java from a template (target/generated-sources); classes without a tracked source file are left out of the JaCoCo report by the Maven driver (template fix), because the pilot maps every class to a file of the repository.
 <!-- generated:notes:end -->
 
 ## 6. Arquivos de dados

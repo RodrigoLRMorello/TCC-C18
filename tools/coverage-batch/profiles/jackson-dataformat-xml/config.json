@@ -1,0 +1,17 @@
+{
+  "id": "FasterXML/jackson-dataformat-xml",
+  "build": "maven",
+  "roots": {
+    "production": [
+      "src/main/java"
+    ],
+    "tests": [
+      "src/test/java"
+    ],
+    "excluded": []
+  },
+  "params": {},
+  "notes": "Maven, single module. Default branch 3.x (Jackson 3, 3.3.0-SNAPSHOT). The build generates PackageVersion.java from a template (target/generated-sources); classes without a tracked source file are left out of the JaCoCo report by the Maven driver (template fix), because the pilot maps every class to a file of the repository.",
+  "slug": "jackson-dataformat-xml",
+  "anchor": "2c0855d3e4821d2aa7720c09c6f6aabe66028f49"
+}

@@ -59,22 +59,47 @@ mvn -B -o -Dmaven.repo.local=/tmp/m2 -Dmaven.repo.local.tail=/opt/m2 -Djacoco.sk
     echo '</testsuites>'
 } > "$output/junit/TEST-surefire.xml"
 
-# The report reads only the class files of the filter, so that it respects the scope too.
+# The report reads only production classes that trace to a file of the repository. Classes the build
+# generates from templates or annotation processors (target/generated-sources) have no tracked
+# source file, and the pilot maps every class to one, so they are left out of the report. When a
+# filter is given, the report reads only the class files of the filter, so it respects the scope too.
 classdirs=$(find . -type d -path '*/target/classes' | LC_ALL=C sort)
 sources=""
 for root in {{PRODUCTION_ROOTS}}; do sources="$sources --sourcefiles $root"; done
-set --
+find . -path '*/target/generated-sources/*' -name '*.java' \
+    | sed -e 's#.*/target/generated-sources/[^/]*/##' -e 's#\.java$##' \
+    | sed -e 's#[.$]#\\&#g' | LC_ALL=C sort -u > /tmp/generated.txt
+: > /tmp/generated-patterns.txt
+while IFS= read -r name || [ -n "$name" ]; do
+    printf '/%s\\.class$\n/%s\\$[^/]*\\.class$\n' "$name" "$name" >> /tmp/generated-patterns.txt
+done < /tmp/generated.txt
+echo "generated classes left out of the report: $(wc -l < /tmp/generated.txt)"
+# The class files of the report are staged in one folder (no argument list limit, and the JaCoCo
+# command line does not read argument files).
+rm -rf /tmp/report-classes && mkdir -p /tmp/report-classes
+: > /tmp/report-list.txt
 if [ -n "$filter" ]; then
     while IFS= read -r class || [ -n "$class" ]; do
         path="$(printf '%s' "$class" | tr . /).class"
         for dir in $classdirs; do
-            if [ -f "$dir/$path" ]; then set -- "$@" --classfiles "$dir/$path"; fi
+            if [ -f "$dir/$path" ]; then printf '%s\n' "$dir/$path" >> /tmp/report-list.txt; fi
         done
     done < "$filter"
 else
-    for dir in $classdirs; do set -- "$@" --classfiles "$dir"; done
+    for dir in $classdirs; do
+        find "$dir" -name '*.class' >> /tmp/report-list.txt
+    done
+    if [ -s /tmp/generated-patterns.txt ]; then
+        grep -Evf /tmp/generated-patterns.txt /tmp/report-list.txt > /tmp/report-list.kept || true
+        mv /tmp/report-list.kept /tmp/report-list.txt
+    fi
 fi
-java -XX:-UsePerfData -jar "$jacoco/jacococli.jar" report "$output/jacoco.exec" "$@" \
+# "<dir>/<class path>" becomes "<class path>" in the staging folder.
+for dir in $classdirs; do
+    grep -F "$dir/" /tmp/report-list.txt | sed "s#^$dir/##" | (cd "$dir" && tar -T - -cf -) | tar -x -C /tmp/report-classes
+done
+echo "classes in the report: $(find /tmp/report-classes -name '*.class' | wc -l)"
+java -XX:-UsePerfData -jar "$jacoco/jacococli.jar" report "$output/jacoco.exec" --classfiles /tmp/report-classes \
     $sources --name {{SLUG}} --xml "$output/jacoco.xml"
 java -XX:-UsePerfData -jar "$jacoco/jacococli.jar" execinfo "$output/jacoco.exec" \
     > "$output/execinfo.txt"
