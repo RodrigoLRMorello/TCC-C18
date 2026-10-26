@@ -83,7 +83,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **8 de 44** (4 concluídos, 3 bloqueados, 1 com falha).
+- Repositórios processados: **9 de 44** (4 concluídos, 4 bloqueados, 1 com falha).
 - Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 4 concluídos: mínimo -0,49, mediana -0,01, máximo 0,51.
 <!-- generated:summary:end -->
 
@@ -98,7 +98,8 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 4 | encode/httpx | python | concluído | 23 / 2 | 99,49 | 100,00 | 1.414 | 2,3 |  |
 | 5 | spring-projects/spring-session | java | falhou | 118 / 14 | 20,36 | 27,94 | 19 | 15,5 | cross-check: 12: differences: spring-session-data-redis/src/main/java/org/springfra |
 | 6 | pallets/jinja | python | concluído | 25 / 23 | 90,73 | 90,67 | 911 | 1,8 |  |
-| 7 | google/gson | java | pendente | — | — | — | — | — | |
+| 7 | google/gson | java | bloqueado | — / — | — | — | — | 1,2 | build: RuntimeError: image build failed: t.failure.ignore=true test \
+  24 /  |
 | 8 | pallets/werkzeug | python | pendente | — | — | — | — | — | |
 | 9 | apache/commons-codec | java | pendente | — | — | — | — | — | |
 | 10 | tornadoweb/tornado | python | pendente | — | — | — | — | — | |
@@ -164,6 +165,16 @@ Gradle multi-module build (spring-session-core, -data-redis, -jdbc, ...). Produc
 ### 6. pallets/jinja
 
 Default configuration of the queue: discovered roots, default exclusions.
+
+### 7. google/gson
+
+Default configuration of the queue: discovered roots, default exclusions. **Parada em `build`:** RuntimeError: image build failed: t.failure.ignore=true test \
+  24 | >>>     && rm -rf /tmp/anchor /tmp/prefetch.exec \
+  25 | >>>     && chmod -R a+rX /opt/m2
+  26 |     
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c cd /tmp/anchor     && mvn -B -Dmaven.repo.local=/opt/m2 -Djacoco.skip=true          \"-DargLine=-javaagent:/opt/jacoco/jacocoagent.jar=destfile=/tmp/prefetch.exec -XX:+EnableDynamicAgentLoading\"         -DskipTests=false -Dmaven.test.failure.ignore=true test     && rm -rf /tmp/anchor /tmp/prefetch.exec     && chmod -R a+rX /opt/m2" did not complete successfully: exit code: 1
+
 
 ### 15. mockito/mockito
 
