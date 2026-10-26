@@ -83,7 +83,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **32 de 44** (8 concluídos, 19 bloqueados, 5 com falha).
+- Repositórios processados: **33 de 44** (8 concluídos, 20 bloqueados, 5 com falha).
 - Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 8 concluídos: mínimo -0,68, mediana -0,07, máximo 0,68.
 <!-- generated:summary:end -->
 
@@ -125,7 +125,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 30 | ansible/ansible | python | bloqueado | — / — | — | — | — | 0,4 | mining: HistoryError: empty-production: no production file matches the project |
 | 31 | apache/commons-math | java | bloqueado | — / — | — | — | — | 17,4 | mining: HistoryError: ambiguous-provenance: src/java/org/apache/commons/math/a |
 | 32 | django/django | python | bloqueado | — / — | — | — | — | 6,1 | mining: HistoryError: ambiguous-provenance: django/conf/locale/fy/formats.py i |
-| 33 | FasterXML/jackson-databind | java | pendente | — | — | — | — | — | |
+| 33 | FasterXML/jackson-databind | java | bloqueado | — / — | — | — | — | 4,5 | mining: HistoryError: ambiguous-provenance: src/main/java/tools/jackson/databi |
 | 34 | matplotlib/matplotlib | python | pendente | — | — | — | — | — | |
 | 35 | jfree/jfreechart | java | pendente | — | — | — | — | — | |
 | 36 | keras-team/keras | python | pendente | — | — | — | — | — | |
@@ -275,6 +275,10 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 ### 32. django/django
 
 Default configuration of the queue: discovered roots, default exclusions. **Parada em `mining`:** HistoryError: ambiguous-provenance: django/conf/locale/fy/formats.py in 0be7f57a9067c1596ece496e50a796b2529452bc is as similar to django/conf/locale/zh_CN/formats.py as to django/conf/locale/fy_NL/formats.py
+
+### 33. FasterXML/jackson-databind
+
+Default configuration of the queue: discovered roots, default exclusions. **Parada em `mining`:** HistoryError: ambiguous-provenance: src/main/java/tools/jackson/databind/ObjectMapper.java in 1b3a29ab27890a96f0d6adaeca9b6ce4e28763dc is as similar to backup/ObjectMapper.java as to src/main/java/com/fasterxml/jackson/databind/ObjectMapper.java
 <!-- generated:notes:end -->
 
 ## 6. Arquivos de dados
