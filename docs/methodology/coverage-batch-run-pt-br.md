@@ -83,7 +83,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **40 de 44** (9 concluídos, 26 bloqueados, 5 com falha).
+- Repositórios processados: **41 de 44** (9 concluídos, 27 bloqueados, 5 com falha).
 - Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 9 concluídos: mínimo -0,68, mediana -0,07, máximo 0,68.
 <!-- generated:summary:end -->
 
@@ -133,7 +133,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 38 | sqlalchemy/sqlalchemy | python | bloqueado | — / — | — | — | — | 32,0 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 39 | google/closure-compiler | java | bloqueado | — / — | — | — | — | 0,3 | mining: HistoryError: empty-production: no production file matches the project |
 | 40 | pandas-dev/pandas | python | bloqueado | — / — | — | — | — | 14,2 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
-| 41 | spring-projects/spring-security | java | pendente | — | — | — | — | — | |
+| 41 | spring-projects/spring-security | java | bloqueado | — / — | — | — | — | 7,6 | mining: HistoryError: ambiguous-provenance: web/src/main/java/org/springframew |
 | 42 | google/guava | java | pendente | — | — | — | — | — | |
 | 43 | spring-projects/spring-boot | java | pendente | — | — | — | — | — | |
 | 44 | spring-projects/spring-framework | java | pendente | — | — | — | — | — | |
@@ -307,6 +307,10 @@ Default configuration of the queue: discovered roots, default exclusions. Build 
 ### 40. pandas-dev/pandas
 
 Default configuration of the queue: discovered roots, default exclusions. **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 4
+
+### 41. spring-projects/spring-security
+
+Default configuration of the queue: discovered roots, default exclusions. **Parada em `mining`:** HistoryError: ambiguous-provenance: web/src/main/java/org/springframework/security/web/util/matcher/ELRequestMatcher.java in 51171efa7a9c476360f300504a46f6a266a2412d is as similar to web/src/main/java/org/springframework/security/web/util/ELRequestMatcher.java as to web/src/main/java/org/springframework/security/web/util/matchers/ELRequestMatcher.java
 <!-- generated:notes:end -->
 
 ## 6. Arquivos de dados

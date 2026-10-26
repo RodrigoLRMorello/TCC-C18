@@ -14,8 +14,13 @@
     ],
     "excluded": []
   },
-  "params": {},
-  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "params": {
+    "install": "python -m pip install -q -U pip >/dev/null 2>&1 || true; pip install --no-cache-dir --group tests >/dev/null 2>&1 || true; pip install --no-cache-dir . || true; cd /opt/venv/lib/python3.12/site-packages && find pandas -name '*.so' > /tmp/so-list.txt && tar -cf /opt/coverage/generated-compiled.tar -T /tmp/so-list.txt 2>/dev/null || true; cd /tmp/anchor; true",
+    "pre_run": "tar -xf /opt/coverage/generated-compiled.tar 2>/dev/null || true",
+    "test_paths": "pandas"
+  },
+  "notes": "Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: pandas compiled extensions (pandas._libs.*) exist only in the installed package; kept at install, restored into the run copy before the measured run (same approach as spaCy).",
   "slug": "pandas",
-  "anchor": "ecdb4258a39cdfc8ba70ce1aa3edda1615b1defc"
+  "anchor": "ecdb4258a39cdfc8ba70ce1aa3edda1615b1defc",
+  "adjust_rounds": 1
 }
