@@ -3,10 +3,12 @@
   "build": "maven",
   "roots": {
     "production": [
-      "src/main/java"
+      "src/main/java",
+      "src/main/java11"
     ],
     "tests": [
-      "src/test/java"
+      "src/test/java",
+      "src/test/java11"
     ],
     "exclude": [
       "integration",
@@ -23,7 +25,7 @@
     "excluded": []
   },
   "params": {},
-  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "notes": "Default configuration of the queue: discovered roots, default exclusions. Roots set by hand: src/main/java11 is a multi-release source folder (Java 11 classes under META-INF/versions/11), which the discovery does not recognise; it is production code.",
   "slug": "jsoup",
   "anchor": "0c508f17a52d294aa846f4cbca312b2e65e9f94f"
 }

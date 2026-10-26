@@ -106,7 +106,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 11 | apache/commons-text | java | concluído | 113 / 13 | 98,68 | 98,24 | 1.944 | 6,9 |  |
 | 12 | aio-libs/aiohttp | python | bloqueado | — / — | — | — | — | 1,3 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 13 | jhy/jsoup | java | bloqueado | — / — | — | — | 2.631 | 1,7 | qualify: FlowError: the baseline of java-general is invalid: org/jsoup/helper/H |
-| 14 | spotify/luigi | python | bloqueado | — / — | — | — | — | 0,8 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
+| 14 | spotify/luigi | python | bloqueado | — / — | — | — | 69 | 0,8 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 15 | mockito/mockito | java | bloqueado | — / — | — | — | — | 1,8 | mining: ambiguous-provenance: src/org/mockito/exceptions/verification/Argument |
 | 16 | fastapi/fastapi | python | bloqueado | — / — | — | — | 34 | 1,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 17 | apache/commons-configuration | java | falhou | 267 / 30 | 91,60 | 93,68 | 2.935 | 7,5 | cross-check: 6: differences: src/main/java/org/apache/commons/configuration2/tree/I |
@@ -202,7 +202,7 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 
 ### 14. spotify/luigi
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 4
+Default configuration of the queue: discovered roots, default exclusions. **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 2
 
 ### 15. mockito/mockito
 
