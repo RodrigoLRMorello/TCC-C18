@@ -83,7 +83,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **24 de 44** (8 concluídos, 12 bloqueados, 4 com falha).
+- Repositórios processados: **25 de 44** (8 concluídos, 13 bloqueados, 4 com falha).
 - Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 8 concluídos: mínimo -0,68, mediana -0,07, máximo 0,68.
 <!-- generated:summary:end -->
 
@@ -116,7 +116,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 21 | apache/commons-collections | java | concluído | 367 / 105 | 89,54 | 88,86 | 22.257 | 41,9 |  |
 | 22 | pytest-dev/pytest | python | bloqueado | — / — | — | — | — | 1,2 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 23 | apache/commons-compress | java | falhou | 425 / 66 | 87,76 | 90,91 | 3.460 | 9,3 | cross-check: 3: differences: src/main/java/org/apache/commons/compress/archivers/se |
-| 24 | celery/celery | python | pendente | — | — | — | — | — | |
+| 24 | celery/celery | python | bloqueado | — / — | — | — | 2 | 0,7 | qualify: FlowError: the baseline of python-general is invalid: the baseline did |
 | 25 | junit-team/junit-framework | java | bloqueado | — / — | — | — | — | 0,0 | mining: ambiguous-provenance: junit-jupiter-api/.../timeout/package-info.java  |
 | 26 | pydantic/pydantic | python | pendente | — | — | — | — | — | |
 | 27 | apache/commons-lang | java | pendente | — | — | — | — | — | |
@@ -239,6 +239,10 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 ### 23. apache/commons-compress
 
 Default configuration of the queue: discovered roots, default exclusions. **Parada em `cross-check`:** 3: differences: src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java: covered_lines is 939 and the full result gives 938; src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java: missed_lines is 77 and the full result gives 78; src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java: line_coverage is 0.924212598425 and the full result gives 0.923228346457; 6: differences: src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java: covered_lines is 939 and the full result gives 938; src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java: missed_lines is 77 and the full result gives 78; src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java: line_coverage is 0.924212598425 and the full result gives 0.923228346457; 9: differences: src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java: covered_lines is 939 and the full result gives 938; src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java: missed_lines is 77 and the full result gives 78; src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java: line_coverage is 0.924212598425 and the full result gives 0.923228346457; 12: differences: src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java: covered_lines is 939 and the full result gives 938; src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java: missed_lines is 77 and the full result gives 78; src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java: line_coverage is 0.924212598425 and the full result gives 0.923228346457 5 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`).
+
+### 24. celery/celery
+
+Default configuration of the queue: discovered roots, default exclusions. **Parada em `qualify`:** FlowError: the baseline of python-general is invalid: the baseline did not analyse ['t/benchmarks/bench_worker.py'] 337 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`).
 
 ### 25. junit-team/junit-framework
 

@@ -1,0 +1,22 @@
+{
+  "id": "celery/celery",
+  "build": "python",
+  "roots": {
+    "production": [
+      "celery",
+      "t"
+    ],
+    "tests": [
+      "t/smoke/tests"
+    ],
+    "exclude": [
+      "benchmark"
+    ],
+    "excluded": []
+  },
+  "params": {},
+  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "slug": "celery",
+  "anchor": "6ef562b9c5bb3c7493a177f96b72585b61951213",
+  "deselect_rounds": 1
+}
