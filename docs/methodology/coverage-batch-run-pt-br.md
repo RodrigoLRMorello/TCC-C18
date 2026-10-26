@@ -116,7 +116,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 21 | apache/commons-collections | java | concluído | 367 / 105 | 89,54 | 88,86 | 22.257 | 41,9 |  |
 | 22 | pytest-dev/pytest | python | bloqueado | — / — | — | — | 1 | 1,1 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 23 | apache/commons-compress | java | falhou | 425 / 66 | 87,76 | 90,91 | 3.460 | 9,3 | cross-check: 3: differences: src/main/java/org/apache/commons/compress/archivers/se |
-| 24 | celery/celery | python | bloqueado | — / — | — | — | 2 | 0,7 | qualify: FlowError: the baseline of python-general is invalid: the baseline did |
+| 24 | celery/celery | python | bloqueado | — / — | — | — | 9 | 2,9 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 25 | junit-team/junit-framework | java | bloqueado | — / — | — | — | — | 0,0 | mining: ambiguous-provenance: junit-jupiter-api/.../timeout/package-info.java  |
 | 26 | pydantic/pydantic | python | bloqueado | — / — | — | — | — | 1,5 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 27 | apache/commons-lang | java | falhou | 264 / 186 | 76,72 | 76,43 | 36.067 | 9,8 | cross-check: 3: differences: src/main/java/org/apache/commons/lang3/concurrent/Memo |
@@ -242,7 +242,7 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 
 ### 24. celery/celery
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `qualify`:** FlowError: the baseline of python-general is invalid: the baseline did not analyse ['t/benchmarks/bench_worker.py'] 337 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`).
+Default configuration of the queue: discovered roots, default exclusions. Roots set by hand: the discovery took the t/ folder (tests and benchmarks) as production, and the report cannot analyse t/benchmarks/bench_worker.py. **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 2 337 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`).
 
 ### 25. junit-team/junit-framework
 

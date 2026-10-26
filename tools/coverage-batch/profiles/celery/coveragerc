@@ -9,7 +9,7 @@ relative_files = True
 parallel = False
 cover_pylib = False
 omit =
-    t/smoke/tests/*
+    t/*
 
 [report]
 exclude_lines =
