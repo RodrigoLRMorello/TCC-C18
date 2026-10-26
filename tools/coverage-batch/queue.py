@@ -76,7 +76,12 @@ def summary(slug: str) -> dict | None:
 def main() -> int:
     with (DATA / "coverage-batch-order.csv").open(newline="", encoding="utf-8") as handle:
         order = list(csv.DictReader(handle))
-    finished = done_repositories()
+    # "queue.py repo1 repo2 ..." reruns exactly those repositories, in the order given, even if saved.
+    only = sys.argv[1:]
+    if only:
+        by_id = {item["repo_id"]: item for item in order}
+        order = [by_id[repo] for repo in only]
+    finished = set() if only else done_repositories()
     for item in order:
         repo_id = item["repo_id"]
         if repo_id in finished:

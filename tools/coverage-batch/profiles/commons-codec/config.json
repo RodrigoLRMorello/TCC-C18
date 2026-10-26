@@ -25,5 +25,6 @@
   "params": {},
   "notes": "Default configuration of the queue: discovered roots, default exclusions.",
   "slug": "commons-codec",
-  "anchor": "0e8564870d206fac24ea9df1b0c607cf6570c7b9"
+  "anchor": "0e8564870d206fac24ea9df1b0c607cf6570c7b9",
+  "deselect_rounds": 1
 }

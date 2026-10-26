@@ -426,3 +426,4 @@ apache/commons-lang,org.apache.commons.lang3.time.InstantsTest,"failed in the is
 apache/commons-lang,org.apache.commons.lang3.time.StopWatchTest,"failed in the isolated baseline run (no network, read-only root)"
 apache/commons-lang,org.apache.commons.lang3.time.TimeZonesTest,"failed in the isolated baseline run (no network, read-only root)"
 apache/commons-lang,org.apache.commons.lang3.time.WeekYearTest,"failed in the isolated baseline run (no network, read-only root)"
+apache/commons-codec,org.apache.commons.codec.digest.GitIdentifiersTest,"failed in the isolated baseline run (no network, read-only root)"

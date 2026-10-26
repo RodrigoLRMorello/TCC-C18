@@ -83,8 +83,8 @@ executável ficam `not-applicable`, como no contrato do piloto.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **44 de 44** (9 concluídos, 30 bloqueados, 5 com falha).
-- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 9 concluídos: mínimo -0,68, mediana -0,07, máximo 0,68.
+- Repositórios processados: **44 de 44** (10 concluídos, 29 bloqueados, 5 com falha).
+- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 10 concluídos: mínimo -0,68, mediana -0,07, máximo 0,68.
 <!-- generated:summary:end -->
 
 ## 4. Situação por repositório
@@ -101,7 +101,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 7 | google/gson | java | bloqueado | — / — | — | — | — | 1,2 | build: RuntimeError: image build failed: t.failure.ignore=true test \
   24 /  |
 | 8 | pallets/werkzeug | python | concluído | 54 / 49 | 79,27 | 79,19 | 1.018 | 3,9 |  |
-| 9 | apache/commons-codec | java | bloqueado | — / — | — | — | — | 2,5 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
+| 9 | apache/commons-codec | java | concluído | 90 / 59 | 94,17 | 94,08 | 19.818 | 5,9 |  |
 | 10 | tornadoweb/tornado | python | concluído | 35 / 23 | 83,92 | 84,60 | 1.440 | 7,0 |  |
 | 11 | apache/commons-text | java | concluído | 113 / 13 | 98,68 | 98,24 | 1.944 | 6,9 |  |
 | 12 | aio-libs/aiohttp | python | bloqueado | — / — | — | — | — | 1,3 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
@@ -182,7 +182,7 @@ Default configuration of the queue: discovered roots, default exclusions.
 
 ### 9. apache/commons-codec
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `qualify`:** FlowError: the baseline of java-general is failed-tool: the native command ended with 1
+Default configuration of the queue: discovered roots, default exclusions. 1 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`).
 
 ### 10. tornadoweb/tornado
 
