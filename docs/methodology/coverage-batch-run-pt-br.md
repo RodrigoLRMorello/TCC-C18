@@ -120,7 +120,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 25 | junit-team/junit-framework | java | bloqueado | — / — | — | — | — | 0,0 | mining: ambiguous-provenance: junit-jupiter-api/.../timeout/package-info.java  |
 | 26 | pydantic/pydantic | python | bloqueado | — / — | — | — | 1 | 1,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 27 | apache/commons-lang | java | falhou | 264 / 186 | 76,72 | 76,43 | 36.067 | 9,8 | cross-check: 3: differences: src/main/java/org/apache/commons/lang3/concurrent/Memo |
-| 28 | explosion/spaCy | python | bloqueado | — / — | — | — | — | 10,5 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
+| 28 | explosion/spaCy | python | bloqueado | — / — | — | — | — | 10,9 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 29 | spring-projects/spring-batch | java | bloqueado | — / — | — | — | — | 7,1 | mining: HistoryError: ambiguous-provenance: spring-batch-infrastructure/src/ma |
 | 30 | ansible/ansible | python | bloqueado | — / — | — | — | — | 0,4 | mining: HistoryError: empty-production: no production file matches the project |
 | 31 | apache/commons-math | java | bloqueado | — / — | — | — | — | 17,4 | mining: HistoryError: ambiguous-provenance: src/java/org/apache/commons/math/a |
@@ -258,7 +258,7 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 
 ### 28. explosion/spaCy
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 4
+Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: spacy.symbols and the other compiled extensions exist only in the installed package; the install step keeps the .so files and the driver puts them in the run copy before the measured run. **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 4 Rodadas de ajuste do ambiente: 1.
 
 ### 29. spring-projects/spring-batch
 

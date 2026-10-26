@@ -173,8 +173,9 @@ def main(slug: str) -> int:
         if config["roots"]["production"] == ["auto"]:
             discover = discover_python_roots if config["build"] == "python" else discover_roots
             production, tests = discover(clone_dir, anchor, config["roots"].get("exclude", []))
-            config["roots"]["production"], config["roots"]["tests"] = production, tests
-            save_config(config)
+            if production:
+                config["roots"]["production"], config["roots"]["tests"] = production, tests
+                save_config(config)
             log(f"{slug}: {len(production)} production roots and {len(tests)} test roots discovered")
 
         stage = "mining"

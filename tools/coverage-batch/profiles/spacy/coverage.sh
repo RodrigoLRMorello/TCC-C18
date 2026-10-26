@@ -40,7 +40,7 @@ fi
 entries=$(tr '\n' ',' < "$scope" | sed 's/,*$//')
 mkdir -p "$output/junit"
 cd "$repo"
-true
+tar -xf /opt/coverage/generated-compiled.tar 2>/dev/null || true
 export PYTHONPATH="$repo:$repo/src"
 export PYTHONDONTWRITEBYTECODE=1
 export COVERAGE_FILE="$output/coverage.data"
