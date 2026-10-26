@@ -118,7 +118,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 23 | apache/commons-compress | java | falhou | 425 / 66 | 87,76 | 90,91 | 3.460 | 9,3 | cross-check: 3: differences: src/main/java/org/apache/commons/compress/archivers/se |
 | 24 | celery/celery | python | bloqueado | — / — | — | — | 9 | 2,9 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 25 | junit-team/junit-framework | java | bloqueado | — / — | — | — | — | 0,0 | mining: ambiguous-provenance: junit-jupiter-api/.../timeout/package-info.java  |
-| 26 | pydantic/pydantic | python | bloqueado | — / — | — | — | — | 1,5 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
+| 26 | pydantic/pydantic | python | bloqueado | — / — | — | — | 1 | 1,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 27 | apache/commons-lang | java | falhou | 264 / 186 | 76,72 | 76,43 | 36.067 | 9,8 | cross-check: 3: differences: src/main/java/org/apache/commons/lang3/concurrent/Memo |
 | 28 | explosion/spaCy | python | bloqueado | — / — | — | — | — | 10,5 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 29 | spring-projects/spring-batch | java | bloqueado | — / — | — | — | — | 7,1 | mining: HistoryError: ambiguous-provenance: spring-batch-infrastructure/src/ma |
@@ -250,7 +250,7 @@ Gradle build (Kotlin DSL, multi-module). Build logic under gradle/ and the tooli
 
 ### 26. pydantic/pydantic
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 4
+Default configuration of the queue: discovered roots, default exclusions. Roots set by hand and the suite limited to tests/: pydantic-core/tests belongs to the Rust subproject and needs test tools that the image does not install (hypothesis). **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 3
 
 ### 27. apache/commons-lang
 

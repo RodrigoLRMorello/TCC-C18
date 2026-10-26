@@ -11,9 +11,12 @@
     "exclude": [],
     "excluded": []
   },
-  "params": {},
-  "notes": "Default configuration of the queue: discovered roots, default exclusions. Roots set by hand: the discovery took the t/ folder (tests and benchmarks) as production, and the report cannot analyse t/benchmarks/bench_worker.py.",
+  "params": {
+    "pytest_options": "-o addopts= --ignore=t/integration --ignore=t/benchmarks"
+  },
+  "notes": "Default configuration of the queue: discovered roots, default exclusions. Roots set by hand: the discovery took the t/ folder (tests and benchmarks) as production, and the report cannot analyse t/benchmarks/bench_worker.py. Adjustment 1: t/integration needs a database broker and is not collected (--ignore), together with t/benchmarks.",
   "slug": "celery",
   "anchor": "6ef562b9c5bb3c7493a177f96b72585b61951213",
-  "deselect_rounds": 1
+  "deselect_rounds": 1,
+  "adjust_rounds": 1
 }
