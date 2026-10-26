@@ -83,7 +83,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **29 de 44** (8 concluídos, 16 bloqueados, 5 com falha).
+- Repositórios processados: **30 de 44** (8 concluídos, 17 bloqueados, 5 com falha).
 - Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 8 concluídos: mínimo -0,68, mediana -0,07, máximo 0,68.
 <!-- generated:summary:end -->
 
@@ -122,7 +122,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 27 | apache/commons-lang | java | falhou | 264 / 186 | 76,72 | 76,43 | 36.067 | 9,8 | cross-check: 3: differences: src/main/java/org/apache/commons/lang3/concurrent/Memo |
 | 28 | explosion/spaCy | python | bloqueado | — / — | — | — | — | 10,5 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 29 | spring-projects/spring-batch | java | bloqueado | — / — | — | — | — | 7,1 | mining: HistoryError: ambiguous-provenance: spring-batch-infrastructure/src/ma |
-| 30 | ansible/ansible | python | pendente | — | — | — | — | — | |
+| 30 | ansible/ansible | python | bloqueado | — / — | — | — | — | 0,4 | mining: HistoryError: empty-production: no production file matches the project |
 | 31 | apache/commons-math | java | pendente | — | — | — | — | — | |
 | 32 | django/django | python | pendente | — | — | — | — | — | |
 | 33 | FasterXML/jackson-databind | java | pendente | — | — | — | — | — | |
@@ -263,6 +263,10 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 ### 29. spring-projects/spring-batch
 
 Default configuration of the queue: discovered roots, default exclusions. **Parada em `mining`:** HistoryError: ambiguous-provenance: spring-batch-infrastructure/src/main/java/org/springframework/batch/item/ReaderNotOpenException.java in 8c2901093ed7b68be250aeb5b9d68592b8fa102b is as similar to spring-batch-infrastructure/src/main/java/org/springframework/batch/item/exception/FlushFailedException.java as to spring-batch-infrastructure/src/main/java/org/springframework/batch/item/exception/ClearFailedException.java
+
+### 30. ansible/ansible
+
+Default configuration of the queue: discovered roots, default exclusions. **Parada em `mining`:** HistoryError: empty-production: no production file matches the project profile
 <!-- generated:notes:end -->
 
 ## 6. Arquivos de dados

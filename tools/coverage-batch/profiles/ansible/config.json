@@ -1,0 +1,21 @@
+{
+  "id": "ansible/ansible",
+  "build": "python",
+  "roots": {
+    "production": [],
+    "tests": [
+      "hacking/tests",
+      "lib/ansible/_internal/ansible_collections/ansible/_protomatter/plugins/test",
+      "lib/ansible/plugins/test",
+      "test"
+    ],
+    "exclude": [
+      "benchmark"
+    ],
+    "excluded": []
+  },
+  "params": {},
+  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "slug": "ansible",
+  "anchor": "4761c59c9639ff70d4db2b91b7361e121d482301"
+}
