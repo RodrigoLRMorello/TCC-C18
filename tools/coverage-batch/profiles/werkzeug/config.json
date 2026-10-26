@@ -1,0 +1,20 @@
+{
+  "id": "pallets/werkzeug",
+  "build": "python",
+  "roots": {
+    "production": [
+      "src/werkzeug"
+    ],
+    "tests": [
+      "tests"
+    ],
+    "exclude": [
+      "benchmark"
+    ],
+    "excluded": []
+  },
+  "params": {},
+  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "slug": "werkzeug",
+  "anchor": "b73dce5a2ce14f7c7fd645699d1d878de48d2948"
+}

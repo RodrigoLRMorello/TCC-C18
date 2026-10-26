@@ -83,8 +83,8 @@ executável ficam `not-applicable`, como no contrato do piloto.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **9 de 44** (4 concluídos, 4 bloqueados, 1 com falha).
-- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 4 concluídos: mínimo -0,49, mediana -0,01, máximo 0,51.
+- Repositórios processados: **10 de 44** (5 concluídos, 4 bloqueados, 1 com falha).
+- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 5 concluídos: mínimo -0,49, mediana -0,07, máximo 0,51.
 <!-- generated:summary:end -->
 
 ## 4. Situação por repositório
@@ -100,7 +100,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 6 | pallets/jinja | python | concluído | 25 / 23 | 90,73 | 90,67 | 911 | 1,8 |  |
 | 7 | google/gson | java | bloqueado | — / — | — | — | — | 1,2 | build: RuntimeError: image build failed: t.failure.ignore=true test \
   24 /  |
-| 8 | pallets/werkzeug | python | pendente | — | — | — | — | — | |
+| 8 | pallets/werkzeug | python | concluído | 54 / 49 | 79,27 | 79,19 | 1.018 | 3,9 |  |
 | 9 | apache/commons-codec | java | pendente | — | — | — | — | — | |
 | 10 | tornadoweb/tornado | python | pendente | — | — | — | — | — | |
 | 11 | apache/commons-text | java | pendente | — | — | — | — | — | |
@@ -175,6 +175,10 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 --------------------
 ERROR: failed to build: failed to solve: process "/bin/sh -c cd /tmp/anchor     && mvn -B -Dmaven.repo.local=/opt/m2 -Djacoco.skip=true          \"-DargLine=-javaagent:/opt/jacoco/jacocoagent.jar=destfile=/tmp/prefetch.exec -XX:+EnableDynamicAgentLoading\"         -DskipTests=false -Dmaven.test.failure.ignore=true test     && rm -rf /tmp/anchor /tmp/prefetch.exec     && chmod -R a+rX /opt/m2" did not complete successfully: exit code: 1
 
+
+### 8. pallets/werkzeug
+
+Default configuration of the queue: discovered roots, default exclusions.
 
 ### 15. mockito/mockito
 
