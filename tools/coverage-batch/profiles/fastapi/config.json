@@ -1,0 +1,21 @@
+{
+  "id": "fastapi/fastapi",
+  "build": "python",
+  "roots": {
+    "production": [
+      "fastapi",
+      "tests"
+    ],
+    "tests": [
+      "tests"
+    ],
+    "exclude": [
+      "benchmark"
+    ],
+    "excluded": []
+  },
+  "params": {},
+  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "slug": "fastapi",
+  "anchor": "79cab5bed28b24d92c185d236feb33f5783dfeb3"
+}

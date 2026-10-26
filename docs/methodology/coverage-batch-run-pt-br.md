@@ -83,7 +83,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **16 de 44** (7 concluídos, 8 bloqueados, 1 com falha).
+- Repositórios processados: **17 de 44** (7 concluídos, 9 bloqueados, 1 com falha).
 - Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 7 concluídos: mínimo -0,49, mediana -0,07, máximo 0,68.
 <!-- generated:summary:end -->
 
@@ -108,7 +108,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 13 | jhy/jsoup | java | bloqueado | — / — | — | — | 2.631 | 1,5 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
 | 14 | spotify/luigi | python | bloqueado | — / — | — | — | — | 0,8 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 15 | mockito/mockito | java | bloqueado | — / — | — | — | — | 1,8 | mining: ambiguous-provenance: src/org/mockito/exceptions/verification/Argument |
-| 16 | fastapi/fastapi | python | pendente | — | — | — | — | — | |
+| 16 | fastapi/fastapi | python | bloqueado | — / — | — | — | 34 | 1,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 17 | apache/commons-configuration | java | pendente | — | — | — | — | — | |
 | 18 | sanic-org/sanic | python | pendente | — | — | — | — | — | |
 | 19 | FasterXML/jackson-core | java | pendente | — | — | — | — | — | |
@@ -207,6 +207,10 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 ### 15. mockito/mockito
 
 Gradle build (Kotlin DSL, multi-module). Production roots discovered from the tree of the anchor. Blocked at mining: a renamed file has a tie in its origin (ArgumentsAreDifferentException.java, cf55a936), which the pilot rule rejects. The Gradle model itself was not reached. **Parada em `mining`:** ambiguous-provenance: src/org/mockito/exceptions/verification/ArgumentsAreDifferentException.java in cf55a936 is as similar to NeverWantedButInvoked.java as to InvocationDiffersFromActual.java; the pilot rejects a tie in the origin of a renamed file instead of choosing one
+
+### 16. fastapi/fastapi
+
+Default configuration of the queue: discovered roots, default exclusions. **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 2
 
 ### 25. junit-team/junit-framework
 

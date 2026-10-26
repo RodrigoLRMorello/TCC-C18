@@ -83,7 +83,9 @@ def render_profile(config: dict[str, Any]) -> Path:
         "MVN_OPTIONS": "",
         "PYTHONPATH_EXTRA": ":$repo/src",
         "TEST_PATHS": " ".join(config["roots"]["tests"]) or ".",
-        "PYTEST_OPTIONS": "",
+        # The project's own addopts often load coverage plugins (--cov) that the image does not have;
+        # the suite runs without them, so the options are cleared for every Python repository.
+        "PYTEST_OPTIONS": "-o addopts=",
         "INSTALL": (
             'python -m pip install -q -U pip >/dev/null 2>&1 || true; '
             'pip install --no-cache-dir --group tests >/dev/null 2>&1 || true; '

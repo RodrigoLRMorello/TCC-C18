@@ -100,7 +100,11 @@ def main() -> int:
                 break
             rounds += 1
             log(f"{slug}: deselecting {len(failing)} failing tests (round {rounds})")
-            subprocess.run(["python3", "deselect.py", slug], check=True)
+            # deselect.py refuses entries it cannot map to a test (for example a module that failed
+            # to collect, with no test id): such a repository is recorded as blocked, not retried.
+            if subprocess.run(["python3", "deselect.py", slug]).returncode != 0:
+                log(f"{slug}: failing entries cannot be deselected: recorded as blocked")
+                break
             shutil.rmtree(WORK / slug, ignore_errors=True)
             run_flow(slug)
         data = summary(slug)
