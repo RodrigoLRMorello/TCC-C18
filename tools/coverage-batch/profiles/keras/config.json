@@ -1,0 +1,20 @@
+{
+  "id": "keras-team/keras",
+  "build": "python",
+  "roots": {
+    "production": [
+      "keras"
+    ],
+    "tests": [
+      "keras/src/backend/tests"
+    ],
+    "exclude": [
+      "benchmark"
+    ],
+    "excluded": []
+  },
+  "params": {},
+  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "slug": "keras",
+  "anchor": "cfebb2af8a202fcb31b8b86766f44eabe6295a7a"
+}

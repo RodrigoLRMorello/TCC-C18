@@ -83,7 +83,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **35 de 44** (9 concluídos, 21 bloqueados, 5 com falha).
+- Repositórios processados: **36 de 44** (9 concluídos, 22 bloqueados, 5 com falha).
 - Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 9 concluídos: mínimo -0,68, mediana -0,07, máximo 0,68.
 <!-- generated:summary:end -->
 
@@ -128,7 +128,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 33 | FasterXML/jackson-databind | java | bloqueado | — / — | — | — | — | 4,5 | mining: HistoryError: ambiguous-provenance: src/main/java/tools/jackson/databi |
 | 34 | matplotlib/matplotlib | python | bloqueado | — / — | — | — | — | 4,1 | mining: HistoryError: ambiguous-provenance: lib/matplotlib/backends/qt_editor/ |
 | 35 | jfree/jfreechart | java | concluído | 666 / 638 | 56,45 | 56,45 | 2.299 | 5,9 |  |
-| 36 | keras-team/keras | python | pendente | — | — | — | — | — | |
+| 36 | keras-team/keras | python | bloqueado | — / — | — | — | — | 6,7 | mining: HistoryError: ambiguous-provenance: keras_core/backend/torch/rnn.py in |
 | 37 | apache/maven | java | pendente | — | — | — | — | — | |
 | 38 | sqlalchemy/sqlalchemy | python | pendente | — | — | — | — | — | |
 | 39 | google/closure-compiler | java | pendente | — | — | — | — | — | |
@@ -287,6 +287,10 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 ### 35. jfree/jfreechart
 
 Default configuration of the queue: discovered roots, default exclusions.
+
+### 36. keras-team/keras
+
+Default configuration of the queue: discovered roots, default exclusions. **Parada em `mining`:** HistoryError: ambiguous-provenance: keras_core/backend/torch/rnn.py in b2b8e1424c337a31c0ea2bff3c2df949444889b9 is as similar to keras_core/backend/jax/rnn.py as to keras_core/backend/pytorch/rnn.py
 <!-- generated:notes:end -->
 
 ## 6. Arquivos de dados
