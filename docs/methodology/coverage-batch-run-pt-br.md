@@ -83,7 +83,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **4 de 44** (3 concluídos, 1 bloqueados, 0 com falha).
+- Repositórios processados: **5 de 44** (3 concluídos, 2 bloqueados, 0 com falha).
 - Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 3 concluídos: mínimo -0,49, mediana -0,01, máximo 0,51.
 <!-- generated:summary:end -->
 
@@ -96,7 +96,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 2 | nvbn/thefuck | python | bloqueado | — / — | — | — | 1.881 | 0,3 | qualify: CoverageError: no-probe-target: no file of the 3-month window is cover |
 | 3 | FasterXML/jackson-dataformat-xml | java | concluído | 61 / 28 | 78,17 | 77,68 | 678 | 2,8 |  |
 | 4 | encode/httpx | python | concluído | 23 / 2 | 99,49 | 100,00 | 1.414 | 2,3 |  |
-| 5 | spring-projects/spring-session | java | pendente | — | — | — | — | — | |
+| 5 | spring-projects/spring-session | java | bloqueado | — / — | — | — | — | 0,0 | build: Gradle build: the batch has no Gradle profile model yet (plan step 1.2 |
 | 6 | pallets/jinja | python | pendente | — | — | — | — | — | |
 | 7 | google/gson | java | pendente | — | — | — | — | — | |
 | 8 | pallets/werkzeug | python | pendente | — | — | — | — | — | |
@@ -156,6 +156,10 @@ Maven, single module. Default branch 3.x (Jackson 3, 3.3.0-SNAPSHOT). The build 
 ### 4. encode/httpx
 
 Python, plain package. Test dependencies pinned as in the project's requirements.txt (pytest 8.4.1); the project itself is imported from the repository copy. Four tests need network (name resolution fails in the isolated environment) and are deselected in every window: test_async_proxy_close (asyncio, trio), test_sync_proxy_close and test_download. The 1414 remaining tests pass in all five windows. 4 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`).
+
+### 5. spring-projects/spring-session
+
+Gradle multi-module build (spring-session-core, -data-redis, -jdbc, ...). The batch has no Gradle profile model yet: the plan (step 1.2) lists one, and it was not implemented. Stopped before the flow, so no window was measured. **Parada em `build`:** Gradle build: the batch has no Gradle profile model yet (plan step 1.2 not implemented)
 <!-- generated:notes:end -->
 
 ## 6. Arquivos de dados

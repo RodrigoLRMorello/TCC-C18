@@ -1,0 +1,12 @@
+{
+  "id": "spring-projects/spring-session",
+  "build": "gradle",
+  "anchor": "645c5f6327cfe112633223dce44b78187c12bd67",
+  "roots": {
+    "production": [],
+    "tests": [],
+    "excluded": []
+  },
+  "params": {},
+  "notes": "Gradle multi-module build (spring-session-core, -data-redis, -jdbc, ...). The batch has no Gradle profile model yet: the plan (step 1.2) lists one, and it was not implemented. Stopped before the flow, so no window was measured. Stopped at the build stage, before any measurement: the Gradle profile model is not implemented."
+}
