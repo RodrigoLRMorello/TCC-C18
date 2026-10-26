@@ -1,0 +1,18 @@
+{
+  "id": "pallets/jinja",
+  "build": "python",
+  "roots": {
+    "production": [],
+    "tests": [
+      "tests"
+    ],
+    "exclude": [
+      "benchmark"
+    ],
+    "excluded": []
+  },
+  "params": {},
+  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "slug": "jinja",
+  "anchor": "5ef70112a1ff19c05324ff889dd30405b1002044"
+}

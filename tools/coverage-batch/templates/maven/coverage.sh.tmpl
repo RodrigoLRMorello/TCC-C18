@@ -63,7 +63,13 @@ mvn -B -o -Dmaven.repo.local=/tmp/m2 -Dmaven.repo.local.tail=/opt/m2 -Djacoco.sk
 # generates from templates or annotation processors (target/generated-sources) have no tracked
 # source file, and the pilot maps every class to one, so they are left out of the report. When a
 # filter is given, the report reads only the class files of the filter, so it respects the scope too.
-classdirs=$(find . -type d -path '*/target/classes' | LC_ALL=C sort)
+classdirs=""
+for dir in $(find . -type d -path '*/target/classes' | LC_ALL=C sort); do
+    rel=${dir#./}
+    case "$rel" in target/classes) module="" ;; *) module=${rel%/target/classes} ;; esac
+    if [ -n "$module" ]; then root="$module/src/main/java"; else root="src/main/java"; fi
+    case " {{PRODUCTION_ROOTS}} " in *" $root "*) classdirs="$classdirs $dir" ;; esac
+done
 sources=""
 for root in {{PRODUCTION_ROOTS}}; do sources="$sources --sourcefiles $root"; done
 find . -path '*/target/generated-sources/*' -name '*.java' \

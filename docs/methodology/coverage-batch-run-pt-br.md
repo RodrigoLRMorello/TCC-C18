@@ -83,7 +83,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **7 de 44** (3 concluídos, 3 bloqueados, 1 com falha).
+- Repositórios processados: **8 de 44** (3 concluídos, 4 bloqueados, 1 com falha).
 - Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 3 concluídos: mínimo -0,49, mediana -0,01, máximo 0,51.
 <!-- generated:summary:end -->
 
@@ -97,7 +97,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 3 | FasterXML/jackson-dataformat-xml | java | concluído | 61 / 28 | 78,17 | 77,68 | 678 | 2,8 |  |
 | 4 | encode/httpx | python | concluído | 23 / 2 | 99,49 | 100,00 | 1.414 | 2,3 |  |
 | 5 | spring-projects/spring-session | java | falhou | 118 / 14 | 20,36 | 27,94 | 19 | 15,5 | cross-check: 12: differences: spring-session-data-redis/src/main/java/org/springfra |
-| 6 | pallets/jinja | python | pendente | — | — | — | — | — | |
+| 6 | pallets/jinja | python | bloqueado | — / — | — | — | — | 0,0 | mining: HistoryError: empty-production: no production file matches the project |
 | 7 | google/gson | java | pendente | — | — | — | — | — | |
 | 8 | pallets/werkzeug | python | pendente | — | — | — | — | — | |
 | 9 | apache/commons-codec | java | pendente | — | — | — | — | — | |
@@ -160,6 +160,10 @@ Python, plain package. Test dependencies pinned as in the project's requirements
 ### 5. spring-projects/spring-session
 
 Gradle multi-module build (spring-session-core, -data-redis, -jdbc, ...). Production roots discovered from the tree of the anchor. Tests that need Docker/Redis may fail in the isolated environment and are deselected. Adjustment 1: the build compiles with a Java 25 toolchain and the offline build cannot download one, so the image base has JDK 25 installed. The sample tests that need Postgres and Redis (Testcontainers) fail in the isolated environment and are deselected by class in every window. Failed at cross-check in the 12-month window: RedisIndexedSessionRepository.java has 80 covered lines in the restricted run and 72 in the view derived from full, the same kind of run-to-run variation seen in tornado (tests that depend on Redis timing). Not repeated, by rule. **Parada em `cross-check`:** 12: differences: spring-session-data-redis/src/main/java/org/springframework/session/data/redis/RedisIndexedSessionRepository.java: covered_lines is 80 and the full result gives 72; spring-session-data-redis/src/main/java/org/springframework/session/data/redis/RedisIndexedSessionRepository.java: missed_lines is 278 and the full result gives 286; spring-session-data-redis/src/main/java/org/springframework/session/data/redis/RedisIndexedSessionRepository.java: line_coverage is 0.223463687151 and the full result gives 0.201117318436 4 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`). Rodadas de ajuste do ambiente: 1.
+
+### 6. pallets/jinja
+
+Default configuration of the queue: discovered roots, default exclusions. **Parada em `mining`:** HistoryError: empty-production: no production file matches the project profile
 
 ### 15. mockito/mockito
 

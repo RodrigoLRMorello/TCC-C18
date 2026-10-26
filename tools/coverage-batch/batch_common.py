@@ -79,7 +79,19 @@ def render_profile(config: dict[str, Any]) -> Path:
         "TIMEOUT": str(SUITE_TIMEOUT_SECONDS),
         "PRODUCTION_ROOTS": " ".join(config["roots"]["production"]),
     }
-    defaults = {"MVN_OPTIONS": "", "PYTHONPATH_EXTRA": "", "TEST_PATHS": "tests", "PYTEST_OPTIONS": "", "INSTALL": "true"}
+    defaults = {
+        "MVN_OPTIONS": "",
+        "PYTHONPATH_EXTRA": ":$repo/src",
+        "TEST_PATHS": " ".join(config["roots"]["tests"]) or ".",
+        "PYTEST_OPTIONS": "",
+        "INSTALL": (
+            'pip install --no-cache-dir ".[test]" || pip install --no-cache-dir ".[tests]" '
+            '|| pip install --no-cache-dir ".[dev]" || pip install --no-cache-dir . || true; '
+            'for f in requirements-dev.txt requirements_dev.txt requirements-test.txt '
+            'test-requirements.txt requirements/test.txt requirements/dev.txt; do '
+            '[ -f "$f" ] && pip install --no-cache-dir -r "$f" || true; done; true'
+        ),
+    }
     values.update(defaults)
     for key, value in params.items():
         if isinstance(value, list):
@@ -138,3 +150,36 @@ def discover_roots(clone_dir: Path, anchor: str, exclude: list[str]) -> tuple[li
     production = sorted(roots_for("src/main/java"))
     tests = sorted(roots_for("src/test/java"))
     return production, tests
+
+
+PYTHON_SKIP = {"docs", "doc", "example", "examples", "benchmark", "benchmarks", "tools", "scripts",
+               "setup", "conftest", "build", "dist", "venv", ".github", "bench", "asv_bench"}
+
+
+def discover_python_roots(clone_dir: Path, anchor: str, exclude: list[str]) -> tuple[list[str], list[str]]:
+    """Packages and test folders of a Python project, found in the tree of the anchor.
+
+    A production root is a top-level package (a folder with __init__.py), or the package of a src
+    layout (src/<name>/__init__.py). Test roots are the tests or test folders of the packages and
+    of the top level. Folders named in the exclusion list or in PYTHON_SKIP are left out.
+    """
+    listing = subprocess.run(
+        ["git", "-C", str(clone_dir), "ls-tree", "-r", "--name-only", anchor],
+        check=True, capture_output=True, text=True,
+    ).stdout.splitlines()
+    skip = PYTHON_SKIP | set(exclude)
+    production, tests = set(), set()
+    for path in listing:
+        parts = path.split("/")
+        if parts[-1] == "__init__.py":
+            if len(parts) == 2 and parts[0] not in skip and not parts[0].startswith("."):
+                production.add(parts[0])
+            if len(parts) == 4 and parts[0] == "src" and parts[1] not in skip:
+                production.add("src/" + parts[1])
+        if parts[-1].endswith(".py"):
+            for index, folder in enumerate(parts[:-1]):
+                if folder in ("tests", "test") and not any(name in skip for name in parts[:index]):
+                    tests.add("/".join(parts[: index + 1]))
+                    break
+    production = {root for root in production if not any(f in root for f in exclude)}
+    return sorted(production), sorted(tests)
