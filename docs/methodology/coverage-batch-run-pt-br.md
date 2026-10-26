@@ -83,8 +83,8 @@ executável ficam `not-applicable`, como no contrato do piloto.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **21 de 44** (7 concluídos, 11 bloqueados, 3 com falha).
-- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 7 concluídos: mínimo -0,49, mediana -0,07, máximo 0,68.
+- Repositórios processados: **22 de 44** (8 concluídos, 11 bloqueados, 3 com falha).
+- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 8 concluídos: mínimo -0,68, mediana -0,07, máximo 0,68.
 <!-- generated:summary:end -->
 
 ## 4. Situação por repositório
@@ -113,7 +113,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 18 | sanic-org/sanic | python | bloqueado | — / — | — | — | 2 | 1,5 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 19 | FasterXML/jackson-core | java | falhou | 139 / 49 | 85,61 | 86,24 | 2.225 | 13,6 | cross-check: 3: differences: src/main/java/tools/jackson/core/json/WriterBasedJsonG |
 | 20 | scrapy/scrapy | python | bloqueado | — / — | — | — | — | 0,3 | mining: HistoryError: ambiguous-provenance: scrapy/command/commands/download.p |
-| 21 | apache/commons-collections | java | pendente | — | — | — | — | — | |
+| 21 | apache/commons-collections | java | concluído | 367 / 105 | 89,54 | 88,86 | 22.257 | 41,9 |  |
 | 22 | pytest-dev/pytest | python | pendente | — | — | — | — | — | |
 | 23 | apache/commons-compress | java | pendente | — | — | — | — | — | |
 | 24 | celery/celery | python | pendente | — | — | — | — | — | |
@@ -227,6 +227,10 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 ### 20. scrapy/scrapy
 
 Default configuration of the queue: discovered roots, default exclusions. **Parada em `mining`:** HistoryError: ambiguous-provenance: scrapy/command/commands/download.py in ba69c29e37cfd2e752ae185abffb64c8a68e3796 is as similar to scrapy/trunk/scrapy/command/commands/download.py as to scrapy/branches/cluster-refactor/scrapy/command/commands/download.py
+
+### 21. apache/commons-collections
+
+Default configuration of the queue: discovered roots, default exclusions.
 
 ### 25. junit-team/junit-framework
 
