@@ -1,0 +1,24 @@
+{
+  "id": "pytest-dev/pytest",
+  "build": "python",
+  "roots": {
+    "production": [
+      "src/_pytest",
+      "src/pytest"
+    ],
+    "tests": [
+      "testing/example_scripts/collect/collect_init_tests/tests",
+      "testing/example_scripts/collect/package_infinite_recursion/tests",
+      "testing/example_scripts/customdirectory/tests",
+      "testing/freeze/tests"
+    ],
+    "exclude": [
+      "benchmark"
+    ],
+    "excluded": []
+  },
+  "params": {},
+  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "slug": "pytest",
+  "anchor": "41d12cdbb4a35a7877768d93d8dc50a9117a8d8c"
+}
