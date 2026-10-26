@@ -40,7 +40,7 @@ fi
 entries=$(tr '\n' ',' < "$scope" | sed 's/,*$//')
 mkdir -p "$output/junit"
 cd "$repo"
-true
+tar -xf /opt/coverage/generated-compiled.tar 2>/dev/null || true
 export PYTHONPATH="$repo:$repo/src"
 export PYTHONDONTWRITEBYTECODE=1
 export COVERAGE_FILE="$output/coverage.data"
@@ -64,7 +64,7 @@ fi
 
 status=0
 coverage run --rcfile="$rcfile" "$scope_option" \
-    -m pytest pandas/tests web/tests -q -p no:cacheprovider --junit-xml="$output/junit/report.xml" -o addopts= "$@" \
+    -m pytest pandas -q -p no:cacheprovider --junit-xml="$output/junit/report.xml" -o addopts= "$@" \
     || status=$?
 # pytest exits with 1 when tests fail; the adapter decides from the JUnit totals, so a failing
 # suite is reported there. Any other code (2: interrupted, 3: internal, 4: usage, 5: none) is real.
