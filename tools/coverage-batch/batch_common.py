@@ -85,10 +85,13 @@ def render_profile(config: dict[str, Any]) -> Path:
         "TEST_PATHS": " ".join(config["roots"]["tests"]) or ".",
         "PYTEST_OPTIONS": "",
         "INSTALL": (
+            'python -m pip install -q -U pip >/dev/null 2>&1 || true; '
+            'pip install --no-cache-dir --group tests >/dev/null 2>&1 || true; '
             'pip install --no-cache-dir ".[test]" || pip install --no-cache-dir ".[tests]" '
             '|| pip install --no-cache-dir ".[dev]" || pip install --no-cache-dir . || true; '
             'for f in requirements-dev.txt requirements_dev.txt requirements-test.txt '
-            'test-requirements.txt requirements/test.txt requirements/dev.txt; do '
+            'test-requirements.txt requirements/test.txt requirements/dev.txt requirements/tests.txt '
+            'requirements/tests-pinned.txt requirements/dev-pinned.txt; do '
             '[ -f "$f" ] && pip install --no-cache-dir -r "$f" || true; done; true'
         ),
     }
@@ -174,7 +177,7 @@ def discover_python_roots(clone_dir: Path, anchor: str, exclude: list[str]) -> t
         if parts[-1] == "__init__.py":
             if len(parts) == 2 and parts[0] not in skip and not parts[0].startswith("."):
                 production.add(parts[0])
-            if len(parts) == 4 and parts[0] == "src" and parts[1] not in skip:
+            if len(parts) == 3 and parts[0] == "src" and parts[1] not in skip:
                 production.add("src/" + parts[1])
         if parts[-1].endswith(".py"):
             for index, folder in enumerate(parts[:-1]):

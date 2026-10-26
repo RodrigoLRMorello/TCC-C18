@@ -83,8 +83,8 @@ executável ficam `not-applicable`, como no contrato do piloto.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **8 de 44** (3 concluídos, 4 bloqueados, 1 com falha).
-- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 3 concluídos: mínimo -0,49, mediana -0,01, máximo 0,51.
+- Repositórios processados: **8 de 44** (4 concluídos, 3 bloqueados, 1 com falha).
+- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 4 concluídos: mínimo -0,49, mediana -0,01, máximo 0,51.
 <!-- generated:summary:end -->
 
 ## 4. Situação por repositório
@@ -97,7 +97,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 3 | FasterXML/jackson-dataformat-xml | java | concluído | 61 / 28 | 78,17 | 77,68 | 678 | 2,8 |  |
 | 4 | encode/httpx | python | concluído | 23 / 2 | 99,49 | 100,00 | 1.414 | 2,3 |  |
 | 5 | spring-projects/spring-session | java | falhou | 118 / 14 | 20,36 | 27,94 | 19 | 15,5 | cross-check: 12: differences: spring-session-data-redis/src/main/java/org/springfra |
-| 6 | pallets/jinja | python | bloqueado | — / — | — | — | — | 0,0 | mining: HistoryError: empty-production: no production file matches the project |
+| 6 | pallets/jinja | python | concluído | 25 / 23 | 90,73 | 90,67 | 911 | 1,8 |  |
 | 7 | google/gson | java | pendente | — | — | — | — | — | |
 | 8 | pallets/werkzeug | python | pendente | — | — | — | — | — | |
 | 9 | apache/commons-codec | java | pendente | — | — | — | — | — | |
@@ -163,7 +163,7 @@ Gradle multi-module build (spring-session-core, -data-redis, -jdbc, ...). Produc
 
 ### 6. pallets/jinja
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `mining`:** HistoryError: empty-production: no production file matches the project profile
+Default configuration of the queue: discovered roots, default exclusions.
 
 ### 15. mockito/mockito
 

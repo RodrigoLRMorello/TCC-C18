@@ -2,7 +2,9 @@
   "id": "pallets/jinja",
   "build": "python",
   "roots": {
-    "production": [],
+    "production": [
+      "src/jinja2"
+    ],
     "tests": [
       "tests"
     ],
