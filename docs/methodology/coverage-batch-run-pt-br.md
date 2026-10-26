@@ -194,7 +194,7 @@ Default configuration of the queue: discovered roots, default exclusions. 4 test
 
 ### 12. aio-libs/aiohttp
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 1
+Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: the project's pytest addopts load the pytest_cov plugin, which the image does not have; the image uses -o addopts= (the project's own options are not needed to run the suite). **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 4 Rodadas de ajuste do ambiente: 1.
 
 ### 13. jhy/jsoup
 
