@@ -1,0 +1,25 @@
+{
+  "id": "google/guava",
+  "build": "maven",
+  "roots": {
+    "production": [],
+    "tests": [],
+    "exclude": [
+      "integration",
+      "samples",
+      "sample",
+      "example",
+      "benchmark",
+      "jmh",
+      "docs",
+      "buildSrc",
+      "android",
+      "graalvm"
+    ],
+    "excluded": []
+  },
+  "params": {},
+  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "slug": "guava",
+  "anchor": "37535d73f0416f30e0301efe61a8eb8ede44c1b7"
+}
