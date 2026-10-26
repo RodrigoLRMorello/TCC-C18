@@ -83,7 +83,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **25 de 44** (8 concluídos, 13 bloqueados, 4 com falha).
+- Repositórios processados: **26 de 44** (8 concluídos, 14 bloqueados, 4 com falha).
 - Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 8 concluídos: mínimo -0,68, mediana -0,07, máximo 0,68.
 <!-- generated:summary:end -->
 
@@ -118,7 +118,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 23 | apache/commons-compress | java | falhou | 425 / 66 | 87,76 | 90,91 | 3.460 | 9,3 | cross-check: 3: differences: src/main/java/org/apache/commons/compress/archivers/se |
 | 24 | celery/celery | python | bloqueado | — / — | — | — | 2 | 0,7 | qualify: FlowError: the baseline of python-general is invalid: the baseline did |
 | 25 | junit-team/junit-framework | java | bloqueado | — / — | — | — | — | 0,0 | mining: ambiguous-provenance: junit-jupiter-api/.../timeout/package-info.java  |
-| 26 | pydantic/pydantic | python | pendente | — | — | — | — | — | |
+| 26 | pydantic/pydantic | python | bloqueado | — / — | — | — | — | 1,5 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 27 | apache/commons-lang | java | pendente | — | — | — | — | — | |
 | 28 | explosion/spaCy | python | pendente | — | — | — | — | — | |
 | 29 | spring-projects/spring-batch | java | pendente | — | — | — | — | — | |
@@ -247,6 +247,10 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 ### 25. junit-team/junit-framework
 
 Gradle build (Kotlin DSL, multi-module). Build logic under gradle/ and the tooling tests are not production. Blocked at mining: identical package-info.java files are renamed and tie in their origin. **Parada em `mining`:** ambiguous-provenance: junit-jupiter-api/.../timeout/package-info.java in 99c3d889 is as similar to junit-platform-commons/.../util/package-info.java as to junit-jupiter-api/.../util/package-info.java; the pilot rejects a tie instead of choosing one
+
+### 26. pydantic/pydantic
+
+Default configuration of the queue: discovered roots, default exclusions. **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 4
 <!-- generated:notes:end -->
 
 ## 6. Arquivos de dados

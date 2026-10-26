@@ -3,19 +3,16 @@
   "build": "python",
   "roots": {
     "production": [
-      "celery",
-      "t"
+      "celery"
     ],
     "tests": [
-      "t/smoke/tests"
+      "t"
     ],
-    "exclude": [
-      "benchmark"
-    ],
+    "exclude": [],
     "excluded": []
   },
   "params": {},
-  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "notes": "Default configuration of the queue: discovered roots, default exclusions. Roots set by hand: the discovery took the t/ folder (tests and benchmarks) as production, and the report cannot analyse t/benchmarks/bench_worker.py.",
   "slug": "celery",
   "anchor": "6ef562b9c5bb3c7493a177f96b72585b61951213",
   "deselect_rounds": 1

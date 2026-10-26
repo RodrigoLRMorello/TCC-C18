@@ -1,0 +1,22 @@
+{
+  "id": "pydantic/pydantic",
+  "build": "python",
+  "roots": {
+    "production": [
+      "pydantic",
+      "tests"
+    ],
+    "tests": [
+      "pydantic-core/tests",
+      "tests"
+    ],
+    "exclude": [
+      "benchmark"
+    ],
+    "excluded": []
+  },
+  "params": {},
+  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "slug": "pydantic",
+  "anchor": "8459f597aac7f86bf44338b7a140010f9471368f"
+}
