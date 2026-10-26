@@ -180,8 +180,8 @@ def discover_python_roots(clone_dir: Path, anchor: str, exclude: list[str]) -> t
         if parts[-1] == "__init__.py":
             if len(parts) == 2 and parts[0] not in skip and not parts[0].startswith("."):
                 production.add(parts[0])
-            if len(parts) == 3 and parts[0] == "src" and parts[1] not in skip:
-                production.add("src/" + parts[1])
+            if len(parts) == 3 and parts[0] in ("src", "lib") and parts[1] not in skip:
+                production.add(parts[0] + "/" + parts[1])
         if parts[-1].endswith(".py"):
             for index, folder in enumerate(parts[:-1]):
                 if folder in ("tests", "test") and not any(name in skip for name in parts[:index]):

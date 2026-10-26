@@ -1,0 +1,39 @@
+{
+  "id": "apache/commons-math",
+  "build": "maven",
+  "roots": {
+    "production": [
+      "commons-math-core/src/main/java",
+      "commons-math-legacy-core/src/main/java",
+      "commons-math-legacy-exception/src/main/java",
+      "commons-math-legacy/src/main/java",
+      "commons-math-neuralnet/src/main/java",
+      "commons-math-transform/src/main/java"
+    ],
+    "tests": [
+      "commons-math-core/src/test/java",
+      "commons-math-legacy-core/src/test/java",
+      "commons-math-legacy-exception/src/test/java",
+      "commons-math-legacy/src/test/java",
+      "commons-math-neuralnet/src/test/java",
+      "commons-math-transform/src/test/java"
+    ],
+    "exclude": [
+      "integration",
+      "samples",
+      "sample",
+      "example",
+      "benchmark",
+      "jmh",
+      "docs",
+      "buildSrc",
+      "android",
+      "graalvm"
+    ],
+    "excluded": []
+  },
+  "params": {},
+  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "slug": "commons-math",
+  "anchor": "966c16445e42135987738026d833929bb6556e1c"
+}
