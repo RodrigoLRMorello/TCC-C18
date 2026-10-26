@@ -1,0 +1,30 @@
+{
+  "id": "apache/commons-compress",
+  "build": "maven",
+  "roots": {
+    "production": [
+      "src/main/java"
+    ],
+    "tests": [
+      "src/test/java"
+    ],
+    "exclude": [
+      "integration",
+      "samples",
+      "sample",
+      "example",
+      "benchmark",
+      "jmh",
+      "docs",
+      "buildSrc",
+      "android",
+      "graalvm"
+    ],
+    "excluded": []
+  },
+  "params": {},
+  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "slug": "commons-compress",
+  "anchor": "a91678cc89c26256400fa18d0ad10a9d19ffcbe1",
+  "deselect_rounds": 1
+}

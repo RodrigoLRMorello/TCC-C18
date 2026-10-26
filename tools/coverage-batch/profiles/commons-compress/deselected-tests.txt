@@ -1,0 +1,5 @@
+org.apache.commons.compress.archivers.zip.ZipCompressMethodZstdTest
+org.apache.commons.compress.archivers.zip.ZipFileTest
+org.apache.commons.compress.compressors.DetectCompressorTest
+org.apache.commons.compress.compressors.zstandard.ZstdCompressorInputStreamTest
+org.apache.commons.compress.compressors.zstandard.ZstdRoundtripTest

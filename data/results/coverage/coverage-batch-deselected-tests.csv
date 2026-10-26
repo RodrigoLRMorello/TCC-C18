@@ -35,3 +35,8 @@ apache/commons-text,org.apache.commons.text.lookup.InetAddressStringLookupLocalH
 apache/commons-text,org.apache.commons.text.lookup.UrlStringLookupTest,"failed in the isolated baseline run (no network, read-only root)"
 apache/commons-configuration,org.apache.commons.configuration2.TestAbstractHierarchicalConfiguration,"failed in the isolated baseline run (no network, read-only root)"
 apache/commons-configuration,org.apache.commons.configuration2.TestBaseConfiguration,"failed in the isolated baseline run (no network, read-only root)"
+apache/commons-compress,org.apache.commons.compress.archivers.zip.ZipCompressMethodZstdTest,"failed in the isolated baseline run (no network, read-only root)"
+apache/commons-compress,org.apache.commons.compress.archivers.zip.ZipFileTest,"failed in the isolated baseline run (no network, read-only root)"
+apache/commons-compress,org.apache.commons.compress.compressors.DetectCompressorTest,"failed in the isolated baseline run (no network, read-only root)"
+apache/commons-compress,org.apache.commons.compress.compressors.zstandard.ZstdCompressorInputStreamTest,"failed in the isolated baseline run (no network, read-only root)"
+apache/commons-compress,org.apache.commons.compress.compressors.zstandard.ZstdRoundtripTest,"failed in the isolated baseline run (no network, read-only root)"

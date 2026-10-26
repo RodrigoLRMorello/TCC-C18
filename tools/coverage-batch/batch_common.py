@@ -86,6 +86,7 @@ def render_profile(config: dict[str, Any]) -> Path:
         # The project's own addopts often load coverage plugins (--cov) that the image does not have;
         # the suite runs without them, so the options are cleared for every Python repository.
         "PYTEST_OPTIONS": "-o addopts=",
+        "PRE_RUN": "true",
         "INSTALL": (
             'python -m pip install -q -U pip >/dev/null 2>&1 || true; '
             'pip install --no-cache-dir --group tests >/dev/null 2>&1 || true; '
