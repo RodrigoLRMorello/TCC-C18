@@ -83,7 +83,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **39 de 44** (9 concluídos, 25 bloqueados, 5 com falha).
+- Repositórios processados: **40 de 44** (9 concluídos, 26 bloqueados, 5 com falha).
 - Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 9 concluídos: mínimo -0,68, mediana -0,07, máximo 0,68.
 <!-- generated:summary:end -->
 
@@ -132,7 +132,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 37 | apache/maven | java | bloqueado | — / — | — | — | — | 3,4 | mining: HistoryError: ambiguous-provenance: impl/maven-testing/src/main/java/o |
 | 38 | sqlalchemy/sqlalchemy | python | bloqueado | — / — | — | — | — | 32,0 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 39 | google/closure-compiler | java | bloqueado | — / — | — | — | — | 0,3 | mining: HistoryError: empty-production: no production file matches the project |
-| 40 | pandas-dev/pandas | python | pendente | — | — | — | — | — | |
+| 40 | pandas-dev/pandas | python | bloqueado | — / — | — | — | — | 14,2 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 41 | spring-projects/spring-security | java | pendente | — | — | — | — | — | |
 | 42 | google/guava | java | pendente | — | — | — | — | — | |
 | 43 | spring-projects/spring-boot | java | pendente | — | — | — | — | — | |
@@ -303,6 +303,10 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 ### 39. google/closure-compiler
 
 Default configuration of the queue: discovered roots, default exclusions. Build system not identified by the listing; treated as Maven and may block. **Parada em `mining`:** HistoryError: empty-production: no production file matches the project profile
+
+### 40. pandas-dev/pandas
+
+Default configuration of the queue: discovered roots, default exclusions. **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 4
 <!-- generated:notes:end -->
 
 ## 6. Arquivos de dados

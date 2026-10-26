@@ -1,0 +1,21 @@
+{
+  "id": "pandas-dev/pandas",
+  "build": "python",
+  "roots": {
+    "production": [
+      "pandas"
+    ],
+    "tests": [
+      "pandas/tests",
+      "web/tests"
+    ],
+    "exclude": [
+      "benchmark"
+    ],
+    "excluded": []
+  },
+  "params": {},
+  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "slug": "pandas",
+  "anchor": "ecdb4258a39cdfc8ba70ce1aa3edda1615b1defc"
+}
