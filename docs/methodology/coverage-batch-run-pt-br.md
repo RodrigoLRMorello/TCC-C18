@@ -83,7 +83,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **1 de 44** (1 concluídos, 0 bloqueados, 0 com falha).
+- Repositórios processados: **2 de 44** (1 concluídos, 1 bloqueados, 0 com falha).
 - Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 1 concluídos: mínimo -0,01, mediana -0,01, máximo -0,01.
 <!-- generated:summary:end -->
 
@@ -93,7 +93,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | # | Repositório | Linguagem | Situação | Arquivos (full / 3m) | % linhas (full) | % linhas (3m) | Testes | Tempo (min) | Parada |
 |---:|---|---|---|---:|---:|---:|---:|---:|---|
 | 1 | apache/commons-csv | java | concluído | 12 / 7 | 99,48 | 99,48 | 985 | 4,8 |  |
-| 2 | nvbn/thefuck | python | pendente | — | — | — | — | — | |
+| 2 | nvbn/thefuck | python | bloqueado | — / — | — | — | 1.881 | 0,3 | qualify: CoverageError: no-probe-target: no file of the 3-month window is cover |
 | 3 | FasterXML/jackson-dataformat-xml | java | pendente | — | — | — | — | — | |
 | 4 | encode/httpx | python | pendente | — | — | — | — | — | |
 | 5 | spring-projects/spring-session | java | pendente | — | — | — | — | — | |
@@ -144,6 +144,10 @@ executável ficam `not-applicable`, como no contrato do piloto.
 ### 1. apache/commons-csv
 
 Maven, single module. First run of the generalized tooling: reproduced the numbers of the earlier manual check exactly (1349/1356 lines, 876/896 branches). The coverage is capped near 99.5% because the project enforces 99% in its own build.
+
+### 2. nvbn/thefuck
+
+Python, plain package. The tests/functional folder needs Docker inside the container, so it is ignored at collection. Adjustment 1: the code imports distutils, removed in Python 3.12, so the image uses python:3.11. Adjustment 2: pytest 9 rejects marks on fixtures, which the conftest uses, so pytest 8 is installed for this repository. Production roots: thefuck/rules/test.py.py is excluded because coverage.py only discovers never-imported files whose name is a valid identifier, and 'test.py' is not, so the baseline cannot analyse it (a tool limitation, handled as a root definition, not as an adjustment round). 22 tests fail in the isolated environment and are deselected. Blocked: the last commit of the default branch is from 2024-01-25, so the 3-month and 6-month windows are empty (full 209 files, 12m and 9m 2 files); the pilot does not accept an empty restricted scope, and no file of the 3-month window exists for the restricted probe. The repository no longer meets the recent-activity criterion of the screening. **Parada em `qualify`:** CoverageError: no-probe-target: no file of the 3-month window is covered 22 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`). Rodadas de ajuste do ambiente: 2.
 <!-- generated:notes:end -->
 
 ## 6. Arquivos de dados

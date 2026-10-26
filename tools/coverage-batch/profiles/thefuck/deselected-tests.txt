@@ -1,0 +1,22 @@
+tests/entrypoints/test_not_configured.py::test_for_generic_shell
+tests/entrypoints/test_not_configured.py::test_on_first_run
+tests/entrypoints/test_not_configured.py::test_on_first_run_from_current_shell
+tests/entrypoints/test_not_configured.py::test_on_run_after_other_commands
+tests/entrypoints/test_not_configured.py::test_when_already_configured
+tests/entrypoints/test_not_configured.py::test_when_cant_configure_automatically
+tests/entrypoints/test_not_configured.py::test_when_successfully_configured
+tests/test_conf.py::TestSettingsFromEnv::test_from_env
+tests/test_conf.py::TestSettingsFromEnv::test_from_env_with_DEFAULT
+tests/test_conf.py::TestSettingsFromFile::test_from_file
+tests/test_conf.py::TestSettingsFromFile::test_from_file_with_DEFAULT
+tests/test_conf.py::test_settings_defaults
+tests/test_conf.py::test_settings_from_args
+tests/test_utils.py::TestCache::test_when_etag_changed
+tests/test_utils.py::TestCache::test_with_blank_cache
+tests/test_utils.py::TestCache::test_with_filled_cache
+tests/test_utils.py::TestGetValidHistoryWithoutCurrent::test_get_valid_history_without_current[cafe \xf4-result3]
+tests/test_utils.py::TestGetValidHistoryWithoutCurrent::test_get_valid_history_without_current[diff x-result1]
+tests/test_utils.py::TestGetValidHistoryWithoutCurrent::test_get_valid_history_without_current[fuck-result2]
+tests/test_utils.py::TestGetValidHistoryWithoutCurrent::test_get_valid_history_without_current[le cat-result0]
+tests/test_utils.py::test_get_all_executables_exclude_paths[/foo:/bar:/baz:/foo/bar:/mnt/foo-:-/mnt/foo]
+tests/test_utils.py::test_get_all_executables_exclude_paths[C:\\\\foo;C:\\\\bar;C:\\\\baz;C:\\\\foo\\\\bar;Z:\\\\foo-;-Z:\\\\foo]

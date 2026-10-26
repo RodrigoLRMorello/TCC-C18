@@ -1,0 +1,26 @@
+{
+  "id": "nvbn/thefuck",
+  "build": "python",
+  "roots": {
+    "production": [
+      "thefuck"
+    ],
+    "tests": [
+      "tests"
+    ],
+    "excluded": [
+      "thefuck/rules/test.py.py"
+    ]
+  },
+  "params": {
+    "install": "pip install --no-cache-dir 'pytest<9' psutil colorama six decorator pyte pytest-mock mock pexpect pytest-benchmark",
+    "test_paths": "tests",
+    "pytest_options": "--ignore=tests/functional",
+    "base": "python:3.11"
+  },
+  "notes": "Python, plain package. The tests/functional folder needs Docker inside the container, so it is ignored at collection. Adjustment 1: the code imports distutils, removed in Python 3.12, so the image uses python:3.11. Adjustment 2: pytest 9 rejects marks on fixtures, which the conftest uses, so pytest 8 is installed for this repository. Production roots: thefuck/rules/test.py.py is excluded because coverage.py only discovers never-imported files whose name is a valid identifier, and 'test.py' is not, so the baseline cannot analyse it (a tool limitation, handled as a root definition, not as an adjustment round). 22 tests fail in the isolated environment and are deselected. Blocked: the last commit of the default branch is from 2024-01-25, so the 3-month and 6-month windows are empty (full 209 files, 12m and 9m 2 files); the pilot does not accept an empty restricted scope, and no file of the 3-month window exists for the restricted probe. The repository no longer meets the recent-activity criterion of the screening.",
+  "slug": "thefuck",
+  "anchor": "c7e7e1d884d3bb241ea6448f72a989434c2a35ec",
+  "adjust_rounds": 2,
+  "deselect_rounds": 1
+}

@@ -105,7 +105,7 @@ def save(slug: str) -> dict:
 
     file_rows = [
         {"repo_id": repo_id, **row} for row in read_rows(work / "coverage-results.csv")
-    ] if summary["windows"] else []
+    ] if summary.get("windows") else []
     replace_repository("coverage-batch-files.csv", FILE_COLUMNS, repo_id, file_rows)
 
     deselected_rows = [
