@@ -104,7 +104,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 9 | apache/commons-codec | java | concluído | 90 / 59 | 94,17 | 94,08 | 19.818 | 5,9 |  |
 | 10 | tornadoweb/tornado | python | concluído | 35 / 23 | 83,92 | 84,60 | 1.440 | 7,0 |  |
 | 11 | apache/commons-text | java | concluído | 113 / 13 | 98,68 | 98,24 | 1.944 | 6,9 |  |
-| 12 | aio-libs/aiohttp | python | bloqueado | — / — | — | — | — | 1,3 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
+| 12 | aio-libs/aiohttp | python | bloqueado | — / — | — | — | — | 1,1 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 13 | jhy/jsoup | java | bloqueado | — / — | — | — | 2.631 | 5,0 | cross-check: CoverageError: missing-file: the full result does not cover the whole  |
 | 14 | spotify/luigi | python | bloqueado | — / — | — | — | 69 | 0,8 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 15 | mockito/mockito | java | bloqueado | — / — | — | — | — | 1,8 | mining: ambiguous-provenance: src/org/mockito/exceptions/verification/Argument |
@@ -194,7 +194,7 @@ Default configuration of the queue: discovered roots, default exclusions. 4 test
 
 ### 12. aio-libs/aiohttp
 
-Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: the project's pytest addopts load the pytest_cov plugin, which the image does not have; the image uses -o addopts= (the project's own options are not needed to run the suite). **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 4 Rodadas de ajuste do ambiente: 1.
+Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: the project's pytest addopts load the pytest_cov plugin, which the image does not have; the image uses -o addopts= (the project's own options are not needed to run the suite). Adjustment 2: the C accelerators cannot be built from the Git tree (the generated .c files are missing), so the image installs aiohttp in pure Python (AIOHTTP_NO_EXTENSIONS=1); the runtime dependency multidict is then installed with it. **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 1 Rodadas de ajuste do ambiente: 2.
 
 ### 13. jhy/jsoup
 
