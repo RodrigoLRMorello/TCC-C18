@@ -1,0 +1,21 @@
+{
+  "id": "sqlalchemy/sqlalchemy",
+  "build": "python",
+  "roots": {
+    "production": [
+      "lib/sqlalchemy",
+      "test"
+    ],
+    "tests": [
+      "test"
+    ],
+    "exclude": [
+      "benchmark"
+    ],
+    "excluded": []
+  },
+  "params": {},
+  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "slug": "sqlalchemy",
+  "anchor": "7663f5c48a2b2bbad70d3d79a86ae098605bb315"
+}
