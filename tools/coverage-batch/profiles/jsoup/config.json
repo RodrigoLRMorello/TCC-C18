@@ -1,0 +1,29 @@
+{
+  "id": "jhy/jsoup",
+  "build": "maven",
+  "roots": {
+    "production": [
+      "src/main/java"
+    ],
+    "tests": [
+      "src/test/java"
+    ],
+    "exclude": [
+      "integration",
+      "samples",
+      "sample",
+      "example",
+      "benchmark",
+      "jmh",
+      "docs",
+      "buildSrc",
+      "android",
+      "graalvm"
+    ],
+    "excluded": []
+  },
+  "params": {},
+  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "slug": "jsoup",
+  "anchor": "0c508f17a52d294aa846f4cbca312b2e65e9f94f"
+}

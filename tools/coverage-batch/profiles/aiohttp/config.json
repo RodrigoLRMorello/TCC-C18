@@ -13,8 +13,11 @@
     ],
     "excluded": []
   },
-  "params": {},
-  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "params": {
+    "pytest_options": "-o addopts="
+  },
+  "notes": "Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: the project's pytest addopts load the pytest_cov plugin, which the image does not have; the image uses -o addopts= (the project's own options are not needed to run the suite).",
   "slug": "aiohttp",
-  "anchor": "003336f68e6314f03b5e9f71fd1c65163cf65f7c"
+  "anchor": "003336f68e6314f03b5e9f71fd1c65163cf65f7c",
+  "adjust_rounds": 1
 }
