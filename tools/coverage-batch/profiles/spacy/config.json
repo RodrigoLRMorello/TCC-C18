@@ -1,0 +1,20 @@
+{
+  "id": "explosion/spaCy",
+  "build": "python",
+  "roots": {
+    "production": [
+      "spacy"
+    ],
+    "tests": [
+      "spacy/tests"
+    ],
+    "exclude": [
+      "benchmark"
+    ],
+    "excluded": []
+  },
+  "params": {},
+  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "slug": "spacy",
+  "anchor": "cdeae95de4bb21f56cdec84bac44cf49b6a502df"
+}
