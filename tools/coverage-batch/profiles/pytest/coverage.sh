@@ -64,7 +64,7 @@ fi
 
 status=0
 coverage run --rcfile="$rcfile" "$scope_option" \
-    -m pytest testing/example_scripts/collect/collect_init_tests/tests testing/example_scripts/collect/package_infinite_recursion/tests testing/example_scripts/customdirectory/tests testing/freeze/tests -q -p no:cacheprovider --junit-xml="$output/junit/report.xml" -o addopts= "$@" \
+    -m pytest testing -q -p no:cacheprovider --junit-xml="$output/junit/report.xml" -o addopts= --ignore=testing/example_scripts "$@" \
     || status=$?
 # pytest exits with 1 when tests fail; the adapter decides from the JUnit totals, so a failing
 # suite is reported there. Any other code (2: interrupted, 3: internal, 4: usage, 5: none) is real.

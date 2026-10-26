@@ -114,7 +114,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 19 | FasterXML/jackson-core | java | falhou | 139 / 49 | 85,61 | 86,24 | 2.225 | 13,6 | cross-check: 3: differences: src/main/java/tools/jackson/core/json/WriterBasedJsonG |
 | 20 | scrapy/scrapy | python | bloqueado | — / — | — | — | — | 0,3 | mining: HistoryError: ambiguous-provenance: scrapy/command/commands/download.p |
 | 21 | apache/commons-collections | java | concluído | 367 / 105 | 89,54 | 88,86 | 22.257 | 41,9 |  |
-| 22 | pytest-dev/pytest | python | bloqueado | — / — | — | — | 1 | 1,1 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
+| 22 | pytest-dev/pytest | python | bloqueado | — / — | — | — | 5 | 1,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 23 | apache/commons-compress | java | falhou | 425 / 66 | 87,76 | 90,91 | 3.460 | 9,3 | cross-check: 3: differences: src/main/java/org/apache/commons/compress/archivers/se |
 | 24 | celery/celery | python | bloqueado | — / — | — | — | 9 | 2,9 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 25 | junit-team/junit-framework | java | bloqueado | — / — | — | — | — | 0,0 | mining: ambiguous-provenance: junit-jupiter-api/.../timeout/package-info.java  |
@@ -234,7 +234,7 @@ Default configuration of the queue: discovered roots, default exclusions.
 
 ### 22. pytest-dev/pytest
 
-Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: _pytest/_version.py is generated at install time by setuptools_scm and is missing from the copy taken from Git, so the image keeps the generated file and the driver copies it into the run copy before the measured run. **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 4 Rodadas de ajuste do ambiente: 1.
+Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: _pytest/_version.py is generated at install time by setuptools_scm and is missing from the copy taken from Git, so the image keeps the generated file and the driver copies it into the run copy before the measured run. Adjustment 2: testing/example_scripts holds deliberately broken example projects for pytest's own tests; they are not collected (--ignore), the suite is testing/. **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 2 Rodadas de ajuste do ambiente: 2.
 
 ### 23. apache/commons-compress
 
