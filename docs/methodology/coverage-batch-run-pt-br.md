@@ -105,7 +105,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 10 | tornadoweb/tornado | python | concluído | 35 / 23 | 83,92 | 84,60 | 1.440 | 7,0 |  |
 | 11 | apache/commons-text | java | concluído | 113 / 13 | 98,68 | 98,24 | 1.944 | 6,9 |  |
 | 12 | aio-libs/aiohttp | python | bloqueado | — / — | — | — | — | 1,3 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
-| 13 | jhy/jsoup | java | bloqueado | — / — | — | — | 2.631 | 1,7 | qualify: FlowError: the baseline of java-general is invalid: org/jsoup/helper/H |
+| 13 | jhy/jsoup | java | bloqueado | — / — | — | — | 2.631 | 5,0 | cross-check: CoverageError: missing-file: the full result does not cover the whole  |
 | 14 | spotify/luigi | python | bloqueado | — / — | — | — | 69 | 0,8 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 15 | mockito/mockito | java | bloqueado | — / — | — | — | — | 1,8 | mining: ambiguous-provenance: src/org/mockito/exceptions/verification/Argument |
 | 16 | fastapi/fastapi | python | bloqueado | — / — | — | — | 34 | 1,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
@@ -198,7 +198,7 @@ Default configuration of the queue: discovered roots, default exclusions. Adjust
 
 ### 13. jhy/jsoup
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `qualify`:** FlowError: the baseline of java-general is invalid: org/jsoup/helper/HttpClientExecutor.java is not a file of the repository
+Default configuration of the queue: discovered roots, default exclusions. Roots set by hand: src/main/java11 is a multi-release source folder (Java 11 classes under META-INF/versions/11), which the discovery does not recognise; it is production code. **Parada em `cross-check`:** CoverageError: missing-file: the full result does not cover the whole window: ['src/main/java/org/jsoup/Connection.java', 'src/main/java/org/jsoup/Progress.java', 'src/main/java/org/jsoup/helper/HttpConnection.java']
 
 ### 14. spotify/luigi
 

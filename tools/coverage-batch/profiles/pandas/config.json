@@ -15,12 +15,12 @@
     "excluded": []
   },
   "params": {
-    "install": "python -m pip install -q -U pip >/dev/null 2>&1 || true; pip install --no-cache-dir --group tests >/dev/null 2>&1 || true; pip install --no-cache-dir . || true; cd /opt/venv/lib/python3.12/site-packages && find pandas -name '*.so' > /tmp/so-list.txt && tar -cf /opt/coverage/generated-compiled.tar -T /tmp/so-list.txt 2>/dev/null || true; cd /tmp/anchor; true",
+    "install": "python -m pip install -q -U pip >/dev/null 2>&1 || true; pip install --no-cache-dir --group tests >/dev/null 2>&1 || true; pip install --no-cache-dir . || true; cd /opt/venv/lib/python3.12/site-packages && find pandas \\( -name '*.so' -o -name '_version_meson.py' \\) > /tmp/so-list.txt && tar -cf /opt/coverage/generated-compiled.tar -T /tmp/so-list.txt 2>/dev/null || true; cd /tmp/anchor; true",
     "pre_run": "tar -xf /opt/coverage/generated-compiled.tar 2>/dev/null || true",
     "test_paths": "pandas"
   },
-  "notes": "Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: pandas compiled extensions (pandas._libs.*) exist only in the installed package; kept at install, restored into the run copy before the measured run (same approach as spaCy).",
+  "notes": "Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: pandas compiled extensions (pandas._libs.*) exist only in the installed package; kept at install, restored into the run copy before the measured run (same approach as spaCy). Adjustment 2: pandas/_version_meson.py is generated at build time (like the compiled extensions), so it is kept with them at install.",
   "slug": "pandas",
   "anchor": "ecdb4258a39cdfc8ba70ce1aa3edda1615b1defc",
-  "adjust_rounds": 1
+  "adjust_rounds": 2
 }

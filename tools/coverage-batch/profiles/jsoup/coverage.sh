@@ -80,10 +80,10 @@ for dir in $(find . -type d -path '*/target/classes' | LC_ALL=C sort); do
     rel=${dir#./}
     case "$rel" in target/classes) module="" ;; *) module=${rel%/target/classes} ;; esac
     if [ -n "$module" ]; then root="$module/src/main/java"; else root="src/main/java"; fi
-    case " src/main/java " in *" $root "*) classdirs="$classdirs $dir" ;; esac
+    case " src/main/java src/main/java11 " in *" $root "*) classdirs="$classdirs $dir" ;; esac
 done
 sources=""
-for root in src/main/java; do sources="$sources --sourcefiles $root"; done
+for root in src/main/java src/main/java11; do sources="$sources --sourcefiles $root"; done
 find . -path '*/target/generated-sources/*' -name '*.java' \
     | sed -e 's#.*/target/generated-sources/[^/]*/##' -e 's#\.java$##' \
     | sed -e 's#[.$]#\\&#g' | LC_ALL=C sort -u > /tmp/generated.txt
