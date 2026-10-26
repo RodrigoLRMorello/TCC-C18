@@ -1,0 +1,104 @@
+#!/bin/sh
+# Coverage driver of {{REPO_ID}} (Gradle): run the whole test suite under the JaCoCo agent, offline,
+# and write the native artifacts into the output folder.
+#
+#   coverage.sh <repo> <output>            baseline: every class of the production folders
+#   coverage.sh <repo> <output> <filter>   only the classes of the filter file, one JVM binary
+#                                          class name per line
+#
+# The init script (tcc.gradle) puts the agent in every Test task and excludes the deselected test
+# classes. Gradle writes under <repo>/build and <repo>/.gradle, the private /tmp and <output>.
+set -eu
+
+repo=$1
+output=$2
+filter=${3:-}
+jacoco=/opt/jacoco
+deselected=/opt/coverage/deselected-tests.txt
+
+if [ -n "$filter" ] && [ ! -s "$filter" ]; then
+    echo "the filter file is empty" >&2
+    exit 2
+fi
+if [ -n "$filter" ] && grep -q "$(printf '\r')" "$filter"; then
+    echo "the filter file must separate class names with LF only" >&2
+    exit 2
+fi
+
+export HOME=/tmp
+export GRADLE_USER_HOME=/tmp/gradle-home
+export GRADLE_RO_DEP_CACHE=/opt/gradle-home/caches
+mkdir -p "$GRADLE_USER_HOME/wrapper" "$output/junit" "$output/exec"
+if [ ! -d "$GRADLE_USER_HOME/wrapper/dists" ]; then
+    cp -r /opt/gradle-home/wrapper/. "$GRADLE_USER_HOME/wrapper/"
+fi
+cd "$repo"
+
+export TCC_JACOCO_AGENT="$jacoco/jacocoagent.jar"
+export TCC_JACOCO_OUT="$output"
+export TCC_DESELECTED="$deselected"
+export TCC_JACOCO_INCLUDES=""
+if [ -n "$filter" ]; then
+    TCC_JACOCO_INCLUDES=$(paste -sd: "$filter")
+    export TCC_JACOCO_INCLUDES
+    echo "jacoco agent includes: $TCC_JACOCO_INCLUDES"
+else
+    echo "jacoco agent includes: (every class)"
+fi
+echo "deselected test classes: $(grep -c . "$deselected" 2>/dev/null || echo 0)"
+
+status=0
+./gradlew --no-daemon --offline --continue --init-script /opt/coverage/tcc.gradle test \
+    || status=$?
+# Gradle exits with 1 when tests fail; the adapter decides from the JUnit totals, so a failing suite
+# is reported there. Any other code is a real failure of the build.
+if [ "$status" -ne 0 ] && [ "$status" -ne 1 ]; then
+    exit "$status"
+fi
+
+# One JUnit document for the adapter: the report of every test class of every project.
+{
+    echo '<?xml version="1.0" encoding="UTF-8"?>'
+    echo '<testsuites>'
+    find . -path '*/build/test-results/test/*.xml' | LC_ALL=C sort | while read -r report; do
+        sed '/^<?xml/d' "$report"
+    done
+    echo '</testsuites>'
+} > "$output/junit/TEST-gradle.xml"
+
+if ! ls "$output"/exec/*.exec >/dev/null 2>&1; then
+    echo "no execution data was written: no test task ran" >&2
+    exit 1
+fi
+java -XX:-UsePerfData -jar "$jacoco/jacococli.jar" merge "$output"/exec/*.exec \
+    --destfile "$output/jacoco.exec"
+
+# The report reads the classes of the production folders, and only the classes of the filter when
+# one is given, so that it respects the scope too. Staged in one folder, with the package layout.
+stage=/tmp/report-classes
+rm -rf "$stage" && mkdir -p "$stage"
+find . -type d -path '*/build/classes/java/main' | LC_ALL=C sort > /tmp/report-dirs.txt
+while IFS= read -r dir; do
+    (cd "$dir" && find . -name '*.class' -printf '%P\n') > /tmp/report-rel.txt
+    if [ -n "$filter" ]; then
+        # The binary name of each class file (nested classes keep their $ part), kept when listed.
+        awk 'NR==FNR { wanted[$0]=1; next }
+             { name=$0; sub(/\.class$/, "", name); gsub(/\//, ".", name); if (name in wanted) print }' \
+            "$filter" /tmp/report-rel.txt > /tmp/report-keep.txt
+    else
+        cp /tmp/report-rel.txt /tmp/report-keep.txt
+    fi
+    if [ -s /tmp/report-keep.txt ]; then
+        (cd "$dir" && tar -cf - -T /tmp/report-keep.txt) | tar -xf - -C "$stage"
+    fi
+done < /tmp/report-dirs.txt
+echo "classes in the report: $(find "$stage" -name '*.class' | wc -l)"
+
+sources=""
+for root in {{PRODUCTION_ROOTS}}; do
+    if [ -d "$root" ]; then sources="$sources --sourcefiles $root"; fi
+done
+java -XX:-UsePerfData -jar "$jacoco/jacococli.jar" report "$output/jacoco.exec" \
+    --classfiles "$stage" $sources --name {{SLUG}} --xml "$output/jacoco.xml"
+java -XX:-UsePerfData -jar "$jacoco/jacococli.jar" execinfo "$output/jacoco.exec" \
+    > "$output/execinfo.txt"

@@ -27,8 +27,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from batch_common import (
-    CLONES, TEMPORAL_ANALYSIS, WORK, config_path, disk_free_gb, load_config, render_profile,
-    save_config,
+    CLONES, TEMPORAL_ANALYSIS, WORK, config_path, discover_roots, disk_free_gb, load_config,
+    render_profile, save_config,
 )
 
 sys.path.insert(0, str(TEMPORAL_ANALYSIS))
@@ -170,6 +170,11 @@ def main(slug: str) -> int:
             save_config(config)
         anchor = config["anchor"]
         summary["anchor_sha"] = anchor
+        if config["roots"]["production"] == ["auto"]:
+            production, tests = discover_roots(clone_dir, anchor, config["roots"].get("exclude", []))
+            config["roots"]["production"], config["roots"]["tests"] = production, tests
+            save_config(config)
+            log(f"{slug}: {len(production)} production roots and {len(tests)} test roots discovered")
 
         stage = "mining"
         log(f"{slug}: mining the five windows at {anchor[:10]}")

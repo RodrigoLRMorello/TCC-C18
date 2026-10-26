@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -108,3 +109,32 @@ def render_profile(config: dict[str, Any]) -> Path:
 
 def disk_free_gb() -> float:
     return shutil.disk_usage(Path.home()).free / 1e9
+
+
+def discover_roots(clone_dir: Path, anchor: str, exclude: list[str]) -> tuple[list[str], list[str]]:
+    """Source folders of a multi-module build, found in the tree of the anchor.
+
+    Every folder ending in src/main/java (production) or src/test/java (tests) is a root, unless its
+    path contains one of the excluded fragments (samples, integration projects, build logic). The
+    roots are then written to the config, so the mining and the profile use the same explicit list.
+    """
+    listing = subprocess.run(
+        ["git", "-C", str(clone_dir), "ls-tree", "-r", "--name-only", anchor],
+        check=True, capture_output=True, text=True,
+    ).stdout.splitlines()
+
+    def roots_for(folder: str) -> set[str]:
+        pattern = re.compile(rf"^(?:.*/)?{re.escape(folder)}/")
+        found = set()
+        for path in listing:
+            match = pattern.match(path)
+            if match is None:
+                continue
+            root = match.group(0).rstrip("/")
+            if not any(fragment in root for fragment in exclude):
+                found.add(root)
+        return found
+
+    production = sorted(roots_for("src/main/java"))
+    tests = sorted(roots_for("src/test/java"))
+    return production, tests

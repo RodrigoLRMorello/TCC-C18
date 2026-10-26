@@ -83,7 +83,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **5 de 44** (3 concluídos, 2 bloqueados, 0 com falha).
+- Repositórios processados: **6 de 44** (3 concluídos, 3 bloqueados, 0 com falha).
 - Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 3 concluídos: mínimo -0,49, mediana -0,01, máximo 0,51.
 <!-- generated:summary:end -->
 
@@ -106,7 +106,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 12 | aio-libs/aiohttp | python | pendente | — | — | — | — | — | |
 | 13 | jhy/jsoup | java | pendente | — | — | — | — | — | |
 | 14 | spotify/luigi | python | pendente | — | — | — | — | — | |
-| 15 | mockito/mockito | java | pendente | — | — | — | — | — | |
+| 15 | mockito/mockito | java | bloqueado | — / — | — | — | — | 1,8 | mining: ambiguous-provenance: src/org/mockito/exceptions/verification/Argument |
 | 16 | fastapi/fastapi | python | pendente | — | — | — | — | — | |
 | 17 | apache/commons-configuration | java | pendente | — | — | — | — | — | |
 | 18 | sanic-org/sanic | python | pendente | — | — | — | — | — | |
@@ -160,6 +160,10 @@ Python, plain package. Test dependencies pinned as in the project's requirements
 ### 5. spring-projects/spring-session
 
 Gradle multi-module build (spring-session-core, -data-redis, -jdbc, ...). The batch has no Gradle profile model yet: the plan (step 1.2) lists one, and it was not implemented. Stopped before the flow, so no window was measured. **Parada em `build`:** Gradle build: the batch has no Gradle profile model yet (plan step 1.2 not implemented)
+
+### 15. mockito/mockito
+
+Gradle build (Kotlin DSL, multi-module). Production roots discovered from the tree of the anchor. Blocked at mining: a renamed file has a tie in its origin (ArgumentsAreDifferentException.java, cf55a936), which the pilot rule rejects. The Gradle model itself was not reached. **Parada em `mining`:** ambiguous-provenance: src/org/mockito/exceptions/verification/ArgumentsAreDifferentException.java in cf55a936 is as similar to NeverWantedButInvoked.java as to InvocationDiffersFromActual.java; the pilot rejects a tie in the origin of a renamed file instead of choosing one
 <!-- generated:notes:end -->
 
 ## 6. Arquivos de dados

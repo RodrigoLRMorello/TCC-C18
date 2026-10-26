@@ -1,0 +1,28 @@
+{
+  "id": "mockito/mockito",
+  "build": "gradle",
+  "roots": {
+    "production": [
+      "mockito-core/src/main/java",
+      "mockito-extensions/mockito-errorprone/src/main/java",
+      "mockito-extensions/mockito-junit-jupiter/src/main/java"
+    ],
+    "tests": [
+      "mockito-core/src/test/java",
+      "mockito-extensions/mockito-errorprone/src/test/java",
+      "mockito-extensions/mockito-junit-jupiter/src/test/java",
+      "mockito-extensions/mockito-proxy/src/test/java",
+      "mockito-extensions/mockito-subclass/src/test/java"
+    ],
+    "exclude": [
+      "integration",
+      "samples",
+      "buildSrc"
+    ],
+    "excluded": []
+  },
+  "params": {},
+  "notes": "Gradle build (Kotlin DSL, multi-module). Production roots discovered from the tree of the anchor. Blocked at mining: a renamed file has a tie in its origin (ArgumentsAreDifferentException.java, cf55a936), which the pilot rule rejects. The Gradle model itself was not reached.",
+  "slug": "mockito",
+  "anchor": "84ff0bf5db2fd95f28a41bd9edf4ab1df25ef45c"
+}
