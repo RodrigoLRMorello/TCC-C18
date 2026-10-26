@@ -44,10 +44,16 @@ if [ -s "$deselected" ]; then
 fi
 
 # The JaCoCo plugin of the project is skipped, so only this agent runs.
+status=0
 mvn -B -o -Dmaven.repo.local=/tmp/m2 -Dmaven.repo.local.tail=/opt/m2 -Djacoco.skip=true \
     {{MVN_OPTIONS}} $exclude_option \
     "-DargLine=-javaagent:$jacoco/jacocoagent.jar=$agent -XX:+EnableDynamicAgentLoading" \
-    test
+    test || status=$?
+# Maven exits with 1 when tests fail; the adapter decides from the JUnit totals, so a failing suite
+# is reported there and the reports are still written. Any other code is a real failure of the build.
+if [ "$status" -ne 0 ] && [ "$status" -ne 1 ]; then
+    exit "$status"
+fi
 
 # One JUnit document for the adapter: the report of every test class of every module.
 {
