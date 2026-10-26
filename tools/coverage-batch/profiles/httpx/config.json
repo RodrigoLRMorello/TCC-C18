@@ -1,0 +1,21 @@
+{
+  "id": "encode/httpx",
+  "build": "python",
+  "roots": {
+    "production": [
+      "httpx"
+    ],
+    "tests": [
+      "tests"
+    ],
+    "excluded": []
+  },
+  "params": {
+    "install": "pip install --no-cache-dir pytest==8.4.1 chardet==5.2.0 cryptography trio trustme uvicorn httpcore anyio certifi idna h2 socksio brotli zstandard click pygments rich",
+    "test_paths": "tests"
+  },
+  "notes": "Python, plain package. Test dependencies pinned as in the project's requirements.txt (pytest 8.4.1); the project itself is imported from the repository copy. Four tests need network (name resolution fails in the isolated environment) and are deselected in every window: test_async_proxy_close (asyncio, trio), test_sync_proxy_close and test_download. The 1414 remaining tests pass in all five windows.",
+  "slug": "httpx",
+  "anchor": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+  "deselect_rounds": 1
+}

@@ -1,0 +1,4 @@
+tests/client/test_proxies.py::test_async_proxy_close[asyncio]
+tests/client/test_proxies.py::test_async_proxy_close[trio]
+tests/client/test_proxies.py::test_sync_proxy_close
+tests/test_main.py::test_download

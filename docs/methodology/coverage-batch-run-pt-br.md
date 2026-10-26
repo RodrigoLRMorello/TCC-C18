@@ -83,8 +83,8 @@ executável ficam `not-applicable`, como no contrato do piloto.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **3 de 44** (2 concluídos, 1 bloqueados, 0 com falha).
-- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 2 concluídos: mínimo -0,49, mediana -0,01, máximo -0,01.
+- Repositórios processados: **4 de 44** (3 concluídos, 1 bloqueados, 0 com falha).
+- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 3 concluídos: mínimo -0,49, mediana -0,01, máximo 0,51.
 <!-- generated:summary:end -->
 
 ## 4. Situação por repositório
@@ -95,7 +95,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 1 | apache/commons-csv | java | concluído | 12 / 7 | 99,48 | 99,48 | 985 | 4,8 |  |
 | 2 | nvbn/thefuck | python | bloqueado | — / — | — | — | 1.881 | 0,3 | qualify: CoverageError: no-probe-target: no file of the 3-month window is cover |
 | 3 | FasterXML/jackson-dataformat-xml | java | concluído | 61 / 28 | 78,17 | 77,68 | 678 | 2,8 |  |
-| 4 | encode/httpx | python | pendente | — | — | — | — | — | |
+| 4 | encode/httpx | python | concluído | 23 / 2 | 99,49 | 100,00 | 1.414 | 2,3 |  |
 | 5 | spring-projects/spring-session | java | pendente | — | — | — | — | — | |
 | 6 | pallets/jinja | python | pendente | — | — | — | — | — | |
 | 7 | google/gson | java | pendente | — | — | — | — | — | |
@@ -152,6 +152,10 @@ Python, plain package. The tests/functional folder needs Docker inside the conta
 ### 3. FasterXML/jackson-dataformat-xml
 
 Maven, single module. Default branch 3.x (Jackson 3, 3.3.0-SNAPSHOT). The build generates PackageVersion.java from a template (target/generated-sources); classes without a tracked source file are left out of the JaCoCo report by the Maven driver (template fix), because the pilot maps every class to a file of the repository.
+
+### 4. encode/httpx
+
+Python, plain package. Test dependencies pinned as in the project's requirements.txt (pytest 8.4.1); the project itself is imported from the repository copy. Four tests need network (name resolution fails in the isolated environment) and are deselected in every window: test_async_proxy_close (asyncio, trio), test_sync_proxy_close and test_download. The 1414 remaining tests pass in all five windows. 4 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`).
 <!-- generated:notes:end -->
 
 ## 6. Arquivos de dados

@@ -15,6 +15,6 @@ feat: add coverage batch result for $slug ($status)
 
 Result of the coverage flow on $slug, saved in data/results/coverage and in the batch document.
 
-Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
 MSG
 git log --oneline -1

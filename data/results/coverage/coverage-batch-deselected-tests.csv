@@ -21,3 +21,7 @@ nvbn/thefuck,tests/test_utils.py::TestGetValidHistoryWithoutCurrent::test_get_va
 nvbn/thefuck,tests/test_utils.py::TestGetValidHistoryWithoutCurrent::test_get_valid_history_without_current[le cat-result0],"failed in the isolated baseline run (no network, read-only root)"
 nvbn/thefuck,tests/test_utils.py::test_get_all_executables_exclude_paths[/foo:/bar:/baz:/foo/bar:/mnt/foo-:-/mnt/foo],"failed in the isolated baseline run (no network, read-only root)"
 nvbn/thefuck,tests/test_utils.py::test_get_all_executables_exclude_paths[C:\\\\foo;C:\\\\bar;C:\\\\baz;C:\\\\foo\\\\bar;Z:\\\\foo-;-Z:\\\\foo],"failed in the isolated baseline run (no network, read-only root)"
+encode/httpx,tests/client/test_proxies.py::test_async_proxy_close[asyncio],"failed in the isolated baseline run (no network, read-only root)"
+encode/httpx,tests/client/test_proxies.py::test_async_proxy_close[trio],"failed in the isolated baseline run (no network, read-only root)"
+encode/httpx,tests/client/test_proxies.py::test_sync_proxy_close,"failed in the isolated baseline run (no network, read-only root)"
+encode/httpx,tests/test_main.py::test_download,"failed in the isolated baseline run (no network, read-only root)"

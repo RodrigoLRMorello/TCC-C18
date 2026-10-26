@@ -9,3 +9,8 @@ FasterXML/jackson-dataformat-xml,java,12,47,11923,3588,2822,78.6511,1928,1378,71
 FasterXML/jackson-dataformat-xml,java,9,47,11923,3588,2822,78.6511,1928,1378,71.473,18.482995,ok,completed
 FasterXML/jackson-dataformat-xml,java,6,33,10991,3374,2639,78.2158,1822,1292,70.9111,17.818813,ok,completed
 FasterXML/jackson-dataformat-xml,java,3,28,10273,3279,2547,77.6761,1788,1262,70.5817,18.72771,ok,completed
+encode/httpx,python,full,23,8827,3141,3125,99.4906,844,814,96.4455,18.629312,n/a,completed
+encode/httpx,python,12,7,5174,1746,1740,99.6564,506,484,95.6522,17.338788,ok,completed
+encode/httpx,python,9,5,1878,572,570,99.6503,106,102,96.2264,18.021207,ok,completed
+encode/httpx,python,6,4,1472,460,460,100.0,84,83,98.8095,16.972388,ok,completed
+encode/httpx,python,3,2,454,190,190,100.0,44,43,97.7273,17.778269,ok,completed
