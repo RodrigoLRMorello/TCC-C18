@@ -1,0 +1,32 @@
+{
+  "state": "passed",
+  "controller_sha256": "7895228eeb162900c696d57d6a39d7ae60c84dff5c488410f615f4cc1ce917f3",
+  "controller_unchanged": true,
+  "executed": 349,
+  "skipped": 19,
+  "failures": [],
+  "errors": [],
+  "elapsed_seconds": 193.43370285399988,
+  "scope": "standard Linux fixtures only; no AWS or native tool collection",
+  "kind": "controlled-two-vm-coordination-validation",
+  "date": "2026-10-28",
+  "passed": 330,
+  "real_ec2_pilot": false,
+  "new_scientific_collection": false,
+  "windows": {
+    "batch_executed": 33,
+    "batch_passed": 21,
+    "batch_skipped": 12,
+    "s3_client_passed": 6
+  },
+  "evidence_sha256": {
+    "attempt-6/validation/validation.json": "cd44a7d165e0c3ddfb9482a530d5746ecc878beeea9c108e801341dda7dc7850",
+    "attempt-6/validation/tests.log": "fd6f844e8b3b9377ee683720aaabfb055adf6aff09778f4bd5728e844e3675dc",
+    "windows-batch.log": "c828a75bb5bd8dd4bc21ed2fa5c1354dab88f3c4211389fe09f7f4c91cbe81c2",
+    "windows-s3.log": "aea22a150f300f8e415f5d1ffbe697c07752e6bf259617a8fde63ee8bf307b62",
+    "shell-syntax.json": "37c08966ac60f44b544d3c7607360b3fea8efce3fefe731426dd8f4e1943cc35",
+    "lf-proof/validation.json": "b7480d3efb5adb1d1441a1285a4417fa27b27fa7fcce74d08e446887329a8532"
+  },
+  "shell_syntax": "passed",
+  "git_lf_roundtrip": "passed; isolated fixture, no project staging or commits"
+}

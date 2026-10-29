@@ -1,0 +1,96 @@
+{
+  "state": "verified",
+  "date": "2026-10-29",
+  "batch_id": "mutation-pilot-2026-10-28",
+  "scope": "real EC2 collection, S3 transport, local import and preserved-controller Linux restoration; no mutation rerun for restoration",
+  "controller_sha256": "7895228eeb162900c696d57d6a39d7ae60c84dff5c488410f615f4cc1ce917f3",
+  "projects": [
+    {
+      "project_id": "httpx",
+      "manifest_sha256": "c8c78712a040d559da3638525f33fa2ed76e1b11562254ef7bad097464ee434d",
+      "restoration_receipt_sha256": "0a9ec22c5b7f191464d6ea378433ea1aeb47f0d6a504a106d3709902d1a0c9cb",
+      "scientific_acceptance": "accepted",
+      "restoration_state": "verified",
+      "evidence_unchanged": true,
+      "official_repetitions": 15,
+      "independent_conditions": 5,
+      "warnings": []
+    },
+    {
+      "project_id": "commons-csv",
+      "manifest_sha256": "44ce091df441d58fc67ed8e868c5a4e7515d1925cdc2c0bacd2de16915402d3e",
+      "restoration_receipt_sha256": "ee1190955fd39ecaae95bf0a02b76d873145f3c3b4669834604e366b0600a223",
+      "scientific_acceptance": "accepted",
+      "restoration_state": "verified",
+      "evidence_unchanged": true,
+      "official_repetitions": 12,
+      "independent_conditions": 4,
+      "warnings": [
+        {
+          "count": 1,
+          "kind": "recovered_count",
+          "window": "full"
+        },
+        {
+          "count": 8,
+          "kind": "inconclusive_count",
+          "window": "full"
+        },
+        {
+          "count": 1,
+          "kind": "recovered_count",
+          "window": "3"
+        },
+        {
+          "count": 8,
+          "kind": "inconclusive_count",
+          "window": "3"
+        },
+        {
+          "count": 8,
+          "kind": "inconclusive_count",
+          "window": "6"
+        },
+        {
+          "count": 8,
+          "kind": "inconclusive_count",
+          "window": "9"
+        }
+      ]
+    }
+  ],
+  "standard_suite": {
+    "state": "passed",
+    "expected": 349,
+    "executed": 349,
+    "passed": 330,
+    "skipped": 19,
+    "receipt_sha256": "ee38ae511b231f6ec98e3fa95ca775ea90ef3fde3027a9e8ed9b3dfc521ed17b",
+    "remote_complete_log_sha256": "a419cd1bda5893c85fa758255c8bb8c3da79f5dc5dc9a3a6007707e0c3bbc6da"
+  },
+  "idempotent_local_import": {
+    "state": "verified",
+    "packages": [
+      {
+        "project_id": "httpx",
+        "manifest_sha256": "c8c78712a040d559da3638525f33fa2ed76e1b11562254ef7bad097464ee434d",
+        "kind": "official"
+      },
+      {
+        "project_id": "commons-csv",
+        "manifest_sha256": "44ce091df441d58fc67ed8e868c5a4e7515d1925cdc2c0bacd2de16915402d3e",
+        "kind": "official"
+      }
+    ],
+    "catalog_scientific_packages_only": true,
+    "identical_reimport": "idempotent",
+    "catalog_unchanged_after_reimport": true,
+    "technical_fixtures": "retired to ignored qualification-artifacts/branch-cleanup-2026-10-29; no raw evidence deleted"
+  },
+  "branch_cleanup": {
+    "scientific_catalog_contains_fixture_packages": false,
+    "historical_native_evidence_deleted": false,
+    "monograph_excluded_from_commits": true,
+    "commits_published_remotely": false
+  }
+}

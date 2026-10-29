@@ -1,0 +1,60 @@
+{
+  "state": "passed",
+  "remote": "https://github.com/RodrigoLRMorello/TCC-C18.git",
+  "lfs_version": "git-lfs/3.4.1 (GitHub; windows amd64; go 1.20.11; git 0898dcbc)",
+  "objects": [
+    {
+      "path": "data/experiments/mutation/s3-validation-2026-10-25/s3-diagnostic-fixture/small-diagnostic-1/evidence.tar.gz",
+      "sha256": "6b4cf80b1067cabc00b8b075f128477824eba959704f11c79207c5afaba7ed00",
+      "size": 149
+    },
+    {
+      "path": "data/experiments/mutation/s3-validation-2026-10-25/s3-diagnostic-fixture/small-diagnostic-1/reproduction.tar.gz",
+      "sha256": "0038c4d15ae0cf3e673d4b6af651ee941ee193ed43cbd29cee696c59f7532c36",
+      "size": 122260
+    },
+    {
+      "path": "data/experiments/mutation/native-fixtures/native-python-package-fixture/python-attempt-1/evidence.tar.gz",
+      "sha256": "9d82685b52337d6225000e174af9c7a66d91f5ea3503398f5c457c07bdcc53e0",
+      "size": 215669
+    },
+    {
+      "path": "data/experiments/mutation/native-fixtures/native-python-package-fixture/python-attempt-1/reproduction.tar.gz",
+      "sha256": "286c730923cf3d388fad06f6f65c82e559f94c15db182287ca89fe4df1776c0d",
+      "size": 67907139
+    }
+  ],
+  "packages": [
+    {
+      "path": "data/experiments/mutation/s3-validation-2026-10-25/s3-diagnostic-fixture/small-diagnostic-1",
+      "manifest_sha256": "f20355ef8cc1629edb6a575d61d594cbf7fa65e37f18630d7afe0f442092e8ee"
+    },
+    {
+      "path": "data/experiments/mutation/native-fixtures/native-python-package-fixture/python-attempt-1",
+      "manifest_sha256": "2cd0d36497cfb8c1af9f5b36f6334af72c319b3e7c96c9fcf99365cc2af70ada"
+    }
+  ],
+  "consumer_cache_initially_empty": true,
+  "objects_uploaded": true,
+  "recovered_packages_verified": true,
+  "project_unchanged": true,
+  "kind": "git-lfs-transport-validation",
+  "date": "2026-10-25",
+  "archive_bytes": 68245217,
+  "git_commit_published": false,
+  "package_metadata_transport": "local-byte-copy",
+  "scientific_collection": false,
+  "project_before": {
+    "head": "90fdddd4d590e3fd2d377e862ab526e4fb35e93c",
+    "index_sha256": "0ccbc7e85057c5956ab9b995ffc8b7ec419bb0e1327b513ba69d6b158def7466",
+    "refs_sha256": "0b2be6caf3d781fcafcf9405e6a1cf044cf4245cadd49c29d613db22e1d063e6"
+  },
+  "project_after": {
+    "head": "90fdddd4d590e3fd2d377e862ab526e4fb35e93c",
+    "index_sha256": "0ccbc7e85057c5956ab9b995ffc8b7ec419bb0e1327b513ba69d6b158def7466",
+    "refs_sha256": "0b2be6caf3d781fcafcf9405e6a1cf044cf4245cadd49c29d613db22e1d063e6"
+  },
+  "raw_validation_sha256": "efa5d451361e5c45f4098786d57977513a3aa985c3a949571655375a6f07e1d3",
+  "operations_sha256": "b9d9839d837b8c12cf28bdc3ec71509b3d823768f23b6de9606f4b3780ff06c0",
+  "harness_sha256": "248734c8009815c28aa0b7dee990f144951e406321eb81e9ab1448abc67a9d1d"
+}

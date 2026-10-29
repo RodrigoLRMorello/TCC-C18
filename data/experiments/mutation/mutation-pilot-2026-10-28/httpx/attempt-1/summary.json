@@ -1,0 +1,323 @@
+{
+  "acceptance": {
+    "decision_path": "decisions/acceptance.json",
+    "policy": "automatic-decisions-v1",
+    "state": "accepted",
+    "warnings": []
+  },
+  "acceptance_policy": "conclusive-consensus-v1",
+  "anchor_sha": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+  "configuration": {
+    "baseline_argv": [
+      "python",
+      "-m",
+      "pytest",
+      "-v",
+      "--tb=short",
+      "-m",
+      "not network"
+    ],
+    "excluded_production_paths": [],
+    "mutation_argv": [
+      "python",
+      "-m",
+      "pytest",
+      "-v",
+      "--tb=short",
+      "-m",
+      "not network",
+      "-x"
+    ],
+    "production_roots": [
+      "httpx"
+    ],
+    "workers": 1
+  },
+  "details": {
+    "frozen_configuration": "project.lock.json",
+    "report_json": "report.json",
+    "report_markdown": "report.md",
+    "report_mode": "official",
+    "runs": "runs",
+    "scopes": "scopes.json"
+  },
+  "execution": {
+    "completed_repetition_count": 15,
+    "conditions_duration_seconds": 5817.447667266,
+    "duration_basis": "condition wall elapsed",
+    "independent_condition_count": 5
+  },
+  "execution_state": "complete",
+  "language": "python",
+  "limitations": [
+    "Execution completion does not establish scientific corpus acceptance.",
+    "Conclusive consensus preserves observations; it does not assert strict repetition stability.",
+    "Equivalent mutants are unknown; raw scores are uncorrected.",
+    "Surviving mutants do not establish real defects.",
+    "Test exclusions and image patches are not inferred from supplied commands.",
+    "Shared windows are not independent measurements."
+  ],
+  "mode": "official",
+  "project_id": "httpx",
+  "schema_version": 1,
+  "tool": {
+    "name": "cosmic-ray",
+    "version": "8.7.0"
+  },
+  "windows": [
+    {
+      "canonical_window": "full",
+      "comparison_with_full": null,
+      "consensus": {
+        "conclusive_count": 285,
+        "conflicting_count": 0,
+        "inconclusive_count": 0,
+        "policy": "conclusive-consensus-v1",
+        "recovered_count": 0
+      },
+      "counts": {
+        "error": 0,
+        "excluded": 0,
+        "generated": 285,
+        "invalid": 0,
+        "killed": 224,
+        "survived": 61,
+        "timeout": 0,
+        "uncovered": 0
+      },
+      "raw_score": 0.7859649122807018,
+      "repetition_count": 3,
+      "selected_file_count": 23,
+      "shared_measurement": false,
+      "stable": true,
+      "state": "complete",
+      "timing_seconds": {
+        "maximum_seconds": 1258.006793369,
+        "median_seconds": 1250.363104153,
+        "minimum_seconds": 1207.950420996,
+        "range_seconds": 50.05637237299993
+      },
+      "window": "full"
+    },
+    {
+      "canonical_window": "3",
+      "comparison_with_full": {
+        "comparable": true,
+        "full_mutants_in_scope": {
+          "killed": {
+            "absent_count": 217,
+            "full_count": 224,
+            "present_count": 7,
+            "retained_fraction": 0.03125
+          },
+          "survived": {
+            "absent_count": 61,
+            "full_count": 61,
+            "present_count": 0,
+            "retained_fraction": 0.0
+          }
+        },
+        "new_mutant_count": 0,
+        "reason": null,
+        "status_change_count": 0,
+        "time_saved_fraction": 0.9750973815977299,
+        "time_saved_seconds": 1219.225788906
+      },
+      "consensus": {
+        "conclusive_count": 7,
+        "conflicting_count": 0,
+        "inconclusive_count": 0,
+        "policy": "conclusive-consensus-v1",
+        "recovered_count": 0
+      },
+      "counts": {
+        "error": 0,
+        "excluded": 0,
+        "generated": 7,
+        "invalid": 0,
+        "killed": 7,
+        "survived": 0,
+        "timeout": 0,
+        "uncovered": 0
+      },
+      "raw_score": 1.0,
+      "repetition_count": 3,
+      "selected_file_count": 2,
+      "shared_measurement": false,
+      "stable": true,
+      "state": "complete",
+      "timing_seconds": {
+        "maximum_seconds": 31.161922347,
+        "median_seconds": 31.137315247,
+        "minimum_seconds": 30.524578787,
+        "range_seconds": 0.6373435600000015
+      },
+      "window": "3"
+    },
+    {
+      "canonical_window": "6",
+      "comparison_with_full": {
+        "comparable": true,
+        "full_mutants_in_scope": {
+          "killed": {
+            "absent_count": 205,
+            "full_count": 224,
+            "present_count": 19,
+            "retained_fraction": 0.08482142857142858
+          },
+          "survived": {
+            "absent_count": 59,
+            "full_count": 61,
+            "present_count": 2,
+            "retained_fraction": 0.03278688524590164
+          }
+        },
+        "new_mutant_count": 0,
+        "reason": null,
+        "status_change_count": 0,
+        "time_saved_fraction": 0.9278094989861801,
+        "time_saved_seconds": 1160.098765215
+      },
+      "consensus": {
+        "conclusive_count": 21,
+        "conflicting_count": 0,
+        "inconclusive_count": 0,
+        "policy": "conclusive-consensus-v1",
+        "recovered_count": 0
+      },
+      "counts": {
+        "error": 0,
+        "excluded": 0,
+        "generated": 21,
+        "invalid": 0,
+        "killed": 19,
+        "survived": 2,
+        "timeout": 0,
+        "uncovered": 0
+      },
+      "raw_score": 0.9047619047619048,
+      "repetition_count": 3,
+      "selected_file_count": 4,
+      "shared_measurement": false,
+      "stable": true,
+      "state": "complete",
+      "timing_seconds": {
+        "maximum_seconds": 90.329975469,
+        "median_seconds": 90.264338938,
+        "minimum_seconds": 88.100778797,
+        "range_seconds": 2.2291966720000005
+      },
+      "window": "6"
+    },
+    {
+      "canonical_window": "9",
+      "comparison_with_full": {
+        "comparable": true,
+        "full_mutants_in_scope": {
+          "killed": {
+            "absent_count": 203,
+            "full_count": 224,
+            "present_count": 21,
+            "retained_fraction": 0.09375
+          },
+          "survived": {
+            "absent_count": 59,
+            "full_count": 61,
+            "present_count": 2,
+            "retained_fraction": 0.03278688524590164
+          }
+        },
+        "new_mutant_count": 0,
+        "reason": null,
+        "status_change_count": 0,
+        "time_saved_fraction": 0.9150408790909098,
+        "time_saved_seconds": 1144.133354007
+      },
+      "consensus": {
+        "conclusive_count": 23,
+        "conflicting_count": 0,
+        "inconclusive_count": 0,
+        "policy": "conclusive-consensus-v1",
+        "recovered_count": 0
+      },
+      "counts": {
+        "error": 0,
+        "excluded": 0,
+        "generated": 23,
+        "invalid": 0,
+        "killed": 21,
+        "survived": 2,
+        "timeout": 0,
+        "uncovered": 0
+      },
+      "raw_score": 0.9130434782608695,
+      "repetition_count": 3,
+      "selected_file_count": 5,
+      "shared_measurement": false,
+      "stable": true,
+      "state": "complete",
+      "timing_seconds": {
+        "maximum_seconds": 106.337124046,
+        "median_seconds": 106.229750146,
+        "minimum_seconds": 104.370742262,
+        "range_seconds": 1.9663817840000064
+      },
+      "window": "9"
+    },
+    {
+      "canonical_window": "12",
+      "comparison_with_full": {
+        "comparable": true,
+        "full_mutants_in_scope": {
+          "killed": {
+            "absent_count": 129,
+            "full_count": 224,
+            "present_count": 95,
+            "retained_fraction": 0.42410714285714285
+          },
+          "survived": {
+            "absent_count": 38,
+            "full_count": 61,
+            "present_count": 23,
+            "retained_fraction": 0.3770491803278688
+          }
+        },
+        "new_mutant_count": 0,
+        "reason": null,
+        "status_change_count": 0,
+        "time_saved_fraction": 0.6222163024716066,
+        "time_saved_seconds": 777.9963074130001
+      },
+      "consensus": {
+        "conclusive_count": 118,
+        "conflicting_count": 0,
+        "inconclusive_count": 0,
+        "policy": "conclusive-consensus-v1",
+        "recovered_count": 0
+      },
+      "counts": {
+        "error": 0,
+        "excluded": 0,
+        "generated": 118,
+        "invalid": 0,
+        "killed": 95,
+        "survived": 23,
+        "timeout": 0,
+        "uncovered": 0
+      },
+      "raw_score": 0.8050847457627118,
+      "repetition_count": 3,
+      "selected_file_count": 7,
+      "shared_measurement": false,
+      "stable": true,
+      "state": "complete",
+      "timing_seconds": {
+        "maximum_seconds": 478.511648836,
+        "median_seconds": 472.36679674,
+        "minimum_seconds": 471.792377133,
+        "range_seconds": 6.719271703000004
+      },
+      "window": "12"
+    }
+  ]
+}

@@ -1,0 +1,351 @@
+{
+  "acceptance": {
+    "decision_path": "decisions/acceptance.json",
+    "policy": "automatic-decisions-v1",
+    "state": "accepted",
+    "warnings": [
+      {
+        "count": 1,
+        "kind": "recovered_count",
+        "window": "full"
+      },
+      {
+        "count": 8,
+        "kind": "inconclusive_count",
+        "window": "full"
+      },
+      {
+        "count": 1,
+        "kind": "recovered_count",
+        "window": "3"
+      },
+      {
+        "count": 8,
+        "kind": "inconclusive_count",
+        "window": "3"
+      },
+      {
+        "count": 8,
+        "kind": "inconclusive_count",
+        "window": "6"
+      },
+      {
+        "count": 8,
+        "kind": "inconclusive_count",
+        "window": "9"
+      }
+    ]
+  },
+  "acceptance_policy": "conclusive-consensus-v1",
+  "anchor_sha": "33a8b59e82c49b10add9c40c771836a4d54788a9",
+  "configuration": {
+    "baseline_argv": [
+      "mvn",
+      "-B",
+      "-X",
+      "--offline",
+      "-Dmaven.repo.local=/opt/mutation-m2",
+      "test"
+    ],
+    "excluded_production_paths": [],
+    "mutation_argv": [
+      "mvn",
+      "-B",
+      "-X",
+      "--offline",
+      "-Dmaven.repo.local=/opt/mutation-m2",
+      "test"
+    ],
+    "production_roots": [
+      "src/main/java"
+    ],
+    "workers": 1
+  },
+  "details": {
+    "frozen_configuration": "project.lock.json",
+    "report_json": "report.json",
+    "report_markdown": "report.md",
+    "report_mode": "official",
+    "runs": "runs",
+    "scopes": "scopes.json"
+  },
+  "execution": {
+    "completed_repetition_count": 12,
+    "conditions_duration_seconds": 2725.464398044,
+    "duration_basis": "condition wall elapsed",
+    "independent_condition_count": 4
+  },
+  "execution_state": "complete",
+  "language": "java",
+  "limitations": [
+    "Execution completion does not establish scientific corpus acceptance.",
+    "Conclusive consensus preserves observations; it does not assert strict repetition stability.",
+    "Equivalent mutants are unknown; raw scores are uncorrected.",
+    "Surviving mutants do not establish real defects.",
+    "Test exclusions and image patches are not inferred from supplied commands.",
+    "Shared windows are not independent measurements."
+  ],
+  "mode": "official",
+  "project_id": "commons-csv",
+  "schema_version": 1,
+  "tool": {
+    "name": "pit",
+    "version": "1.24.0"
+  },
+  "windows": [
+    {
+      "canonical_window": "full",
+      "comparison_with_full": null,
+      "consensus": {
+        "conclusive_count": 516,
+        "conflicting_count": 0,
+        "inconclusive_count": 8,
+        "policy": "conclusive-consensus-v1",
+        "recovered_count": 1
+      },
+      "counts": {
+        "error": 0,
+        "excluded": 0,
+        "generated": 524,
+        "invalid": 0,
+        "killed": 491,
+        "survived": 25,
+        "timeout": 8,
+        "uncovered": 0
+      },
+      "raw_score": 0.9515503875968992,
+      "repetition_count": 3,
+      "selected_file_count": 12,
+      "shared_measurement": false,
+      "stable": false,
+      "state": "complete",
+      "timing_seconds": {
+        "maximum_seconds": 237.395844271,
+        "median_seconds": 232.276827306,
+        "minimum_seconds": 224.151141912,
+        "range_seconds": 13.244702358999973
+      },
+      "window": "full"
+    },
+    {
+      "canonical_window": "3",
+      "comparison_with_full": {
+        "comparable": true,
+        "full_mutants_in_scope": {
+          "killed": {
+            "absent_count": 0,
+            "full_count": 491,
+            "present_count": 491,
+            "retained_fraction": 1.0
+          },
+          "survived": {
+            "absent_count": 0,
+            "full_count": 25,
+            "present_count": 25,
+            "retained_fraction": 1.0
+          }
+        },
+        "new_mutant_count": 0,
+        "reason": null,
+        "status_change_count": 0,
+        "time_saved_fraction": -0.03879675068976296,
+        "time_saved_seconds": -9.011586160000007
+      },
+      "consensus": {
+        "conclusive_count": 516,
+        "conflicting_count": 0,
+        "inconclusive_count": 8,
+        "policy": "conclusive-consensus-v1",
+        "recovered_count": 1
+      },
+      "counts": {
+        "error": 0,
+        "excluded": 0,
+        "generated": 524,
+        "invalid": 0,
+        "killed": 491,
+        "survived": 25,
+        "timeout": 8,
+        "uncovered": 0
+      },
+      "raw_score": 0.9515503875968992,
+      "repetition_count": 3,
+      "selected_file_count": 7,
+      "shared_measurement": false,
+      "stable": false,
+      "state": "complete",
+      "timing_seconds": {
+        "maximum_seconds": 242.200773703,
+        "median_seconds": 241.288413466,
+        "minimum_seconds": 230.039061712,
+        "range_seconds": 12.161711991000004
+      },
+      "window": "3"
+    },
+    {
+      "canonical_window": "6",
+      "comparison_with_full": {
+        "comparable": true,
+        "full_mutants_in_scope": {
+          "killed": {
+            "absent_count": 0,
+            "full_count": 491,
+            "present_count": 491,
+            "retained_fraction": 1.0
+          },
+          "survived": {
+            "absent_count": 0,
+            "full_count": 25,
+            "present_count": 25,
+            "retained_fraction": 1.0
+          }
+        },
+        "new_mutant_count": 0,
+        "reason": null,
+        "status_change_count": 0,
+        "time_saved_fraction": 0.030089916889524563,
+        "time_saved_seconds": 6.98919042899999
+      },
+      "consensus": {
+        "conclusive_count": 516,
+        "conflicting_count": 0,
+        "inconclusive_count": 8,
+        "policy": "conclusive-consensus-v1",
+        "recovered_count": 0
+      },
+      "counts": {
+        "error": 0,
+        "excluded": 0,
+        "generated": 524,
+        "invalid": 0,
+        "killed": 491,
+        "survived": 25,
+        "timeout": 8,
+        "uncovered": 0
+      },
+      "raw_score": 0.9515503875968992,
+      "repetition_count": 3,
+      "selected_file_count": 8,
+      "shared_measurement": false,
+      "stable": true,
+      "state": "complete",
+      "timing_seconds": {
+        "maximum_seconds": 231.561169472,
+        "median_seconds": 225.287636877,
+        "minimum_seconds": 215.050687144,
+        "range_seconds": 16.510482327999995
+      },
+      "window": "6"
+    },
+    {
+      "canonical_window": "9",
+      "comparison_with_full": {
+        "comparable": true,
+        "full_mutants_in_scope": {
+          "killed": {
+            "absent_count": 0,
+            "full_count": 491,
+            "present_count": 491,
+            "retained_fraction": 1.0
+          },
+          "survived": {
+            "absent_count": 0,
+            "full_count": 25,
+            "present_count": 25,
+            "retained_fraction": 1.0
+          }
+        },
+        "new_mutant_count": 0,
+        "reason": null,
+        "status_change_count": 0,
+        "time_saved_fraction": 0.07440760481557324,
+        "time_saved_seconds": 17.283162374
+      },
+      "consensus": {
+        "conclusive_count": 516,
+        "conflicting_count": 0,
+        "inconclusive_count": 8,
+        "policy": "conclusive-consensus-v1",
+        "recovered_count": 0
+      },
+      "counts": {
+        "error": 0,
+        "excluded": 0,
+        "generated": 524,
+        "invalid": 0,
+        "killed": 491,
+        "survived": 25,
+        "timeout": 8,
+        "uncovered": 0
+      },
+      "raw_score": 0.9515503875968992,
+      "repetition_count": 3,
+      "selected_file_count": 10,
+      "shared_measurement": false,
+      "stable": true,
+      "state": "complete",
+      "timing_seconds": {
+        "maximum_seconds": 216.320102789,
+        "median_seconds": 214.993664932,
+        "minimum_seconds": 214.89907446,
+        "range_seconds": 1.421028328999995
+      },
+      "window": "9"
+    },
+    {
+      "canonical_window": "9",
+      "comparison_with_full": {
+        "comparable": true,
+        "full_mutants_in_scope": {
+          "killed": {
+            "absent_count": 0,
+            "full_count": 491,
+            "present_count": 491,
+            "retained_fraction": 1.0
+          },
+          "survived": {
+            "absent_count": 0,
+            "full_count": 25,
+            "present_count": 25,
+            "retained_fraction": 1.0
+          }
+        },
+        "new_mutant_count": 0,
+        "reason": null,
+        "status_change_count": 0,
+        "time_saved_fraction": 0.07440760481557324,
+        "time_saved_seconds": 17.283162374
+      },
+      "consensus": {
+        "conclusive_count": 516,
+        "conflicting_count": 0,
+        "inconclusive_count": 8,
+        "policy": "conclusive-consensus-v1",
+        "recovered_count": 0
+      },
+      "counts": {
+        "error": 0,
+        "excluded": 0,
+        "generated": 524,
+        "invalid": 0,
+        "killed": 491,
+        "survived": 25,
+        "timeout": 8,
+        "uncovered": 0
+      },
+      "raw_score": 0.9515503875968992,
+      "repetition_count": 3,
+      "selected_file_count": 10,
+      "shared_measurement": true,
+      "stable": true,
+      "state": "complete",
+      "timing_seconds": {
+        "maximum_seconds": 216.320102789,
+        "median_seconds": 214.993664932,
+        "minimum_seconds": 214.89907446,
+        "range_seconds": 1.421028328999995
+      },
+      "window": "12"
+    }
+  ]
+}

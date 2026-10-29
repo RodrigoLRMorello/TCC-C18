@@ -1,0 +1,12 @@
+{
+  "attempt_id": "attempt-1",
+  "batch_id": "mutation-pilot-2026-10-28",
+  "file_count": 7,
+  "manifest_sha256": "44ce091df441d58fc67ed8e868c5a4e7515d1925cdc2c0bacd2de16915402d3e",
+  "package_bytes": 526130289,
+  "package_uri": "s3://tcc-c18-mutation-150444860789-us-east-2/mutation/mutation-pilot-2026-10-28/commons-csv/attempt-1/packages/44ce091df441d58fc67ed8e868c5a4e7515d1925cdc2c0bacd2de16915402d3e",
+  "project_id": "commons-csv",
+  "schema_version": 1,
+  "state": "verified",
+  "verification": "sha256-readback"
+}
