@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from mutation_analysis.reporting.report import build_report
+from mutation_analysis.reporting.document import build_report
 from pathlib import Path
 from mutation_analysis.configuration.config import (
     ConfigValidationError,
@@ -11,6 +11,9 @@ from mutation_analysis.configuration.config import (
 )
 from mutation_analysis.evidence.paths import contained_path
 from mutation_analysis.acceptance.approval import read_research_approval
+from mutation_analysis.acceptance.decisions import (
+    ACCEPTANCE_PATH, COLLECTION_PATH, automatic, publish_acceptance, read_acceptance, read_collection,
+)
 from mutation_analysis.history.models import WINDOWS
 from mutation_analysis.execution.prerequisites import require_run_prerequisites
 from mutation_analysis.execution.contracts import (
@@ -40,7 +43,7 @@ def audit_candidate(config: ProjectConfig, output: Path) -> dict[str, object]:
     """Read canonical M06/M08/M10/M12 evidence without granting qualification."""
     result = {"native_checks_complete": False, "development_complete": False,
               "profile_qualified": False, "reasons": [], "development_paths": []}
-    if config.screening_reference is None or config.research_approval is None:
+    if not automatic(config) and (config.screening_reference is None or config.research_approval is None):
         result["reasons"].append("Research profile is not qualified; native checks and fixtures do not qualify it.")
     try:
         lock, scopes, mapping = require_run_prerequisites(config, output, "development")
@@ -48,10 +51,13 @@ def audit_candidate(config: ProjectConfig, output: Path) -> dict[str, object]:
         if lock.get("flow_contract") == FLOW_CONTRACT:
             root = contained_path(output, config.project_id)
             # Technical evidence was just audited; only the collection authorization remains.
-            lock = {**lock, "research_approval": read_research_approval(config, root, lock)}
+            authorization = (read_collection(config, root) if automatic(config)
+                             else read_research_approval(config, root, lock))
+            authorization_key = "collection_decision" if automatic(config) else "research_approval"
+            lock = {**lock, authorization_key: authorization}
             result.update(collection_ready=True, collection_complete=False,
                           collection_started=any(root.glob("runs/*/official")),
-                          research_approval=lock["research_approval"], flow_contract=FLOW_CONTRACT)
+                          flow_contract=FLOW_CONTRACT, **{authorization_key: authorization})
             if not result["collection_started"]:
                 return result
             groups = scope_groups(scopes)
@@ -79,6 +85,18 @@ def audit_candidate(config: ProjectConfig, output: Path) -> dict[str, object]:
     return result
 
 
+def finalize_candidate(config: ProjectConfig, output: Path,
+                       report: dict[str, object] | None) -> dict[str, object]:
+    """One final native audit, with no human approval or score threshold."""
+    audit = audit_candidate(config, output)
+    reasons = list(audit["reasons"])
+    if report is None:
+        reasons.append("official report could not be validated")
+    if not audit.get("collection_complete") and not reasons:
+        reasons.append("official collection is not complete")
+    return publish_acceptance(config, contained_path(output, config.project_id), report, reasons)
+
+
 def _candidate(path: Path, output: Path) -> dict[str, object]:
     candidate = {"config_path": str(path), "project_id": None, "language": None,
                  "decision": "blocked", "reasons": [], "evidence_paths": []}
@@ -99,6 +117,8 @@ def _candidate(path: Path, output: Path) -> dict[str, object]:
         "production_roots": list(config.production_roots), "excluded_paths": list(config.excluded_paths),
         "screening": {"individual_link": None, "state": "blocked", "references": []},
     })
+    if automatic(config):
+        candidate["decision_policy"] = config.decision_policy
     # General references are context only. Never match a candidate by an inferred name/URL.
     repository_root = checkout_root()
     for relative in _SCREENING_FILES:
@@ -112,17 +132,24 @@ def _candidate(path: Path, output: Path) -> dict[str, object]:
     candidate["history"] = {"complete_first_parent": True if audit["native_checks_complete"] else None,
                             "evidence_path": None}
     candidate["reasons"] = list(audit["reasons"])
-    if config.screening_reference is None or config.research_approval is None:
+    if not automatic(config) and (config.screening_reference is None or config.research_approval is None):
         candidate["reasons"].insert(0, _SCREENING_BLOCKER)
     optimized = audit.get("flow_contract") == FLOW_CONTRACT
     if audit["profile_qualified"] and (audit["development_complete"] or audit.get("collection_complete")):
         candidate["decision"] = "accepted"
+        if automatic(config):
+            try:
+                report = build_report(config, output, "official")
+                candidate["acceptance"] = read_acceptance(config, contained_path(output, config.project_id), report)
+            except (ValueError, OSError) as error:
+                candidate["decision"] = "blocked"
+                candidate["reasons"].append(str(error))
     elif optimized and audit.get("collection_ready") and not audit.get("collection_started"):
         candidate["decision"] = "ready-for-collection"
     if candidate["decision"] in {"accepted", "ready-for-collection"}:
         candidate["screening"] = {
             "individual_link": str(config.screening_reference), "state": "linked",
-            "record": audit["research_approval"]["screening_record"],
+            "record": audit["collection_decision" if automatic(config) else "research_approval"]["screening_record"],
             "references": candidate["screening"]["references"],
         }
     for reference in (config.screening_reference, config.research_approval):
@@ -134,6 +161,7 @@ def _candidate(path: Path, output: Path) -> dict[str, object]:
             "project.lock.json", "scopes.json", "image-build/receipt.json",
             "baseline/receipt.json", "baseline/verification/receipt.json",
             "qualification/profile.json", "qualification/decision.json",
+            COLLECTION_PATH, ACCEPTANCE_PATH,
             *audit["development_paths"],
             *audit.get("official_paths", []),
         ):

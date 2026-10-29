@@ -1,2 +1,16 @@
-# Preserve the executable observer bytes used by historical timeout evidence.
-tools/mutation-analysis/mutation_analysis/adapters/cosmic_ray/timeout_observer.py -text
+# Preserve the exact executed controller bytes and its cross-platform digest.
+tools/mutation-analysis/mutation_analysis/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Keep insignificant whitespace from the already executed controller and upstream POM.
+tools/mutation-analysis/mutation_analysis/reporting/document.py whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+tools/mutation-analysis/aws/pilot-2026-10-28/harnesses/commons-csv/pit-pom.xml whitespace=-blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Preserve sealed package bytes, including manifests and summaries, across platforms.
+data/experiments/mutation/** -text
+data/experiments/mutation-transfers/** -text
+data/experiments/mutation-validation/** -text
+data/experiments/mutation/**/evidence.tar.gz filter=lfs diff=lfs merge=lfs -text
+data/experiments/mutation/**/reproduction.tar.gz filter=lfs diff=lfs merge=lfs -text
+# Keep packaged host recipes readable by Bash after Windows checkouts.
+tools/mutation-analysis/**/bootstrap-*.sh text eol=lf
+# Pilot recipes retain LF; compressed source inputs are stored through Git LFS.
+tools/mutation-analysis/aws/pilot-2026-10-28/** text eol=lf
+tools/mutation-analysis/aws/pilot-2026-10-28/**/source.tar.gz filter=lfs diff=lfs merge=lfs -text

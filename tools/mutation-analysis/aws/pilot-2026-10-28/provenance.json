@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "state": "inputs-prepared-aws-unresolved",
+  "date": "2026-10-28",
+  "targets": [
+    {
+      "project_id": "httpx",
+      "anchor_sha": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+      "archive_sha256": "0902d94d3e8571742f2acc364ab90c7a88dc2eae4fcad0f6f4bf916f65121757",
+      "archive_bytes": 2295362,
+      "tracked_files_verified": 125,
+      "production_files": 23,
+      "production_bytes": 284402
+    },
+    {
+      "project_id": "commons-csv",
+      "anchor_sha": "33a8b59e82c49b10add9c40c771836a4d54788a9",
+      "archive_sha256": "a9220169d47d0b61e80a3b4cd6e238848aba3235a82832f6f386c3445b268c6e",
+      "archive_bytes": 37011464,
+      "tracked_files_verified": 124,
+      "production_files": 12,
+      "production_bytes": 246921
+    }
+  ],
+  "httpx_dependency_pins": 104,
+  "httpx_patch": {
+    "upstream_head_sha": "d6d35b7e64b47e318abbf249672faaed7f8907a5",
+    "files": [
+      "httpcore/_async/http11.py",
+      "httpcore/_sync/http11.py"
+    ],
+    "original_snapshot_sha256": "d94a58f891d9080843eb901d264b10426625f41520b3a1092e4b7cdf1ddce4ab"
+  },
+  "copied_text_normalization": [
+    {
+      "path": "harnesses/commons-csv/pit-pom.xml",
+      "before_sha256": "1435b60cf289e7e61a71968cd5062096baf97f3163bab7870bad363271818615",
+      "after_sha256": "7fef6035b6d885d286f73ea1642eccde5b67b5e24c49b756042d6f33772d238e",
+      "change": "CRLF to LF only"
+    },
+    {
+      "path": "harnesses/httpx/regression/test_async_cleanup.py",
+      "before_sha256": "f0146b16359771e5213c75a264ba09edc3982aee8a58826d8d9a456ea73c9232",
+      "after_sha256": "78a4b0cde5fc77e83910c8e497e06b8c07b55fd7483bc68eeef622f66fc52d23",
+      "change": "CRLF to LF only"
+    },
+    {
+      "path": "harnesses/httpx/regression/test_sync_cleanup.py",
+      "before_sha256": "ec389074b1211e33e36604d50524a06b4daf4c6b4cf8765104cbb6c1ba7799fc",
+      "after_sha256": "064226d8e9b502b75444f79ff4747ca9dc1416d28ad22d2bf0d457c9531f47a1",
+      "change": "CRLF to LF only"
+    }
+  ],
+  "runtime_user_binding": {
+    "container_user": "1000:1000",
+    "source": "UID/GID queried through authenticated SSH on both new Ubuntu workers",
+    "reason": "Match host ownership so temporary test caches and evidence can be cleaned without root; no test selection, anchor or mutation policy change",
+    "previous_configurations": [
+      {
+        "project_id": "httpx",
+        "previous_sha256": "ae9af4115c0af1af359297a4bc081a469dd5b34f0c52db500cbac8161cbc12f6",
+        "previous_user": "65532:65532",
+        "container_user": "1000:1000"
+      },
+      {
+        "project_id": "commons-csv",
+        "previous_sha256": "938b16c17e7ffdb80efc194799c76bc71feae5906db6ba7e8b9bba930f6c8a34",
+        "previous_user": "65532:65532",
+        "container_user": "1000:1000"
+      }
+    ]
+  }
+}

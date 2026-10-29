@@ -19,6 +19,9 @@ from mutation_analysis.history.models import WINDOWS
 from mutation_analysis.execution.prerequisites import require_run_prerequisites
 from mutation_analysis.resources import COMPONENT_ROOT as COMPONENT, controller_digest
 from mutation_analysis.infrastructure.environment import read_environment
+from mutation_analysis.acceptance.decisions import (
+    COLLECTION_PATH, automatic, read_acceptance, read_collection,
+)
 
 
 def utc_now() -> str:
@@ -70,8 +73,10 @@ def execute_phase(phase: str, config_path: Path, output: Path, control: Path) ->
                 raise ValueError("VM, Docker or controller differs from preparation")
             lock, _, _ = require_run_prerequisites(config, output, "official")
             state["image_digest"] = lock["image_digest"]
-            approval = config.research_approval.read_bytes()
-            write_immutable_bytes(control, "collection-approval.json", approval)
+            authorization_path = root / COLLECTION_PATH if automatic(config) else config.research_approval
+            approval = authorization_path.read_bytes()
+            authorization_name = "collection-decision.json" if automatic(config) else "collection-approval.json"
+            write_immutable_bytes(control, authorization_name, approval)
             stages = ("run", "report")
         else:
             approval = None
@@ -87,8 +92,9 @@ def execute_phase(phase: str, config_path: Path, output: Path, control: Path) ->
         def check_inputs() -> None:
             if config_path.read_bytes() != configuration or controller_digest() != source_digest:
                 raise ValueError("configuration or controller changed during execution")
-            if approval is not None and config.research_approval.read_bytes() != approval:
-                raise ValueError("collection approval changed during execution")
+            if approval is not None and authorization_path.read_bytes() != approval:
+                kind = "authorization" if automatic(config) else "approval"
+                raise ValueError(f"collection {kind} changed during execution")
 
         for stage in stages:
             check_inputs()
@@ -116,9 +122,16 @@ def execute_phase(phase: str, config_path: Path, output: Path, control: Path) ->
             decision = json.loads((root / "qualification/decision.json").read_text(encoding="utf-8"))
             if decision["state"] != "complete":
                 raise ValueError("technical qualification is incomplete")
-            state["next_step"] = "review evidence and supply bound collection approval"
+            if automatic(config):
+                state["collection_decision"] = read_collection(config, root)["decision"]
+                state["next_step"] = "collect; automatic authorization is ready"
+            else:
+                state["next_step"] = "review evidence and supply bound collection approval"
         else:
             state["report"] = str(root / "report.json")
+            if automatic(config):
+                report = json.loads((root / "report.json").read_text(encoding="utf-8"))
+                state["candidate_acceptance"] = read_acceptance(config, root, report)["decision"]
         state.update(state="completed", stage="finished")
         return_code = 0
     except KeyboardInterrupt:

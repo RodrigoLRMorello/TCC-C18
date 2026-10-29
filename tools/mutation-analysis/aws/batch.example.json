@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "batch_id": "mutation-pilot-2026-10-28",
+  "region": "us-east-2",
+  "destination": "s3://tcc-c18-mutation-150444860789-us-east-2/mutation",
+  "control_destination": "s3://tcc-c18-mutation-150444860789-us-east-2/mutation-control",
+  "minimum_free_gib": 5,
+  "workers": [
+    {
+      "id": "worker-1",
+      "instance_id": "i-00000000000000001",
+      "ssh_key": "operator-key.pem"
+    },
+    {
+      "id": "worker-2",
+      "instance_id": "i-00000000000000002",
+      "ssh_key": "operator-key.pem"
+    }
+  ],
+  "tasks": [
+    {
+      "project_id": "httpx",
+      "attempt_id": "pilot-1",
+      "config": "httpx-config.example.json",
+      "repository_url": "https://github.com/encode/httpx.git"
+    },
+    {
+      "project_id": "commons-csv",
+      "attempt_id": "pilot-1",
+      "config": "commons-csv-config.json",
+      "repository_url": "https://github.com/apache/commons-csv.git"
+    }
+  ]
+}

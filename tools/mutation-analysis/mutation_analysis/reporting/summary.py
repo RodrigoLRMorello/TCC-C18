@@ -7,7 +7,8 @@ from mutation_analysis.configuration.config import ProjectConfig
 from mutation_analysis.results.models import CONSENSUS_POLICY
 
 
-def _final_summary(config: ProjectConfig, document: dict[str, object]) -> dict[str, object]:
+def final_summary(config: ProjectConfig, document: dict[str, object], *,
+                  acceptance: dict[str, object] | None = None) -> dict[str, object]:
     """Summarize a validated complete official report without granting acceptance."""
     windows = []
     canonical = []
@@ -50,7 +51,9 @@ def _final_summary(config: ProjectConfig, document: dict[str, object]) -> dict[s
         "tool": {"name": document["tool"], "version": document["tool_version"]},
         "mode": "official", "execution_state": "complete",
         "acceptance_policy": CONSENSUS_POLICY,
-        "acceptance": {"state": "not-evaluated", "required_command": "corpus"},
+        "acceptance": ({"state": acceptance["decision"], "policy": acceptance["policy"],
+                        "decision_path": "decisions/acceptance.json", "warnings": acceptance["warnings"]}
+                       if acceptance is not None else {"state": "not-evaluated", "required_command": "corpus"}),
         "execution": {
             "independent_condition_count": len(canonical),
             "completed_repetition_count": sum(len(item["repetitions"]) for item in canonical
@@ -78,3 +81,7 @@ def _final_summary(config: ProjectConfig, document: dict[str, object]) -> dict[s
                     "report_mode": "official", "frozen_configuration": "project.lock.json",
                     "scopes": "scopes.json", "runs": "runs"},
     }
+
+
+# Preserve historical imports while exposing the projection to the packager.
+_final_summary = final_summary

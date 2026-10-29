@@ -26,9 +26,13 @@ permanecem fora deste fluxo. O contrato dos novos artefatos é `mutation-flow-v2
    por conjunto distinto de arquivos. Não exigir uma coleta completa anterior
    em `development`; esse modo continua disponível para diagnóstico opcional.
 6. Executar `report --mode official` e `corpus`. Aceitar somente após auditar
-   os resultados nativos completos, a estabilidade das três repetições, os
-   filtros e a autorização. Ausência, falha, corrupção ou instabilidade bloqueia
-   a aceitação. A integração em fixtures não aceita candidatos reais.
+   os resultados nativos completos, o consenso das três repetições, os
+   filtros e a autorização. Pela decisão de 12 de outubro de 2026, aplicar
+   `conclusive-consensus-v1`: um único estado conclusivo observado prevalece
+   sobre timeout/erro; conflitos morto/sobrevivente e casos apenas timeout/erro
+   ficam separados e fora do escore. Preservar a estabilidade estrita e todas as
+   observações no relatório. Ausência de identidades, falha ou corrupção continua
+   bloqueando. A integração em fixtures não aceita candidatos reais.
 
 Operadores sem oportunidades são registrados como ausentes naquele projeto;
 não são removidos do perfil. Falha de execução de um operador disponível
@@ -72,6 +76,16 @@ criam observações independentes ou tempos novos. Cada conjunto distinto manté
 suas três repetições completas. O número de execuções oficiais é `3 × U`, com
 `U` conjuntos distintos não vazios; escopos vazios recebem um marcador.
 
+Após concluir a coleta e validar `report --mode official`, o fluxo publica
+`summary.json` na raiz do projeto, depois de `report.json` e `report.md`.
+O resumo estruturado apresenta conclusão, estabilidade, métricas por janela,
+economia de tempo e contagens de identidades de `full` incluídas ou omitidas.
+Janelas compartilhadas ficam explícitas e não duplicam os totais. Execuções
+parciais, bloqueadas, instáveis ou com evidência inválida não publicam nem
+substituem esse resumo. Desenvolvimento não o gera. Sua geração não executa
+a auditoria de aceitação do `corpus`; essa distinção aparece no próprio JSON.
+As três projeções podem ser reconstruídas sem modificar a evidência nativa.
+
 Nos novos resultados, `duration_seconds` mede o tempo decorrido da condição,
 incluindo preparação das cópias, enumeração, execução, dumps, auditoria e
 normalização. `timing.json` e `auxiliary_durations_seconds` preservam separadamente
@@ -82,6 +96,13 @@ O executor verifica os blobs Git em uma chamada `cat-file --batch`, preservando
 bytes exatos e modos, sem filtros de texto ou conversão de quebras de linha.
 
 ## Autorização e estados
+
+**Revisão de 25/10/2026:** novas coletas podem usar
+`decision_policy="automatic-decisions-v1"`, com triagem vinculada por URL.
+`qualify` produz a prontidão; `report --mode official` registra o aceite após
+auditoria nativa. Não há responsável atribuído, aprovação por execução ou
+limiar novo de escore/conflitos. Os parágrafos de aprovação individual abaixo
+descrevem a modalidade histórica. Ver o [guia atual](automatic-decisions-pt-br.md).
 
 Para `mutation-flow-v2`, a aprovação mantém os campos de vínculo descritos no
 guia operacional e usa `schema_version=2`, `purpose="collection"`,

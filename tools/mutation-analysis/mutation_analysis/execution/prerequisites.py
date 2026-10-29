@@ -27,6 +27,7 @@ from mutation_analysis.acceptance.approval import (
     ResearchApprovalError,
     read_research_approval,
 )
+from mutation_analysis.acceptance.decisions import automatic, ensure_collection, publish_collection_failure
 from mutation_analysis.adapters.cosmic_ray.mapping import map_python_sessions
 from mutation_analysis.execution.contracts import FLOW_CONTRACT
 from mutation_analysis.execution.qualification_audit import audit_technical
@@ -44,10 +45,14 @@ def require_run_prerequisites(
     """Development accepts complete native checks; official also requires qualification."""
     try:
         return _run_prerequisites(config, output, mode)
-    except (KeyError, TypeError) as error:
-        raise RunBlockedError(f"partial or malformed run prerequisite: {error}") from error
-    except (ResearchApprovalError, TimeoutEvidenceError) as error:
-        raise RunBlockedError(str(error)) from error
+    except (ValueError, OSError, KeyError, TypeError) as error:
+        if mode == "official" and automatic(config):
+            publish_collection_failure(config, contained_path(output, config.project_id), str(error))
+        if isinstance(error, (KeyError, TypeError)):
+            raise RunBlockedError(f"partial or malformed run prerequisite: {error}") from error
+        if isinstance(error, (ResearchApprovalError, TimeoutEvidenceError)):
+            raise RunBlockedError(str(error)) from error
+        raise
 
 
 def _run_prerequisites(
@@ -79,7 +84,7 @@ def _run_prerequisites(
             or _read(root, "qualification/profile.json") != profile):
         raise RunBlockedError("qualification decision differs from the frozen environment/profile")
     approval = None
-    if mode == "official":
+    if mode == "official" and not automatic(config):
         try:
             approval = read_research_approval(config, root, lock)
         except ResearchApprovalError as error:
@@ -113,6 +118,8 @@ def _run_prerequisites(
         effective = {**lock, "profile": profile, "flow_contract": FLOW_CONTRACT}
         if approval is not None:
             effective["research_approval"] = approval
+        if mode == "official" and automatic(config):
+            effective["collection_decision"] = ensure_collection(config, root)
         return effective, scopes, mapping
     checks = decision.get("native_checks")
     if not isinstance(checks, list) or not checks:

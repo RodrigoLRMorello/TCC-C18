@@ -17,6 +17,7 @@ from mutation_analysis.config import load_config
 from mutation_analysis.oci_executor import DockerOciExecutor
 from support.history_scopes import GitFixture
 from support.oci_executor import DIGEST, FakeDocker
+from mutation_analysis.resources import controller_digest
 
 
 class BaselineTests(unittest.TestCase):
@@ -93,6 +94,22 @@ class BaselineTests(unittest.TestCase):
                         self.assertEqual(main(argv), 1)
                     self.assertIn("baseline prerequisite", stderr.getvalue())
                 self.assertEqual(self.git.run("status", "--porcelain"), "")
+
+    def test_new_controller_binding_blocks_drift_without_rewriting_legacy_locks(self) -> None:
+        path, _ = self.prepare()
+        original = path.read_bytes()
+        lock = require_baseline(self.config, self.output)
+        self.assertEqual(lock["controller_sha256"], controller_digest())
+        with patch("mutation_analysis.execution.baseline.controller_digest", return_value="0" * 64):
+            with self.assertRaises(BaselineBlockedError):
+                require_baseline(self.config, self.output)
+        self.assertEqual(path.read_bytes(), original)
+        # Only mutate this temporary fixture to exercise the historical read contract.
+        del lock["controller_sha256"]
+        path.write_text(json.dumps(lock), encoding="utf-8")
+        before = path.read_bytes()
+        self.assertNotIn("controller_sha256", require_baseline(self.config, self.output))
+        self.assertEqual(path.read_bytes(), before)
 
     def test_missing_or_partial_native_evidence_never_passes_the_gate(self) -> None:
         with self.assertRaises(BaselineBlockedError):

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from mutation_analysis.acceptance.policy import CONSENSUS_POLICY
+
 
 class ResultValidationError(ValueError):
     """A mutation cannot be normalized without losing or inventing evidence."""
@@ -15,9 +17,6 @@ COSMIC_TIMEOUT_LIMITATION = (
 
 
 STATUSES = ("killed", "survived", "uncovered", "timeout", "invalid", "error", "excluded")
-
-
-CONSENSUS_POLICY = "conclusive-consensus-v1"
 
 
 INSTABILITY_REASON = "identity set or native/canonical status differs between repetitions"

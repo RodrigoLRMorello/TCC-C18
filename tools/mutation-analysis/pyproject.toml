@@ -16,4 +16,4 @@ include = ["mutation_analysis*"]
 namespaces = false
 
 [tool.setuptools.package-data]
-mutation_analysis = ["profiles/*.json"]
+mutation_analysis = ["profiles/*.json", "infrastructure/batch/*.sh"]

@@ -1,0 +1,48 @@
+{
+  "project_id": "commons-csv",
+  "language": "java",
+  "repository_path": "repository",
+  "anchor_sha": "33a8b59e82c49b10add9c40c771836a4d54788a9",
+  "production_roots": [
+    "src/main/java"
+  ],
+  "excluded_paths": [],
+  "dockerfile": "harnesses/commons-csv/Dockerfile",
+  "build_context": "harnesses/commons-csv",
+  "container_user": "1000:1000",
+  "build_system": "maven",
+  "baseline_argv": [
+    "mvn",
+    "-B",
+    "-X",
+    "--offline",
+    "-Dmaven.repo.local=/opt/mutation-m2",
+    "test"
+  ],
+  "build_argv": [
+    "mvn",
+    "-B",
+    "--offline",
+    "-Dmaven.repo.local=/opt/mutation-m2",
+    "test-compile"
+  ],
+  "class_output_paths": [
+    "target/classes"
+  ],
+  "pit_argv": [
+    "run-pit",
+    "-B",
+    "--offline",
+    "-Dmaven.repo.local=/opt/mutation-m2",
+    "--settings",
+    "{filter}",
+    "test-compile",
+    "org.pitest:pitest-maven:1.24.0:mutationCoverage"
+  ],
+  "baseline_timeout_seconds": 1800,
+  "mutation_timeout_seconds": 10800,
+  "workers": 1,
+  "screening_reference": "../../../../data/processed/repository-test-validation-results.csv",
+  "decision_policy": "automatic-decisions-v1",
+  "screening_record": "https://github.com/apache/commons-csv"
+}

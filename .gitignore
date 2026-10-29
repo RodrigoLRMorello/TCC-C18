@@ -3,6 +3,8 @@ __pycache__/
 *.egg-info/
 .venv/
 /qualification-artifacts/
+# Historical local harnesses; published reproduction inputs live in research packages.
+/qualification-harnesses/
 .agents/*
 !.agents/skills/
 .agents/skills/*
@@ -10,4 +12,3 @@ __pycache__/
 !.agents/skills/update-project-website/**
 !.agents/skills/project-coding-standards/
 !.agents/skills/project-coding-standards/**
-.obsidian

@@ -37,7 +37,7 @@ mutation-analysis baseline --config PROJECT.json --output OUTPUT
 mutation-analysis qualify --config PROJECT.json --output OUTPUT
 mutation-analysis run --config PROJECT.json --output OUTPUT --mode development
 mutation-analysis report --config PROJECT.json --output OUTPUT --mode development
-# Official collection requires the existing responsible approval and prerequisites.
+# Automatic mode records readiness in qualify; development above is optional.
 mutation-analysis run --config PROJECT.json --output OUTPUT --mode official
 mutation-analysis report --config PROJECT.json --output OUTPUT --mode official
 mutation-analysis corpus --configs PROJECT-LIST.json --output OUTPUT
@@ -46,7 +46,8 @@ mutation-analysis corpus --configs PROJECT-LIST.json --output OUTPUT
 Development uses one complete repetition. Official mode requires three independent
 repetitions for each distinct nonempty scope. Equivalent scopes use explicit
 references; empty scopes do not invent measurements. Development is optional
-before approved official collection. A successful report is not corpus acceptance.
+before official collection. Automatic mode records individual acceptance in
+`report`; `corpus` consolidates candidates and language coverage separately.
 
 ## Scientific contracts
 
@@ -79,10 +80,101 @@ results, reporting and acceptance. Legacy import facades preserve harness contra
 Each project output binds its frozen configuration, source/scopes, baseline,
 qualification, native receipts, requests, per-mutant records and run decisions.
 Reports are projections of validated evidence. `summary.json` is emitted only
-after a complete validated official report, with acceptance initially
-`not-evaluated`. It does not replace corpus auditing or scientific acceptance.
+after a complete validated official report. Automatic mode additionally audits
+native evidence and records individual acceptance; historical mode keeps
+`not-evaluated`. The summary does not replace native evidence or corpus consolidation.
 Historical evidence, controller hashes and approvals must never be rewritten
 to resemble new executions. Failed validation preserves existing projections.
+
+## Local research packages
+
+The local package commands preserve complete native evidence, Git history,
+declared build/configuration inputs, the controller and the exact tool image.
+New baselines bind `controller_sha256`; old locks remain readable and can be
+archived as diagnostics without rewriting them.
+
+```sh
+mutation-analysis package --config PROJECT.json --output OUTPUT --workspace WORKSPACE --destination PACKAGE --batch-id BATCH-ID --attempt-id ATTEMPT-ID
+mutation-analysis verify-package --package PACKAGE
+mutation-analysis import-package --package PACKAGE --destination data/experiments/mutation
+mutation-analysis restore --package PACKAGE --destination ORIGINAL-ABSOLUTE-WORKSPACE
+```
+
+Uppercase tokens are placeholders. Supply batch and attempt identifiers in
+lowercase kebab-case, such as `batch-1` and `attempt-1`.
+
+Use separate repository, build-context, output and control trees inside WORKSPACE.
+The package destination must be new and outside it. Config/research references
+must also be inside WORKSPACE, outside those trees. Supply launcher controls
+explicitly with repeated `--control PATH`. `--kind diagnostic` preserves stopped
+incomplete attempts without creating official summaries or metrics.
+
+Restoration requires the original absolute workspace path on a compatible clean
+host. It loads the saved image and audits with the archived controller, without
+rerunning mutation or granting acceptance. It never overwrites an existing path.
+See [format, decisions and examples](../../docs/tracks/mutation/reproducibility-pt-br.md)
+and the [package collection](../../data/experiments/mutation/README.md).
+For new automatic collections, set `decision_policy` to `automatic-decisions-v1`,
+provide `screening_reference` and select the repository's exact CSV `url` in
+`screening_record`. Do not provide `research_approval` in this mode.
+`qualify` records readiness and `report --mode official` audits and records final
+acceptance, without assigning a responsible person. Low scores and supported
+consensus disagreements do not reject an otherwise valid collection.
+See the [automatic decisions guide](../../docs/tracks/mutation/automatic-decisions-pt-br.md)
+and [implementation plan](../../docs/tracks/mutation/automatic-decisions-plan-pt-br.md).
+Automatic packages use schema 2; historical schema 1 packages remain readable.
+## S3 transport and Git LFS
+
+AWS CLI v2 on PATH is the only additional transport requirement; no Python SDK
+is needed. Use a private bucket and authenticated profile or EC2 instance role:
+
+```sh
+mutation-analysis upload-package --package PACKAGE --destination s3://BUCKET/mutation --receipt CONTROL/s3.json --region us-east-2
+mutation-analysis import-s3-package --source s3://BUCKET/mutation/BATCH/PROJECT/ATTEMPT/transfer.json --destination data/experiments/mutation --region us-east-2
+```
+
+Uppercase tokens are placeholders. Add `--profile PROFILE` when needed.
+Upload verifies local bytes and reads back remote objects before publishing
+`transfer.json`. Import verifies staging and reuses the local importer;
+receipts go to the sibling `mutation-transfers` collection, outside the package.
+Neither operation changes acceptance, removes preserved data or commits files.
+
+Package archives use Git LFS through the root `.gitattributes`. Install Git LFS
+before versioning; run `git lfs pull` after cloning and before verifying/restoring
+packages. Textual package files preserve exact bytes across platforms.
+The [remote LFS proof](../../docs/tracks/mutation/lfs-live-validation-2026-10-25.md)
+uploaded four objects and recovered them with an empty independent cache.
+It published no Git commit; cloning the collection still requires committing
+and publishing its pointers and metadata.
+See the [transport contract and failure behavior](../../docs/tracks/mutation/s3-transport-pt-br.md).
+Two-worker provisioning and scoped cleanup are described below. The
+[real S3 proof](../../docs/tracks/mutation/s3-live-validation-2026-10-25.md)
+verified operator upload/import, idempotence and multipart. EC2 worker credentials
+and environments still require separate validation.
+
+## Two EC2 workers
+
+The batch coordinator freezes inputs, dispatches two independent queues through
+AWS CLI and SSH/tmux, publishes compact progress to S3 and imports packages
+serially. Targets are cloned on the VMs; the operator needs only configurations,
+screening and build inputs. Fill the placeholders in `aws/batch.example.json`:
+
+```sh
+mutation-analysis batch start --spec BATCH.json --profile tcc
+mutation-analysis batch status --spec BATCH.json --profile tcc --watch
+mutation-analysis batch logs --spec BATCH.json --worker worker-1 --profile tcc
+mutation-analysis batch fetch --spec BATCH.json --destination data/experiments/mutation --profile tcc
+```
+
+Workers reuse `prepare`, `collect`, reproducible packages and verified S3 upload.
+Only confirmed captures permit scoped local cleanup. Upload failures pause the
+queue without rerunning mutation. Host shutdown requests stop with EBS retained;
+no instance termination or global Docker prune occurs. Git publication stays separate.
+See the [operational guide and prerequisites](../../docs/tracks/mutation/two-vm-coordination-pt-br.md)
+and [controlled validation](../../docs/tracks/mutation/two-vm-coordination-validation-2026-10-28.md).
+The [real two-EC2 pilot](../../docs/tracks/mutation/two-vm-pilot-validation-2026-10-29.md)
+completed HTTPX and Commons CSV collection and recovery. Local controlled tests
+and real scientific acceptance remain separate evidence levels.
 
 ## Verify
 

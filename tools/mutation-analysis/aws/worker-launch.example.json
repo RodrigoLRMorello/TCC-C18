@@ -1,0 +1,19 @@
+{
+  "ImageId": "ami-REPLACE-WITH-UBUNTU-2404-X86-64",
+  "InstanceType": "m7i-flex.large",
+  "SubnetId": "subnet-REPLACE",
+  "SecurityGroupIds": ["sg-REPLACE"],
+  "KeyName": "REPLACE-WITH-EC2-KEY-NAME",
+  "IamInstanceProfile": {"Name": "REPLACE-WITH-WORKER-PROFILE"},
+  "BlockDeviceMappings": [
+    {
+      "DeviceName": "/dev/sda1",
+      "Ebs": {
+        "VolumeType": "gp3",
+        "VolumeSize": 60,
+        "Encrypted": true,
+        "DeleteOnTermination": false
+      }
+    }
+  ]
+}

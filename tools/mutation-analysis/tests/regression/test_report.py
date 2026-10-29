@@ -384,7 +384,7 @@ class ReportTests(ReportFixture):
 
     def test_readme_operation_examples_match_all_cli_commands_and_modes(self):
         readme = (COMPONENT / "README.md").read_text(encoding="utf-8")
-        guide = readme.split("## Reproduce one project", 1)[1].split("## Historical M01", 1)[0]
+        guide = readme.split("## Reproduce one project", 1)[1].split("## Scientific contracts", 1)[0]
         commands = [line.split()[1:] for line in guide.splitlines() if line.startswith("mutation-analysis ")]
         parsed = [build_parser().parse_args(command) for command in commands]
         self.assertEqual({item.command for item in parsed},
@@ -430,7 +430,7 @@ class ReportTests(ReportFixture):
                          for index, source in enumerate(sorted(paths), 1))
 
         readme = (COMPONENT / "README.md").read_text(encoding="utf-8")
-        guide = readme.split("## Reproduce one project", 1)[1].split("## Historical M01", 1)[0]
+        guide = readme.split("## Reproduce one project", 1)[1].split("## Scientific contracts", 1)[0]
         commands = [line.split()[1:] for line in guide.splitlines() if line.startswith("mutation-analysis ")]
         replacements = {"PROJECT.json": str(config_path), "PROJECT-LIST.json": str(project_list), "OUTPUT": str(output)}
         with patch("mutation_analysis.oci_executor.DockerOciExecutor._run", side_effect=FakeDocker().run), \

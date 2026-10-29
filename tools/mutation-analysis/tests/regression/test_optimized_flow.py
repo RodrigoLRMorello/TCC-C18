@@ -152,8 +152,9 @@ class OptimizedFlowTests(unittest.TestCase):
         self.assertEqual(alias["timing_seconds"], summary["windows"][1]["timing_seconds"])
         report = build_report(self.config, self.output, "official")
         independent = [item for item in report["conditions"] if item["independent_condition"]]
-        self.assertEqual(summary["execution"]["conditions_duration_seconds"],
-                         sum(duration for item in independent for duration in item["timing"]["raw_seconds"]))
+        self.assertAlmostEqual(summary["execution"]["conditions_duration_seconds"],
+                               sum(duration for item in independent for duration in item["timing"]["raw_seconds"]),
+                               delta=1e-6)
         original = summary_path.read_bytes()
         reference = self.project / "runs/6/official/reference.json"
         data = json.loads(reference.read_text())

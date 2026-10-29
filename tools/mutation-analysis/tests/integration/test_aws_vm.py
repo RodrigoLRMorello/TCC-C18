@@ -95,6 +95,29 @@ class AwsPhaseTests(unittest.TestCase):
         self.assertEqual(self.commands, [])
         self.assertEqual(self.result()["state"], "failed")
 
+    def test_automatic_preparation_advances_without_a_responsible_approval(self):
+        self.config.decision_policy = "automatic-decisions-v1"
+        self.config.research_approval = None
+        with patch.object(aws_vm, "read_collection", return_value={"decision": "ready-for-collection"}):
+            self.assertEqual(self.execute(), 0)
+        self.assertEqual(self.result()["collection_decision"], "ready-for-collection")
+        self.assertEqual(self.result()["next_step"], "collect; automatic authorization is ready")
+
+    def test_automatic_collection_preserves_decision_and_records_final_acceptance(self):
+        self.prepare_collection()
+        self.config.decision_policy = "automatic-decisions-v1"
+        self.config.research_approval = None
+        decision = self.root / "decisions/collection.json"
+        decision.parent.mkdir()
+        decision.write_text('{"decision":"ready-for-collection"}', encoding="utf-8")
+        with patch.object(aws_vm, "require_run_prerequisites",
+                          return_value=({"image_digest": "sha256:fixture"}, {}, {})), \
+             patch.object(aws_vm, "read_acceptance", return_value={"decision": "accepted"}):
+            self.assertEqual(self.execute("collect"), 0)
+        self.assertEqual(self.result()["candidate_acceptance"], "accepted")
+        self.assertEqual((self.control / "collection-decision.json").read_bytes(), decision.read_bytes())
+        self.assertFalse((self.control / "collection-approval.json").exists())
+
     def test_environment_drift_blocks_collection(self):
         self.prepare_collection()
         with patch.object(aws_vm, "read_environment", return_value={"aws": {"instanceId": "other"}}):
@@ -200,6 +223,7 @@ class AwsEnvironmentTests(unittest.TestCase):
             return subprocess.CompletedProcess(argv, 0, output)
         with patch.object(aws_environment.platform, "system", return_value="Linux"), \
                 patch.object(aws_environment.platform, "machine", return_value="x86_64"), \
+                patch.object(aws_environment.platform, "release", return_value="fixture-kernel"), \
                 patch.dict(aws_environment.os.environ, values, clear=True), \
                 patch.object(aws_environment, "build_opener", return_value=opener) as factory, \
                 patch.object(aws_environment.subprocess, "run", side_effect=probe):

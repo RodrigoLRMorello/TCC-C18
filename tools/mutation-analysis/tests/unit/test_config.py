@@ -345,13 +345,15 @@ class ConfigTests(unittest.TestCase):
             self.assertIn("blocked", stderr.getvalue())
             self.assertFalse(output_path.exists())
 
-    def test_help_lists_seven_commands_and_exits_zero(self) -> None:
+    def test_help_lists_execution_and_local_package_commands_and_exits_zero(self) -> None:
         output = io.StringIO()
         with redirect_stdout(output):
             with self.assertRaises(SystemExit) as raised:
                 build_parser().parse_args(["--help"])
         self.assertEqual(raised.exception.code, 0)
-        self.assertIn("{validate,scopes,baseline,qualify,run,report,corpus}", output.getvalue())
+        for command in ("validate", "scopes", "baseline", "qualify", "run", "report", "corpus",
+                        "package", "verify-package", "restore", "import-package"):
+            self.assertIn(command, output.getvalue())
 
 
 if __name__ == "__main__":

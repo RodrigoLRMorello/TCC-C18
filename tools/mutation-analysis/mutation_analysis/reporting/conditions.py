@@ -8,6 +8,7 @@ from statistics import median
 from mutation_analysis.configuration.config import ProjectConfig
 from mutation_analysis.evidence.paths import contained_path, is_relative_posix_path
 from mutation_analysis.acceptance.approval import read_research_approval
+from mutation_analysis.acceptance.decisions import automatic
 from mutation_analysis.results.models import (
     CONSENSUS_POLICY,
     INSTABILITY_REASON,
@@ -57,6 +58,9 @@ def _attempt(
         raise ReportBlockedError(f"result/input context differs from directory: {prefix}")
     profile = condition_input.get("profile")
     optimized = lock.get("flow_contract") == FLOW_CONTRACT
+    if mode == "official" and automatic(config):
+        if condition_input.get("collection_decision") != lock.get("collection_decision"):
+            raise ReportBlockedError("official input differs from automatic collection decision")
     if mode == "official" and config.research_approval is not None:
         approval = read_research_approval(config, root, lock)
         if condition_input.get("research_approval") != approval:

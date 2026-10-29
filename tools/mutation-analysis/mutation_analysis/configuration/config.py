@@ -11,6 +11,7 @@ from typing import Mapping
 
 from mutation_analysis.evidence.paths import is_relative_posix_path
 from mutation_analysis.configuration.profiles import MutationProfile, load_profile
+from mutation_analysis.acceptance.policy import POLICY_ID
 
 
 class ConfigValidationError(ValueError):
@@ -26,6 +27,7 @@ _JAVA = {"build_system", "build_argv", "class_output_paths", "pit_argv"}
 _PYTHON = {"mutant_timeout_seconds"}
 _RESEARCH_REFERENCES = {"screening_reference", "research_approval"}
 _EXECUTION_OPTIONS = {"workers"}
+_DECISION_OPTIONS = {"decision_policy", "screening_record"}
 
 
 @dataclass(frozen=True)
@@ -50,6 +52,8 @@ class ProjectConfig:
     screening_reference: Path | None = None
     research_approval: Path | None = None
     workers: int = 1
+    decision_policy: str | None = None
+    screening_record: str | None = None
 
     @property
     def mutation_argv(self) -> tuple[str, ...]:
@@ -76,7 +80,7 @@ class ProjectConfig:
         if language not in {"java", "python"}:
             raise ConfigValidationError("language: expected java or python")
         required = _COMMON | (_JAVA if language == "java" else _PYTHON)
-        extra = set(data) - required - _RESEARCH_REFERENCES - _EXECUTION_OPTIONS
+        extra = set(data) - required - _RESEARCH_REFERENCES - _EXECUTION_OPTIONS - _DECISION_OPTIONS
         missing = required - set(data)
         if missing:
             raise ConfigValidationError(f"{sorted(missing)[0]}: required field is missing")
@@ -84,6 +88,20 @@ class ProjectConfig:
             raise ConfigValidationError(
                 f"{sorted(extra)[0]}: unknown field; overrides are not allowed"
             )
+        decision_policy = data.get("decision_policy")
+        screening_record = data.get("screening_record")
+        if decision_policy is not None:
+            if decision_policy != POLICY_ID:
+                raise ConfigValidationError(f"decision_policy: expected {POLICY_ID}")
+            if data.get("research_approval") is not None:
+                raise ConfigValidationError("decision_policy and research_approval are mutually exclusive")
+            screening_record = _text(data, "screening_record")
+            if any(character in screening_record for character in "\r\n"):
+                raise ConfigValidationError("screening_record: expected one repository URL")
+            if data.get("screening_reference") is None:
+                raise ConfigValidationError("screening_reference is required for automatic decisions")
+        elif screening_record is not None:
+            raise ConfigValidationError("screening_record requires decision_policy")
         project_id = _text(data, "project_id")
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", project_id) or not (
             is_relative_posix_path(project_id)
@@ -139,6 +157,8 @@ class ProjectConfig:
             screening_reference=_reference_path(data, "screening_reference", base_path),
             research_approval=_reference_path(data, "research_approval", base_path),
             workers=workers,
+            decision_policy=decision_policy,
+            screening_record=screening_record,
         )
         load_profile(language)
         return config

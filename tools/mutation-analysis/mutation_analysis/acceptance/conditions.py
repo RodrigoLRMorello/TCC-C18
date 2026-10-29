@@ -59,6 +59,7 @@ def audit_condition(
             "qualification_decision_path": "qualification/decision.json",
             **({"flow_contract": FLOW_CONTRACT, "mutation_argv": list(config.mutation_argv)} if optimized else {}),
             **({"research_approval": lock["research_approval"]} if "research_approval" in lock else {}),
+            **({"collection_decision": lock["collection_decision"]} if "collection_decision" in lock else {}),
         }
         if _read(root, f"{prefix}/input.json") != expected_input:
             raise CorpusBlockedError(f"development input differs from frozen condition: {window}")

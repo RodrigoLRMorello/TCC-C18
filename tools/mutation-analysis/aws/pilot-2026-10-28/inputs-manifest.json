@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "scope": "scientific build inputs only; operator AWS bindings excluded",
+  "screening": {
+    "path": "../../../../data/processed/repository-test-validation-results.csv",
+    "sha256": "3376888dc59bd4aa372f291db8eafdb8ac45b2981be445154a4ea65363dce6fb"
+  },
+  "files": [
+    {
+      "path": "commons-csv.json",
+      "type": "file",
+      "size": 1190,
+      "sha256": "2dcc7d2fbf9946bcbc500771102d6fe0ee6ae7a4653caa74d5a5aed47355048c",
+      "mode": 420
+    },
+    {
+      "path": "harnesses/commons-csv/Dockerfile",
+      "type": "file",
+      "size": 991,
+      "sha256": "b86da3107214821445d251fd444762bef568e233fa9a2ef21351cdf22c21fda6",
+      "mode": 420
+    },
+    {
+      "path": "harnesses/commons-csv/pit-pom.xml",
+      "type": "file",
+      "size": 22455,
+      "sha256": "7fef6035b6d885d286f73ea1642eccde5b67b5e24c49b756042d6f33772d238e",
+      "mode": 420
+    },
+    {
+      "path": "harnesses/commons-csv/run-pit",
+      "type": "file",
+      "size": 100,
+      "sha256": "64ddae38e04101172084c81e58ca7626c0061751379a868521908c4bd86a085d",
+      "mode": 420
+    },
+    {
+      "path": "harnesses/commons-csv/source.tar.gz",
+      "type": "file",
+      "size": 37011464,
+      "sha256": "a9220169d47d0b61e80a3b4cd6e238848aba3235a82832f6f386c3445b268c6e",
+      "mode": 420
+    },
+    {
+      "path": "harnesses/httpx/Dockerfile",
+      "type": "file",
+      "size": 1286,
+      "sha256": "8647830c2252aa35676ffeb5d542fe0a0d61c6bee09361d38b7e4ad47ddf0509",
+      "mode": 420
+    },
+    {
+      "path": "harnesses/httpx/apply-httpcore-cleanup.py",
+      "type": "file",
+      "size": 2517,
+      "sha256": "10c481932f289023d0f3b7048bf18f615cd4134dfd1d4c12bf41a9353d66682a",
+      "mode": 420
+    },
+    {
+      "path": "harnesses/httpx/check-cleanup-regression.py",
+      "type": "file",
+      "size": 851,
+      "sha256": "3a3871f8322daaa5e254516699866aeeec6acde9db84f0a423343e598318750f",
+      "mode": 420
+    },
+    {
+      "path": "harnesses/httpx/regression/test_async_cleanup.py",
+      "type": "file",
+      "size": 2091,
+      "sha256": "78a4b0cde5fc77e83910c8e497e06b8c07b55fd7483bc68eeef622f66fc52d23",
+      "mode": 420
+    },
+    {
+      "path": "harnesses/httpx/regression/test_sync_cleanup.py",
+      "type": "file",
+      "size": 2022,
+      "sha256": "064226d8e9b502b75444f79ff4747ca9dc1416d28ad22d2bf0d457c9531f47a1",
+      "mode": 420
+    },
+    {
+      "path": "harnesses/httpx/requirements.lock",
+      "type": "file",
+      "size": 1886,
+      "sha256": "68281ca6eb7fd01b9e0eb7278881bf484314264434412fda5cd807df76f90424",
+      "mode": 420
+    },
+    {
+      "path": "harnesses/httpx/source.tar.gz",
+      "type": "file",
+      "size": 2295362,
+      "sha256": "0902d94d3e8571742f2acc364ab90c7a88dc2eae4fcad0f6f4bf916f65121757",
+      "mode": 420
+    },
+    {
+      "path": "harnesses/httpx/upstream-httpcore-1119.json",
+      "type": "file",
+      "size": 3625,
+      "sha256": "1a004aa72b10d49dcd8d847a628023df4cd8dd3fee1cce148af5bc297b7b7dee",
+      "mode": 420
+    },
+    {
+      "path": "httpx.json",
+      "type": "file",
+      "size": 770,
+      "sha256": "dc7b08438104f92e4a0b48b85dd6627dc2948f47f34573664ce2f74e2de542d1",
+      "mode": 420
+    },
+    {
+      "path": "provenance.json",
+      "type": "file",
+      "size": 2795,
+      "sha256": "0b7e3b38546138e1129c9047e385a9fe243e9d8566fbf22b6ecc68af06a9be56",
+      "mode": 420
+    }
+  ]
+}

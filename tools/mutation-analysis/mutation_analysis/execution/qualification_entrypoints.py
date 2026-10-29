@@ -8,6 +8,9 @@ from mutation_analysis.execution.oci_executor import DockerOciExecutor
 from mutation_analysis.adapters.pit.models import PitBlockedError
 from mutation_analysis.adapters.cosmic_ray.models import CosmicRayBlockedError
 from mutation_analysis.execution.qualification import qualify_java, qualify_python
+from mutation_analysis.execution.prerequisites import require_run_prerequisites
+from mutation_analysis.acceptance.decisions import automatic, publish_collection_failure
+from mutation_analysis.evidence.paths import contained_path
 
 
 def qualify_pit(
@@ -16,7 +19,15 @@ def qualify_pit(
     """Validate distinct native filters and a representative technical sample."""
     if config.language != "java":
         raise PitBlockedError("PIT requires a Java configuration")
-    return qualify_java(config, output, executor=executor)
+    try:
+        decision = qualify_java(config, output, executor=executor)
+        if automatic(config):
+            require_run_prerequisites(config, output, "official")
+        return decision
+    except (ValueError, OSError) as error:
+        if automatic(config):
+            publish_collection_failure(config, contained_path(output, config.project_id), str(error))
+        raise
 
 
 def qualify_cosmic_ray(
@@ -25,4 +36,12 @@ def qualify_cosmic_ray(
     """Preserve project-native adapter checks, keeping research qualification separate."""
     if config.language != "python":
         raise CosmicRayBlockedError("Cosmic Ray requires a Python configuration")
-    return qualify_python(config, output, executor=executor)
+    try:
+        decision = qualify_python(config, output, executor=executor)
+        if automatic(config):
+            require_run_prerequisites(config, output, "official")
+        return decision
+    except (ValueError, OSError) as error:
+        if automatic(config):
+            publish_collection_failure(config, contained_path(output, config.project_id), str(error))
+        raise

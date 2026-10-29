@@ -1,0 +1,25 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "LocateAndInspectDedicatedResearchBucket",
+      "Effect": "Allow",
+      "Action": ["s3:GetBucketLocation", "s3:ListBucket"],
+      "Resource": "arn:aws:s3:::tcc-c18-mutation-150444860789-us-east-2"
+    },
+    {
+      "Sid": "TransferPilotEvidenceAndControl",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject",
+        "s3:AbortMultipartUpload",
+        "s3:ListMultipartUploadParts"
+      ],
+      "Resource": [
+        "arn:aws:s3:::tcc-c18-mutation-150444860789-us-east-2/mutation/mutation-pilot-2026-10-28/*",
+        "arn:aws:s3:::tcc-c18-mutation-150444860789-us-east-2/mutation-control/mutation-pilot-2026-10-28/*"
+      ]
+    }
+  ]
+}

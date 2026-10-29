@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-10-28",
+  "state": "pilot-complete-imported-and-restored",
+  "selected_alternative": "A",
+  "account_id": "150444860789",
+  "region": "us-east-2",
+  "account_plan": {
+    "type": "FREE",
+    "status": "ACTIVE",
+    "remaining_credits_usd": "193.57",
+    "expiration_utc": "2027-04-10T20:13:24.399000+00:00",
+    "source": "aws freetier get-account-plan-state"
+  },
+  "confirmed": {
+    "standard_on_demand_vcpu_quota": 32,
+    "running_instances_in_region": 0,
+    "historical_instance": {
+      "id": "i-0a18dd0849f0f9b0c",
+      "state": "stopped",
+      "type": "m7i-flex.large",
+      "root_ebs_gib": 30,
+      "instance_profile": null
+    },
+    "image": {
+      "id": "ami-0ea1cddefe0c4aed5",
+      "owner": "099720109477",
+      "name": "ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-20260610",
+      "architecture": "x86_64",
+      "free_tier_eligible": true,
+      "root_device": "/dev/sda1"
+    },
+    "subnet_id": "subnet-0ca6aa27c6391e463",
+    "availability_zone": "us-east-2c",
+    "vpc_id": "vpc-08d6c99c3579d80ef",
+    "route_to_internet_gateway": true,
+    "existing_security_group_id": "sg-00a7aab8a71d28255",
+    "ssh_existing_rule": "one IPv4 /32; current operator origin unconfirmed",
+    "key_pair_name": "tcc-mutation-key",
+    "local_private_key_path": "recorded only in ignored batch.local.json",
+    "instance_profiles_available": 0,
+    "bucket": "tcc-c18-mutation-150444860789-us-east-2",
+    "bucket_region": "us-east-2",
+    "bucket_encryption": "AES256",
+    "bucket_policy_requires_https": true,
+    "pilot_control_prefix_key_count": 0,
+    "types_offered_in_az": [
+      "m7i-flex.large",
+      "c7i-flex.large"
+    ],
+    "private_key_matches_ec2_key_pair": true,
+    "ssh_operator_origin": "current /32 queried with explicit user authorization; new pilot group only; authenticated SSH passed",
+    "created_instance_profile_arn": "arn:aws:iam::150444860789:instance-profile/tcc-c18-mutation-pilot-worker",
+    "pilot_security_group_id": "sg-03ba56547f56b5ddc",
+    "workers": [
+      {
+        "worker_id": "worker-1",
+        "instance_id": "i-07f4ca393564f6fde",
+        "host_uid": 1000,
+        "host_gid": 1000,
+        "ssh_host_key_verified_against_ec2_console": true
+      },
+      {
+        "worker_id": "worker-2",
+        "instance_id": "i-043c1dfb74ce635b1",
+        "host_uid": 1000,
+        "host_gid": 1000,
+        "ssh_host_key_verified_against_ec2_console": true
+      }
+    ]
+  },
+  "proposed_common": {
+    "new_instances": 2,
+    "historical_instance_action": "none",
+    "ami_id": "ami-0ea1cddefe0c4aed5",
+    "subnet_id": "subnet-0ca6aa27c6391e463",
+    "security_group": "reuse existing restricted group only after confirming operator origin",
+    "key_pair_name": "tcc-mutation-key",
+    "role_name": "tcc-c18-mutation-pilot-worker",
+    "instance_profile_name": "tcc-c18-mutation-pilot-worker",
+    "root_ebs": {
+      "type": "gp3",
+      "gib": 60,
+      "encrypted": true,
+      "delete_on_termination": false
+    },
+    "imds_v2": "required",
+    "shutdown_behavior": "stop"
+  },
+  "alternatives": [
+    {
+      "id": "A",
+      "recommended": true,
+      "instances": [
+        {
+          "worker_id": "worker-1",
+          "project_id": "httpx",
+          "instance_type": "m7i-flex.large",
+          "vcpu": 2,
+          "memory_gib": 8,
+          "root_ebs_gib": 60
+        },
+        {
+          "worker_id": "worker-2",
+          "project_id": "commons-csv",
+          "instance_type": "m7i-flex.large",
+          "vcpu": 2,
+          "memory_gib": 8,
+          "root_ebs_gib": 60
+        }
+      ],
+      "pair_compute_usd_per_hour": "0.19152",
+      "pair_ipv4_usd_per_hour": "0.010",
+      "pair_ebs_usd_per_month": "9.60",
+      "estimated_pair_usd_per_hour": "0.214671",
+      "estimated_pair_usd_per_24_hours": "5.15",
+      "estimated_pair_usd_per_72_hours": "15.46"
+    },
+    {
+      "id": "B",
+      "recommended": false,
+      "instances": [
+        {
+          "worker_id": "worker-1",
+          "project_id": "httpx",
+          "instance_type": "m7i-flex.large",
+          "vcpu": 2,
+          "memory_gib": 8,
+          "root_ebs_gib": 60
+        },
+        {
+          "worker_id": "worker-2",
+          "project_id": "commons-csv",
+          "instance_type": "c7i-flex.large",
+          "vcpu": 2,
+          "memory_gib": 4,
+          "root_ebs_gib": 60
+        }
+      ],
+      "pair_compute_usd_per_hour": "0.18055",
+      "pair_ipv4_usd_per_hour": "0.010",
+      "pair_ebs_usd_per_month": "9.60",
+      "estimated_pair_usd_per_hour": "0.203701",
+      "estimated_pair_usd_per_24_hours": "4.89",
+      "estimated_pair_usd_per_72_hours": "14.67"
+    }
+  ],
+  "price_basis": {
+    "ec2_source": "AWS Price List API, AmazonEC2, US East (Ohio), Linux, Shared, NA, Used, OnDemand",
+    "m7i_flex_large_sku": "NF94DUQA29AU4W9G",
+    "m7i_flex_large_usd_per_hour": "0.09576",
+    "c7i_flex_large_sku": "UR7G3ZBXJYWMGZQK",
+    "c7i_flex_large_usd_per_hour": "0.08479",
+    "gp3_sku": "M6UGCCQ3CDJQAA37",
+    "gp3_usd_per_gib_month": "0.08",
+    "public_ipv4_usd_per_hour": "0.005",
+    "public_ipv4_source": "https://aws.amazon.com/vpc/pricing/",
+    "storage_estimation_hours_per_month": 730,
+    "existing_30_gib_ebs_usd_per_month": "2.40",
+    "existing_ebs_included_in_pair_estimate": false,
+    "exclusions": [
+      "S3 storage and requests",
+      "data transfer",
+      "taxes",
+      "other account resources",
+      "actual pilot duration unknown"
+    ],
+    "scope": "planning estimates, not billing cap or completion forecast"
+  },
+  "execution": {
+    "launch_ready": true,
+    "iam_policy_applied": true,
+    "resources_created": true,
+    "native_collection_started": true,
+    "worker_pipelines_dispatched": true,
+    "restoration_verified": true,
+    "instances_stopped_after_validation": true
+  },
+  "pending": [
+    "configure repositories for the next batch"
+  ],
+  "iam_preflight": {
+    "state": "passed",
+    "scope": "Access Analyzer validation and IAM custom-policy simulation only; not an attached EC2 role or a real S3 transfer",
+    "resource_action_checks": 13,
+    "access_analyzer_findings": 0,
+    "policy_sha256": {
+      "worker-trust-policy.json": "4457a82555d2e59e594e72d9824b363d8aca0be04c5da91b9368334db3b01600",
+      "worker-s3-policy.json": "ee9a372277668cc56f5bc85cc55a4840676e093c6fe45ce21eee6da4e34b6750"
+    },
+    "evidence_sha256": "e94be1410bfeaab298074ab0b6389ea922e950a0c933101d7e81c11bc13efd76"
+  },
+  "launch_dry_run": {
+    "requested_instances": 2,
+    "permissions_confirmed": true,
+    "capacity_guaranteed": false
+  },
+  "dispatch": {
+    "started_at_utc": "2026-10-29T02:14:51.117652+00:00",
+    "workers": [
+      {
+        "instance_id": "i-07f4ca393564f6fde",
+        "state": "acknowledged",
+        "worker_id": "worker-1"
+      },
+      {
+        "instance_id": "i-043c1dfb74ce635b1",
+        "state": "acknowledged",
+        "worker_id": "worker-2"
+      }
+    ],
+    "receipt_sha256": "d935c46f9ecdc703a64a0b35d40cd3d19418c810218e233995f34dafcc25c2d5"
+  },
+  "latest_observation": {
+    "stage": "prepare/qualify",
+    "worker_states": [
+      {
+        "worker_id": "worker-1",
+        "instance_id": "i-07f4ca393564f6fde",
+        "state": "running",
+        "updated_at_utc": "2026-10-29T02:19:39.394819+00:00",
+        "stale": false
+      },
+      {
+        "worker_id": "worker-2",
+        "instance_id": "i-043c1dfb74ce635b1",
+        "state": "running",
+        "updated_at_utc": "2026-10-29T02:19:39.613549+00:00",
+        "stale": false
+      }
+    ],
+    "evidence_sha256": "4d6d0963fc65f2fea602c751ef522681709759613af4033ecffb13e720561ce9"
+  },
+  "closure_reference": "docs/tracks/mutation/two-vm-pilot-validation-2026-10-29.md",
+  "validation_reference": "data/experiments/mutation-validation/mutation-pilot-2026-10-28/validation.json",
+  "validation_sha256": "e10e4f220fa8b2fe37943f61dda67c7a73398a6445c6f6f54cf7d811110260b4"
+}

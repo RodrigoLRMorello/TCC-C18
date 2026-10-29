@@ -1,0 +1,33 @@
+{
+  "pull_request": {
+    "head": {
+      "sha": "d6d35b7e64b47e318abbf249672faaed7f8907a5"
+    }
+  },
+  "files": [
+    {
+      "sha": "4c2d03517a667e5e37ad11deaccb03e536711736",
+      "filename": "httpcore/_async/http11.py",
+      "status": "modified",
+      "additions": 14,
+      "deletions": 3,
+      "changes": 17,
+      "blob_url": "https://github.com/encode/httpcore/blob/d6d35b7e64b47e318abbf249672faaed7f8907a5/httpcore%2F_async%2Fhttp11.py",
+      "raw_url": "https://github.com/encode/httpcore/raw/d6d35b7e64b47e318abbf249672faaed7f8907a5/httpcore%2F_async%2Fhttp11.py",
+      "contents_url": "https://api.github.com/repos/encode/httpcore/contents/httpcore%2F_async%2Fhttp11.py?ref=d6d35b7e64b47e318abbf249672faaed7f8907a5",
+      "patch": "@@ -154,9 +154,20 @@ async def _send_request_body(self, request: Request) -> None:\n         timeout = timeouts.get(\"write\", None)\n \n         assert isinstance(request.stream, typing.AsyncIterable)\n-        async for chunk in request.stream:\n-            event = h11.Data(data=chunk)\n-            await self._send_event(event, timeout=timeout)\n+        body = request.stream.__aiter__()\n+        try:\n+            async for chunk in body:\n+                event = h11.Data(data=chunk)\n+                await self._send_event(event, timeout=timeout)\n+        finally:\n+            # If sending the body fails part-way through, for example with\n+            # a `WriteError`, the async iterator would otherwise be abandoned\n+            # mid-iteration, and then garbage collected without ever being\n+            # exhausted, triggering `ResourceWarning`.\n+            # See https://github.com/encode/httpx/issues/3597\n+            aclose = getattr(body, \"aclose\", None)\n+            if aclose is not None:\n+                await aclose()\n \n         await self._send_event(h11.EndOfMessage(), timeout=timeout)\n "
+    },
+    {
+      "sha": "b8758fa650e19a0541af81bbf6f11791c3d7e811",
+      "filename": "httpcore/_sync/http11.py",
+      "status": "modified",
+      "additions": 14,
+      "deletions": 3,
+      "changes": 17,
+      "blob_url": "https://github.com/encode/httpcore/blob/d6d35b7e64b47e318abbf249672faaed7f8907a5/httpcore%2F_sync%2Fhttp11.py",
+      "raw_url": "https://github.com/encode/httpcore/raw/d6d35b7e64b47e318abbf249672faaed7f8907a5/httpcore%2F_sync%2Fhttp11.py",
+      "contents_url": "https://api.github.com/repos/encode/httpcore/contents/httpcore%2F_sync%2Fhttp11.py?ref=d6d35b7e64b47e318abbf249672faaed7f8907a5",
+      "patch": "@@ -154,9 +154,20 @@ def _send_request_body(self, request: Request) -> None:\n         timeout = timeouts.get(\"write\", None)\n \n         assert isinstance(request.stream, typing.Iterable)\n-        for chunk in request.stream:\n-            event = h11.Data(data=chunk)\n-            self._send_event(event, timeout=timeout)\n+        body = request.stream.__iter__()\n+        try:\n+            for chunk in body:\n+                event = h11.Data(data=chunk)\n+                self._send_event(event, timeout=timeout)\n+        finally:\n+            # If sending the body fails part-way through, for example with\n+            # a `WriteError`, the async iterator would otherwise be abandoned\n+            # mid-iteration, and then garbage collected without ever being\n+            # exhausted, triggering `ResourceWarning`.\n+            # See https://github.com/encode/httpx/issues/3597\n+            close = getattr(body, \"close\", None)\n+            if close is not None:\n+                close()\n \n         self._send_event(h11.EndOfMessage(), timeout=timeout)\n "
+    }
+  ]
+}

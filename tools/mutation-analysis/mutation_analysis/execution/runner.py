@@ -68,6 +68,7 @@ def run_project(
                 **({"flow_contract": FLOW_CONTRACT, "mutation_argv": list(config.mutation_argv)}
                    if lock.get("flow_contract") == FLOW_CONTRACT else {}),
                 **({"research_approval": lock["research_approval"]} if "research_approval" in lock else {}),
+                **({"collection_decision": lock["collection_decision"]} if "collection_decision" in lock else {}),
             })
             records, duration, timings = (), None, None
             state, reason = ("empty-scope", None) if not paths else ("incomplete", None)

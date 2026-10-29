@@ -35,6 +35,18 @@ Por decisão do responsável, a versão inicial não oferece ajustes `sysctl`
 do contêiner. Esse suporte será reconsiderado somente se uma execução real
 demonstrar sua necessidade para um projeto, mediante nova decisão explícita.
 
+**Decisão de 11 de outubro de 2026 — suíte padrão original:** "suíte completa"
+significa a suíte padrão configurada pelo projeto no SHA âncora, incluindo
+suas exclusões originais. Essas exclusões não podem variar entre `full` e as
+janelas. Uma exclusão de testes no PIT só é aceita quando corresponde à
+configuração original versionada e às opções efetivas de uma baseline completa,
+na mesma imagem e no mesmo SHA. Exclusões adicionais continuam bloqueadas.
+O primeiro suporte operacional cobre exclusões explícitas do Surefire no POM
+raiz Maven, com nomes literais de arquivos `.java` e prefixo opcional `**/`.
+Exige log Maven `-X` na baseline; herança, expressões e configurações sem essa
+comprovação permanecem bloqueadas. Essa decisão não autoriza exclusões de
+produção, operadores ou métodos, nem reduz testes conforme a janela.
+
 O recorte reaproveita o contrato temporal já definido para o piloto anterior:
 mesma árvore no SHA âncora, histórico Git completo pelo primeiro ancestral
 (`first-parent`), `committer_date` em UTC, limites inclusivos em meses de
@@ -196,9 +208,46 @@ medições oficiais, preservar as três durações e apresentar mediana, mínimo
 máximo e amplitude por condição; a comparação descritiva explicará ganhos de
 tempo junto com a quantidade e o estado dos mutantes perdidos em cada janela.
 Todo o tempo de geração e execução dos operadores selecionados entra na medida.
-Se o status do mesmo mutante divergir entre as três repetições oficiais, a
-condição é marcada
-como instável e investigada antes de entrar na comparação oficial.
+### Decisão de 12 de outubro de 2026: consenso conclusivo
+
+**Atualização operacional de 25 de outubro de 2026:** a autorização de novas
+coletas e o aceite podem ser emitidos automaticamente pela política fixa
+`automatic-decisions-v1`, sem atribuição de responsável. Essa mudança preserva
+integralmente o consenso descrito nesta seção, sem mínimo de escore ou limites
+novos de conflitos/inconclusivos. Prontidão, aceite e arquivamento continuam
+distintos. O [guia de decisões automáticas](automatic-decisions-pt-br.md)
+documenta inputs, artefatos e compatibilidade histórica.
+
+O responsável autorizou aproveitar a coleta do Commons CSV sem repetir o PIT,
+adotando a opção 2: `conclusive-consensus-v1`. Esta decisão substitui o bloqueio
+automático de toda a condição quando há divergência de status. As três execuções
+originais, seus estados nativos, recibos e tempos permanecem preservados.
+
+Exigir três repetições completas com as mesmas identidades estruturais e o
+mesmo contexto congelado. Se o único estado conclusivo observado for `killed`,
+consolidar como morto; se for `survived`, consolidar como sobrevivente, mesmo
+quando as outras observações forem timeout ou erro. Registrar o número de
+observações que apoiam a classificação e todas as evidências originais.
+Quando aparecem morto e sobrevivente para a mesma identidade, registrar conflito
+e excluir somente esse mutante do escore, sem escolher um dos dois resultados.
+Quando aparecem apenas timeout/erro, manter o caso inconclusivo e fora do escore.
+Estados uniformes de falta de cobertura, invalidade ou exclusão mantêm a
+normalização já estabelecida; falta de cobertura continua no denominador.
+Outras divergências não previstas e populações diferentes continuam bloqueadas.
+
+A aceitação é da população consolidada, não uma declaração de estabilidade:
+`stable=false` e os resultados originais `unstable` permanecem visíveis.
+O relatório e a auditoria do corpus usam a mesma regra, preservam as três
+durações e não simulam economia de execuções já realizadas. Não compartilhar
+observações entre janelas distintas para resolver inconclusivos. A janela de
+12 meses continua referenciando 9 meses somente quando os escopos são iguais.
+
+Esta política vale para Java e Python após a normalização nativa comprovada.
+Não substitui baseline, qualificação técnica, autorização de coleta nem auditoria
+dos resultados contra XML/SQLite/recibos. A classificação é observacional;
+recuperações apoiadas por uma única repetição e conflitos devem aparecer como
+limitações. Como foi adotada após observar os dados do Commons CSV, documentar
+essa natureza retrospectiva ao apresentar os resultados da pesquisa.
 
 ## 4. Decisão e qualificação pendente
 

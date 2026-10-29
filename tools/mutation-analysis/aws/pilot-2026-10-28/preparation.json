@@ -1,0 +1,174 @@
+{
+  "state": "pilot-complete-imported-and-restored",
+  "controller_sha256": "7895228eeb162900c696d57d6a39d7ae60c84dff5c488410f615f4cc1ce917f3",
+  "projects": [
+    {
+      "project_id": "httpx",
+      "state": "profile-and-config-validated",
+      "anchor_sha": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+      "profile_tool": "cosmic-ray",
+      "tool_version": "8.7.0",
+      "screening_matches": 1,
+      "static_test_cases": 539,
+      "repository_check": "read-only existing anchor; future checkout materialized by worker",
+      "scientific_acceptance": "not-evaluated"
+    },
+    {
+      "project_id": "commons-csv",
+      "state": "profile-and-config-validated",
+      "anchor_sha": "33a8b59e82c49b10add9c40c771836a4d54788a9",
+      "profile_tool": "pit",
+      "tool_version": "1.24.0",
+      "screening_matches": 1,
+      "static_test_cases": 500,
+      "repository_check": "read-only existing anchor; future checkout materialized by worker",
+      "scientific_acceptance": "not-evaluated"
+    }
+  ],
+  "assignment": [
+    {
+      "project_id": "httpx",
+      "worker_id": "worker-1"
+    },
+    {
+      "project_id": "commons-csv",
+      "worker_id": "worker-2"
+    }
+  ],
+  "snapshot_preview_bytes": 39739231,
+  "aws_access_confirmed": true,
+  "resources_created": true,
+  "dockerfile_checks": [
+    {
+      "project_id": "httpx",
+      "exit_code": 0,
+      "state": "passed",
+      "scope": "Dockerfile check only; no image build, tests or mutation executed"
+    },
+    {
+      "project_id": "commons-csv",
+      "exit_code": 0,
+      "state": "passed",
+      "scope": "Dockerfile check only; no image build, tests or mutation executed"
+    }
+  ],
+  "base_images": [
+    {
+      "image": "python:3.11.17-slim",
+      "index_digest": "sha256:b7a9e5f6a93d6d4a31f129bbd4bdee69efccb6ded0fb230d78aafaf37af98377",
+      "linux_amd64_digest": "sha256:b95327ce1439e687237841b0210677aeadd62d55a060a5f6bcb9c15bf6251dd3",
+      "version": "3.11.17-slim-trixie"
+    },
+    {
+      "image": "maven:3.9.13-eclipse-temurin-21",
+      "index_digest": "sha256:850d3575de1cf32ee99e6da31acd943242113ee9b7d320564784a30b2f9b0a42",
+      "linux_amd64_digest": "sha256:08733049ae318e8af58235278ff2f5fdfc81958ec11e7bc34635b2e0537fcfad",
+      "version": "3.9.13-eclipse-temurin-21-noble"
+    }
+  ],
+  "aws_status": "confirmed: option A provisioned; IAM policy readback and authenticated SSH passed; operational configuration validated",
+  "launch_ready": true,
+  "unresolved_aws_fields": [],
+  "evidence_sha256": {
+    "validation.json": "6dcd8967c9cc66916e864aeb68393a9d43676d0ae6e9685213ce1befdb7e7fab",
+    "dockerfile-checks.json": "115f7a33f3b4e566893635d7bac1a0eb3222888da73b5e7900ae85dc72adcfe1",
+    "base-images.json": "13468ac55723b2913dda8164f20f70eca4b0fa0958c06c79d189d133b0419241",
+    "httpx-dockerfile-check.log": "6b6180e71edca3ab1b51d1d3fb702f902d27b907d6b24e415f2ebe304f5c85ab",
+    "commons-csv-dockerfile-check.log": "93983dd22c614585eef02d0917a250dc5f17727a98d93d4a3bde7a1497a7375a",
+    "validation-final.json": "478de073b955d92598558de0793945dd50aefd98829a18b0956b23a33e104e22",
+    "iam-preflight.json": "e94be1410bfeaab298074ab0b6389ea922e950a0c933101d7e81c11bc13efd76",
+    "iam-provisioning.json": "984ca273ef8be708d41239a3a22bcf2ae0850f0681d174b55d9c5d188fbbdaf5",
+    "key-binding.json": "ba4f0225b7e48fc92076df829214392089f4b51460e16f757c774a0b049385dd",
+    "launch-dry-run.json": "b836b3501d3d04e21e91eebb2b6af091a4374e9d4380ff70640e038c675043b7",
+    "ec2-provisioning.json": "9062a6fbf19ae2c743b15a23f4d1cb0b217cb99c994ebcd82509f092b82c334f",
+    "ssh-network-provisioning.json": "e7d3e718737a7958728f8f7e4cc02476aab499dbc6eb5f13c8a566d8000a64bd",
+    "ssh-host-key-verification.json": "5eac5f5ec94181571f721614e6f891f9f82aae6b6040df23dd55dc3305157f98",
+    "ssh-preflight-verified.json": "b2cbf0db055d00f6867e534e8c5a9bbfab0221393c92e9ad84e3aedc1dec7207",
+    "post-provisioning-checks.json": "5a4a0b4958f63838d69e0a5e2d338527eac3a685ab37d17778c98b4c6b5bd77e",
+    "operational-config-validation.json": "5ede0e8b6c4d671f7c0effc4e33d51996709fd3c7e16c82db20a9853e1f8cd49",
+    "operational-snapshot-validation.json": "c69ac8b4684e39930e9357a2ae30343109f2ec700045553250c990e76f7760ae",
+    "first-live-status.json": "6d33899c1df53dc2edc59e8bf6f53aacc0aae41c6ea04aaefb9cdb1cdf023886",
+    "worker-1-first-live-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "worker-2-first-live-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status-after-dispatch.json": "4d6d0963fc65f2fea602c751ef522681709759613af4033ecffb13e720561ce9"
+  },
+  "snapshot_preview": "snapshot-preview-final",
+  "copied_text_normalization": [
+    {
+      "path": "harnesses/commons-csv/pit-pom.xml",
+      "before_sha256": "1435b60cf289e7e61a71968cd5062096baf97f3163bab7870bad363271818615",
+      "after_sha256": "7fef6035b6d885d286f73ea1642eccde5b67b5e24c49b756042d6f33772d238e",
+      "change": "CRLF to LF only"
+    },
+    {
+      "path": "harnesses/httpx/regression/test_async_cleanup.py",
+      "before_sha256": "f0146b16359771e5213c75a264ba09edc3982aee8a58826d8d9a456ea73c9232",
+      "after_sha256": "78a4b0cde5fc77e83910c8e497e06b8c07b55fd7483bc68eeef622f66fc52d23",
+      "change": "CRLF to LF only"
+    },
+    {
+      "path": "harnesses/httpx/regression/test_sync_cleanup.py",
+      "before_sha256": "ec389074b1211e33e36604d50524a06b4daf4c6b4cf8765104cbb6c1ba7799fc",
+      "after_sha256": "064226d8e9b502b75444f79ff4747ca9dc1416d28ad22d2bf0d457c9531f47a1",
+      "change": "CRLF to LF only"
+    }
+  ],
+  "pending_draft_start_blocked": true,
+  "aws_inventory": "infrastructure-plan.json",
+  "iam_preflight": {
+    "state": "passed",
+    "scope": "Access Analyzer validation and IAM custom-policy simulation only; not an attached EC2 role or a real S3 transfer",
+    "resource_action_checks": 13,
+    "access_analyzer_findings": 0,
+    "policy_sha256": {
+      "worker-trust-policy.json": "4457a82555d2e59e594e72d9824b363d8aca0be04c5da91b9368334db3b01600",
+      "worker-s3-policy.json": "ee9a372277668cc56f5bc85cc55a4840676e093c6fe45ce21eee6da4e34b6750"
+    },
+    "evidence_sha256": "e94be1410bfeaab298074ab0b6389ea922e950a0c933101d7e81c11bc13efd76"
+  },
+  "dispatch": {
+    "started_at_utc": "2026-10-29T02:14:51.117652+00:00",
+    "workers": [
+      {
+        "instance_id": "i-07f4ca393564f6fde",
+        "state": "acknowledged",
+        "worker_id": "worker-1"
+      },
+      {
+        "instance_id": "i-043c1dfb74ce635b1",
+        "state": "acknowledged",
+        "worker_id": "worker-2"
+      }
+    ],
+    "receipt_sha256": "d935c46f9ecdc703a64a0b35d40cd3d19418c810218e233995f34dafcc25c2d5"
+  },
+  "worker_pipelines_dispatched": true,
+  "first_observed_stage": "prepare/baseline",
+  "initial_preparation_native_build_or_collection_executed": false,
+  "scientific_validation": "pending: no official collection, acceptance, archive or restoration claimed from initial heartbeat",
+  "latest_observation": {
+    "stage": "prepare/qualify",
+    "worker_states": [
+      {
+        "worker_id": "worker-1",
+        "instance_id": "i-07f4ca393564f6fde",
+        "state": "running",
+        "updated_at_utc": "2026-10-29T02:19:39.394819+00:00",
+        "stale": false
+      },
+      {
+        "worker_id": "worker-2",
+        "instance_id": "i-043c1dfb74ce635b1",
+        "state": "running",
+        "updated_at_utc": "2026-10-29T02:19:39.613549+00:00",
+        "stale": false
+      }
+    ],
+    "evidence_sha256": "4d6d0963fc65f2fea602c751ef522681709759613af4033ecffb13e720561ce9"
+  },
+  "native_build_or_collection_executed": true,
+  "closure_reference": "docs/tracks/mutation/two-vm-pilot-validation-2026-10-29.md",
+  "validation_reference": "data/experiments/mutation-validation/mutation-pilot-2026-10-28/validation.json",
+  "validation_sha256": "e10e4f220fa8b2fe37943f61dda67c7a73398a6445c6f6f54cf7d811110260b4",
+  "preview_archives_retired_after_operational_validation": true
+}

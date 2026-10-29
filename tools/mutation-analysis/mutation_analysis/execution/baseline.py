@@ -15,6 +15,7 @@ from mutation_analysis.history.git import validate_checkout
 from mutation_analysis.execution.oci_executor import DockerOciExecutor
 from mutation_analysis.execution.models import OciExecutionError
 from mutation_analysis.evidence.paths import contained_path
+from mutation_analysis.resources import controller_digest
 
 
 class BaselineBlockedError(ValueError):
@@ -26,7 +27,7 @@ def normalized_config(config: ProjectConfig) -> dict[str, object]:
     data: dict[str, object] = {}
     for item in fields(config):
         value = getattr(config, item.name)
-        if item.name in {"screening_reference", "research_approval"} and value is None:
+        if item.name in {"screening_reference", "research_approval", "decision_policy", "screening_record"} and value is None:
             continue
         if isinstance(value, Path):
             value = str(value)
@@ -48,6 +49,7 @@ def prepare_baseline(
     ):
         raise BaselineBlockedError("baseline evidence already exists; use a fresh output root")
     digest = None
+    source_digest = controller_digest()
     state = "blocked"
     reason = None
     try:
@@ -80,6 +82,8 @@ def prepare_baseline(
             )
         validate_checkout(config.repository_path, config.anchor_sha)
         _require_native_baseline(config, root, digest)
+        if controller_digest() != source_digest:
+            raise BaselineBlockedError("controller changed during baseline")
         state = "baseline-completed"
     except (HistoryScopesError, OciExecutionError, BaselineBlockedError, OSError) as error:
         reason = str(error)
@@ -93,6 +97,7 @@ def prepare_baseline(
     lock = {
         "config": normalized_config(config), "anchor_sha": config.anchor_sha,
         "image_digest": digest, "state": state, "reason": reason,
+        "controller_sha256": source_digest,
         "baseline_argv": list(config.baseline_argv),
         "suite_contract": "complete original suite supplied by responsible operator",
         "mutation_argv": list(config.mutation_argv),
@@ -174,6 +179,7 @@ def require_baseline(config: ProjectConfig, output: Path) -> dict[str, object]:
             or lock["anchor_sha"] != config.anchor_sha
             or lock["baseline_argv"] != list(config.baseline_argv)
             or ("mutation_argv" in lock and lock["mutation_argv"] != list(config.mutation_argv))
+            or ("controller_sha256" in lock and lock["controller_sha256"] != controller_digest())
         ):
             raise BaselineBlockedError("baseline lock is blocked or inconsistent")
         _require_native_baseline(config, root, lock["image_digest"])
