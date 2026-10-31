@@ -72,7 +72,8 @@ use Git LFS. After cloning, materialize them with `git lfs pull`.
 ```sh
 mutation-analysis upload-package --package PACKAGE --destination s3://BUCKET/mutation --receipt CONTROL/s3.json --region us-east-2
 mutation-analysis import-s3-package --source s3://BUCKET/mutation/BATCH/PROJECT/ATTEMPT/transfer.json --destination data/experiments/mutation --region us-east-2
-mutation-analysis batch start --spec BATCH.json --profile tcc
+mutation-analysis batch select-anchors --spec BATCH.json --cutoff 2026-10-31T19:41:33Z --destination ANCHORS.json
+mutation-analysis batch start --spec BATCH.json --anchors ANCHORS.json --profile tcc
 mutation-analysis batch status --spec BATCH.json --profile tcc --watch
 mutation-analysis batch logs --spec BATCH.json --worker worker-1 --profile tcc
 mutation-analysis batch fetch --spec BATCH.json --destination data/experiments/mutation --profile tcc
@@ -83,6 +84,18 @@ verified packages, cleans only attempt-owned resources after confirmation and
 stops workers while preserving EBS. No local target clone is required for dispatch.
 Reusable project recipes live in [projects/](projects/README.md). Publication of
 Git commits and LFS objects is a separate operation.
+
+Select anchors once before preparing project environments. The command discovers
+each default branch and walks its observed HEAD through first parents, choosing
+the first commit at or before the common UTC committer-date cutoff. It fetches
+temporary commit metadata with tree filtering and creates no source checkout.
+Without --cutoff it records the current instant once; an existing output is
+reused without remote lookups. Reuse the recorded cutoff throughout the campaign.
+The selection file can cover a superset of a batch's projects. Start requires
+--anchors and applies the selected SHA only to the frozen config, preserving the
+local template. Selection metadata travels with the plan and reproduction inputs.
+Prepare dependencies for the selected version; changing the anchor does not
+update pinned Docker build inputs automatically.
 
 ## Verify
 

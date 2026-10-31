@@ -75,10 +75,10 @@ tmux new-session -d -s tcc-mutation 'env -u AWS_PROFILE -u AWS_ACCESS_KEY_ID -u 
     raise BatchError("no worker heartbeat after dispatch; inspect SSH logs, never blindly restart the task")
 
 
-def start(spec: dict, directory: Path, profile: str | None = None) -> dict:
+def start(spec: dict, directory: Path, profile: str | None = None, *, anchors: Path | None = None) -> dict:
     directory.mkdir(parents=True, exist_ok=True)
     with exclusive_lock(directory / "dispatch.lock"):
-        plan = freeze(spec, directory)
+        plan = freeze(spec, directory, anchors=anchors)
         client = AwsS3(profile=profile, region=plan["region"], timeout_seconds=20)
         publish_once(client, control_uri(plan) + "/batch-plan.json", plan)
         receipt = {"batch_id": plan["batch_id"], "started_at_utc": utc_now(), "workers": []}

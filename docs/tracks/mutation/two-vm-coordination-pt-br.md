@@ -19,11 +19,30 @@ fora do snapshot e do Git. O Dockerfile deve ser construível na VM com os insum
 fornecidos. A configuração inclui triagem individual e não seleciona políticas.
 
 ```sh
-mutation-analysis batch start --spec BATCH.json --profile tcc
+mutation-analysis batch select-anchors --spec BATCH.json --cutoff 2026-10-31T19:41:33Z --destination ANCHORS.json
+mutation-analysis batch start --spec BATCH.json --anchors ANCHORS.json --profile tcc
 mutation-analysis batch status --spec BATCH.json --profile tcc --watch
 mutation-analysis batch logs --spec BATCH.json --worker worker-1 --profile tcc
 mutation-analysis batch fetch --spec BATCH.json --destination data/experiments/mutation --profile tcc
 ```
+
+Selecionar as âncoras antes de preparar o ambiente de cada projeto. A consulta usa
+Git com histórico temporário filtrado, sem baixar fontes ou criar checkout no PC.
+O arquivo ANCHORS.json pode abranger todos os projetos e ser reutilizado por
+lotes com subconjuntos deles. Se a consulta falhar, nenhum arquivo parcial é
+publicado; repetir com um arquivo existente preserva a seleção sem rede.
+
+O primeiro comando aceita omitir `--cutoff` para registrar o instante atual.
+Para outros conjuntos de projetos da mesma campanha, informar explicitamente o
+mesmo corte em um novo arquivo. O registro já produzido em
+[anchor-selection.json](../../../tools/mutation-analysis/projects/anchor-selection.json)
+contém HTTPX e Commons CSV. As receitas ainda precisam ser conferidas para as
+versões selecionadas, especialmente quando a âncora muda.
+
+O start exige `--anchors`: o congelamento aplica o SHA selecionado à configuração
+copiada para o worker, preservando o modelo local. O plano guarda branch, corte,
+topo observado e data do commit; o registro completo acompanha o snapshot e o
+pacote em dispatch-control. Arquivos congelados não são atualizados para outro SHA.
 
 O disparo congela controlador e entradas, distribui tarefas alternadamente entre
 os workers e registra o plano. Cada tarefa clona o histórico, fixa o SHA e executa

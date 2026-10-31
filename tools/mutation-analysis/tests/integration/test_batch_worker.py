@@ -29,7 +29,7 @@ from support.s3 import MemoryS3
 
 @unittest.skipUnless(platform.system() == "Linux", "batch worker execution and cleanup require Linux")
 class BatchWorkerTests(unittest.TestCase):
-    def setup_case(self, language="python"):
+    def setup_case(self, language="python", *, anchors=False):
         parent, _, config_path, _, seed = package_fixture(self, language, complete=False)
         self.root = parent
         operator = parent / "operator"
@@ -39,7 +39,15 @@ class BatchWorkerTests(unittest.TestCase):
         config["project_id"] = "project-0"
         (operator / "project-0.json").write_text(json.dumps(config), encoding="utf-8")
         frozen = parent / "frozen"
-        self.plan = freeze(self.spec, frozen)
+        selection = None
+        if anchors:
+            selection = operator / "anchor-selection.json"
+            selection.write_bytes(json_bytes({"schema_version": 1,
+                "cutoff_utc": "2026-10-31T00:00:00+00:00", "selected_at_utc": "2026-10-31T00:00:00+00:00",
+                "repositories": [{"project_id": "project-0", "repository_url": self.spec["tasks"][0]["repository_url"],
+                    "branch": "refs/heads/main", "observed_head_sha": seed.anchor_sha, "anchor_sha": seed.anchor_sha,
+                    "anchor_committer_date_utc": "2026-01-01T00:00:00+00:00"}]}))
+        self.plan = freeze(self.spec, frozen, anchors=selection)
         self.snapshot = parent / "snapshot"
         unpack(frozen / "inputs.tar.gz", self.snapshot, frozen / "archive-inventory.json")
         self.task = self.plan["tasks"][0]
@@ -98,7 +106,7 @@ class BatchWorkerTests(unittest.TestCase):
                                        work_root=self.work, package_root=self.packages)
 
     def test_python_full_flow_keeps_acceptance_imports_twice_and_cleans_only_after_readback(self):
-        self.setup_case()
+        self.setup_case(anchors=True)
         sentinel = self.work / "unrelated.txt"
         sentinel.write_text("keep")
         outcome = self.execute()
@@ -115,6 +123,9 @@ class BatchWorkerTests(unittest.TestCase):
         self.assertEqual(first, second)
         self.assertEqual(catalog, (destination / "catalog.csv").read_bytes())
         self.assertEqual(verify_package(first)["kind"], "official")
+        self.assertIn("workspace/dispatch-control/anchor-selection.json", {
+            item["path"] for item in verify_package(first)["archives"]["reproduction.tar.gz"]
+        })
         self.assertIn("workspace/dispatch-control/documentation/protocol-pt-br.md", {
             item["path"] for item in verify_package(first)["archives"]["reproduction.tar.gz"]
         })

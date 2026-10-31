@@ -6,6 +6,28 @@ O estudo compara a análise de toda a produção (`full`) com janelas de 3, 6, 9
 
 ## Seleção e ambiente
 
+A campanha usa uma data e hora de corte comum em UTC. Para cada projeto,
+identificar a branch padrão anunciada pelo HEAD remoto, registrar seu topo e
+percorrer a cadeia first-parent desse topo. Escolher o primeiro commit cuja
+data UTC do committer seja menor ou igual ao corte. Não ordenar todos os commits
+de todas as branches por data, nem selecionar versões pela aprovação dos testes.
+
+`batch select-anchors` grava branch, topo observado, corte, SHA escolhido e sua
+data em um arquivo imutável. Sem `--cutoff`, captura o instante de início uma
+única vez. Na campanha preparada em 31/10/2026, o corte registrado é
+`2026-10-31T19:41:33+00:00`. Todos os lotes reutilizam esse corte e os registros
+preservados; novos disparos não atualizam silenciosamente a seleção.
+
+A consulta baixa temporariamente apenas metadados de commits, sem árvores,
+conteúdo de arquivos ou checkout local, e remove o armazenamento ao terminar.
+O método usa as datas registradas no Git; não reconstrói retrospectivamente o
+estado do servidor em uma data passada. Âncoras podem ter datas diferentes entre
+projetos, pois cada um possui seu próprio ritmo de atualização.
+
+Referências da consulta: [Git ls-remote](https://git-scm.com/docs/git-ls-remote)
+para identificar o HEAD simbólico e [Git fetch](https://git-scm.com/docs/git-fetch)
+para buscar o histórico com filtro parcial.
+
 `full` contém todos os arquivos de produção elegíveis presentes no SHA âncora.
 Cada janela seleciona arquivos inteiros pela modificação mais recente na cadeia
 first-parent, usando a data UTC do committer e acompanhando renomeações. O código

@@ -13,17 +13,23 @@ from mutation_analysis.infrastructure.batch.dispatch import start
 from mutation_analysis.infrastructure.batch.monitor import fetch, logs, status
 from mutation_analysis.infrastructure.batch.plan import WORKERS, load_spec
 from mutation_analysis.infrastructure.batch.worker import run_worker
+from mutation_analysis.infrastructure.batch.anchors import select_anchors
 
 
 def add_parser(subparsers) -> None:
     parser = subparsers.add_parser("batch", help="Run two independent EC2 mutation queues")
     actions = parser.add_subparsers(dest="batch_command", required=True)
+    select = actions.add_parser("select-anchors", help="Freeze default-branch commits at one common cutoff")
+    select.add_argument("--spec", type=Path, required=True)
+    select.add_argument("--destination", type=Path, required=True)
+    select.add_argument("--cutoff", help="ISO datetime with timezone; defaults to this selection's start time")
     for command in ("start", "status", "logs", "fetch"):
         action = actions.add_parser(command)
         action.add_argument("--spec", type=Path, required=True)
         action.add_argument("--profile")
         if command == "start":
             action.add_argument("--control", type=Path)
+            action.add_argument("--anchors", type=Path, required=True, help="Preserved common-cutoff selection JSON")
         elif command == "status":
             action.add_argument("--watch", action="store_true")
             action.add_argument("--json", action="store_true")
@@ -59,9 +65,12 @@ def render(document: dict) -> str:
 
 def _execute(args: argparse.Namespace) -> int:
     spec = load_spec(args.spec, require_local_files=args.batch_command == "start")
+    if args.batch_command == "select-anchors":
+        print(json.dumps(select_anchors(spec, args.destination, args.cutoff), indent=2))
+        return 0
     if args.batch_command == "start":
         directory = args.control or Path("qualification-artifacts/mutation-batches") / spec["batch_id"]
-        result = start(spec, directory, args.profile)
+        result = start(spec, directory, args.profile, anchors=args.anchors)
         print(json.dumps(result, indent=2))
         return int(any(worker["state"] == "dispatch-failed" for worker in result["workers"]))
     if args.batch_command == "logs":

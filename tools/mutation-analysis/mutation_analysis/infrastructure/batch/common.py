@@ -6,14 +6,27 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 import os
 from pathlib import Path
+import re
 import subprocess
 import tempfile
+from urllib.parse import urlsplit
 
 from mutation_analysis.reproducibility.manifest import PackageError, json_bytes
 
 
 class BatchError(PackageError):
     """Batch operation failed; preserve existing attempts."""
+
+
+def https_repository(value: object) -> str:
+    if not isinstance(value, str):
+        raise BatchError("repository_url must be an HTTPS URL")
+    parsed = urlsplit(value)
+    if (parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password
+            or parsed.query or parsed.fragment or not parsed.path.strip("/")
+            or any(character.isspace() or ord(character) < 32 for character in value)):
+        raise BatchError("repository_url must be HTTPS without credentials, query or fragment")
+    return value
 
 
 def utc_now() -> str:

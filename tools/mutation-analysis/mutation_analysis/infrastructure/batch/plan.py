@@ -6,11 +6,11 @@ import hashlib
 from pathlib import Path
 import re
 import tempfile
-from urllib.parse import urlsplit
 
 from mutation_analysis.evidence.paths import contained_path
 from mutation_analysis.infrastructure.aws_s3 import split_uri
-from mutation_analysis.infrastructure.batch.common import BatchError
+from mutation_analysis.infrastructure.batch.common import BatchError, https_repository
+from mutation_analysis.infrastructure.batch.anchors import read_selection
 from mutation_analysis.reproducibility.archive import create_archive
 from mutation_analysis.reproducibility.manifest import (
     file_digest, identifier, inventory, json_bytes, read_json, tree_sources,
@@ -23,17 +23,6 @@ LAUNCH_FIELDS = {"ImageId", "InstanceType", "SubnetId", "SecurityGroupIds", "Key
                  "IamInstanceProfile", "BlockDeviceMappings"}
 _SKIP = {"__pycache__", ".pytest_cache", ".venv", "node_modules"}
 _SECRETS = {".git", ".aws", ".env", "credentials", "id_rsa", "id_ed25519"}
-
-
-def https_repository(value: object) -> str:
-    if not isinstance(value, str):
-        raise BatchError("repository_url must be an HTTPS URL")
-    parsed = urlsplit(value)
-    if (parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password
-            or parsed.query or parsed.fragment or not parsed.path.strip("/")
-            or any(character.isspace() or ord(character) < 32 for character in value)):
-        raise BatchError("repository_url must be HTTPS without credentials, query or fragment")
-    return value
 
 
 def load_spec(path: Path, *, require_local_files: bool = True) -> dict[str, object]:
@@ -92,11 +81,13 @@ def load_spec(path: Path, *, require_local_files: bool = True) -> dict[str, obje
     return data
 
 
-def _task_sources(task: dict, temporary: Path) -> tuple[dict, dict[str, Path]]:
+def _task_sources(task: dict, temporary: Path, selection: dict | None = None) -> tuple[dict, dict[str, Path]]:
     config_path = Path(task["config"])
     config = read_json(config_path)
     if config.get("project_id") != task["project_id"]:
         raise BatchError("task configuration must match project_id")
+    if selection is not None:
+        config["anchor_sha"] = selection["anchor_sha"]
     anchor = config.get("anchor_sha")
     if (config.get("language") not in {"java", "python"} or not isinstance(anchor, str)
             or not re.fullmatch(r"[0-9a-fA-F]{40}", anchor)):
@@ -130,15 +121,25 @@ def _task_sources(task: dict, temporary: Path) -> tuple[dict, dict[str, Path]]:
     return resolved, sources
 
 
-def freeze(spec: dict, destination: Path) -> dict:
+def freeze(spec: dict, destination: Path, *, anchors: Path | None = None) -> dict:
     """Build a deterministic input archive; repeat requires byte-identical inputs."""
     destination.mkdir(parents=True, exist_ok=True)
+    selection = read_selection(anchors) if anchors is not None else None
+    selected = {item["project_id"]: item for item in selection["repositories"]} if selection else {}
+    for task in spec["tasks"]:
+        if selection is not None and (task["project_id"] not in selected
+                or selected[task["project_id"]]["repository_url"] != task["repository_url"]):
+            raise BatchError("task must match a repository in the common anchor selection")
     with tempfile.TemporaryDirectory(prefix=".batch-freeze-", dir=destination) as name:
         temporary = Path(name)
         sources = {"controller/mutation_analysis/" + path.relative_to(PACKAGE_ROOT).as_posix(): path
                    for path in controller_files()}
         for path in Path(__file__).parent.glob("*.sh"):
             sources["aws/" + path.name] = path
+        if anchors is not None:
+            preserved_selection = temporary / "anchor-selection.json"
+            preserved_selection.write_bytes(json_bytes(selection))
+            sources["anchor-selection.json"] = preserved_selection
         checkout = checkout_root()
         documentation = checkout / "docs/tracks/mutation" if checkout is not None else None
         if documentation is not None:
@@ -146,7 +147,11 @@ def freeze(spec: dict, destination: Path) -> dict:
                 sources["documentation/" + path.name] = path
         tasks = []
         for index, task in enumerate(spec["tasks"]):
-            resolved, task_sources = _task_sources(task, temporary)
+            resolved, task_sources = _task_sources(task, temporary, selected.get(task["project_id"]))
+            if selection is not None:
+                item = selected[task["project_id"]]
+                resolved["anchor_selection"] = {"cutoff_utc": selection["cutoff_utc"],
+                    **{key: item[key] for key in ("branch", "observed_head_sha", "anchor_committer_date_utc")}}
             resolved["worker_id"] = WORKERS[index % 2]
             tasks.append(resolved)
             sources.update(task_sources)
@@ -167,6 +172,8 @@ def freeze(spec: dict, destination: Path) -> dict:
                 "minimum_free_gib": spec["minimum_free_gib"], "workers": bindings, "tasks": tasks,
                 "controller_sha256": controller_digest(),
                 "inputs_sha256": hashlib.sha256(json_bytes(records)).hexdigest()}
+        if anchors is not None:
+            plan["anchor_selection_sha256"] = file_digest(preserved_selection)
         plan_path = destination / "batch-plan.json"
         content = json_bytes(plan)
         if len(content) > 64 * 1024:
