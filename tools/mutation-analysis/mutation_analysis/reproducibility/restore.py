@@ -12,7 +12,7 @@ import tempfile
 from pathlib import Path
 
 from mutation_analysis.acceptance.candidate import audit_candidate
-from mutation_analysis.acceptance.decisions import automatic, read_acceptance
+from mutation_analysis.acceptance.decisions import read_acceptance
 from mutation_analysis.configuration.config import load_config
 from mutation_analysis.evidence.paths import contained_path
 from mutation_analysis.execution.workspace import verify_git_bytes
@@ -46,7 +46,7 @@ def audit_restored(metadata: Path, workspace: Path) -> dict[str, object]:
     acceptance = None
     if manifest["kind"] == "official":
         audit, report = audit_official(config, output)
-        acceptance = read_acceptance(config, root, report) if automatic(config) else None
+        acceptance = read_acceptance(config, root, report)
         if audit != read_json(metadata / "decision.json")["native_audit"]:
             raise PackageError("restored native audit differs from original audit")
         if (report != read_json(root / "report.json")

@@ -7,7 +7,8 @@ from collections.abc import Sequence
 from pathlib import Path
 from mutation_analysis.configuration.config import ProjectConfig
 from mutation_analysis.adapters.cosmic_ray.audit import read_cosmic_dump
-from mutation_analysis.adapters.pit.models import NATIVE_OPERATORS as _NATIVE_OPERATORS, PitMutation
+from mutation_analysis.adapters.pit.models import PitMutation
+from mutation_analysis.configuration.profiles import load_profile
 from mutation_analysis.adapters.cosmic_ray.mapping import map_python_sessions
 
 
@@ -36,11 +37,12 @@ def python_sample(config: ProjectConfig, root: Path, paths: tuple[str, ...]) -> 
 
 def java_sample(records: Sequence[PitMutation]) -> dict[str, object]:
     """PIT filters classes: select source files covering all available operators."""
+    native_operators = load_profile("java").native_operators
     selected = {}
     for record in records:
         selected.setdefault(record.operator_native, record.source_path)
     return {"strategy": "first-source-per-available-operator",
             "source_paths": sorted(set(selected.values())), "operator_sources": selected,
             "opportunity_counts": {operator: sum(item.operator_native == operator for item in records)
-                                   for operator in sorted(_NATIVE_OPERATORS)},
-            "absent_operators": sorted(set(_NATIVE_OPERATORS) - selected.keys())}
+                                   for operator in sorted(native_operators)},
+            "absent_operators": sorted(set(native_operators) - selected.keys())}

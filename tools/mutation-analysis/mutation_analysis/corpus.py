@@ -1,7 +1,6 @@
 """Compatibility imports; implementation lives in responsibility packages."""
 
 from mutation_analysis.acceptance.candidate import (
-    _SCREENING_BLOCKER,
     _SCREENING_FILES,
     _candidate,
     audit_candidate,

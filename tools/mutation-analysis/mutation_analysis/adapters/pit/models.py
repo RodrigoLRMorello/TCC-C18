@@ -10,11 +10,11 @@ class PitBlockedError(ValueError):
     """Native evidence or a pending methodological decision prevents PIT progress."""
 
 
-NATIVE_OPERATORS = {
-    "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator": "CONDITIONALS_BOUNDARY",
-    "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator": "NEGATE_CONDITIONALS",
-    "org.pitest.mutationtest.engine.gregor.mutators.MathMutator": "MATH",
-}
+from mutation_analysis.configuration.profiles import load_profile
+
+
+# Compatibility view; readers load the active definition at the point of use.
+NATIVE_OPERATORS = load_profile("java").native_operators
 
 
 _STATUSES = frozenset({

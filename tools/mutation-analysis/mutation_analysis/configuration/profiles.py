@@ -1,78 +1,113 @@
-"""Load the literal selected profiles, without implying native qualification."""
+"""Load the fixed operator selection; native execution establishes support."""
 
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass
 from importlib.resources import files
+from types import MappingProxyType
 from typing import Mapping
 
 
 class ProfileValidationError(ValueError):
-    """A profile differs from the selected methodological contract."""
+    """An operator definition is malformed or incompatible with the fixed tool."""
+
+
+@dataclass(frozen=True)
+class OperatorDefinition:
+    id: str
+    families: tuple[str, ...]
+    native_ids: tuple[str, ...]
 
 
 @dataclass(frozen=True)
 class MutationProfile:
     tool: str
     version: str
-    operators: tuple[str, ...]
+    definitions: tuple[OperatorDefinition, ...]
+
+    @property
+    def operators(self) -> tuple[str, ...]:
+        return tuple(item.id for item in self.definitions)
+
+    @property
+    def native_operators(self) -> Mapping[str, str]:
+        return MappingProxyType({native: item.id for item in self.definitions for native in item.native_ids})
+
+    @property
+    def families(self) -> Mapping[str, tuple[str, ...]]:
+        return MappingProxyType({item.id: item.families for item in self.definitions})
 
 
-_SELECTED = {
-    "java": MutationProfile(
-        "pit", "1.24.0", ("CONDITIONALS_BOUNDARY", "NEGATE_CONDITIONALS", "MATH")
-    ),
-    "python": MutationProfile(
-        "cosmic-ray",
-        "8.7.0",
-        (
-            "core/ReplaceComparisonOperator_Lt_LtE",
-            "core/ReplaceComparisonOperator_LtE_Lt",
-            "core/ReplaceComparisonOperator_Gt_GtE",
-            "core/ReplaceComparisonOperator_GtE_Gt",
-            "core/ReplaceComparisonOperator_Eq_NotEq",
-            "core/ReplaceComparisonOperator_NotEq_Eq",
-            "core/ReplaceAndWithOr",
-            "core/ReplaceOrWithAnd",
-            "core/ReplaceBinaryOperator_Add_Sub",
-            "core/ReplaceBinaryOperator_Sub_Add",
-        ),
-    ),
-}
+# Only tool/version/resource routing lives in code. Selection and native IDs live
+# exclusively in the packaged JSON, whose bytes enter controller_digest().
+_TOOLS = {"java": ("pit", "1.24.0"), "python": ("cosmic-ray", "8.7.0")}
+
+
+def _unique_object(pairs):
+    data = {}
+    for key, value in pairs:
+        if key in data:
+            raise ProfileValidationError(f"profile: duplicate JSON key {key!r}")
+        data[key] = value
+    return data
 
 
 def validate_profile(language: str, data: Mapping[str, object]) -> MutationProfile:
-    """Reject changed versions, duplicate IDs, additions and reordered profiles."""
-    if language not in _SELECTED:
+    """Validate definitions without duplicating the selected list in Python."""
+    if language not in _TOOLS:
         raise ProfileValidationError(f"language: unknown profile {language!r}")
-    selected = _SELECTED[language]
-    if set(data) != {"tool", "version", "operators"}:
+    tool, version = _TOOLS[language]
+    if not isinstance(data, Mapping) or set(data) != {"tool", "version", "operators"}:
         raise ProfileValidationError("profile: expected tool, version and operators")
-    for field in ("tool", "version"):
-        if data[field] != getattr(selected, field):
-            raise ProfileValidationError(f"profile.{field}: differs from selected profile")
-    operators = data["operators"]
-    if not isinstance(operators, list) or not all(
-        isinstance(operator, str) for operator in operators
-    ):
-        raise ProfileValidationError("profile.operators: expected a list of native IDs")
-    if len(operators) != len(set(operators)):
-        raise ProfileValidationError("profile.operators: duplicate native ID")
-    if tuple(operators) != selected.operators:
-        raise ProfileValidationError("profile.operators: expected the exact selected order")
-    return selected
+    if data["tool"] != tool or data["version"] != version:
+        raise ProfileValidationError("profile: differs from fixed tool/version")
+    records = data["operators"]
+    if not isinstance(records, list) or not records:
+        raise ProfileValidationError("profile.operators: expected nonempty operator definitions")
+    definitions = []
+    ids, natives = set(), set()
+    fields = {"id", "families", "native_ids"} if language == "java" else {"id", "families"}
+    for item in records:
+        if not isinstance(item, dict) or set(item) != fields:
+            raise ProfileValidationError("profile.operators: missing or unknown metadata")
+        name = item["id"]
+        pattern = r"[A-Z][A-Z0-9_]*" if language == "java" else r"core/[A-Za-z][A-Za-z0-9_]*"
+        if not isinstance(name, str) or not re.fullmatch(pattern, name) or name in ids:
+            raise ProfileValidationError("profile.operators: invalid or duplicate ID")
+        ids.add(name)
+        families = item["families"]
+        if not isinstance(families, list) or not families or any(
+            not isinstance(value, str) or not re.fullmatch(r"[a-z][a-z-]*", value) for value in families
+        ) or len(families) != len(set(families)):
+            raise ProfileValidationError("profile.operators: invalid or duplicate families")
+        native_ids = item.get("native_ids", [name])
+        if language == "java" and (not isinstance(native_ids, list) or not native_ids or any(
+            not isinstance(value, str) or not re.fullmatch(
+                r"org\.pitest\.mutationtest\.engine\.gregor\.mutators\.[A-Za-z][A-Za-z0-9_.]*", value
+            ) for value in native_ids
+        )):
+            raise ProfileValidationError("profile.operators: invalid native IDs")
+        if len(native_ids) != len(set(native_ids)) or natives.intersection(native_ids):
+            raise ProfileValidationError("profile.operators: duplicate native ID")
+        natives.update(native_ids)
+        definitions.append(OperatorDefinition(name, tuple(families), tuple(native_ids)))
+    return MutationProfile(tool, version, tuple(definitions))
 
 
 def load_profile(language: str) -> MutationProfile:
-    """Read packaged JSON independently of the current working directory."""
-    if language not in _SELECTED:
+    """Read the active resource independently of the working directory."""
+    if language not in _TOOLS:
         raise ProfileValidationError(f"language: unknown profile {language!r}")
-    selected = _SELECTED[language]
+    tool, version = _TOOLS[language]
     resource = files("mutation_analysis").joinpath(
-        "profiles", f"{selected.tool}-{selected.version}-v1.json"
+        "profiles", f"{tool}.json",
     )
-    data = json.loads(resource.read_text(encoding="utf-8"))
-    if not isinstance(data, dict):
-        raise ProfileValidationError("profile: expected a JSON object")
+    try:
+        data = json.loads(resource.read_text(encoding="utf-8"), object_pairs_hook=_unique_object)
+    except (OSError, UnicodeError, ValueError) as error:
+        raise ProfileValidationError(
+            f"profile: cannot read definitions: {error}"
+        ) from error
     return validate_profile(language, data)

@@ -101,33 +101,17 @@ class OptimizedFlowTests(unittest.TestCase):
         decision = qualify_cosmic_ray(self.config, self.output, executor=native)
         return native, json.loads(decision.read_text(encoding="utf-8"))
 
-    def approval(self):
-        # Synthetic gate only, in a temporary directory. Never supplied to a real corpus.
-        reference, approval_path = self.root / "screening.csv", self.root / "approval.json"
-        reference.write_text("fixture-record\n", encoding="utf-8")
-        self.config = replace(self.config, screening_reference=reference, research_approval=approval_path)
-        native, decision = self.technical()
-        lock = json.loads((self.project / "project.lock.json").read_text())
-        approval = {
-            "schema_version": 2, "purpose": "collection", "evidence_kind": "real-project",
-            "project_id": self.config.project_id, "anchor_sha": self.config.anchor_sha,
-            "config": lock["config"], "image_digest": DIGEST,
-            "profile": {key: value for key, value in lock["profile"].items() if key != "qualified"},
-            "baseline_argv": list(self.config.baseline_argv), "mutation_argv": list(self.config.mutation_argv),
-            "workers": self.config.workers, "production_roots": list(self.config.production_roots),
-            "excluded_paths": [], "screening_reference": str(reference),
-            "screening_sha256": hashlib.sha256(reference.read_bytes()).hexdigest(),
-            "native_decision_sha256": hashlib.sha256((self.project / "qualification/decision.json").read_bytes()).hexdigest(),
-            "decision": "approved", "responsible": "Synthetic gate fixture", "decided_at": "2026-10-06T10:00:00Z",
-            "screening_record": "fixture-record",
-        }
-        write_json(approval_path, approval)
-        return native, decision
+    def collectable(self):
+        reference = self.root / "screening.csv"
+        reference.write_text("url\nhttps://example.invalid/fixture\n", encoding="utf-8")
+        self.config = replace(self.config, screening_reference=reference,
+                              screening_record="https://example.invalid/fixture")
+        return self.technical()
 
     def test_short_validation_enumerates_all_but_tests_one_per_available_operator(self):
         native, decision = self.technical()
-        self.assertEqual(sum(decision["sample"]["enumerated_counts"].values()), 60)
-        self.assertEqual(len(native.tested), 10)
+        self.assertEqual(sum(decision["sample"]["enumerated_counts"].values()), 6 * len(self.config.profile.operators))
+        self.assertEqual(len(native.tested), len(self.config.profile.operators))
         self.assertEqual(len(decision["native_checks"]), 1)
         directory = self.project / decision["native_checks"][0]["native_evidence_directory"]
         with self.assertRaises(CosmicRayBlockedError):
@@ -138,23 +122,20 @@ class OptimizedFlowTests(unittest.TestCase):
         self.assertFalse(decision["profile"]["qualified"])
         self.assertEqual(self.git.run("status", "--porcelain"), "")
 
-    def test_final_summary_counts_shared_measurements_only_once(self):
-        native, _ = self.approval()
+    def test_final_summary_identifies_shared_measurements_without_duplicated_totals(self):
+        native, _ = self.collectable()
         run_project(self.config, self.output, "official", executor=native)
         generate_report(self.config, self.output, "official")
         summary_path = self.project / "summary.json"
         summary = json.loads(summary_path.read_text())
-        self.assertEqual(summary["execution"]["independent_condition_count"], 2)
-        self.assertEqual(summary["execution"]["completed_repetition_count"], 6)
+        independent = [item for item in summary["windows"] if not item["shared_measurement"]]
+        self.assertEqual(len(independent), 2)
+        self.assertEqual(sum(item["repetition_count"] for item in independent), 2)
+        self.assertNotIn("execution", summary)
         alias = summary["windows"][2]
         self.assertTrue(alias["shared_measurement"])
         self.assertEqual(alias["canonical_window"], "3")
-        self.assertEqual(alias["timing_seconds"], summary["windows"][1]["timing_seconds"])
-        report = build_report(self.config, self.output, "official")
-        independent = [item for item in report["conditions"] if item["independent_condition"]]
-        self.assertAlmostEqual(summary["execution"]["conditions_duration_seconds"],
-                               sum(duration for item in independent for duration in item["timing"]["raw_seconds"]),
-                               delta=1e-6)
+        self.assertEqual(alias["duration_seconds"], summary["windows"][1]["duration_seconds"])
         original = summary_path.read_bytes()
         reference = self.project / "runs/6/official/reference.json"
         data = json.loads(reference.read_text())
@@ -175,15 +156,15 @@ class OptimizedFlowTests(unittest.TestCase):
             require_run_prerequisites(replace(self.config, workers=2), self.output, "development")
 
     def test_collection_acceptance_needs_complete_native_runs_and_shared_aliases_are_explicit(self):
-        native, _ = self.approval()
+        native, _ = self.collectable()
         audit = audit_candidate(self.config, self.output)
         self.assertTrue(audit["collection_ready"])
         self.assertFalse(audit["profile_qualified"])
         self.assertFalse(audit["development_complete"])
         native.tested.clear()
         run_project(self.config, self.output, "official", executor=native)
-        self.assertEqual(len(native.tested), 270)  # 3 * (full 60 + distinct recent 30)
-        self.assertEqual(len(list(self.project.glob("runs/*/official/rep-*"))), 6)
+        self.assertEqual(len(native.tested), 9 * len(self.config.profile.operators))  # One execution of (6 + 3) opportunities per ID.
+        self.assertEqual(len(list(self.project.glob("runs/*/official/rep-*"))), 2)
         report = build_report(self.config, self.output, "official")
         self.assertEqual(report["independent_conditions"], ["3", "full"])
         alias = report["conditions"][2]
@@ -195,16 +176,6 @@ class OptimizedFlowTests(unittest.TestCase):
         self.assertTrue(audit["collection_complete"])
         self.assertTrue(audit["profile_qualified"])
         self.assertFalse(audit["development_complete"])
-        # Historical runs retain their raw unstable state while a derived
-        # consensus is accepted only after replay against native evidence.
-        from mutation_analysis.results import INSTABILITY_REASON, summarize_mutants
-        for result_path in self.project.glob("runs/*/official/rep-*/result.json"):
-            result = json.loads(result_path.read_text())
-            records = [json.loads(line) for line in result_path.with_name("mutants.jsonl").read_text().splitlines()]
-            write_json(result_path, {**result, "state": "unstable", "reason": INSTABILITY_REASON,
-                                    "official_comparable": False,
-                                    **summarize_mutants(records, state="unstable")})
-        self.assertTrue(audit_candidate(self.config, self.output)["collection_complete"])
         reference = self.project / "runs/6/official/reference.json"
         data = json.loads(reference.read_text())
         write_json(reference, {**data, "canonical_window": "full"})
@@ -218,7 +189,7 @@ class OptimizedFlowTests(unittest.TestCase):
         self.assertFalse(audit_candidate(self.config, self.output)["profile_qualified"])
 
     def test_native_timing_roundoff_is_accepted_but_larger_or_invalid_differences_block(self):
-        native, _ = self.approval()
+        native, _ = self.collectable()
         run_project(self.config, self.output, "official", executor=native)
         prefix = self.project / "runs/full/official/rep-1"
         for filename, field in (("timing.json", "native_sum_seconds"),

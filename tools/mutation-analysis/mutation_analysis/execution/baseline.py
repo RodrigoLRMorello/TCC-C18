@@ -27,7 +27,7 @@ def normalized_config(config: ProjectConfig) -> dict[str, object]:
     data: dict[str, object] = {}
     for item in fields(config):
         value = getattr(config, item.name)
-        if item.name in {"screening_reference", "research_approval", "decision_policy", "screening_record"} and value is None:
+        if item.name in {"screening_reference", "screening_record"} and value is None:
             continue
         if isinstance(value, Path):
             value = str(value)
@@ -178,8 +178,8 @@ def require_baseline(config: ProjectConfig, output: Path) -> dict[str, object]:
             or lock["profile"] != _selected_profile(config)
             or lock["anchor_sha"] != config.anchor_sha
             or lock["baseline_argv"] != list(config.baseline_argv)
-            or ("mutation_argv" in lock and lock["mutation_argv"] != list(config.mutation_argv))
-            or ("controller_sha256" in lock and lock["controller_sha256"] != controller_digest())
+            or lock.get("mutation_argv") != list(config.mutation_argv)
+            or lock.get("controller_sha256") != controller_digest()
         ):
             raise BaselineBlockedError("baseline lock is blocked or inconsistent")
         _require_native_baseline(config, root, lock["image_digest"])

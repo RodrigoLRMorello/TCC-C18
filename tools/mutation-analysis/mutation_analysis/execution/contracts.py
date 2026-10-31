@@ -12,7 +12,7 @@ from mutation_analysis.evidence.run_receipts import (
 from mutation_analysis.evidence.paths import contained_path
 
 
-FLOW_CONTRACT = "mutation-flow-v2"
+FLOW_CONTRACT = "mutation-flow"
 
 
 

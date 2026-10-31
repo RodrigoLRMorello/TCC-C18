@@ -6,6 +6,7 @@ __pycache__/
 # Historical local harnesses; published reproduction inputs live in research packages.
 /qualification-harnesses/
 /data/experiments/.mutation-batch-import.lock
+/tools/mutation-analysis/aws/**/batch.local.json
 .agents/*
 !.agents/skills/
 .agents/skills/*

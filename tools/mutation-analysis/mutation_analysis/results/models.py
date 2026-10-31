@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from mutation_analysis.acceptance.policy import CONSENSUS_POLICY
 
 
 class ResultValidationError(ValueError):
@@ -11,15 +10,11 @@ class ResultValidationError(ValueError):
 
 COSMIC_TIMEOUT_LIMITATION = (
     "Cosmic Ray 8.7.0 records mutant timeout as normal/killed with output 'timeout'; "
-    "test stdout can have the same value. Structured timeout evidence is required; "
-    "historical sessions without that evidence remain blocked."
+    "test stdout can have the same value. Structured timeout evidence is required."
 )
 
 
-STATUSES = ("killed", "survived", "uncovered", "timeout", "invalid", "error", "excluded")
-
-
-INSTABILITY_REASON = "identity set or native/canonical status differs between repetitions"
+STATUSES = ("killed", "survived", "uncovered", "timeout", "invalid", "error")
 
 
 PIT_STATUSES = {

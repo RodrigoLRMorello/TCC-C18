@@ -46,6 +46,6 @@ def checkout_root() -> Path | None:
     root = component.parent.parent
     if (component.name == "mutation-analysis" and component.parent.name == "tools"
             and (component / "pyproject.toml").is_file()
-            and (root / "docs/tracks/mutation/protocol-proposal-pt-br.md").is_file()):
+            and (root / "docs/tracks/mutation/protocol-pt-br.md").is_file()):
         return root
     return None

@@ -43,20 +43,16 @@ def _comparison(
             "non_mappable_count": len(non_mappable) if full_records is not None else None,
             "retained_fraction": len(present) / len(keys) if comparable and keys else None,
         }
-    full_time = full["timing"]["median_seconds"]
-    window_time = window["timing"]["median_seconds"]
-    if len(full["timing"]["raw_seconds"]) == 1:
-        full_time = full["timing"]["raw_seconds"][0]
-    if len(window["timing"]["raw_seconds"]) == 1:
-        window_time = window["timing"]["raw_seconds"][0]
+    full_time = full["timing"]["duration_seconds"]
+    window_time = window["timing"]["duration_seconds"]
     timed = comparable and full_time is not None and window_time is not None
     saved = full_time - window_time if timed else None
     return {
         "comparable": comparable,
-        "reason": None if comparable else "full or window is blocked, incomplete or unstable",
+        "reason": None if comparable else "full or window is blocked or incomplete",
         "groups": groups, "new_identities": sorted(selected.keys() - reference.keys()) if comparable else None,
         "status_changes": changes if comparable else None,
-        "time_basis": "median of three repetitions" if len(full["repetitions"]) == 3 else "single development repetition",
+        "time_basis": "single execution",
         "time_saved_seconds": saved,
         "time_saved_fraction": saved / full_time if timed and full_time > 0 else None,
         "full_result_paths": [item["result_path"] for item in full["repetitions"]],

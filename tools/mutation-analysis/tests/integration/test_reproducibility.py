@@ -45,10 +45,16 @@ class ReproducibilityTests(unittest.TestCase):
                 before = inventory(tree_sources(output / config.project_id))
                 manifest = verify_package(package)
                 self.assertEqual(manifest["kind"], "official")
+                self.assertIn("documentation/protocol-pt-br.md", {
+                    item["path"] for item in manifest["archives"]["reproduction.tar.gz"]
+                })
                 rows = list(csv.DictReader(io.StringIO((package / "metrics.csv").read_text())))
                 summary = json.loads((package / "summary.json").read_text())
-                self.assertEqual(len(rows), summary["execution"]["completed_repetition_count"])
-                self.assertEqual(summary["acceptance"]["state"], "not-evaluated")
+                self.assertEqual(summary["schema_version"], 3)
+                self.assertEqual(len(rows), sum(
+                    item["repetition_count"] for item in summary["windows"] if not item["shared_measurement"]
+                ))
+                self.assertEqual(summary["acceptance"]["state"], "accepted")
                 # The capture is read-only.
                 self.assertEqual(before, inventory(tree_sources(output / config.project_id)))
                 backup = parent / "original"
@@ -57,7 +63,7 @@ class ReproducibilityTests(unittest.TestCase):
                 restored = json.loads(receipt.read_text())
                 self.assertEqual(restored["state"], "verified")
                 self.assertTrue(restored["evidence_unchanged"])
-                self.assertEqual(restored["scientific_acceptance"], "not-evaluated")
+                self.assertEqual(restored["scientific_acceptance"], "accepted")
                 self.assertTrue(transport.loaded)
                 self.assertEqual(before, inventory(tree_sources(output / config.project_id)))
                 self.assertIn(".reproduction", str(receipt))
@@ -246,7 +252,7 @@ class ReproducibilityTests(unittest.TestCase):
         with redirect_stdout(stream), redirect_stderr(stream):
             self.assertEqual(main(["verify-package", "--package", str(package)]), 0)
             self.assertEqual(main(["import-package", "--package", str(package), "--destination", str(parent / "catalog")]), 0)
-        self.assertIn("scientific acceptance not evaluated", stream.getvalue())
+        self.assertIn("acceptance is recorded in decision.json", stream.getvalue())
 
     def test_catalog_does_not_silently_rebind_an_altered_imported_manifest(self):
         parent, _, _, _, _, package, _ = self.package(complete=False)

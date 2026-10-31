@@ -14,7 +14,7 @@ import tempfile
 from pathlib import Path
 
 from mutation_analysis.acceptance.candidate import audit_candidate
-from mutation_analysis.acceptance.decisions import automatic, read_acceptance
+from mutation_analysis.acceptance.decisions import read_acceptance
 from mutation_analysis.configuration.config import ProjectConfig, load_config
 from mutation_analysis.evidence.paths import contained_path
 from mutation_analysis.history.git import GitRepository, validate_checkout
@@ -31,9 +31,9 @@ from mutation_analysis.reproducibility.manifest import (
 
 _CACHES = {"__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".venv", "venv"}
 _SECRETS = {".aws", ".ssh", ".env", "credentials", "id_rsa", "id_ed25519"}
-_DOCUMENTS = ("architecture-pt-br.md", "protocol-proposal-pt-br.md", "optimized-flow-pt-br.md",
+_DOCUMENTS = ("architecture-pt-br.md", "protocol-pt-br.md", "optimized-flow-pt-br.md",
               "reproducibility-pt-br.md", "automatic-decisions-pt-br.md",
-              "automatic-decisions-plan-pt-br.md", "s3-transport-pt-br.md")
+              "operator-profiles-pt-br.md", "s3-transport-pt-br.md")
 
 
 def run_command(argv: list[str], *, cwd: Path | None = None) -> bytes:
@@ -80,8 +80,7 @@ def audit_official(config: ProjectConfig, output: Path) -> tuple[dict[str, objec
     if audit["reasons"] or not audit.get("collection_complete"):
         raise PackageError(f"official evidence is incomplete: {audit['reasons']}; use a diagnostic package")
     report = build_report(config, output, "official")
-    if automatic(config):
-        read_acceptance(config, contained_path(output, config.project_id), report)
+    read_acceptance(config, contained_path(output, config.project_id), report)
     return audit, report
 
 
@@ -99,7 +98,7 @@ def _layout(workspace: Path, config_path: Path, config: ProjectConfig, output: P
 
     paths = {"config": config_path, "repository": config.repository_path, "output": output,
              "build_context": config.build_context, "dockerfile": config.dockerfile,
-             "screening_reference": config.screening_reference, "research_approval": config.research_approval}
+             "screening_reference": config.screening_reference}
     layout = {name: relative(path) if path is not None else None for name, path in paths.items()}
     layout.update(root=str(workspace), platform=os.name, controls=[relative(path) for path in controls])
     validate_layout(layout)
@@ -118,7 +117,7 @@ def _inputs(config: ProjectConfig, config_path: Path, workspace: Path,
                 raise PackageError(f"undeclared secret or Git metadata in build/control inputs: {name}")
             inputs["workspace/" + path.relative_to(workspace).as_posix()] = path
         inputs["workspace/" + root.relative_to(workspace).as_posix()] = root
-    for path in (config_path, config.dockerfile, config.screening_reference, config.research_approval):
+    for path in (config_path, config.dockerfile, config.screening_reference):
         if path is not None and path.is_file():
             inputs["workspace/" + path.relative_to(workspace).as_posix()] = path
     for path in controller_files():
@@ -207,17 +206,17 @@ def create_package(config_path: Path, output: Path, workspace: Path, destination
         archives = {"evidence.tar.gz": create_archive(stage / "evidence.tar.gz", evidence),
                     "reproduction.tar.gz": create_archive(stage / "reproduction.tar.gz", inputs)}
         if report is not None:
-            acceptance = read_acceptance(config, root, report) if automatic(config) else None
+            acceptance = read_acceptance(config, root, report)
             expected_summary = final_summary(config, report, acceptance=acceptance)
             if read_json(root / "report.json") != report or read_json(root / "summary.json") != expected_summary:
                 raise PackageError("stored report/summary differs from current validated evidence; generate report first")
             (stage / "summary.json").write_bytes((root / "summary.json").read_bytes())
             (stage / "metrics.csv").write_bytes(metrics_csv(report))
-        acceptance = read_acceptance(config, root, report) if report is not None and automatic(config) else None
-        version = 2 if automatic(config) else 1
+        acceptance = read_acceptance(config, root, report) if (report is not None) else None
+        version = 3
         decision = {"schema_version": version, "kind": kind,
                     "scientific_acceptance": acceptance["decision"] if acceptance else "not-evaluated",
-                    "native_audit": audit, "acceptance_policy": report.get("acceptance_policy") if report else None,
+                    "native_audit": audit, "repetition_count": 1,
                     "limitations": ["Integrity and native audit do not grant scientific acceptance.",
                                     "A new execution requires a fresh output and authorization."]}
         if acceptance is not None:
@@ -236,8 +235,6 @@ def create_package(config_path: Path, output: Path, workspace: Path, destination
                                     "system": platform.system(), "machine": platform.machine(), "image": image,
                                     "image_capture_error": image_error},
                     "archives": archives, "files": inventory(tree_sources(stage))}
-        if automatic(config):
-            manifest["decision_policy"] = config.decision_policy
         (stage / "manifest.json").write_bytes(json_bytes(manifest))
         verify_package(stage)
         if destination.exists():
@@ -247,7 +244,7 @@ def create_package(config_path: Path, output: Path, workspace: Path, destination
 
 
 def _readme(config: ProjectConfig, layout: dict[str, object], kind: str) -> str:
-    acceptance = "accepted by automatic-decisions-v1" if automatic(config) and kind == "official" else "not evaluated"
+    acceptance = "accepted automatically" if (kind == "official") else "not evaluated"
     return f"""# {config.project_id}: {kind} research package
 
 Anchor: `{config.anchor_sha}`. Tool: {config.profile.tool} {config.profile.version}.
@@ -256,14 +253,14 @@ Scientific acceptance: **{acceptance}**. Inspect `decision.json` for native audi
 | File | Purpose |
 | --- | --- |
 | manifest.json | Exact inventory, sizes, permissions and SHA-256; no self-hash. |
-| decision.json | Native audit snapshot and policy; never a new approval. |
+| decision.json | Native audit snapshot and automatic decision. |
 | summary.json / metrics.csv | Official packages only: compact summary / canonical raw repetitions. |
 | evidence.tar.gz | Complete original project output, including logs and native XML/SQLite/dumps. |
 | reproduction.tar.gz | Controller, Git bundle, declared inputs, controls, documentation and tool image when available. |
 
 In `evidence.tar.gz`, `project.lock.json`, `scopes.json`, `baseline/`, `qualification/`
 and `runs/` retain their original relative paths. Detailed `report.json` and `report.md`
-are there when produced. The unchanged summary's `details` paths refer to this archive.
+are there when produced, including configuration omitted from the summary.
 In `reproduction.tar.gz`, `workspace/` mirrors the declared input/control paths;
 `controller/` contains the captured runtime; `repository.bundle` retains Git history;
 `images/tool.tar` retains the exact tool image when available. Caches are excluded;
@@ -273,7 +270,7 @@ Verify: `mutation-analysis verify-package --package PACKAGE`.
 Restore in a clean, compatible host at the original absolute workspace:
 `mutation-analysis restore --package PACKAGE --destination "{layout['root']}"`.
 The destination must not exist. Restoration loads the preserved image when available
-and audits with the archived controller. It never reruns mutation or edits approvals.
+and audits with the archived controller. It never reruns mutation or changes acceptance receipts.
 Diagnostic packages preserve failures; they do not assert a completed official collection.
 Python >=3.11, Git >=2.31 and Docker Linux (for image loading/execution) remain host prerequisites.
 """

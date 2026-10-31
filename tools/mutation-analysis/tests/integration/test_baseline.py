@@ -74,6 +74,18 @@ class BaselineTests(unittest.TestCase):
             self.prepare()
         self.assertEqual(path.read_bytes(), previous)
 
+    def test_profile_changes_block_reuse_without_modifying_old_evidence(self):
+        from dataclasses import replace
+        from mutation_analysis.profiles import load_profile
+        path, _ = self.prepare()
+        original = path.read_bytes()
+        active = load_profile("python")
+        changed = replace(active, definitions=active.definitions[:-1])
+        with patch("mutation_analysis.configuration.config.load_profile", return_value=changed):
+            with self.assertRaises(BaselineBlockedError):
+                require_baseline(self.config, self.output)
+        self.assertEqual(path.read_bytes(), original)
+
     def test_nonzero_timeout_and_build_failures_block_qualify_and_run(self) -> None:
         for outcome in ("nonzero", "timeout", "build-failed", "build-timeout"):
             with self.subTest(outcome=outcome):
@@ -95,7 +107,7 @@ class BaselineTests(unittest.TestCase):
                     self.assertIn("baseline prerequisite", stderr.getvalue())
                 self.assertEqual(self.git.run("status", "--porcelain"), "")
 
-    def test_new_controller_binding_blocks_drift_without_rewriting_legacy_locks(self) -> None:
+    def test_controller_binding_blocks_drift_and_missing_identity(self) -> None:
         path, _ = self.prepare()
         original = path.read_bytes()
         lock = require_baseline(self.config, self.output)
@@ -104,11 +116,12 @@ class BaselineTests(unittest.TestCase):
             with self.assertRaises(BaselineBlockedError):
                 require_baseline(self.config, self.output)
         self.assertEqual(path.read_bytes(), original)
-        # Only mutate this temporary fixture to exercise the historical read contract.
+        # A missing identity cannot bind evidence to the executed controller.
         del lock["controller_sha256"]
         path.write_text(json.dumps(lock), encoding="utf-8")
         before = path.read_bytes()
-        self.assertNotIn("controller_sha256", require_baseline(self.config, self.output))
+        with self.assertRaises(BaselineBlockedError):
+            require_baseline(self.config, self.output)
         self.assertEqual(path.read_bytes(), before)
 
     def test_missing_or_partial_native_evidence_never_passes_the_gate(self) -> None:
@@ -170,7 +183,7 @@ class BaselineTests(unittest.TestCase):
         self.config = self.load()
         self.prepare()
         lock = require_baseline(self.config, self.output)
-        self.assertEqual(lock["profile"]["operators"], ["CONDITIONALS_BOUNDARY", "NEGATE_CONDITIONALS", "MATH"])
+        self.assertEqual(lock["profile"]["operators"], list(self.config.profile.operators))
         self.assertEqual(lock["baseline_argv"], ["mvn", "--offline", "test"])
 
     def test_cli_baseline_uses_executor_and_reports_selected_not_qualified(self) -> None:

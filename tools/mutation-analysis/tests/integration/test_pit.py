@@ -18,6 +18,7 @@ from mutation_analysis.pit import (
     PitBlockedError, _original_suite_exclusions, audit_pit_execution, execute_pit, materialize_pit_filter, parse_pit_xml,
 )
 from mutation_analysis.oci_executor import DockerOciExecutor, NativeExecution
+from mutation_analysis.profiles import load_profile
 
 
 
@@ -42,7 +43,7 @@ class PitTests(unittest.TestCase):
         root = ElementTree.parse(path).getroot()
         values = {element.tag: element.text for element in root.findall("./profiles/profile/properties/*")}
         self.assertEqual(values["targetClasses"], "a.Foo,a.Foo$Inner")
-        self.assertEqual(values["mutators"], "CONDITIONALS_BOUNDARY,NEGATE_CONDITIONALS,MATH")
+        self.assertEqual(values["mutators"], ",".join(load_profile("java").operators))
         self.assertEqual(values["pitest.mutators"], values["mutators"])
         self.assertEqual(values["reportsDirectory"], "/output/raw")
         self.assertEqual(values["outputFormats"], "XML")
@@ -58,6 +59,27 @@ class PitTests(unittest.TestCase):
             materialize_pit_filter(self.root, "maven", ("a.Foo",), dry_run=False)
         self.assertEqual(path.read_bytes(), original)
 
+    def test_json_selection_drives_filter_parser_and_sample_together(self):
+        from mutation_analysis.execution.samples import java_sample
+        profile = load_profile("java")
+        resource = COMPONENT / "mutation_analysis/profiles/pit.json"
+        definition = json.loads(resource.read_text())
+        definition["operators"] = [item for item in definition["operators"] if item["id"] != "MATH"]
+        resources = self.root / "resources"
+        (resources / "profiles").mkdir(parents=True)
+        (resources / "profiles/pit.json").write_text(json.dumps(definition))
+        math_report = self.report(mutation_xml(operator=MATH))
+        with patch("mutation_analysis.configuration.profiles.files", return_value=resources):
+            config = materialize_pit_filter(self.root / "reduced", "maven", ("a.Foo",), dry_run=True)
+            values = ElementTree.parse(config).findtext("./profiles/profile/properties/mutators").split(",")
+            self.assertEqual(values, [name for name in profile.operators if name != "MATH"])
+            with self.assertRaisesRegex(PitBlockedError, "outside selected profile"):
+                parse_pit_xml(math_report, MAPPING, ("src/a/Foo.java",))
+            accepted = parse_pit_xml(self.report(mutation_xml(operator=BOUNDARY)), MAPPING, ("src/a/Foo.java",))
+            sample = java_sample(accepted)
+            self.assertNotIn(MATH, sample["opportunity_counts"])
+            self.assertEqual(set(sample["opportunity_counts"]), set(load_profile("java").native_operators))
+
     def test_empty_unsafe_and_unknown_filters_do_not_create_files(self):
         for system, classes in (("maven", ()), ("maven", ("a.Foo*",)),
                                 ("maven", ("a.Foo';evil",)), ("unknown", ("a.Foo",))):
@@ -71,7 +93,7 @@ class PitTests(unittest.TestCase):
         self.assertIn("extension.targetClasses.set(['a.Foo', 'a.Foo$Inner'])", text)
         self.assertIn("extension.targetTests.set(['*'])", text)
         self.assertIn("extension.pitestVersion.set('1.24.0')", text)
-        self.assertIn("extension.mutators.set(['CONDITIONALS_BOUNDARY', 'NEGATE_CONDITIONALS', 'MATH'])", text)
+        self.assertIn(f"extension.mutators.set({list(load_profile('java').operators)!r})", text)
         self.assertIn("extension.timeoutFactor.set(new BigDecimal('1.25'))", text)
         self.assertIn("extension.timeoutConstInMillis.set(4000)", text)
         self.assertIn("resolvedConfiguration.resolvedArtifacts", text)
@@ -226,7 +248,7 @@ class PitExecutionTests(unittest.TestCase):
             "Running report with ReportOptions[mode=NORMAL, targetClasses=[a.Foo, a.Foo$Inner], "
             "excludedMethods=[], excludedClasses=[], excludedTestClasses=[], "
             "reportDir='/output/raw', classPathElements=[/cache/pitest-1.24.0.jar], "
-            "mutators=[CONDITIONALS_BOUNDARY, NEGATE_CONDITIONALS, MATH], numberOfThreads=1, "
+            f"mutators=[{', '.join(load_profile('java').operators)}], numberOfThreads=1, "
             "timeoutFactor=1.25, timeoutConstant=4000, targetTests=[^tests.*$], "
             "skipFailingTests=false, outputs=[XML], excludedGroups=[], includedGroups=[], "
             "shouldCreateTimestampedReports=false, excludedRunners=[], includedTestMethods=[]]"
@@ -245,7 +267,7 @@ class PitExecutionTests(unittest.TestCase):
         self.assertEqual(audit["tool_version"], "1.24.0")
         for old, new in (("pitest-1.24.0", "pitest-1.19.0"),
                          ("numberOfThreads=1", "numberOfThreads=2"),
-                         ("MATH]", "ALL]"), ("excludedClasses=[]", "excludedClasses=[a.Foo]"),
+                         ("mutators=[" + ", ".join(load_profile("java").operators) + "]", "mutators=[ALL]"), ("excludedClasses=[]", "excludedClasses=[a.Foo]"),
                          ("excludedTestClasses=[]", "excludedTestClasses=[a.OtherTest]"),
                          ("ReportOptions[", "IgnoredOptions[")):
             with self.subTest(change=new), self.assertRaises(PitBlockedError):

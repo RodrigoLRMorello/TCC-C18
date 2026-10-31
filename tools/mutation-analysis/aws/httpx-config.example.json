@@ -3,17 +3,26 @@
   "language": "python",
   "repository_path": "/home/ubuntu/mutation-targets/httpx",
   "anchor_sha": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
-  "production_roots": ["httpx"],
+  "production_roots": [
+    "httpx"
+  ],
   "excluded_paths": [],
-  "dockerfile": "pilot-2026-10-28/harnesses/httpx/Dockerfile",
-  "build_context": "pilot-2026-10-28/harnesses/httpx",
+  "dockerfile": "../projects/httpx/Dockerfile",
+  "build_context": "../projects/httpx",
   "container_user": "1000:1000",
-  "baseline_argv": ["python", "-m", "pytest", "-v", "--tb=short", "-m", "not network"],
+  "baseline_argv": [
+    "python",
+    "-m",
+    "pytest",
+    "-v",
+    "--tb=short",
+    "-m",
+    "not network"
+  ],
   "baseline_timeout_seconds": 1800,
   "mutation_timeout_seconds": 172800,
   "mutant_timeout_seconds": 600,
   "workers": 1,
   "screening_reference": "../../../data/processed/repository-test-validation-results.csv",
-  "decision_policy": "automatic-decisions-v1",
   "screening_record": "https://github.com/encode/httpx"
 }

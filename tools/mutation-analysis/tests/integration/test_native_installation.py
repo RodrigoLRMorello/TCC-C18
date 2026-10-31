@@ -49,6 +49,12 @@ assert 'site-packages' in mutation_analysis.__file__, mutation_analysis.__file__
 assert checkout_root() is None
 assert load_profile('java').version == '1.24.0'
 assert load_profile('python').version == '8.7.0'
+assert len(load_profile('java').operators) == 11
+assert len(load_profile('python').operators) == 20
+assert len(load_profile('java').native_operators) == 11
+assert 'core/NumberReplacer' not in load_profile('python').operators
+assert 'INLINE_CONSTS' not in load_profile('java').operators
+assert load_profile('python').families['core/ReplaceTrueWithFalse'] == ('constants',)
 assert hashlib.sha256(timeout_observer_bytes()).hexdigest() == {observer_digest()!r}
 modules = list(pkgutil.walk_packages(mutation_analysis.__path__, 'mutation_analysis.'))
 for module in modules:

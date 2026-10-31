@@ -7,9 +7,7 @@ from pathlib import Path
 from mutation_analysis.execution.baseline import normalized_config
 from mutation_analysis.configuration.config import ProjectConfig
 from mutation_analysis.evidence.paths import contained_path
-from mutation_analysis.acceptance.approval import read_research_approval
-from mutation_analysis.acceptance.decisions import automatic, read_collection
-from mutation_analysis.results.models import CONSENSUS_POLICY
+from mutation_analysis.acceptance.decisions import read_collection
 from mutation_analysis.history.models import WINDOWS
 from mutation_analysis.execution.contracts import FLOW_CONTRACT
 from mutation_analysis.reporting.comparison import _comparison
@@ -44,15 +42,12 @@ def _document(config: ProjectConfig, output: Path, mode: str) -> dict[str, objec
         raise ReportBlockedError("scopes differ from project/anchor")
     decision_path = root / "qualification/decision.json"
     contract = _read(root, "qualification/decision.json").get("flow_contract") if decision_path.is_file() else None
-    if contract not in {None, FLOW_CONTRACT}:
+    if contract != FLOW_CONTRACT:
         raise ReportBlockedError("unknown qualification flow contract")
     if contract == FLOW_CONTRACT:
         lock = {**lock, "flow_contract": FLOW_CONTRACT}
         if mode == "official":
-            if automatic(config):
-                lock["collection_decision"] = read_collection(config, root)
-            else:
-                read_research_approval(config, root, lock)
+            lock["collection_decision"] = read_collection(config, root)
     attempts = [_condition(config, root, lock, mode, window) for window in WINDOWS]
     for window, (condition, _) in zip(WINDOWS, attempts):
         paths = [item["source_path"] for item in scopes["windows"][window]["files"]]
@@ -67,11 +62,9 @@ def _document(config: ProjectConfig, output: Path, mode: str) -> dict[str, objec
         "equivalent_mutants": None, "source_paths": ["project.lock.json", "scopes.json"],
         "comparison_rule": "Complete conditions use structural identity; unavailable conditions are non-mappable.",
         "conditions": [item[0] for item in attempts],
-        **({"acceptance_policy": CONSENSUS_POLICY} if mode == "official" else {}),
         **({"flow_contract": FLOW_CONTRACT, "duration_basis": "condition wall elapsed",
             "independent_conditions": sorted({item[0]["canonical_window"] for item in attempts}),
-            "acceptance": ("requires automatic native acceptance audit" if automatic(config)
-                           else "requires separate native corpus audit")}
+            "acceptance": ("requires automatic native acceptance audit")}
            if lock.get("flow_contract") == FLOW_CONTRACT else {}),
     }
 

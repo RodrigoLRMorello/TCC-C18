@@ -1,0 +1,108 @@
+{
+  "tool": "pit",
+  "version": "1.24.0",
+  "operators": [
+    {
+      "id": "CONDITIONALS_BOUNDARY",
+      "families": [
+        "relational"
+      ],
+      "native_ids": [
+        "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator"
+      ]
+    },
+    {
+      "id": "NEGATE_CONDITIONALS",
+      "families": [
+        "relational",
+        "logical"
+      ],
+      "native_ids": [
+        "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator"
+      ]
+    },
+    {
+      "id": "MATH",
+      "families": [
+        "arithmetic",
+        "bitwise"
+      ],
+      "native_ids": [
+        "org.pitest.mutationtest.engine.gregor.mutators.MathMutator"
+      ]
+    },
+    {
+      "id": "INCREMENTS",
+      "families": [
+        "arithmetic",
+        "unary"
+      ],
+      "native_ids": [
+        "org.pitest.mutationtest.engine.gregor.mutators.IncrementsMutator"
+      ]
+    },
+    {
+      "id": "INVERT_NEGS",
+      "families": [
+        "unary"
+      ],
+      "native_ids": [
+        "org.pitest.mutationtest.engine.gregor.mutators.InvertNegsMutator"
+      ]
+    },
+    {
+      "id": "TRUE_RETURNS",
+      "families": [
+        "returns"
+      ],
+      "native_ids": [
+        "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator"
+      ]
+    },
+    {
+      "id": "FALSE_RETURNS",
+      "families": [
+        "returns"
+      ],
+      "native_ids": [
+        "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator"
+      ]
+    },
+    {
+      "id": "NULL_RETURNS",
+      "families": [
+        "returns"
+      ],
+      "native_ids": [
+        "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator"
+      ]
+    },
+    {
+      "id": "EMPTY_RETURNS",
+      "families": [
+        "returns"
+      ],
+      "native_ids": [
+        "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator"
+      ]
+    },
+    {
+      "id": "PRIMITIVE_RETURNS",
+      "families": [
+        "returns"
+      ],
+      "native_ids": [
+        "org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator"
+      ]
+    },
+    {
+      "id": "VOID_METHOD_CALLS",
+      "families": [
+        "omission"
+      ],
+      "native_ids": [
+        "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator"
+      ]
+    }
+  ]
+}

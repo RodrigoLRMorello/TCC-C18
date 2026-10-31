@@ -8,7 +8,7 @@ import io
 import json
 from pathlib import Path
 
-from mutation_analysis.acceptance.policy import POLICY_ID, policy_document
+from mutation_analysis.execution.contracts import FLOW_CONTRACT
 from mutation_analysis.configuration.config import ProjectConfig
 from mutation_analysis.evidence.artifacts import write_json_once
 from mutation_analysis.evidence.paths import contained_path
@@ -17,13 +17,8 @@ from mutation_analysis.execution.baseline import normalized_config
 from mutation_analysis.resources import controller_digest
 
 
-POLICY_PATH = "decisions/policy.json"
 COLLECTION_PATH = "decisions/collection.json"
 ACCEPTANCE_PATH = "decisions/acceptance.json"
-
-
-def automatic(config: ProjectConfig) -> bool:
-    return getattr(config, "decision_policy", None) == POLICY_ID
 
 
 def file_digest(path: Path) -> str:
@@ -47,7 +42,7 @@ def _evidence(root: Path, names: list[str], *, required: bool = True) -> dict[st
 
 
 def _subject(config: ProjectConfig) -> dict[str, object]:
-    return {"schema_version": 1, "policy": POLICY_ID, "project_id": config.project_id,
+    return {"schema_version": 1, "repetition_count": 1, "project_id": config.project_id,
             "anchor_sha": config.anchor_sha, "controller_sha256": controller_digest()}
 
 
@@ -76,7 +71,7 @@ def _collection(config: ProjectConfig, root: Path) -> dict[str, object]:
             or lock.get("config") != normalized_config(config)
             or lock.get("controller_sha256") != subject["controller_sha256"]
             or qualification.get("state") != "complete"
-            or qualification.get("flow_contract") != "mutation-flow-v2"):
+            or qualification.get("flow_contract") != FLOW_CONTRACT):
         raise RunBlockedError("automatic collection requires a fresh baseline and complete native qualification")
     if config.screening_reference is None or not config.screening_record:
         raise RunBlockedError("automatic collection requires an individual screening reference and record")
@@ -87,7 +82,7 @@ def _collection(config: ProjectConfig, root: Path) -> dict[str, object]:
             "reasons": [], "screening_record": config.screening_record,
             "screening_sha256": hashlib.sha256(screening).hexdigest(),
             "screening_rows_sha256": hashlib.sha256(selected).hexdigest(),
-            "evidence": _evidence(root, ["project.lock.json", "scopes.json", POLICY_PATH,
+            "evidence": _evidence(root, ["project.lock.json", "scopes.json",
                                         "baseline/receipt.json", "baseline/verification/receipt.json",
                                         "image-build/receipt.json", "qualification/decision.json",
                                         "qualification/profile.json"])}
@@ -96,15 +91,13 @@ def _collection(config: ProjectConfig, root: Path) -> dict[str, object]:
 def publish_collection_failure(config: ProjectConfig, root: Path, reason: str) -> None:
     """Keep failures without replacing an earlier valid authorization."""
     if not contained_path(root, COLLECTION_PATH).exists():
-        _publish(root, POLICY_PATH, policy_document())
         _publish(root, COLLECTION_PATH, {**_subject(config), "phase": "collection", "decision": "blocked",
                                        "reasons": [reason], "evidence": _evidence(root, ["project.lock.json",
-                                           "scopes.json", "qualification/decision.json", POLICY_PATH], required=False)})
+                                           "scopes.json", "qualification/decision.json"], required=False)})
 
 
 def ensure_collection(config: ProjectConfig, root: Path) -> dict[str, object]:
     """Called only after the canonical technical prerequisites have passed."""
-    _publish(root, POLICY_PATH, policy_document())
     try:
         document = _collection(config, root)
     except (ValueError, OSError) as error:
@@ -114,8 +107,6 @@ def ensure_collection(config: ProjectConfig, root: Path) -> dict[str, object]:
 
 
 def read_collection(config: ProjectConfig, root: Path) -> dict[str, object]:
-    if read_run_evidence(root, POLICY_PATH) != policy_document():
-        raise RunBlockedError("automatic policy differs from its fixed version")
     expected = _collection(config, root)
     if read_run_evidence(root, COLLECTION_PATH) != expected:
         raise RunBlockedError("collection decision differs from frozen configuration, screening or qualification")
@@ -127,10 +118,10 @@ def _warnings(report: dict[str, object]) -> list[dict[str, object]]:
     for condition in report["conditions"]:
         if condition.get("shared_measurement") or condition["state"] == "empty-scope":
             continue
-        consensus = condition.get("consensus", {})
-        for key in ("recovered_count", "conflicting_count", "inconclusive_count"):
-            if consensus.get(key, 0):
-                warnings.append({"window": condition["window"], "kind": key, "count": consensus[key]})
+        counts = condition.get("counts") or {}
+        for key in ("timeout", "error", "invalid", "uncovered"):
+            if counts.get(key, 0):
+                warnings.append({"window": condition["window"], "kind": key, "count": counts[key]})
         if condition["raw_score"] is None:
             warnings.append({"window": condition["window"], "kind": "undefined-score"})
     return warnings
@@ -138,8 +129,8 @@ def _warnings(report: dict[str, object]) -> list[dict[str, object]]:
 
 def acceptance_document(config: ProjectConfig, root: Path, report: dict[str, object] | None,
                         reasons: list[str]) -> dict[str, object]:
-    """Describe an existing native audit; do not add score or stability thresholds."""
-    names = [COLLECTION_PATH, POLICY_PATH, "report.json"]
+    """Describe an existing native audit; do not add score thresholds."""
+    names = [COLLECTION_PATH, "report.json"]
     if report is not None:
         for condition in report["conditions"]:
             if condition.get("shared_measurement"):

@@ -46,7 +46,7 @@ def _decision(
         "tool_version": config.profile.version if state == "complete" else None, "native_checks": checks, "sample": sample,
         "mutation_argv": list(config.mutation_argv), "workers": config.workers,
         "wall_seconds": (time.perf_counter_ns() - started) / 1_000_000_000,
-        "candidate_acceptance": "not-evaluated; complete stable official runs required",
+        "candidate_acceptance": "not-evaluated",
         **extra,
     })
 

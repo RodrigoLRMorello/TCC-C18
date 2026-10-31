@@ -15,7 +15,6 @@ from mutation_analysis.execution.baseline import (
 from mutation_analysis.configuration.config import ConfigValidationError, load_config
 from mutation_analysis.acceptance.models import CorpusBlockedError
 from mutation_analysis.acceptance.corpus import consolidate_corpus
-from mutation_analysis.acceptance.decisions import automatic
 from mutation_analysis.adapters.cosmic_ray.models import CosmicRayBlockedError
 from mutation_analysis.execution.qualification_entrypoints import qualify_cosmic_ray
 from mutation_analysis.history.models import HistoryScopesError
@@ -104,10 +103,7 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == "verify-package":
             manifest = verify_package(args.package)
-            if manifest["schema_version"] == 2:
-                print("Package byte integrity verified; acceptance is recorded in decision.json; native audit requires restoration.")
-            else:
-                print("Package byte integrity verified; native audit requires restoration; scientific acceptance not evaluated.")
+            print("Package byte integrity verified; acceptance is recorded in decision.json; native audit requires restoration.")
             return 0
         if args.command == "restore":
             print(f"Restoration receipt: {restore_package(args.package, args.destination)}")
@@ -137,12 +133,12 @@ def main(argv: list[str] | None = None) -> int:
             require_baseline(config, args.output)
         if args.command == "qualify" and config.language == "java":
             path = qualify_pit(config, args.output)
-            next_step = "automatic collection decision recorded" if automatic(config) else "corpus/profile qualification remains pending"
+            next_step = "technical checks complete; collection requires individual screening"
             print(f"PIT native checks completed: {path}; {next_step}.")
             return 0
         if args.command == "qualify" and config.language == "python":
             path = qualify_cosmic_ray(config, args.output)
-            next_step = "automatic collection decision recorded" if automatic(config) else "corpus/profile qualification remains pending"
+            next_step = "technical checks complete; collection requires individual screening"
             print(f"Cosmic Ray native checks completed: {path}; {next_step}.")
             return 0
         if args.command == "run":
@@ -153,7 +149,7 @@ def main(argv: list[str] | None = None) -> int:
             path = generate_report(config, args.output, args.mode)
             print(f"Temporal report rebuilt: {path}; mode={args.mode}.")
             if args.mode == "official":
-                state = "automatic acceptance recorded" if automatic(config) else "corpus acceptance is separate"
+                state = "automatic acceptance recorded"
                 print(f"Final execution summary rebuilt: {path.with_name('summary.json')}; {state}.")
             return 0
         if args.command != "validate":

@@ -63,10 +63,11 @@ class NativeTimeoutTests(unittest.TestCase):
                                        timeout_evidence=events,
                                        timeout_evidence_path=f"{prefix}/exec/native/output/raw/test-events.jsonl",
                                        official=True)
-            self.assertEqual(len(records), 3)
+            self.assertEqual(len(records), 3)  # One addition mutation per function.
             self.assertEqual(summarize_mutants(records)["raw_score"], 0.5)
             self.assertEqual({item["canonical_status"] for item in records}, {"timeout", "killed", "survived"})
             rows = [json.loads(line) for line in events.read_text().splitlines()][1:]
+            self.assertEqual(len(rows), 3)
             timed_out = next(event for event in rows if event["timed_out"])
             failed = next(event for event in rows if not event["timed_out"] and event["return_code"] != 0)
             self.assertEqual(jobs[timed_out["job_id"]][1]["output"], "timeout")

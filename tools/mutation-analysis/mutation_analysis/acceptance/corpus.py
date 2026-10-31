@@ -8,9 +8,8 @@ from typing import Mapping, Sequence
 from mutation_analysis.evidence.artifacts import write_json_once
 from mutation_analysis.evidence.paths import contained_path
 from mutation_analysis.execution.contracts import FLOW_CONTRACT
-from mutation_analysis.acceptance.candidate import _SCREENING_BLOCKER, _candidate
+from mutation_analysis.acceptance.candidate import _candidate
 from mutation_analysis.acceptance.models import CorpusBlockedError
-from mutation_analysis.acceptance.policy import POLICY_ID
 
 
 def load_project_list(path: Path) -> tuple[Path, ...]:
@@ -53,21 +52,18 @@ def corpus_document(
             ] or [f"No responsible-supplied {language} candidate."]),
         }
     coverage_complete = all(item["state"] == "ready" for item in languages.values())
-    automatic_batch = any(item.get("decision_policy") == POLICY_ID for item in candidates)
-    ready = (any(item["collection_ready_project_ids"] for item in languages.values())
-             if automatic_batch else coverage_complete)
+    ready = any(item["collection_ready_project_ids"] for item in languages.values())
     return {
         "configs_path": str(configs_path.resolve()),
         "state": "ready" if ready else "blocked",
         "official_batch_ready": ready,
-        **({"language_coverage_complete": coverage_complete} if automatic_batch else {}),
+        "language_coverage_complete": coverage_complete,
         "list_blocker": list_blocker,
         "candidates": [dict(item) for item in candidates],
         "languages": languages,
         "limitations": [
             "Screening counts do not prove a clean original suite.",
-            ("Automatic decisions preserve individual screening and native evidence."
-             if automatic_batch else _SCREENING_BLOCKER),
+            "Automatic decisions preserve individual screening and native evidence.",
             "Native fixtures and local tests do not qualify research profiles or candidates.",
             "Corpus consolidation does not execute tools or authorize official collection.",
         ],

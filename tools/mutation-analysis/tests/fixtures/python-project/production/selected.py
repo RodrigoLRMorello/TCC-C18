@@ -1,4 +1,4 @@
-"""One native opportunity for each of the ten selected operators."""
+"""Native opportunities for all 20 selected operators."""
 
 from production.support import increment
 
@@ -45,3 +45,31 @@ def subtract(left, right):
 
 def dependency(value):
     return increment(value)
+
+
+def multiply(left, right):
+    return left * right
+
+
+def divide(left, right):
+    return left / right
+
+
+def constant():
+    return 5
+
+
+def true_value():
+    return True
+
+
+def false_value():
+    return False
+
+
+def negate(value):
+    return -value
+
+
+def logical_not(value):
+    return not value

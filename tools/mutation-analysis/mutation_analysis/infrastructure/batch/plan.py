@@ -8,7 +8,6 @@ import re
 import tempfile
 from urllib.parse import urlsplit
 
-from mutation_analysis.acceptance.policy import POLICY_ID
 from mutation_analysis.evidence.paths import contained_path
 from mutation_analysis.infrastructure.aws_s3 import split_uri
 from mutation_analysis.infrastructure.batch.common import BatchError
@@ -96,15 +95,13 @@ def load_spec(path: Path, *, require_local_files: bool = True) -> dict[str, obje
 def _task_sources(task: dict, temporary: Path) -> tuple[dict, dict[str, Path]]:
     config_path = Path(task["config"])
     config = read_json(config_path)
-    if config.get("project_id") != task["project_id"] or config.get("decision_policy") != POLICY_ID:
-        raise BatchError("task configuration must match project_id and use automatic-decisions-v1")
+    if config.get("project_id") != task["project_id"]:
+        raise BatchError("task configuration must match project_id")
     anchor = config.get("anchor_sha")
     if (config.get("language") not in {"java", "python"} or not isinstance(anchor, str)
-            or not re.fullmatch(r"[0-9a-fA-F]{40}", anchor)
-            or config.get("research_approval") is not None):
-        raise BatchError("task requires language, full anchor SHA and no manual approval")
+            or not re.fullmatch(r"[0-9a-fA-F]{40}", anchor)):
+        raise BatchError("task requires language, full anchor SHA")
     config["anchor_sha"] = anchor.lower()
-    config.pop("research_approval", None)
     context = (config_path.parent / config["build_context"]).resolve()
     dockerfile = (config_path.parent / config["dockerfile"]).resolve()
     if not dockerfile.is_relative_to(context) or not dockerfile.is_file():

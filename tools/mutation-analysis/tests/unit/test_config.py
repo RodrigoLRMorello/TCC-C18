@@ -27,27 +27,29 @@ REPOSITORY_ROOT = PACKAGE_ROOT.parents[1]
 
 
 class ProfileTests(unittest.TestCase):
-    def test_entire_ordered_profiles_match_proposal(self) -> None:
-        proposal = (REPOSITORY_ROOT / "docs/tracks/mutation/protocol-proposal-pt-br.md").read_text(
-            encoding="utf-8"
-        )
-        java_row = next(line for line in proposal.splitlines() if line.startswith("| Java, PIT"))
-        python_row = next(
-            line for line in proposal.splitlines()
-            if line.startswith("| Python, Cosmic Ray")
-        )
-        self.assertEqual(
-            load_profile("java").operators,
-            tuple(re.findall(r"`([A-Z_]+)`", java_row.split("|")[2])),
-        )
-        self.assertEqual(
-            load_profile("python").operators,
-            tuple(re.findall(r"`(core/[^`]+)`", python_row.split("|")[2])),
-        )
-        self.assertEqual(len(load_profile("java").operators), 3)
-        self.assertEqual(len(load_profile("python").operators), 10)
+    def definition(self, language):
+        profile = load_profile(language)
+        return json.loads((PACKAGE_ROOT / "mutation_analysis/profiles" /
+                           f"{profile.tool}.json").read_text(encoding="utf-8"))
 
-    def test_resources_load_from_another_working_directory(self) -> None:
+    def load_definition(self, language, data):
+        profile = load_profile(language)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "profiles").mkdir()
+            (root / "profiles" / f"{profile.tool}.json").write_text(
+                json.dumps(data), encoding="utf-8")
+            with patch("mutation_analysis.configuration.profiles.files", return_value=root):
+                return load_profile(language)
+
+    def test_fixed_profiles_have_unique_operators_and_family_metadata(self):
+        for language, count in (("java", 11), ("python", 20)):
+            profile = load_profile(language)
+            self.assertEqual(len(profile.operators), count)
+            self.assertEqual(len(set(profile.operators)), count)
+            self.assertTrue(all(profile.families.values()))
+
+    def test_resources_load_from_another_working_directory(self):
         original = Path.cwd()
         with tempfile.TemporaryDirectory() as directory:
             try:
@@ -57,50 +59,69 @@ class ProfileTests(unittest.TestCase):
             finally:
                 os.chdir(original)
 
-    def test_unknown_profile_fails(self) -> None:
+    def test_unknown_profile_fails(self):
         with self.assertRaisesRegex(ProfileValidationError, "language"):
             load_profile("ruby")
 
-    def test_changed_packaged_profiles_fail(self) -> None:
+    def test_malformed_definitions_fail(self):
         for language in ("java", "python"):
-            selected = load_profile(language)
-            filename = f"{selected.tool}-{selected.version}-v1.json"
-            original = json.loads(
-                (PACKAGE_ROOT / "mutation_analysis/profiles" / filename).read_text(
-                    encoding="utf-8"
-                )
-            )
-            changes = {
-                "version": {**original, "version": "0.0.0"},
-                "tool": {**original, "tool": "unknown"},
-                "duplicate": {
-                    **original,
-                    "operators": original["operators"] + [original["operators"][0]],
-                },
-                "extra": {**original, "operators": original["operators"] + ["EXTRA"]},
-                "missing": {**original, "operators": original["operators"][:-1]},
-                "order": {**original, "operators": list(reversed(original["operators"]))},
-                "unknown-field": {**original, "qualified": True},
-                "invalid-id": {**original, "operators": [None]},
-                "not-object": [],
-            }
-            with tempfile.TemporaryDirectory() as directory:
-                root = Path(directory)
-                (root / "profiles").mkdir()
-                for name, data in changes.items():
-                    with self.subTest(language=language, change=name):
-                        (root / "profiles" / filename).write_text(
-                            json.dumps(data), encoding="utf-8"
-                        )
-                        with patch("mutation_analysis.configuration.profiles.files", return_value=root):
-                            with self.assertRaises(ProfileValidationError):
-                                load_profile(language)
+            original = self.definition(language)
+            invalid = [
+                {**original, "version": "0.0.0"}, {**original, "tool": "unknown"},
+                {**original, "operators": []}, {**original, "operators": [None]},
+                {**original, "operators": original["operators"] + [original["operators"][0]]},
+                {**original, "qualified": True}, [],
+            ]
+            for field, value in (("id", None), ("id", "bad;id"), ("families", []),
+                                 ("families", ["unary", "unary"]), ("families", [None]),
+                                 ("families", "unary"), ("unexpected", True)):
+                item = {**original["operators"][0], field: value}
+                invalid.append({**original, "operators": [item]})
+            missing = copy.deepcopy(original)
+            del missing["operators"][0]["families"]
+            invalid.append(missing)
+            if language == "java":
+                for native_ids in ([], [None], ["unknown.Native"], ["org.pitest.mutationtest.engine.gregor.mutators.X"] * 2):
+                    item = {**original["operators"][0], "native_ids": native_ids}
+                    invalid.append({**original, "operators": [item]})
+                duplicate = copy.deepcopy(original)
+                duplicate["operators"][1]["native_ids"] = duplicate["operators"][0]["native_ids"]
+                invalid.append(duplicate)
+            else:
+                item = {**original["operators"][0], "id": "external/Operator"}
+                invalid.append({**original, "operators": [item]})
+            for data in invalid:
+                with self.subTest(language=language, data=data), self.assertRaises(ProfileValidationError):
+                    self.load_definition(language, data)
 
-    def test_math_is_preserved_as_a_whole_native_id(self) -> None:
-        operators = load_profile("java").operators
-        self.assertEqual(operators, ("CONDITIONALS_BOUNDARY", "NEGATE_CONDITIONALS", "MATH"))
+    def test_json_is_the_only_selection_source(self):
+        for language in ("java", "python"):
+            original = self.definition(language)
+            reduced = {**original, "operators": list(reversed(original["operators"][:-1]))}
+            profile = self.load_definition(language, reduced)
+            self.assertEqual(profile.operators, tuple(item["id"] for item in reduced["operators"]))
+            self.assertEqual(set(profile.native_operators.values()), set(profile.operators))
+
+    def test_profile_and_metadata_are_immutable(self):
+        profile = load_profile("java")
+        self.assertIn("MATH", profile.operators)
+        self.assertIn("arithmetic", profile.families["MATH"])
         with self.assertRaises(FrozenInstanceError):
-            load_profile("java").version = "other"
+            profile.version = "other"
+        with self.assertRaises(FrozenInstanceError):
+            profile.definitions[0].id = "other"
+        with self.assertRaises(TypeError):
+            profile.native_operators["other"] = "MATH"
+
+    def test_duplicate_json_keys_and_missing_resources_fail(self):
+        with patch("mutation_analysis.configuration.profiles.files") as resources:
+            resource = resources.return_value.joinpath.return_value
+            resource.read_text.return_value = '{"tool":"pit","tool":"pit"}'
+            with self.assertRaisesRegex(ProfileValidationError, "duplicate JSON key"):
+                load_profile("java")
+            resource.read_text.side_effect = FileNotFoundError("missing")
+            with self.assertRaises(ProfileValidationError):
+                load_profile("java")
 
 
 class ConfigTests(unittest.TestCase):
@@ -184,7 +205,7 @@ class ConfigTests(unittest.TestCase):
         for example in self.examples:
             data = self.fill_example(example)
             for field in data:
-                if field in {"screening_reference", "research_approval", "workers"}:
+                if field in {"screening_reference", "screening_record", "workers"}:
                     continue
                 invalid = dict(data)
                 del invalid[field]
@@ -202,7 +223,7 @@ class ConfigTests(unittest.TestCase):
     def test_research_references_are_optional_and_resolve_before_evidence_exists(self) -> None:
         for example in self.examples:
             data = self.fill_example(example)
-            for field in ("screening_reference", "research_approval"):
+            for field in ("screening_reference",):
                 self.assertIsNone(getattr(load_config(self.write(data)), field))
                 data.pop(field)
                 self.assertIsNone(getattr(load_config(self.write(data)), field))

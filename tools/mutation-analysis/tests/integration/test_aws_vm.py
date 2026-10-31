@@ -25,13 +25,12 @@ class AwsPhaseTests(unittest.TestCase):
         self.directory = Path(self.temporary.name)
         self.configuration = self.directory / "project.json"
         self.configuration.write_text('{"fixture": true}', encoding="utf-8")
-        self.approval = self.directory / "approval.json"
-        self.approval.write_text('{"mock_approval": true}', encoding="utf-8")
+        self.collection = self.directory / "output/demo/decisions/collection.json"
         self.output = self.directory / "output"
         self.root = self.output / "demo"
         self.control = self.directory / "control"
         self.config = SimpleNamespace(project_id="demo", anchor_sha="a" * 40,
-                                      workers=1, research_approval=self.approval)
+                                      workers=1, screening_record="https://example.invalid/fixture")
         self.environment = {"aws": {"instanceId": "fixture-vm"}, "controller_sha256": "source"}
         self.commands = []
         for name, value in (("load_config", self.config), ("read_environment", self.environment),
@@ -39,6 +38,11 @@ class AwsPhaseTests(unittest.TestCase):
             mock = patch.object(aws_vm, name, return_value=value)
             mock.start()
             self.addCleanup(mock.stop)
+        for name, value in (("read_collection", {"decision": "ready-for-collection"}),
+                            ("read_acceptance", {"decision": "accepted"})):
+            mocked = patch.object(aws_vm, name, return_value=value)
+            mocked.start()
+            self.addCleanup(mocked.stop)
         process = patch.object(aws_vm.subprocess, "run", side_effect=self.stage)
         process.start()
         self.addCleanup(process.stop)
@@ -55,7 +59,9 @@ class AwsPhaseTests(unittest.TestCase):
         return subprocess.CompletedProcess(argv, 0)
 
     def prepare_collection(self) -> None:
-        self.root.mkdir(parents=True)
+        self.root.mkdir(parents=True, exist_ok=True)
+        self.collection.parent.mkdir(parents=True, exist_ok=True)
+        self.collection.write_text('{"mock_collection": true}', encoding="utf-8")
         (self.root / "aws-vm.json").write_text(json.dumps(self.environment), encoding="utf-8")
 
     def result(self):
@@ -84,20 +90,18 @@ class AwsPhaseTests(unittest.TestCase):
         self.assertEqual([argv[5] for argv in self.commands], ["run", "report"])
         self.assertTrue(all(argv[-2:] == ["--mode", "official"] for argv in self.commands))
         self.assertEqual(self.result()["image_digest"], "sha256:fixture")
-        self.assertEqual((self.control / "collection-approval.json").read_bytes(),
-                         self.approval.read_bytes())
+        self.assertEqual((self.control / "collection-decision.json").read_bytes(),
+                         self.collection.read_bytes())
 
-    def test_collection_without_responsible_approval_stops_before_run(self):
+    def test_collection_without_collection_decision_stops_before_run(self):
         self.prepare_collection()
         with patch.object(aws_vm, "require_run_prerequisites",
-                          side_effect=ValueError("missing bound approval")):
+                          side_effect=ValueError("missing bound collection decision")):
             self.assertEqual(self.execute("collect"), 1)
         self.assertEqual(self.commands, [])
         self.assertEqual(self.result()["state"], "failed")
 
-    def test_automatic_preparation_advances_without_a_responsible_approval(self):
-        self.config.decision_policy = "automatic-decisions-v1"
-        self.config.research_approval = None
+    def test_automatic_preparation_advances_without_a_collection_decision(self):
         with patch.object(aws_vm, "read_collection", return_value={"decision": "ready-for-collection"}):
             self.assertEqual(self.execute(), 0)
         self.assertEqual(self.result()["collection_decision"], "ready-for-collection")
@@ -105,10 +109,8 @@ class AwsPhaseTests(unittest.TestCase):
 
     def test_automatic_collection_preserves_decision_and_records_final_acceptance(self):
         self.prepare_collection()
-        self.config.decision_policy = "automatic-decisions-v1"
-        self.config.research_approval = None
         decision = self.root / "decisions/collection.json"
-        decision.parent.mkdir()
+        decision.parent.mkdir(exist_ok=True)
         decision.write_text('{"decision":"ready-for-collection"}', encoding="utf-8")
         with patch.object(aws_vm, "require_run_prerequisites",
                           return_value=({"image_digest": "sha256:fixture"}, {}, {})), \
@@ -116,7 +118,6 @@ class AwsPhaseTests(unittest.TestCase):
             self.assertEqual(self.execute("collect"), 0)
         self.assertEqual(self.result()["candidate_acceptance"], "accepted")
         self.assertEqual((self.control / "collection-decision.json").read_bytes(), decision.read_bytes())
-        self.assertFalse((self.control / "collection-approval.json").exists())
 
     def test_environment_drift_blocks_collection(self):
         self.prepare_collection()
@@ -134,7 +135,7 @@ class AwsPhaseTests(unittest.TestCase):
         self.assertEqual(self.commands, [])
 
     def test_existing_preparation_is_not_overwritten(self):
-        self.root.mkdir(parents=True)
+        self.root.mkdir(parents=True, exist_ok=True)
         previous = self.root / "previous.log"
         previous.write_bytes(b"preserve")
         self.assertEqual(self.execute(), 1)
@@ -161,18 +162,18 @@ class AwsPhaseTests(unittest.TestCase):
         self.assertEqual(len(self.commands), 1)
         self.assertIn("changed", self.result()["error"])
 
-    def test_approval_changed_during_final_report_is_detected(self):
+    def test_collection_changed_during_final_report_is_detected(self):
         self.prepare_collection()
         def change(argv, **kwargs):
             result = self.stage(argv, **kwargs)
             if argv[5] == "report":
-                self.approval.write_bytes(b"changed")
+                self.collection.write_bytes(b"changed")
             return result
         with patch.object(aws_vm, "require_run_prerequisites",
                           return_value=({"image_digest": "fixture"}, {}, {})), \
                 patch.object(aws_vm.subprocess, "run", side_effect=change):
             self.assertEqual(self.execute("collect"), 1)
-        self.assertIn("approval changed", self.result()["error"])
+        self.assertIn("authorization changed", self.result()["error"])
 
     def test_interrupted_attempt_is_recorded(self):
         with patch.object(aws_vm.subprocess, "run", side_effect=KeyboardInterrupt):

@@ -102,8 +102,8 @@ def execute_task(plan: dict, task: dict, snapshot: Path, state: Path, progress: 
         write_json_once(dispatch, "status.json", {"state": "completed", "stage": "dispatch"})
         write_json_once(dispatch, "batch-plan.json", plan)
         write_json_once(dispatch, "task.json", task)
-        if (snapshot / "documentation/two-vm-coordination-spec-pt-br.md").is_file():
-            shutil.copyfile(snapshot / "documentation/two-vm-coordination-spec-pt-br.md", dispatch / "coordination-spec.md")
+        if (snapshot / "documentation").is_dir():
+            shutil.copytree(snapshot / "documentation", dispatch / "documentation")
         if (snapshot / "aws").is_dir():
             shutil.copytree(snapshot / "aws", dispatch / "aws")
         controls.append(dispatch)

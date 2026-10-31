@@ -49,7 +49,7 @@ class BatchPlanTests(unittest.TestCase):
         with self.assertRaisesRegex(BatchError, "archive changed"):
             freeze(self.spec, self.root / "frozen")
 
-    def test_duplicate_project_instance_or_unapproved_policy_fails(self):
+    def test_duplicate_project_or_instance_fails(self):
         path = self.root / "batch.json"
         original = json.loads(path.read_text())
         for change in ("project", "instance"):
@@ -61,12 +61,6 @@ class BatchPlanTests(unittest.TestCase):
             path.write_text(json.dumps(data))
             with self.assertRaises(BatchError):
                 load_spec(path)
-        config = self.root / "project-0.json"
-        data = json.loads(config.read_text())
-        data.pop("decision_policy")
-        config.write_text(json.dumps(data))
-        with self.assertRaisesRegex(BatchError, "automatic-decisions"):
-            freeze(self.spec, self.root / "frozen")
 
     def test_observation_needs_no_local_key_or_build_input(self):
         (self.root / "key.pem").unlink()
@@ -74,17 +68,17 @@ class BatchPlanTests(unittest.TestCase):
         with self.assertRaises(BatchError):
             load_spec(self.root / "batch.json")
 
-    def test_full_sha_case_and_empty_approval_do_not_add_scientific_rejections(self):
+    def test_full_sha_case_does_not_add_scientific_rejections(self):
         path = self.root / "project-0.json"
         config = json.loads(path.read_text())
-        config.update(anchor_sha="AB" * 20, research_approval=None)
+        config.update(anchor_sha="AB" * 20)
         path.write_text(json.dumps(config))
         destination = self.root / "frozen"
         plan = freeze(self.spec, destination)
         self.assertEqual(plan["tasks"][0]["anchor_sha"], "ab" * 20)
         snapshot = self.root / "snapshot"
         unpack(destination / "inputs.tar.gz", snapshot, destination / "archive-inventory.json")
-        self.assertNotIn("research_approval", json.loads((snapshot / "tasks/project-0/inputs/config.json").read_text()))
+        self.assertEqual(json.loads((snapshot / "tasks/project-0/inputs/config.json").read_text())["anchor_sha"], "ab" * 20)
 
     def test_clone_urls_reject_credentials_options_and_non_https(self):
         for value in ("ssh://host/repo", "https://user:token@host/repo", "--help", "https://host/repo?secret=x", "https://host/repo\n"):

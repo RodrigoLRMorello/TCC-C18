@@ -5,11 +5,11 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 from xml.etree import ElementTree
+from mutation_analysis.configuration.profiles import load_profile
 from mutation_analysis.adapters.pit.mapping import selected_classes
 from mutation_analysis.adapters.pit.models import (
     PitBlockedError,
     PitMutation,
-    NATIVE_OPERATORS as _NATIVE_OPERATORS,
     _STATUSES,
 )
 
@@ -19,6 +19,7 @@ def parse_pit_xml(
     *, dry_run: bool = False,
 ) -> tuple[PitMutation, ...]:
     """Audit every record; never discard out-of-scope classes or unwanted mutators."""
+    native_operators = load_profile("java").native_operators
     allowed = set(selected_classes(mapping, source_paths))
     by_class: dict[str, str] = {}
     for source in sorted(mapping):
@@ -70,7 +71,7 @@ def parse_pit_xml(
             raise PitBlockedError(f"PIT class outside selected map: {name}")
         if Path(by_class[name]).name != text("sourceFile"):
             raise PitBlockedError("PIT SourceFile conflicts with the verified mapping")
-        if operator not in _NATIVE_OPERATORS:
+        if operator not in native_operators:
             raise PitBlockedError(f"PIT mutator outside selected profile: {operator}")
         status = element.get("status")
         if status not in _STATUSES or (not dry_run and status in {"STARTED", "NOT_STARTED"}):

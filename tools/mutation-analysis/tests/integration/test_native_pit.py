@@ -13,6 +13,7 @@ import support.java_mapping as java_tests
 from mutation_analysis.artifacts import ImmutableArtifactError
 from mutation_analysis.pit import PitBlockedError, _original_suite_exclusions, audit_pit_execution, execute_pit, materialize_pit_filter, parse_pit_xml
 from mutation_analysis.oci_executor import DockerOciExecutor, NativeExecution
+from mutation_analysis.profiles import load_profile
 
 
 @unittest.skipUnless(os.environ.get("MUTATION_JAVA_TEST_IMAGE"),
@@ -94,14 +95,16 @@ class RealPitTests(unittest.TestCase):
         self.assertEqual(decision["state"], "complete")
         self.assertFalse(decision["profile"]["qualified"])
         self.assertEqual(decision["tool_version"], "1.24.0")
-        self.assertEqual(set(decision["sample"]["operator_sources"]), {MATH, NEGATE, BOUNDARY})
+        self.assertEqual(set(decision["sample"]["operator_sources"]), set(config.profile.native_operators))
+        self.assertEqual(decision["sample"]["absent_operators"], [])
         checks = decision["native_checks"]
         full = next(item for item in checks if item["stage"] == "enumeration" and item["window"] == "full")
         selected = next(item for item in checks if item["stage"] == "mutation" and item["window"] == "sample")
         self.assertEqual(full["target_tests"], selected["target_tests"])
         self.assertEqual(selected["target_classes"], ["a.Foo", "a.Foo$Inner"])
         self.assertEqual(set(full["target_classes"]), {"a.Foo", "a.Foo$Inner", "a.Foobar", "b.Foo"})
-        self.assertEqual(selected["mutation_count"], 22)
+        self.assertEqual(selected["mutation_count"], 40)
+        self.assertEqual(full["mutation_count"], 44)
         self.assertGreater(full["mutation_count"], selected["mutation_count"])
         mapping = json.loads((root / "qualification/native/java-mapping.json").read_text(encoding="utf-8"))
         records = parse_pit_xml(root / "qualification/native/sample/mutation/execution/native/output/raw/mutations.xml",

@@ -180,7 +180,7 @@ Thus, the goal is to compare the application of the mutation technique to the co
 The independent mutation track uses PIT 1.24.0 for Java and Cosmic Ray 8.7.0
 for Python, with separate selected native operator profiles. MutPy belongs to
 the historical integrated pilot and is not an active tool or fallback. The
-[mutation protocol](../tracks/mutation/protocol-proposal-pt-br.md) defines the
+[mutation protocol](../tracks/mutation/protocol-pt-br.md) defines the
 methodology; the [operation guide](../../tools/mutation-analysis/README.md)
 documents the independent CLI. The same anchor SHA, full original suite,
 dependencies, image and profile are used for `full` and the 3, 6, 9 and 12-month
@@ -217,8 +217,9 @@ Survival alone proves neither equivalence nor a test gap.
 Temporal reports compare structural mutant identities within each project,
 showing killed/surviving mutants retained or lost and status changes alongside
 time savings. Empty scopes have no score or measured duration. Official
-measurement requires three independent complete stable repetitions per nonempty
-condition, retaining raw durations, median, minimum, maximum and range.
+measurement uses one complete execution per distinct nonempty source selection,
+including full. Identical source selections share one measurement. Runtime and
+mutant classifications are single observations, without a variability estimate.
 Development uses one repetition and is explicitly non-official. Java and Python
 scores are reported separately, without a universal acceptance threshold.
 
@@ -278,8 +279,8 @@ attempt, preventing retries or partially processed artifacts from entering the
 analysis.
 
 The preceding attempt rule describes the historical integrated pilot. The
-independent mutation track instead preserves three independent repetitions for
-official conditions and one for development. Its immutable per-project evidence
+independent mutation track uses one execution per distinct source selection for
+official conditions; development is optional. Its immutable per-project evidence
 and rebuildable reports follow the mutation protocol, without resuming or
 overwriting partial sessions.
 

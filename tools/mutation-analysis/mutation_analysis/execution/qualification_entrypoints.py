@@ -9,7 +9,7 @@ from mutation_analysis.adapters.pit.models import PitBlockedError
 from mutation_analysis.adapters.cosmic_ray.models import CosmicRayBlockedError
 from mutation_analysis.execution.qualification import qualify_java, qualify_python
 from mutation_analysis.execution.prerequisites import require_run_prerequisites
-from mutation_analysis.acceptance.decisions import automatic, publish_collection_failure
+from mutation_analysis.acceptance.decisions import publish_collection_failure
 from mutation_analysis.evidence.paths import contained_path
 
 
@@ -21,12 +21,11 @@ def qualify_pit(
         raise PitBlockedError("PIT requires a Java configuration")
     try:
         decision = qualify_java(config, output, executor=executor)
-        if automatic(config):
+        if config.screening_reference is not None and config.screening_record:
             require_run_prerequisites(config, output, "official")
         return decision
     except (ValueError, OSError) as error:
-        if automatic(config):
-            publish_collection_failure(config, contained_path(output, config.project_id), str(error))
+        publish_collection_failure(config, contained_path(output, config.project_id), str(error))
         raise
 
 
@@ -38,10 +37,9 @@ def qualify_cosmic_ray(
         raise CosmicRayBlockedError("Cosmic Ray requires a Python configuration")
     try:
         decision = qualify_python(config, output, executor=executor)
-        if automatic(config):
+        if config.screening_reference is not None and config.screening_record:
             require_run_prerequisites(config, output, "official")
         return decision
     except (ValueError, OSError) as error:
-        if automatic(config):
-            publish_collection_failure(config, contained_path(output, config.project_id), str(error))
+        publish_collection_failure(config, contained_path(output, config.project_id), str(error))
         raise

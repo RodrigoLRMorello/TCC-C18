@@ -4,35 +4,20 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from pathlib import Path
-from statistics import median
 from mutation_analysis.configuration.config import ProjectConfig
 from mutation_analysis.evidence.paths import contained_path, is_relative_posix_path
-from mutation_analysis.acceptance.approval import read_research_approval
-from mutation_analysis.acceptance.decisions import automatic
-from mutation_analysis.results.models import (
-    CONSENSUS_POLICY,
-    INSTABILITY_REASON,
-    ResultValidationError,
-)
-from mutation_analysis.results.consensus import conclusive_consensus
 from mutation_analysis.results.records import ordered_mutants
-from mutation_analysis.results.statistics import repetitions_stable, summarize_mutants
+from mutation_analysis.results.statistics import summarize_mutants
 from mutation_analysis.execution.contracts import FLOW_CONTRACT, resolve_window
 from mutation_analysis.reporting.models import ReportBlockedError
 from mutation_analysis.reporting.reading import _duration, _json, _read
 
 
 def duration_summary(values: Sequence[float]) -> dict[str, object]:
-    """Keep raw durations; aggregate three accepted complete official repetitions."""
-    durations = [_duration(value) for value in values]
-    aggregate = len(durations) == 3
-    return {
-        "raw_seconds": durations,
-        "median_seconds": median(durations) if aggregate else None,
-        "minimum_seconds": min(durations) if aggregate else None,
-        "maximum_seconds": max(durations) if aggregate else None,
-        "range_seconds": max(durations) - min(durations) if aggregate else None,
-    }
+    """Expose one measured duration; an empty scope has no measurement."""
+    if len(values) > 1:
+        raise ReportBlockedError("one execution duration is required")
+    return {"duration_seconds": _duration(values[0]) if values else None}
 
 
 def _attempt(
@@ -58,13 +43,9 @@ def _attempt(
         raise ReportBlockedError(f"result/input context differs from directory: {prefix}")
     profile = condition_input.get("profile")
     optimized = lock.get("flow_contract") == FLOW_CONTRACT
-    if mode == "official" and automatic(config):
+    if (mode == "official"):
         if condition_input.get("collection_decision") != lock.get("collection_decision"):
             raise ReportBlockedError("official input differs from automatic collection decision")
-    if mode == "official" and config.research_approval is not None:
-        approval = read_research_approval(config, root, lock)
-        if condition_input.get("research_approval") != approval:
-            raise ReportBlockedError("official input differs from responsible research approval")
     if (not isinstance(profile, dict) or type(profile.get("qualified")) is not bool
             or {**profile, "qualified": False} != lock["profile"]
             or condition_input.get("config") != lock["config"]
@@ -77,7 +58,7 @@ def _attempt(
     if optimized and (condition_input.get("flow_contract") != FLOW_CONTRACT
                       or condition_input.get("mutation_argv") != list(config.mutation_argv)
                       or profile != lock["profile"]):
-        raise ReportBlockedError("optimized input differs from technical collection policy")
+        raise ReportBlockedError("optimized input differs from technical collection configuration")
     paths = condition_input.get("source_paths")
     if (not isinstance(paths, list) or not all(is_relative_posix_path(path) for path in paths)
             or paths != sorted(set(paths))):
@@ -124,16 +105,9 @@ def _attempt(
             raise ReportBlockedError("complete result retains a failure or status limitation")
     elif state != "empty-scope" and not isinstance(result.get("reason"), str):
         raise ReportBlockedError("non-comparable result requires its preserved reason")
-    recoverable = (state == "unstable" and result.get("reason") == INSTABILITY_REASON
-                   and result.get("status_limitations") == []
-                   and result.get("official_comparable") is False)
-    if recoverable:
-        _duration(result.get("duration_seconds"))
-    if mode == "official" and (
-        (state not in {"complete", "empty-scope"} and not recoverable) or (not optimized and not profile["qualified"])
-        or (state == "complete" and result.get("official_comparable") is not True)
-    ):
-        raise ReportBlockedError(f"official report refuses non-comparable condition: {prefix}")
+    if mode == "official" and (state not in {"complete", "empty-scope"}
+                               or (state == "complete" and result.get("official_comparable") is not True)):
+        raise ReportBlockedError(f"official report refuses incomplete condition: {prefix}")
     evidence_paths = sorted({item[field] for item in records
                              for field in ("native_evidence_path", "timeout_evidence_path") if field in item})
     return {**result, "result_path": result_path, "source_paths": paths,
@@ -151,45 +125,13 @@ def _condition(
                     "shared_measurement": True, "independent_condition": False}, records
     directory = contained_path(root, f"runs/{window}/{mode}")
     names = {item.name for item in directory.iterdir()}
-    if names not in ({"rep-1"}, {"rep-1", "rep-2", "rep-3"}):
-        raise ReportBlockedError(f"missing or unexpected repetitions: {window}/{mode}")
-    if mode == "development" and names != {"rep-1"}:
-        raise ReportBlockedError("development requires exactly one repetition")
-    attempts = [_attempt(config, root, lock, mode, window, repetition)
-                for repetition in range(1, len(names) + 1)]
-    results = [item[0] for item in attempts]
-    if any(item["source_paths"] != results[0]["source_paths"] for item in results):
-        raise ReportBlockedError(f"source selection differs between repetitions: {window}")
-    states = {item["state"] for item in results}
-    if states == {"empty-scope"} and len(attempts) != 1:
-        raise ReportBlockedError("empty scope requires one marker")
-    if mode == "official" and states == {"complete"} and len(attempts) != 3:
-        raise ReportBlockedError("official complete condition requires three repetitions")
-    complete = states <= {"complete", "unstable"} if mode == "official" else states == {"complete"}
-    stable = complete and (len(attempts) == 1 or repetitions_stable([item[1] for item in attempts]))
-    consensus = None
-    records = attempts[0][1] if stable or states == {"empty-scope"} else None
-    if mode == "official" and states != {"empty-scope"}:
-        if not complete or len(attempts) != 3:
-            raise ReportBlockedError(f"official consensus requires three complete repetitions: {window}")
-        try:
-            records, consensus = conclusive_consensus([item[1] for item in attempts])
-        except ResultValidationError as error:
-            raise ReportBlockedError(str(error)) from error
-    state = next(iter(states)) if len(states) == 1 else "incomplete"
-    if consensus is not None:
-        state = "complete"
-    elif complete and not stable:
-        state = "unstable"
-    timings = duration_summary([item["duration_seconds"] for item in results]) if stable or consensus is not None else duration_summary([])
-    summary = summarize_mutants(records) if consensus is not None else None
+    if names != {"rep-1"}:
+        raise ReportBlockedError(f"exactly one execution is required: {window}/{mode}")
+    result, records = _attempt(config, root, lock, mode, window, 1)
     return {
-        "window": window, "state": state, "repetitions": results,
-        "stable": stable if len(attempts) == 3 else None, "timing": timings,
-        "counts": summary["counts"] if summary is not None else results[0]["counts"] if stable or state == "empty-scope" else None,
-        "raw_score": summary["raw_score"] if summary is not None else results[0]["raw_score"] if stable else None,
+        "window": window, "state": result["state"], "repetitions": [result],
+        "timing": duration_summary([result["duration_seconds"]] if result["state"] == "complete" else []),
+        "counts": result["counts"], "raw_score": result["raw_score"],
         "equivalent_mutants": None,
-        **({"consensus": consensus, "acceptance_policy": CONSENSUS_POLICY} if consensus is not None else {}),
-        **({"canonical_window": window, "shared_measurement": False, "independent_condition": True}
-           if lock.get("flow_contract") == FLOW_CONTRACT else {}),
-    }, records
+        "canonical_window": window, "shared_measurement": False, "independent_condition": True,
+    }, records if result["state"] in {"complete", "empty-scope"} else None

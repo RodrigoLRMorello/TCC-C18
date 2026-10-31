@@ -126,7 +126,7 @@ class SyntheticPitExecutor:
             request = json.loads((directory.parent / "request.json").read_text())
             root = ElementTree.Element("mutations", partial="false")
             for name in request["target_classes"]:
-                for index, operator in enumerate((MATH, NEGATE, BOUNDARY)):
+                for index, operator in enumerate(self.config.profile.native_operators):
                     record = mutation_xml(name=name, operator=operator, index=index,
                                           status="NOT_STARTED" if request["dry_run"] else "KILLED")
                     record.find("sourceFile").text = name.split(".")[-1].split("$")[0] + ".java"
@@ -142,7 +142,7 @@ class SyntheticPitExecutor:
             (directory / "stderr.log").write_text(
                 f"Running report with ReportOptions[mode={mode}, targetClasses=[{', '.join(request['target_classes'])}], "
                 "excludedMethods=[], excludedClasses=[], excludedTestClasses=[], reportDir='/output/raw', "
-                "classPathElements=[/cache/pitest-1.24.0.jar], mutators=[CONDITIONALS_BOUNDARY, NEGATE_CONDITIONALS, MATH], "
+                f"classPathElements=[/cache/pitest-1.24.0.jar], mutators=[{', '.join(self.config.profile.operators)}], "
                 f"numberOfThreads={self.config.workers}, timeoutFactor=1.25, timeoutConstant=4000, "
                 "targetTests=[^tests.*$], fullMutationMatrix=false, skipFailingTests=false, outputs=[XML], "
                 "excludedGroups=[], includedGroups=[], shouldCreateTimestampedReports=false, "

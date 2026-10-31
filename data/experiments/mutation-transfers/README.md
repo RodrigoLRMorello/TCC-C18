@@ -1,15 +1,8 @@
-# Mutation package transport receipts
+# Mutation transport receipts
 
-S3 imports preserve `s3.json` under `<batch-id>/<project-id>/<attempt-id>/`.
-The receipt identifies the verified remote manifest and package location; it
-does not grant scientific acceptance. Read the corresponding package under
-`../mutation/` for its summary, decision and reproducible evidence.
+Verified S3 imports store s3.json under `<batch-id>/<project-id>/<attempt-id>/`.
+The receipt binds a remote package to its verified manifest and location; it
+does not grant scientific acceptance. Packages live in the sibling mutation
+collection, while these small receipts use ordinary Git with exact bytes.
 
-Receipts stay outside sealed packages and use ordinary Git with exact bytes.
-Only the package archives use Git LFS. Importing performs no commit or push.
-See the [transport guide](../../../docs/tracks/mutation/s3-transport-pt-br.md).
-
-Technical LFS and controlled coordinator validation records are kept under
-[`../mutation-validation/`](../mutation-validation/README.md), separate from
-these actual package transport receipts. Fixture receipts were retired with
-their non-scientific packages during the branch cleanup.
+See the [S3 guide](../../../docs/tracks/mutation/s3-transport-pt-br.md).

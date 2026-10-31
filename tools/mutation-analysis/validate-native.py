@@ -14,13 +14,14 @@ from pathlib import Path
 from typing import TextIO
 
 COMPONENT = Path(__file__).resolve().parent
-EXPECTED_CASES = 14
+EXPECTED_CASES = 16
 OUTPUT_VARIABLES = {
     "MUTATION_TEST_EVIDENCE": "oci", "MUTATION_JAVA_TEST_EVIDENCE": "java",
     "MUTATION_COSMIC_NATIVE_EVIDENCE": "cosmic", "MUTATION_TIMEOUT_EVIDENCE": "timeout",
     "MUTATION_PIT_NATIVE_EVIDENCE": "pit", "MUTATION_RESULTS_EVIDENCE": "results",
     "MUTATION_RUNNER_EVIDENCE": "runner", "MUTATION_OPTIMIZED_NATIVE_EVIDENCE": "optimized",
     "MUTATION_NATIVE_PACKAGE_EVIDENCE": "installation",
+    "MUTATION_REPRODUCIBILITY_EVIDENCE": "reproducibility",
 }
 
 
@@ -77,7 +78,6 @@ def main() -> int:
     parser.add_argument("--output", type=Path, required=True, help="New immutable attempt directory")
     parser.add_argument("--python-image", help="Cached tagged Python image with setuptools>=68 and wheel")
     parser.add_argument("--java-image", help="Cached Java/Maven image without PIT in its offline cache")
-    parser.add_argument("--historical-evidence", type=Path, help="Explicit original bundles; otherwise generate fresh fixtures")
     parser.add_argument("--prepare-only", action="store_true", help="Check fixture setup; never grants native validation")
     args = parser.parse_args()
     output = args.output.resolve()
@@ -94,8 +94,6 @@ def main() -> int:
     os.environ["MUTATION_TEST_BASE_IMAGE"] = args.python_image or "preparation-only"
     os.environ["MUTATION_JAVA_TEST_IMAGE"] = args.java_image or "preparation-only"
     os.environ.pop("MUTATION_HISTORICAL_EVIDENCE", None)
-    if args.historical_evidence:
-        os.environ["MUTATION_HISTORICAL_EVIDENCE"] = str(args.historical_evidence.resolve())
     summary = {"state": "blocked", "native_validated": False}
     images = {}
     try:
@@ -115,6 +113,8 @@ def main() -> int:
                     raise ValueError(f"Native validation requires a cached Linux image: {image}")
                 os.environ[variable] = fields[0]
                 images[variable] = {"reference": image, "image_id": fields[0], "os": fields[1]}
+        os.environ["MUTATION_REPRODUCIBILITY_PYTHON_IMAGE"] = "tcc-mutation-native-python:20261024"
+        os.environ["MUTATION_REPRODUCIBILITY_JAVA_IMAGE"] = "tcc-mutation-native-maven:20261024"
         suite = unittest.defaultTestLoader.discover(
             str(COMPONENT / "tests/integration"), pattern="test_native_*.py",
             top_level_dir=str(COMPONENT / "tests"),
@@ -129,7 +129,7 @@ def main() -> int:
                 summary = execute_suite(suite, log, EXPECTED_CASES)
             summary["native_validated"] = summary["state"] == "passed"
         summary.update(case_ids=identifiers, results_reference=(
-            "historical-bundles" if args.historical_evidence else "fresh-native-fixtures"))
+            "fresh-native-fixtures"))
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         summary["error"] = str(error)
     summary["images"] = images

@@ -87,14 +87,13 @@ def verify_package(package: Path) -> dict[str, object]:
     for name in ARCHIVES:
         check_archive(package / name, manifest["archives"][name])
     decision = read_json(package / "decision.json")
-    acceptance = "accepted" if manifest["schema_version"] == 2 and manifest["kind"] == "official" else "not-evaluated"
+    acceptance = "accepted" if manifest["kind"] == "official" else "not-evaluated"
     if (decision.get("kind") != manifest["kind"]
             or decision.get("scientific_acceptance") != acceptance
             or not isinstance(decision.get("native_audit"), dict)):
         raise PackageError("package decision differs from its declared kind or audit contract")
     if acceptance == "accepted":
         automatic_decision = decision.get("automatic_decision")
-        if (not isinstance(automatic_decision, dict) or automatic_decision.get("decision") != "accepted"
-                or automatic_decision.get("policy") != manifest["decision_policy"]):
+        if (not isinstance(automatic_decision, dict) or automatic_decision.get("decision") != "accepted"):
             raise PackageError("automatic package requires its accepted decision")
     return manifest

@@ -1,17 +1,10 @@
-# Mutation validation records
+# Mutation technical validation
 
-These records document technical validation and recovery. They are separate
-from scientific observations in [`../mutation/`](../mutation/README.md) and
-S3 import receipts in [`../mutation-transfers/`](../mutation-transfers/README.md).
+The [current flow validation](flow-validation/README.md) records 278 general
+tests, 16 native cases and one local Git LFS case, all passed. The native cases
+include package, import and restoration for Java and Python.
 
-| Directory | Scope |
-|---|---|
-| `transport-2026-10-25/` | Historical remote Git LFS upload and independent recovery proof. |
-| `coordinator-2026-10-28/` | Controlled coordinator tests, not a real experiment. |
-| `mutation-pilot-2026-10-28/` | Real Linux restoration receipts and closure of the two-VM pilot. |
-
-The pilot restoration receipts preserve the archived controller's native
-audit, accepted automatic decision and `evidence_unchanged=true`. Restoration
-does not rerun mutation. Read the
-[pilot validation report](../../../docs/tracks/mutation/two-vm-pilot-validation-2026-10-29.md)
-for scope, limitations and branch cleanup.
+These are technical fixture checks, separate from scientific project observations
+in mutation and transport receipts in mutation-transfers. The record identifies
+the exact controller and frozen source inventory and retains compressed logs and
+restoration receipts. A new two-VM project collection remains the next step.

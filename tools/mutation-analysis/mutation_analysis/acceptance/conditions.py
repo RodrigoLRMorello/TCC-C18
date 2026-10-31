@@ -19,7 +19,6 @@ from mutation_analysis.evidence.paths import contained_path
 from mutation_analysis.adapters.pit.audit import audit_pit_execution
 from mutation_analysis.adapters.pit.parser import parse_pit_xml
 from mutation_analysis.adapters.cosmic_ray.mapping import map_python_sessions
-from mutation_analysis.results.models import INSTABILITY_REASON
 from mutation_analysis.results.normalization import normalize_cosmic, normalize_pit
 from mutation_analysis.results.records import ordered_mutants
 from mutation_analysis.results.statistics import summarize_mutants
@@ -58,11 +57,10 @@ def audit_condition(
             "baseline_argv": lock["baseline_argv"],
             "qualification_decision_path": "qualification/decision.json",
             **({"flow_contract": FLOW_CONTRACT, "mutation_argv": list(config.mutation_argv)} if optimized else {}),
-            **({"research_approval": lock["research_approval"]} if "research_approval" in lock else {}),
             **({"collection_decision": lock["collection_decision"]} if "collection_decision" in lock else {}),
         }
         if _read(root, f"{prefix}/input.json") != expected_input:
-            raise CorpusBlockedError(f"development input differs from frozen condition: {window}")
+            raise CorpusBlockedError(f"condition input differs from frozen condition: {window}")
         result = _read(root, f"{prefix}/result.json")
         expected_result = {
             "project_id": config.project_id, "anchor_sha": config.anchor_sha,
@@ -73,14 +71,10 @@ def audit_condition(
             "mutants_path": f"{prefix}/mutants.jsonl",
             "native_evidence_directory": f"{prefix}/native" if paths else None,
         }
-        if (mode == "official" and result.get("state") == "unstable"
-                and result.get("reason") == INSTABILITY_REASON):
-            expected_result.update(state="unstable", reason=INSTABILITY_REASON,
-                                   official_comparable=False)
         if any(result.get(key) != value for key, value in expected_result.items()):
-            raise CorpusBlockedError(f"development result is incomplete or inconsistent: {window}")
+            raise CorpusBlockedError(f"condition result is incomplete or inconsistent: {window}")
         if type(result.get("repetition")) is not int:
-            raise CorpusBlockedError(f"invalid development repetition: {window}")
+            raise CorpusBlockedError(f"invalid execution identity: {window}")
         if paths:
             _duration(result.get("duration_seconds"))
         mutants_path = contained_path(root, f"{prefix}/mutants.jsonl")
@@ -103,7 +97,7 @@ def audit_condition(
                 request = _read(native, "request.json")
                 if (request.get("workers") != config.workers or request.get("full_mutation_matrix") is not False
                         or request.get("dry_run") is not False):
-                    raise CorpusBlockedError("PIT request differs from frozen collection policy")
+                    raise CorpusBlockedError("PIT request differs from frozen collection configuration")
             audit = audit_pit_execution(config, native, selected_classes(mapping, paths), parsed, dry_run=False)
             decision = _read(root, "qualification/decision.json")
             full = next(check for check in decision["native_checks"]
@@ -154,6 +148,6 @@ def audit_condition(
         if (not isinstance(counts, dict) or any(type(count) is not int for count in counts.values())
                 or type(result.get("raw_score")) is bool
                 or any(result.get(key) != value for key, value in summary.items())):
-            raise CorpusBlockedError(f"development counts/score differ from native evidence: {window}")
+            raise CorpusBlockedError(f"condition counts/score differ from native evidence: {window}")
         evidence.extend((f"{prefix}/input.json", f"{prefix}/result.json", f"{prefix}/mutants.jsonl"))
     return tuple(evidence)

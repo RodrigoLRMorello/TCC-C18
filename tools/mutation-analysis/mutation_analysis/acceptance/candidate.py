@@ -10,10 +10,7 @@ from mutation_analysis.configuration.config import (
     load_config,
 )
 from mutation_analysis.evidence.paths import contained_path
-from mutation_analysis.acceptance.approval import read_research_approval
-from mutation_analysis.acceptance.decisions import (
-    ACCEPTANCE_PATH, COLLECTION_PATH, automatic, publish_acceptance, read_acceptance, read_collection,
-)
+from mutation_analysis.acceptance.decisions import ACCEPTANCE_PATH, COLLECTION_PATH, publish_acceptance, read_acceptance, read_collection
 from mutation_analysis.history.models import WINDOWS
 from mutation_analysis.execution.prerequisites import require_run_prerequisites
 from mutation_analysis.execution.contracts import (
@@ -33,54 +30,29 @@ _SCREENING_FILES = (
 )
 
 
-_SCREENING_BLOCKER = (
-    "Individual screening linkage requires screening_reference and responsible research_approval. "
-    "General screening references never establish acceptance."
-)
-
-
 def audit_candidate(config: ProjectConfig, output: Path) -> dict[str, object]:
-    """Read canonical M06/M08/M10/M12 evidence without granting qualification."""
+    """Reconcile one complete official execution per distinct source selection."""
     result = {"native_checks_complete": False, "development_complete": False,
               "profile_qualified": False, "reasons": [], "development_paths": []}
-    if not automatic(config) and (config.screening_reference is None or config.research_approval is None):
-        result["reasons"].append("Research profile is not qualified; native checks and fixtures do not qualify it.")
     try:
         lock, scopes, mapping = require_run_prerequisites(config, output, "development")
-        result["native_checks_complete"] = True
-        if lock.get("flow_contract") == FLOW_CONTRACT:
-            root = contained_path(output, config.project_id)
-            # Technical evidence was just audited; only the collection authorization remains.
-            authorization = (read_collection(config, root) if automatic(config)
-                             else read_research_approval(config, root, lock))
-            authorization_key = "collection_decision" if automatic(config) else "research_approval"
-            lock = {**lock, authorization_key: authorization}
-            result.update(collection_ready=True, collection_complete=False,
-                          collection_started=any(root.glob("runs/*/official")),
-                          flow_contract=FLOW_CONTRACT, **{authorization_key: authorization})
-            if not result["collection_started"]:
-                return result
-            groups = scope_groups(scopes)
-            for window in WINDOWS:
-                resolve_window(root, scopes, window, "official")
-            evidence = []
-            for window in dict.fromkeys(groups.values()):
-                count = 3 if scopes["windows"][window]["files"] else 1
-                for repetition in range(1, count + 1):
-                    evidence.extend(audit_condition(config, output, lock, scopes, mapping,
-                        mode="official", repetition=repetition, windows=(window,)))
-            report = build_report(config, output, "official")
-            result.update(collection_complete=True, profile_qualified=True, official_paths=evidence,
-                          acceptance_policy=report.get("acceptance_policy"))
+        root = contained_path(output, config.project_id)
+        authorization = read_collection(config, root)
+        lock = {**lock, "collection_decision": authorization}
+        result.update(native_checks_complete=True, collection_ready=True,
+                      collection_complete=False, collection_started=any(root.glob("runs/*/official")),
+                      flow_contract=FLOW_CONTRACT, collection_decision=authorization)
+        if not result["collection_started"]:
             return result
-        result["development_paths"] = list(audit_condition(config, output, lock, scopes, mapping))
-        result["development_complete"] = True
-        if config.screening_reference is not None and config.research_approval is not None:
-            approval = read_research_approval(config, contained_path(output, config.project_id), lock)
-            result["research_approval"] = approval
-            result["profile_qualified"] = True
+        for window in WINDOWS:
+            resolve_window(root, scopes, window, "official")
+        evidence = []
+        for window in dict.fromkeys(scope_groups(scopes).values()):
+            evidence.extend(audit_condition(config, output, lock, scopes, mapping,
+                                            mode="official", repetition=1, windows=(window,)))
+        build_report(config, output, "official")
+        result.update(collection_complete=True, profile_qualified=True, official_paths=evidence)
     except (ValueError, OSError, KeyError, TypeError, StopIteration) as error:
-        # One candidate's unavailable evidence must not hide the remaining supplied candidates.
         result["reasons"].append(f"Candidate evidence blocked: {error}")
     return result
 
@@ -117,8 +89,6 @@ def _candidate(path: Path, output: Path) -> dict[str, object]:
         "production_roots": list(config.production_roots), "excluded_paths": list(config.excluded_paths),
         "screening": {"individual_link": None, "state": "blocked", "references": []},
     })
-    if automatic(config):
-        candidate["decision_policy"] = config.decision_policy
     # General references are context only. Never match a candidate by an inferred name/URL.
     repository_root = checkout_root()
     for relative in _SCREENING_FILES:
@@ -132,27 +102,24 @@ def _candidate(path: Path, output: Path) -> dict[str, object]:
     candidate["history"] = {"complete_first_parent": True if audit["native_checks_complete"] else None,
                             "evidence_path": None}
     candidate["reasons"] = list(audit["reasons"])
-    if not automatic(config) and (config.screening_reference is None or config.research_approval is None):
-        candidate["reasons"].insert(0, _SCREENING_BLOCKER)
     optimized = audit.get("flow_contract") == FLOW_CONTRACT
     if audit["profile_qualified"] and (audit["development_complete"] or audit.get("collection_complete")):
         candidate["decision"] = "accepted"
-        if automatic(config):
-            try:
-                report = build_report(config, output, "official")
-                candidate["acceptance"] = read_acceptance(config, contained_path(output, config.project_id), report)
-            except (ValueError, OSError) as error:
-                candidate["decision"] = "blocked"
-                candidate["reasons"].append(str(error))
+        try:
+            report = build_report(config, output, "official")
+            candidate["acceptance"] = read_acceptance(config, contained_path(output, config.project_id), report)
+        except (ValueError, OSError) as error:
+            candidate["decision"] = "blocked"
+            candidate["reasons"].append(str(error))
     elif optimized and audit.get("collection_ready") and not audit.get("collection_started"):
         candidate["decision"] = "ready-for-collection"
     if candidate["decision"] in {"accepted", "ready-for-collection"}:
         candidate["screening"] = {
             "individual_link": str(config.screening_reference), "state": "linked",
-            "record": audit["collection_decision" if automatic(config) else "research_approval"]["screening_record"],
+            "record": audit["collection_decision"]["screening_record"],
             "references": candidate["screening"]["references"],
         }
-    for reference in (config.screening_reference, config.research_approval):
+    for reference in (config.screening_reference,):
         if reference is not None and reference.is_file():
             candidate["evidence_paths"].append(str(reference))
     try:

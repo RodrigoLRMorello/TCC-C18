@@ -1,4 +1,4 @@
-"""Generate fresh native reference fixtures; never impersonate historical bundles."""
+"""Generate current native reference fixtures."""
 
 from __future__ import annotations
 
@@ -75,7 +75,7 @@ def prepare_results_reference(output: Path) -> NativeResultsReference:
                                     root / "qualification/native" / name)
         reference = NativeResultsReference(pit_roots, root / "qualification/native", lock["image_digest"])
     write_json_once(output, "reference.json", {
-        "kind": "fresh-native-fixtures", "historical_bundles_recovered": False,
+        "kind": "fresh-native-fixtures",
         "pit": {system: str(path) for system, path in pit_roots.items()},
         "cosmic": str(reference.cosmic), "image_digest": reference.image_digest,
     })

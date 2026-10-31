@@ -3,7 +3,7 @@
 from mutation_analysis.configuration.profiles import (
     ProfileValidationError,
     MutationProfile,
-    _SELECTED,
+    OperatorDefinition,
     validate_profile,
     load_profile,
 )

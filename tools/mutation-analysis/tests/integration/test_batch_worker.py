@@ -30,7 +30,7 @@ from support.s3 import MemoryS3
 @unittest.skipUnless(platform.system() == "Linux", "batch worker execution and cleanup require Linux")
 class BatchWorkerTests(unittest.TestCase):
     def setup_case(self, language="python"):
-        parent, _, config_path, _, seed = package_fixture(self, language, complete=False, automatic_decisions=True)
+        parent, _, config_path, _, seed = package_fixture(self, language, complete=False)
         self.root = parent
         operator = parent / "operator"
         operator.mkdir()
@@ -115,6 +115,9 @@ class BatchWorkerTests(unittest.TestCase):
         self.assertEqual(first, second)
         self.assertEqual(catalog, (destination / "catalog.csv").read_bytes())
         self.assertEqual(verify_package(first)["kind"], "official")
+        self.assertIn("workspace/dispatch-control/documentation/protocol-pt-br.md", {
+            item["path"] for item in verify_package(first)["archives"]["reproduction.tar.gz"]
+        })
 
     def test_java_uses_same_worker_package_and_automatic_decisions(self):
         self.setup_case("java")

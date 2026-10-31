@@ -14,7 +14,7 @@ import unittest
 import venv
 from pathlib import Path
 
-from mutation_analysis.resources import controller_digest, timeout_observer_bytes
+from mutation_analysis.resources import checkout_root, controller_digest, timeout_observer_bytes
 from mutation_analysis.cosmic_timeout import observer_digest
 
 
@@ -22,6 +22,9 @@ from mutation_analysis.cosmic_timeout import observer_digest
 
 
 class ControllerResourceTests(unittest.TestCase):
+    def test_source_checkout_exposes_the_current_protocol(self):
+        self.assertEqual(checkout_root(), REPOSITORY_ROOT)
+
     def test_nested_code_and_resources_change_digest_but_caches_do_not(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -92,6 +95,12 @@ assert 'site-packages' in mutation_analysis.__file__
 assert checkout_root() is None
 assert load_profile('java').version == '1.24.0'
 assert load_profile('python').version == '8.7.0'
+assert len(load_profile('java').operators) == 11
+assert len(load_profile('python').operators) == 20
+assert len(load_profile('java').native_operators) == 11
+assert 'core/NumberReplacer' not in load_profile('python').operators
+assert 'INLINE_CONSTS' not in load_profile('java').operators
+assert load_profile('python').families['core/ReplaceTrueWithFalse'] == ('constants',)
 assert observer_digest() == {expected!r}
 for module in pkgutil.walk_packages(mutation_analysis.__path__, mutation_analysis.__name__ + '.'):
     importlib.import_module(module.name)

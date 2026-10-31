@@ -12,7 +12,7 @@ from xml.etree import ElementTree
 from mutation_analysis.artifacts import ImmutableArtifactError
 from mutation_analysis.cosmic_ray import CosmicRayBlockedError
 from mutation_analysis.pit import PitBlockedError
-from mutation_analysis.results import COSMIC_TIMEOUT_LIMITATION, PIT_STATUSES, ResultValidationError, normalize_cosmic, conclusive_consensus, normalize_pit, ordered_mutants, repetitions_stable, summarize_mutants, write_mutants
+from mutation_analysis.results import COSMIC_TIMEOUT_LIMITATION, PIT_STATUSES, ResultValidationError, normalize_cosmic, normalize_pit, ordered_mutants, summarize_mutants, write_mutants
 from support.cosmic_ray import SOURCE, dump_record
 from support.cosmic_timeout import write_events
 from support.pit import MAPPING, mutation_xml
@@ -24,19 +24,8 @@ from support.native_results import NativeResultsReference, prepare_results_refer
 class NativeResultsTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        historical = os.environ.get("MUTATION_HISTORICAL_EVIDENCE")
-        if historical:
-            acceptance = Path(historical)
-            cosmic = acceptance / "m09-m10/proof-2/python-fixture"
-            lock = json.loads((cosmic / "project.lock.json").read_text())
-            cls.reference = NativeResultsReference(
-                {system: acceptance / f"m08-completion/proof-2/{system}/java-{system}-fixture"
-                 for system in ("maven", "gradle")},
-                cosmic / "qualification/native", lock["image_digest"],
-            )
-        else:
-            cls.reference = prepare_results_reference(
-                Path(os.environ["MUTATION_RESULTS_EVIDENCE"]) / "reference")
+        cls.reference = prepare_results_reference(
+            Path(os.environ["MUTATION_RESULTS_EVIDENCE"]) / "reference")
 
     def test_preserved_native_pit_and_cosmic_structural_identity(self):
         for system in ("maven", "gradle"):
@@ -45,9 +34,8 @@ class NativeResultsTests(unittest.TestCase):
             full_path = root / "qualification/native/full/mutation/execution/native/output/raw/mutations.xml"
             short_path = root / "qualification/native/3/mutation/execution/native/output/raw/mutations.xml"
             full = normalize_pit(full_path, mapping, tuple(mapping), **context())
-            short = normalize_pit(short_path, mapping, ("src/main/java/a/Foo.java",), **context("3", 2))
-            self.assertEqual(len(full), 24)
-            self.assertEqual(len(short), 22)
+            short = normalize_pit(short_path, mapping, ("src/main/java/a/Foo.java",), **context("3", 1))
+            self.assertEqual((len(full), len(short)), (44, 40))
             self.assertLess({item["native_mutant_key"] for item in short},
                             {item["native_mutant_key"] for item in full})
         root = self.reference.cosmic

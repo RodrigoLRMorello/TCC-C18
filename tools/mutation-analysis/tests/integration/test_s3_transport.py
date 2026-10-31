@@ -17,9 +17,9 @@ from support.s3 import MemoryS3
 
 
 class S3TransportTests(unittest.TestCase):
-    def package(self, *, language="python", complete=False, automatic=False):
+    def package(self, *, language="python", complete=False):
         parent, workspace, config_path, output, _ = package_fixture(
-            self, language, complete=complete, automatic_decisions=automatic)
+            self, language, complete=complete)
         image = ImageTransport()
         package = parent / "package"
         with patch("mutation_analysis.reproducibility.package.run_command", side_effect=image.run):
@@ -39,13 +39,13 @@ class S3TransportTests(unittest.TestCase):
     def test_java_and_python_automatic_packages_keep_acceptance_and_all_bytes(self):
         for language in ("java", "python"):
             with self.subTest(language=language):
-                package = self.package(language=language, complete=True, automatic=True)
+                package = self.package(language=language, complete=True)
                 before = inventory(tree_sources(package))
                 uri = self.upload()
                 imported = import_s3_package(uri, self.parent / "collection")
                 self.assertEqual(inventory(tree_sources(imported)), before)
                 self.assertEqual(inventory(tree_sources(package)), before)
-                self.assertEqual(verify_package(imported)["schema_version"], 2)
+                self.assertEqual(verify_package(imported)["schema_version"], 3)
                 self.assertEqual(json.loads((imported / "decision.json").read_text())["scientific_acceptance"], "accepted")
                 receipt = self.parent / "collection-transfers/batch-1" / imported.parent.name / "attempt-1/s3.json"
                 self.assertEqual(receipt.read_bytes(), self.receipt.read_bytes())

@@ -36,7 +36,7 @@ def audit_technical(
 ) -> None:
     """Rebuild the sample and audit preserved native evidence before any collection."""
     if decision.get("mutation_argv") != list(config.mutation_argv) or decision.get("workers") != config.workers:
-        raise RunBlockedError("technical policy differs from frozen configuration")
+        raise RunBlockedError("technical configuration differs from frozen configuration")
     paths = tuple(item["source_path"] for item in scopes["production_files"])
     checks = decision.get("native_checks")
     if not isinstance(checks, list) or not checks:
@@ -106,7 +106,7 @@ def audit_technical(
             request = _read(directory, "request.json")
             if (request.get("workers") != config.workers or request.get("full_mutation_matrix") is not False
                     or request.get("dry_run") is not (stage == "enumeration")):
-                raise RunBlockedError("PIT technical request differs from frozen execution policy")
+                raise RunBlockedError("PIT technical request differs from frozen execution configuration")
             _receipt(config, directory, "execution/receipt.json", lock["image_digest"])
             records = parse_pit_xml(directory / "execution/native/output/raw/mutations.xml", mapping, selected,
                                     dry_run=stage == "enumeration")

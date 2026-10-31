@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-from mutation_analysis.results.models import CONSENSUS_POLICY
 
 
 def _markdown(document: dict[str, object]) -> str:
@@ -29,15 +28,7 @@ def _markdown(document: dict[str, object]) -> str:
             relative = result["result_path"]
             lines.append(f"| {result['repetition']} | {result['state']} | {value(result['duration_seconds'])} | [{relative}]({relative}) |")
         lines.append("")
-        if "consensus" in condition:
-            consensus = condition["consensus"]
-            lines.extend([f"Acceptance policy: {CONSENSUS_POLICY}; strict stability: {condition['stable']}.",
-                          f"Conclusive={consensus['conclusive_count']}; inconclusive={consensus['inconclusive_count']}; "
-                          f"conflicting={consensus['conflicting_count']}; recovered={consensus['recovered_count']}.", ""])
-        timing = condition["timing"]
-        lines.extend([f"Raw durations (s): `{timing['raw_seconds']}`.",
-                      f"Median/minimum/maximum/range (s): {value(timing['median_seconds'])} / "
-                      f"{value(timing['minimum_seconds'])} / {value(timing['maximum_seconds'])} / {value(timing['range_seconds'])}.", ""])
+        lines.extend([f"Execution duration (s): {value(condition['timing']['duration_seconds'])}.", ""])
         for result in condition["repetitions"]:
             if result.get("reason"):
                 lines.extend([f"Preserved reason: {result['reason']}", ""])

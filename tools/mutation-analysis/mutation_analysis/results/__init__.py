@@ -1,12 +1,7 @@
 """Compatibility imports; implementation lives in responsibility packages."""
 
-from mutation_analysis.results.consensus import (
-    conclusive_consensus,
-)
 from mutation_analysis.results.models import (
-    CONSENSUS_POLICY,
     COSMIC_TIMEOUT_LIMITATION,
-    INSTABILITY_REASON,
     PIT_STATUSES,
     ResultValidationError,
     STATUSES,
@@ -23,6 +18,5 @@ from mutation_analysis.results.records import (
     write_mutants,
 )
 from mutation_analysis.results.statistics import (
-    repetitions_stable,
     summarize_mutants,
 )

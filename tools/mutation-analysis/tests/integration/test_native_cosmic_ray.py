@@ -31,7 +31,7 @@ from support.python_mapping import python_fixture
 @unittest.skipUnless(os.environ.get("MUTATION_COSMIC_NATIVE_EVIDENCE"),
                      "native Cosmic Ray proof not executed: set MUTATION_COSMIC_NATIVE_EVIDENCE")
 class RealCosmicRayTests(unittest.TestCase):
-    def test_native_exact_file_all_ten_full_suite_sqlite_dumps_and_cli(self):
+    def test_native_exact_file_all_selected_full_suite_sqlite_dumps_and_cli(self):
         with tempfile.TemporaryDirectory() as temporary:
             git, config = python_fixture(Path(temporary))
             output = Path(os.environ["MUTATION_COSMIC_NATIVE_EVIDENCE"]).resolve()
@@ -48,18 +48,50 @@ class RealCosmicRayTests(unittest.TestCase):
             self.assertEqual(decision["native_catalog_count"], 213)
             checks = decision["native_checks"]
             self.assertEqual([item["source_path"] for item in checks], [SOURCE])
-            self.assertEqual(checks[0]["mutation_count"], 10)
+            self.assertEqual(checks[0]["mutation_count"], 20)
             self.assertTrue(all(check["audit_duration_seconds"] >= 0 for check in checks))
-            self.assertTrue(all(item["opportunity_count"] == 1 and item["executed_count"] == 1
+            self.assertEqual({item["operator_native"] for item in checks[0]["operator_observations"]},
+                             set(config.profile.operators))
+            self.assertTrue(all(item["opportunity_count"] >= 1 and item["executed_count"] == 1
                                 for item in checks[0]["operator_observations"]))
+            expected_replacements = {
+                "ReplaceComparisonOperator_Lt_LtE": "return left <= right",
+                "ReplaceComparisonOperator_LtE_Lt": "return left < right",
+                "ReplaceComparisonOperator_Gt_GtE": "return left >= right",
+                "ReplaceComparisonOperator_GtE_Gt": "return left > right",
+                "ReplaceComparisonOperator_Eq_NotEq": "return left != right",
+                "ReplaceComparisonOperator_NotEq_Eq": "return left == right",
+                "ReplaceAndWithOr": "return left or right",
+                "ReplaceOrWithAnd": "return left and right",
+                "ReplaceBinaryOperator_Add_Sub": "return left - right",
+                "ReplaceBinaryOperator_Sub_Add": "return left + right",
+                "ReplaceComparisonOperator_Lt_GtE": "return left >= right",
+                "ReplaceComparisonOperator_LtE_Gt": "return left > right",
+                "ReplaceComparisonOperator_Gt_LtE": "return left <= right",
+                "ReplaceComparisonOperator_GtE_Lt": "return left < right",
+                "ReplaceBinaryOperator_Mul_Div": "return left / right",
+                "ReplaceBinaryOperator_Div_Mul": "return left * right",
+                "ReplaceTrueWithFalse": "return False",
+                "ReplaceFalseWithTrue": "return True",
+                "ReplaceUnaryOperator_Delete_USub": "return value",
+                "ReplaceUnaryOperator_Delete_Not": "return value",
+            }
+            self.assertEqual({"core/" + name for name in expected_replacements}, set(config.profile.operators))
+            for observation in checks[0]["operator_observations"]:
+                result = observation["sample"]["result"]
+                added = [" ".join(line[1:].split()) for line in result["diff"].splitlines()
+                         if line.startswith("+") and not line.startswith("+++")]
+                self.assertIn(expected_replacements[observation["operator_native"].split("/", 1)[1]], added)
+                self.assertEqual(result["test_outcome"], "killed")
             self.assertEqual(decision["sample"]["enumerated_counts"]["production/support.py"], 1)
-            self.assertEqual(len(decision["sample"]["selected"]), 10)
+            self.assertEqual(len(decision["sample"]["selected"]), len(config.profile.operators))
+            self.assertEqual(decision["sample"]["absent_operators"], [])
             restricted = execute_cosmic_sessions(
                 config, decision["image_digest"], (SOURCE,), (SOURCE, "production/support.py"),
                 root / "qualification/native/restricted",
             )
             self.assertEqual(len(restricted), 1)
-            self.assertEqual(restricted[0]["mutation_count"], 10)
+            self.assertEqual(restricted[0]["mutation_count"], 20)
             self.assertEqual(restricted[0]["adapter_sha256"], decision["adapter_sha256"])
             for check in (*checks, *restricted):
                 self.assertEqual(check["duration_seconds"], check["stage_durations_seconds"]["init"]

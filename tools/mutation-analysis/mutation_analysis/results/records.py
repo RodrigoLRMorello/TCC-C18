@@ -24,8 +24,8 @@ def _context(
         raise ResultValidationError("anchor_sha must be a full commit SHA")
     if window not in {"full", "3", "6", "9", "12"}:
         raise ResultValidationError("unknown window")
-    if type(repetition) is not int or repetition not in {1, 2, 3}:
-        raise ResultValidationError("repetition must be 1, 2 or 3")
+    if type(repetition) is not int or repetition != 1:
+        raise ResultValidationError("repetition must be 1")
     if not is_relative_posix_path(evidence_path):
         raise ResultValidationError("native evidence must be a relative POSIX path")
     return {

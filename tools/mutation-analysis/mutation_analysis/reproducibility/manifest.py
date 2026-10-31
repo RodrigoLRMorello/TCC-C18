@@ -8,7 +8,6 @@ import re
 from pathlib import Path, PurePosixPath, PureWindowsPath
 
 from mutation_analysis.evidence.paths import contained_path, is_relative_posix_path
-from mutation_analysis.acceptance.policy import POLICY_ID
 
 
 class PackageError(ValueError):
@@ -22,7 +21,7 @@ _FIELDS = {
 }
 _LAYOUT_FIELDS = {
     "root", "platform", "config", "repository", "output", "build_context", "dockerfile",
-    "screening_reference", "research_approval", "controls",
+    "screening_reference", "controls",
 }
 
 
@@ -144,7 +143,7 @@ def validate_layout(layout: dict[str, object]) -> None:
     if not path_type(layout["root"]).is_absolute():
         raise PackageError("workspace root must be absolute")
     for key in _LAYOUT_FIELDS - {"root", "platform", "controls"}:
-        if layout[key] is None and key in {"screening_reference", "research_approval"}:
+        if layout[key] is None and key in {"screening_reference"}:
             continue
         if not is_relative_posix_path(layout[key]) or layout[key].split("/")[0] == ".reproduction":
             raise PackageError(f"unsafe workspace reference: {key}")
@@ -160,7 +159,7 @@ def validate_layout(layout: dict[str, object]) -> None:
         for second in directories[index + 1:]:
             if first == second or first in second.parents or second in first.parents:
                 raise PackageError("workspace directory references overlap")
-    for key in ("config", "screening_reference", "research_approval"):
+    for key in ("config", "screening_reference"):
         if layout[key] is not None:
             path = PurePosixPath(layout[key])
             if any(tree == path or tree in path.parents for tree in directories):
@@ -170,11 +169,8 @@ def validate_layout(layout: dict[str, object]) -> None:
 def _validated_manifest(package: Path) -> dict[str, object]:
     manifest = read_json(contained_path(package, "manifest.json"))
     version = manifest.get("schema_version")
-    fields = _FIELDS | {"decision_policy"} if version == 2 else _FIELDS
-    if set(manifest) != fields or type(version) is not int or version not in {1, 2}:
+    if set(manifest) != _FIELDS or type(version) is not int or version != 3:
         raise PackageError("unsupported package manifest fields/version")
-    if version == 2 and manifest["decision_policy"] != POLICY_ID:
-        raise PackageError("unsupported automatic decision policy")
     if manifest["kind"] not in {"official", "diagnostic"} or manifest["language"] not in {"java", "python"}:
         raise PackageError("invalid package kind/language")
     for key in ("batch_id", "attempt_id", "project_id"):
@@ -212,20 +208,16 @@ def _validated_manifest(package: Path) -> dict[str, object]:
     required = {"repository.bundle", "controller/mutation_analysis/__init__.py",
                 f"workspace/{layout['config']}", f"workspace/{layout['dockerfile']}"}
     if manifest["kind"] == "official":
-        if layout["screening_reference"] is None or (version == 1 and layout["research_approval"] is None):
+        if layout["screening_reference"] is None:
             raise PackageError("official package requires research references")
         required.update(("images/tool.tar", f"workspace/{layout['screening_reference']}"))
-        if version == 1:
-            required.add(f"workspace/{layout['research_approval']}")
-        elif layout["research_approval"] is not None:
-            raise PackageError("automatic package must not declare a responsible approval")
         evidence = {r["path"] for r in manifest["archives"]["evidence.tar.gz"] if r["type"] == "file"}
         if not {"project.lock.json", "scopes.json", "qualification/decision.json",
                 "report.json", "report.md", "summary.json"} <= evidence:
             raise PackageError("official package is missing required evidence")
-        if version == 2 and not {"decisions/policy.json", "decisions/collection.json",
+        if not {"decisions/collection.json",
                                  "decisions/acceptance.json"} <= evidence:
-            raise PackageError("automatic package is missing its policy or decisions")
+            raise PackageError("official package is missing its decisions")
     if not required <= reproduction:
         raise PackageError("reproduction inputs are missing")
     return manifest
