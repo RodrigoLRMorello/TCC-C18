@@ -1,1 +1,3 @@
 batch_id,project_id,attempt_id,kind,language,anchor_sha,manifest_sha256,package_path,package_bytes
+mutation-pilot-2026-10-31,commons-csv,attempt-1,official,java,33a8b59e82c49b10add9c40c771836a4d54788a9,433fa34feff5cb452b4da5220f25485788175a8de1a2f5454e65fc30ceb3670e,mutation-pilot-2026-10-31/commons-csv/attempt-1,523647073
+mutation-pilot-2026-10-31,httpx,attempt-1,official,python,b5addb64f0161ff6bfe94c124ef76f6a1fba5254,ce04474f6a6d1a2969b952ca3a66bb77c1bd2738b260cc66359880eb36311a87,mutation-pilot-2026-10-31/httpx/attempt-1,168849321

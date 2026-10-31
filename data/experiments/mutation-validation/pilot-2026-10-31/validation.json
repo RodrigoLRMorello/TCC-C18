@@ -1,0 +1,251 @@
+{
+  "state": "closed",
+  "date": "2026-10-31",
+  "batch_id": "mutation-pilot-2026-10-31",
+  "purpose": "Real-project integration pilot; anchors predate the planned common-cutoff selection",
+  "packages": [
+    {
+      "project_id": "httpx",
+      "anchor_sha": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+      "controller_sha256": "65969658c688782f00b24689728440ee4c6d0a544197d2b095a88ebd6e0c6e31",
+      "manifest_sha256": "ce04474f6a6d1a2969b952ca3a66bb77c1bd2738b260cc66359880eb36311a87",
+      "package_bytes": 168849321,
+      "file_count": 7,
+      "scientific_acceptance": "accepted",
+      "fixed_operator_count": 20,
+      "canonical_executions": 5,
+      "repetitions_per_condition": 1,
+      "full": {
+        "canonical_window": "full",
+        "comparison_with_full": null,
+        "counts": {
+          "error": 0,
+          "generated": 625,
+          "invalid": 0,
+          "killed": 433,
+          "survived": 190,
+          "timeout": 2,
+          "uncovered": 0
+        },
+        "duration_seconds": 4184.392761091,
+        "raw_score": 0.695024077046549,
+        "repetition_count": 1,
+        "selected_file_count": 23,
+        "shared_measurement": false,
+        "state": "complete",
+        "window": "full"
+      },
+      "warnings": [
+        {
+          "count": 2,
+          "kind": "timeout",
+          "window": "full"
+        }
+      ],
+      "windows": [
+        {
+          "window": "full",
+          "canonical_window": "full",
+          "shared_measurement": false,
+          "generated": 625,
+          "duration_seconds": 4184.392761091,
+          "status_change_count": null
+        },
+        {
+          "window": "3",
+          "canonical_window": "3",
+          "shared_measurement": false,
+          "generated": 14,
+          "duration_seconds": 51.664563414,
+          "status_change_count": 0
+        },
+        {
+          "window": "6",
+          "canonical_window": "6",
+          "shared_measurement": false,
+          "generated": 38,
+          "duration_seconds": 155.913832749,
+          "status_change_count": 0
+        },
+        {
+          "window": "9",
+          "canonical_window": "9",
+          "shared_measurement": false,
+          "generated": 49,
+          "duration_seconds": 221.969471509,
+          "status_change_count": 0
+        },
+        {
+          "window": "12",
+          "canonical_window": "12",
+          "shared_measurement": false,
+          "generated": 265,
+          "duration_seconds": 1143.31836733,
+          "status_change_count": 0
+        }
+      ],
+      "restoration": {
+        "state": "verified",
+        "evidence_unchanged": true,
+        "archived_controller_verified": true
+      },
+      "worker_total_seconds": 6103.336769
+    },
+    {
+      "project_id": "commons-csv",
+      "anchor_sha": "33a8b59e82c49b10add9c40c771836a4d54788a9",
+      "controller_sha256": "65969658c688782f00b24689728440ee4c6d0a544197d2b095a88ebd6e0c6e31",
+      "manifest_sha256": "433fa34feff5cb452b4da5220f25485788175a8de1a2f5454e65fc30ceb3670e",
+      "package_bytes": 523647073,
+      "file_count": 7,
+      "scientific_acceptance": "accepted",
+      "fixed_operator_count": 11,
+      "canonical_executions": 4,
+      "repetitions_per_condition": 1,
+      "full": {
+        "canonical_window": "full",
+        "comparison_with_full": null,
+        "counts": {
+          "error": 0,
+          "generated": 910,
+          "invalid": 0,
+          "killed": 857,
+          "survived": 41,
+          "timeout": 11,
+          "uncovered": 1
+        },
+        "duration_seconds": 365.397551745,
+        "raw_score": 0.9532814238042269,
+        "repetition_count": 1,
+        "selected_file_count": 12,
+        "shared_measurement": false,
+        "state": "complete",
+        "window": "full"
+      },
+      "warnings": [
+        {
+          "count": 11,
+          "kind": "timeout",
+          "window": "full"
+        },
+        {
+          "count": 1,
+          "kind": "uncovered",
+          "window": "full"
+        },
+        {
+          "count": 10,
+          "kind": "timeout",
+          "window": "3"
+        },
+        {
+          "count": 1,
+          "kind": "uncovered",
+          "window": "3"
+        },
+        {
+          "count": 12,
+          "kind": "timeout",
+          "window": "6"
+        },
+        {
+          "count": 1,
+          "kind": "uncovered",
+          "window": "6"
+        },
+        {
+          "count": 11,
+          "kind": "timeout",
+          "window": "9"
+        },
+        {
+          "count": 1,
+          "kind": "uncovered",
+          "window": "9"
+        }
+      ],
+      "windows": [
+        {
+          "window": "full",
+          "canonical_window": "full",
+          "shared_measurement": false,
+          "generated": 910,
+          "duration_seconds": 365.397551745,
+          "status_change_count": null
+        },
+        {
+          "window": "3",
+          "canonical_window": "3",
+          "shared_measurement": false,
+          "generated": 910,
+          "duration_seconds": 358.875371394,
+          "status_change_count": 0
+        },
+        {
+          "window": "6",
+          "canonical_window": "6",
+          "shared_measurement": false,
+          "generated": 910,
+          "duration_seconds": 382.699872168,
+          "status_change_count": 1
+        },
+        {
+          "window": "9",
+          "canonical_window": "9",
+          "shared_measurement": false,
+          "generated": 910,
+          "duration_seconds": 367.242505353,
+          "status_change_count": 1
+        },
+        {
+          "window": "12",
+          "canonical_window": "9",
+          "shared_measurement": true,
+          "generated": 910,
+          "duration_seconds": 367.242505353,
+          "status_change_count": 1
+        }
+      ],
+      "restoration": {
+        "state": "verified",
+        "evidence_unchanged": true,
+        "archived_controller_verified": true
+      },
+      "worker_total_seconds": 1891.322324
+    }
+  ],
+  "instances": [
+    {
+      "Id": "i-043c1dfb74ce635b1",
+      "State": "stopped"
+    },
+    {
+      "Id": "i-07f4ca393564f6fde",
+      "State": "stopped"
+    }
+  ],
+  "monograph_files_unchanged": 18,
+  "observations": [
+    "Both imports, S3 receipts and archived-controller restorations were verified; no mutants were rerun.",
+    "Windows held a temporary Commons CSV file after import/catalog publication. The local package was reverified and its matching canonical S3 receipt recovered.",
+    "Direct Windows Docker bind mounts exposed executable bits on package files. Restoration used Linux copies with manifest modes; original bytes were checked and preserved.",
+    "HTTPX has five independent conditions; Commons CSV has four, with window 12 sharing window 9.",
+    "Timeouts remain inconclusive. Commons CSV has classification changes between some conditions; one execution cannot establish classification or timing stability.",
+    "Worker total time includes preparation, collection, packaging, upload and cleanup; it is not the full mutation duration. Actual AWS charges were not measured.",
+    "No Git commit, remote LFS publication or monograph edit was performed for this closure."
+  ],
+  "files": {
+    "commons-csv-restoration.json": {
+      "sha256": "3a2fb396657b627bbbc7680acd5a33445e394c10fd57119a39ac6285023c614f",
+      "size": 2437
+    },
+    "evidence.tar.gz": {
+      "sha256": "2ae1c35a632fca4724a2543526e0bfc821bf487e9988eb115171d4a4de3f0b7f",
+      "size": 4403
+    },
+    "httpx-restoration.json": {
+      "sha256": "622e925bf0609bd9af9ac82d0df3c808365de3001af7d0341027cd08bd074449",
+      "size": 2558
+    }
+  }
+}

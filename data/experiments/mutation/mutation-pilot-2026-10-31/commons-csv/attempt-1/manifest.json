@@ -1,0 +1,2824 @@
+{
+  "anchor_sha": "33a8b59e82c49b10add9c40c771836a4d54788a9",
+  "archives": {
+    "evidence.tar.gz": [
+      {
+        "mode": 420,
+        "path": "aws-vm.json",
+        "sha256": "007e43f402866a92493a97d9c10618a1cf7945be0e52439aca2a456949292279",
+        "size": 697,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "baseline",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "baseline/receipt.json",
+        "sha256": "157316499a9b8e5717ada01a2adf5c7678b38ee6aa81d90ee02da6ec994948be",
+        "size": 9535,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "baseline/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "baseline/stdout.log",
+        "sha256": "55edb134eb686b202ab16715b0c27cbb9272940d8f4f86a05d425b698a510e1f",
+        "size": 301595,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "baseline/verification",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "baseline/verification/receipt.json",
+        "sha256": "f9c1cb649b696e4080f75d7cf7a0b56f131388fc855585b27638720dbc0ca0ef",
+        "size": 9352,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "baseline/verification/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "baseline/verification/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "decisions",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "decisions/acceptance.json",
+        "sha256": "797c9ed3caf32e9110b4c326b1b7fa527513ca882b62662543d78f0a7b281f42",
+        "size": 2476,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "decisions/collection.json",
+        "sha256": "5ad61637c0eee2f9202df592aaf61a6f70478aebce13008da1051434c8c624c9",
+        "size": 1273,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "image-build",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "image-build/image-id.txt",
+        "sha256": "3d98b0afb74e7f19bee579419cf674a94112227bf038ce698e58548944655350",
+        "size": 71,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "image-build/receipt.json",
+        "sha256": "eab334f3a9c5c99958257aa449f9836de4ca67c98e79de8f82dbf9e791bdc2f8",
+        "size": 780,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "image-build/stderr.log",
+        "sha256": "241040164518354d40edeb53fbad865c8b52a2fb2ce3b036bf28a0a7fcc2600e",
+        "size": 313157,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "image-build/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "project.lock.json",
+        "sha256": "8688e940e0a7967018af606765d7474c0f4d08e7c76c109609ebfadf6041baed",
+        "size": 2602,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/decision.json",
+        "sha256": "a146d363b3ac88d56d86e381b99ec2dcf4af13d2bac7a36191fd4133e0c289bd",
+        "size": 34793,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/3",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/3/enumeration",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/3/enumeration/execution",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/3/enumeration/execution/native",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/3/enumeration/execution/native/output",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/3/enumeration/execution/native/output/raw",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/3/enumeration/execution/native/output/raw/mutations.xml",
+        "sha256": "b9f34b9828f3f6839b3a1eeb17df55dad63f2701a22c8ad21ab733ff20b89b49",
+        "size": 521800,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/3/enumeration/execution/receipt.json",
+        "sha256": "7a35c917e28c9c4bf72baecdbd129f854956e66405de27a87a1a8ec56e090aa7",
+        "size": 9988,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/3/enumeration/execution/stderr.log",
+        "sha256": "ad7660d75b7e8d9da99044f336321342050a68a12090506790a1813a4b6e73d5",
+        "size": 323163,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/3/enumeration/execution/stdout.log",
+        "sha256": "bc10ed2b0e507f59d062acf24466d729d2a1eed62c034da9a21a5c4e74f3f5b7",
+        "size": 13688,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/3/enumeration/execution/verification",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/3/enumeration/execution/verification/receipt.json",
+        "sha256": "07e484c88dd9db1459b2fb6431d4bfc124fa82afb5906092112c008b81d7ddf5",
+        "size": 9352,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/3/enumeration/execution/verification/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/3/enumeration/execution/verification/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/3/enumeration/filter",
+        "sha256": "3239cf0ede8187d7ae1aaec8b248e5f395948f22163df7210c085885de57e3bc",
+        "size": 2362,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/3/enumeration/request.json",
+        "sha256": "6fff1778bbc78d1de8e89c681f8121b1c90d61cf85ac08096c2cda1a68e3a67d",
+        "size": 1567,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/6",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/6/enumeration",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/6/enumeration/execution",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/6/enumeration/execution/native",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/6/enumeration/execution/native/output",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/6/enumeration/execution/native/output/raw",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/6/enumeration/execution/native/output/raw/mutations.xml",
+        "sha256": "b9f34b9828f3f6839b3a1eeb17df55dad63f2701a22c8ad21ab733ff20b89b49",
+        "size": 521800,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/6/enumeration/execution/receipt.json",
+        "sha256": "f49d6e6e085ba8852c45322ee630b760de6eb569043e99fc6a17a8811662c50e",
+        "size": 9988,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/6/enumeration/execution/stderr.log",
+        "sha256": "5b1b73d73daca48318f1ec05c75a565963894e60101e73d740c84b597c69645b",
+        "size": 323696,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/6/enumeration/execution/stdout.log",
+        "sha256": "90a98fc05a532466a96e82760085a2d907cf6333702d31d2ff28f9a1b0b23dfd",
+        "size": 13688,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/6/enumeration/execution/verification",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/6/enumeration/execution/verification/receipt.json",
+        "sha256": "119acbb12e39a65a2fda05c262671d9641f593c6732da21ede8a8944ba86eb75",
+        "size": 9352,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/6/enumeration/execution/verification/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/6/enumeration/execution/verification/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/6/enumeration/filter",
+        "sha256": "4c289615fe10cb57e54b8bebec962b88c29bba86bd5b8e66eeabc51b876c0167",
+        "size": 2428,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/6/enumeration/request.json",
+        "sha256": "660d3060e35bd017625becdbe92a25d44d72faab99bb65181bb2673adcb3d874",
+        "size": 1607,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/9",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/9/enumeration",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/9/enumeration/execution",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/9/enumeration/execution/native",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/9/enumeration/execution/native/output",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/9/enumeration/execution/native/output/raw",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/9/enumeration/execution/native/output/raw/mutations.xml",
+        "sha256": "b9f34b9828f3f6839b3a1eeb17df55dad63f2701a22c8ad21ab733ff20b89b49",
+        "size": 521800,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/9/enumeration/execution/receipt.json",
+        "sha256": "404cbe69e8e0df8204221e6c93941e26bb86a03844906fc4318a3301b0d4207d",
+        "size": 9988,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/9/enumeration/execution/stderr.log",
+        "sha256": "87154eeaab27072f46cc1bc43b28ae20f8f630834949fe278ecfb8d0d9f78e42",
+        "size": 322780,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/9/enumeration/execution/stdout.log",
+        "sha256": "7ac238558ad3db8350b74dc801927afb8b49f9c6b295b8a093e38389ad1e24c2",
+        "size": 13688,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/9/enumeration/execution/verification",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/9/enumeration/execution/verification/receipt.json",
+        "sha256": "5f2a305ab98872197d28bffc5def07fe295ed5f088d132cfd32c38d9c9aaced7",
+        "size": 9352,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/9/enumeration/execution/verification/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/9/enumeration/execution/verification/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/9/enumeration/filter",
+        "sha256": "f864d8007d1456e6e8fb6b9ddf4aaea477fc334c04cf04a3293c2fa059c27e95",
+        "size": 2580,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/9/enumeration/request.json",
+        "sha256": "0ddd6a65b46fa9da54d080d4436cd871038b04e3503529db8faf5e0a103027f0",
+        "size": 1697,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/target",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/target/classes",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/target/classes/META-INF",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/target/classes/META-INF/LICENSE.txt",
+        "sha256": "b1d2870f1a00e4d7f56576e5f0870cba109e041f8af66866cf5b499478e654e7",
+        "size": 11359,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/target/classes/META-INF/NOTICE.txt",
+        "sha256": "ab824dafd5513236ceba38eec1b40cb0b3807cf1dac96dc85a88c3debfabbe3c",
+        "size": 173,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/target/classes/org",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/target/classes/org/apache",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/target/classes/org/apache/commons",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/target/classes/org/apache/commons/csv",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/target/classes/org/apache/commons/csv/CSVException.class",
+        "sha256": "9593ccbee886379ac32c723b519616b789f34ff4aab39db5a31ef2bd4d38253a",
+        "size": 615,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/target/classes/org/apache/commons/csv/CSVFormat$1.class",
+        "sha256": "ebc23710f847674d2c1d0179b8db65722919a2ef87765961f42497fe2232513b",
+        "size": 867,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/target/classes/org/apache/commons/csv/CSVFormat$Builder.class",
+        "sha256": "51dedae7a1f51471dfa4b73902832a0ab6d3299242bd9ee3a71bd48e8c70b581",
+        "size": 13051,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/target/classes/org/apache/commons/csv/CSVFormat$Predefined.class",
+        "sha256": "bbc494247136fc94ea7ab25881dd0a9550d4191ac95590cbd8f4173c8831c1b0",
+        "size": 2446,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/target/classes/org/apache/commons/csv/CSVFormat.class",
+        "sha256": "202845e096196543bd3efae328caa3115dd32202a3fab56c6f4197f6b0457947",
+        "size": 37476,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/target/classes/org/apache/commons/csv/CSVParser$1.class",
+        "sha256": "3f1e40b8eff064c85bfec5e29ccfe2f5cca246773bf553f23f7cdecd66c29651",
+        "size": 913,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/target/classes/org/apache/commons/csv/CSVParser$Builder.class",
+        "sha256": "de2b5acff308f02a9bfff77e964e1a7cc80bdf7eb971e9a45ec9a01e1b3e5263",
+        "size": 2647,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/target/classes/org/apache/commons/csv/CSVParser$CSVRecordIterator.class",
+        "sha256": "0c5e8261fb98b9d624f78b6955e25c3e8cce3149f35cd334d9f48b6384b7fb8a",
+        "size": 2588,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/target/classes/org/apache/commons/csv/CSVParser$Headers.class",
+        "sha256": "acbd48eb5075830b04ff75850691861cdd1b4faa207a4a55c9acac090b7fa593",
+        "size": 852,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/target/classes/org/apache/commons/csv/CSVParser.class",
+        "sha256": "a437b4e4938bcd030a5b723a170be922914ac6f33a0d3be4d122db90899d7361",
+        "size": 16447,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/target/classes/org/apache/commons/csv/CSVPrinter.class",
+        "sha256": "68d3ac820c8eddf1fbdd55bfb00051d3d4287ff3592e3a03898a0a5a54856ce9",
+        "size": 9187,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/target/classes/org/apache/commons/csv/CSVRecord.class",
+        "sha256": "240243545f5c0eec12ce4535ea0c03eb060955640f077cc5ea5b30de13aac635",
+        "size": 7012,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/target/classes/org/apache/commons/csv/Constants.class",
+        "sha256": "52e76c6d64c5df6c54d7e957f9b6bd0d44534379e21afccd876b5473634163f7",
+        "size": 1233,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/target/classes/org/apache/commons/csv/DuplicateHeaderMode.class",
+        "sha256": "06c9471ca87684b57e29a190e805ed604d828a2e46da8e7c035b4c7c37dc57ce",
+        "size": 1248,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/target/classes/org/apache/commons/csv/ExtendedBufferedReader.class",
+        "sha256": "2cc8b42676d1a0617562023e9e33873000867cf9dacc843a56adef09dd0c86e6",
+        "size": 5158,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/target/classes/org/apache/commons/csv/Lexer.class",
+        "sha256": "a306221db488ab7a6ec9bf2ce1be22937ea53fc7e7977c849d9b529daf0fec07",
+        "size": 8414,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/target/classes/org/apache/commons/csv/QuoteMode.class",
+        "sha256": "865bacdf206d353fbe0b13f87f9ec1b7dedf3751a07fd0af45099e877d254b72",
+        "size": 1281,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/target/classes/org/apache/commons/csv/Token$Type.class",
+        "sha256": "e3d14ac2454ba3aef20df02672cdeba73489cd11cf121ae6a8773c65c41df786",
+        "size": 1348,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/target/classes/org/apache/commons/csv/Token.class",
+        "sha256": "9a7d988bb48a9561625a0b8b1d133fabfdd6f9604c4923d36420d339b82be0f7",
+        "size": 1147,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/target/classes/org/apache/commons/csv/package-info.class",
+        "sha256": "15ab3a5afd0423e332c945f3779e1a8c8c8da160cb9cbba7dc1a8053fc144f32",
+        "size": 128,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/receipt.json",
+        "sha256": "2f6f6632705891e6ecf82a026d797768604c6b8d4bdb7c84136db7b4cdad8ffb",
+        "size": 11306,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/stdout.log",
+        "sha256": "45de6e72566dac6f2ecaad750c2ced8c65e7933ab783ddcb55dd66f79dcb2676",
+        "size": 3404,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/verification",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/verification/receipt.json",
+        "sha256": "1e6039e351b6780c4bad9e97437c3c19fecddf9b9e62662d3113462b8a7ae583",
+        "size": 9352,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/verification/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/verification/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/full",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/full/enumeration",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/full/enumeration/execution",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/full/enumeration/execution/native",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/full/enumeration/execution/native/output",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/full/enumeration/execution/native/output/raw",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/full/enumeration/execution/native/output/raw/mutations.xml",
+        "sha256": "b9f34b9828f3f6839b3a1eeb17df55dad63f2701a22c8ad21ab733ff20b89b49",
+        "size": 521800,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/full/enumeration/execution/receipt.json",
+        "sha256": "77e1b57fc52be0e46995ad781eca60fab4f38ecc0d7715d157e1a77aeeeab5af",
+        "size": 9989,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/full/enumeration/execution/stderr.log",
+        "sha256": "73d8e526f5eccff6e6c29b56e7e90632ba42bc13faa1182904ee13af75d84c3c",
+        "size": 323351,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/full/enumeration/execution/stdout.log",
+        "sha256": "742605d98c4a24de19e7a2d4d8cea4c5dbcc9e6b5d91028f465a74641dc6b1f2",
+        "size": 13688,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/full/enumeration/execution/verification",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/full/enumeration/execution/verification/receipt.json",
+        "sha256": "271a063993a4c29a3f66fd4ecea48bf571a1017ac821ed0ce84e926eaea31a5e",
+        "size": 9351,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/full/enumeration/execution/verification/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/full/enumeration/execution/verification/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/full/enumeration/filter",
+        "sha256": "861470fbefe7c19e494fdca5bde8e2d32c918c7c6f90f7a8fb1a3dfc99b39855",
+        "size": 2724,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/full/enumeration/request.json",
+        "sha256": "5bc3bc34fd4ffee2d1312983978f927de6204e24b8db37ed8c33cf70706fc161",
+        "size": 1783,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/java-mapping.json",
+        "sha256": "4393fe074dfd94af40d985ffaa179f161bc45002e477cd80db2c7ba93d10ca1d",
+        "size": 1995,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/sample",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/sample/mutation",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/sample/mutation/execution",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/sample/mutation/execution/native",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/sample/mutation/execution/native/output",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/sample/mutation/execution/native/output/raw",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/sample/mutation/execution/native/output/raw/mutations.xml",
+        "sha256": "1265c8536c2c012ca734005464ebd91c3b8c52de491858155502e68d37ce8cf7",
+        "size": 325634,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/sample/mutation/execution/receipt.json",
+        "sha256": "93af2817822d46d0dee59e63075487cd559276ab92be81910376a577d38395a0",
+        "size": 9990,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/sample/mutation/execution/stderr.log",
+        "sha256": "103c230ebb11a2a1e0d86a7f422cbdc4136f10c8c65b0d027375b5feb32e854d",
+        "size": 514419,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/sample/mutation/execution/stdout.log",
+        "sha256": "b9bd35faec271304f42a1b5c247af614e5d6fbe881cf3209fb5f75e5e4686e95",
+        "size": 8266678,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/sample/mutation/execution/verification",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/sample/mutation/execution/verification/receipt.json",
+        "sha256": "c7b54990be60c4f341fbdb46de92bdfc8a1b2e4d7c76e9e66653b2cbec1a6e66",
+        "size": 9352,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/sample/mutation/execution/verification/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/sample/mutation/execution/verification/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/sample/mutation/filter",
+        "sha256": "ecfdd64a44c1b195070481283e027db7f61bb9de0ba5fa95d5c29956d6d246f6",
+        "size": 1551,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/sample/mutation/request.json",
+        "sha256": "16a19c1cc8a2d38ff95b2734938ecba0b9fdad0da067b2ffff3015cab188f57c",
+        "size": 1085,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/profile.json",
+        "sha256": "c252a3cbfa879a5d97ab144431c06dd7afdbc244407e601797e72d04225cacc3",
+        "size": 323,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "report.json",
+        "sha256": "10e096717411c708d52910c89864ff8e69784e80be820fd0205a9f036ddeb181",
+        "size": 950752,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "report.md",
+        "sha256": "8c3c312579e7e4e449f47734685616dd7ff0d792c67e612fe8f56d6dd4067751",
+        "size": 6994,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "runs",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/12",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/12/official",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "runs/12/official/reference.json",
+        "sha256": "073d62de069585beeec79cdc3a4dabc5bfe3e00511eda7766738b11332bcb2c6",
+        "size": 766,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "runs/3",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/3/official",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/3/official/rep-1",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "runs/3/official/rep-1/input.json",
+        "sha256": "f7f95bf4f51e50a99dda93d4a1c6fd4b38b597bd1fd43cbf93c10c6309b1d5e8",
+        "size": 4243,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/3/official/rep-1/mutants.jsonl",
+        "sha256": "29a0023d832b0f18b94f95e0732c52067079fe1c6e2c7af0244abfbe3eb2ad62",
+        "size": 647191,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "runs/3/official/rep-1/native",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/3/official/rep-1/native/pit",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/3/official/rep-1/native/pit/execution",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/3/official/rep-1/native/pit/execution/native",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/3/official/rep-1/native/pit/execution/native/output",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/3/official/rep-1/native/pit/execution/native/output/raw",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "runs/3/official/rep-1/native/pit/execution/native/output/raw/mutations.xml",
+        "sha256": "0c1d163e6243977e023bc51524a871eaf6576fa58ed36ccb49627bc6fb4a8e71",
+        "size": 653258,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/3/official/rep-1/native/pit/execution/receipt.json",
+        "sha256": "8e2622d20d99076b76b6ca7f133502d826de8a6ddda958ad55a0a8a1563dfd9a",
+        "size": 9990,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/3/official/rep-1/native/pit/execution/stderr.log",
+        "sha256": "4f96299f781593d4367ffcd1907be4a72f4a6085a75e5442e32bddaf44d4e412",
+        "size": 705352,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/3/official/rep-1/native/pit/execution/stdout.log",
+        "sha256": "e0e0f19d366e655f345e1b76edf930ddae455a0a0aef6a1916ffe45ff3c2323e",
+        "size": 21196837,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "runs/3/official/rep-1/native/pit/execution/verification",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "runs/3/official/rep-1/native/pit/execution/verification/receipt.json",
+        "sha256": "9c42aeb765986b32b196b36c56d4d94414ceb9d354f513b6e2f9ffe910c4d53a",
+        "size": 9350,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/3/official/rep-1/native/pit/execution/verification/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/3/official/rep-1/native/pit/execution/verification/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/3/official/rep-1/native/pit/filter",
+        "sha256": "f469fe240fe2355ac3b042270e7e4ae14646b2d2ba23bbcf340df5b26629f778",
+        "size": 2363,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/3/official/rep-1/native/pit/request.json",
+        "sha256": "03f6e63a7317230a2e98c18bd360f967a20e7ebfe573e2448584be11ab76dff8",
+        "size": 1568,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/3/official/rep-1/result.json",
+        "sha256": "59f09abf640ffd5d66b9edf5b554c3bc33b26fc859496fd7df7f72c54a9134f2",
+        "size": 909,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/3/official/rep-1/timing.json",
+        "sha256": "fb9fd86f13df2513283314d3c5200bb324e3294becf0313b5ed45b623c874a8a",
+        "size": 126,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "runs/6",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/6/official",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/6/official/rep-1",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "runs/6/official/rep-1/input.json",
+        "sha256": "e1586196aae75a3649d9d8e8f06a19e113757c4d6cde9f74bb3c7192ab6114b8",
+        "size": 4302,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/6/official/rep-1/mutants.jsonl",
+        "sha256": "47d306e618ae8f6e956b4170a54059bb856fcdc18b719f501f2e9170eb7d3a07",
+        "size": 647195,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "runs/6/official/rep-1/native",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/6/official/rep-1/native/pit",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/6/official/rep-1/native/pit/execution",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/6/official/rep-1/native/pit/execution/native",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/6/official/rep-1/native/pit/execution/native/output",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/6/official/rep-1/native/pit/execution/native/output/raw",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "runs/6/official/rep-1/native/pit/execution/native/output/raw/mutations.xml",
+        "sha256": "e7a9ef8b4109d626dbb0733a84e009943fac4371a8c213a9d66b06bfdc9deade",
+        "size": 653103,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/6/official/rep-1/native/pit/execution/receipt.json",
+        "sha256": "5d6749dffea09ea9ae24b94573fd2e48abf7b44378f993282f5c429ca9732a87",
+        "size": 9990,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/6/official/rep-1/native/pit/execution/stderr.log",
+        "sha256": "f9e3d43fba1bf9f25e1e7bf043d30f2988d73f0bc704e8defb6d568351d3039a",
+        "size": 704596,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/6/official/rep-1/native/pit/execution/stdout.log",
+        "sha256": "e65e68faa355c608c8f96013af673c27e5a57d482f0cbd766bdfd0609e6ab90c",
+        "size": 21196031,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "runs/6/official/rep-1/native/pit/execution/verification",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "runs/6/official/rep-1/native/pit/execution/verification/receipt.json",
+        "sha256": "2e120350defc873c31bc135e8efff93a8a772741afdddd7f7c708440264ad6a2",
+        "size": 9352,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/6/official/rep-1/native/pit/execution/verification/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/6/official/rep-1/native/pit/execution/verification/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/6/official/rep-1/native/pit/filter",
+        "sha256": "03c02de837b934201453473acc41c84b8d7652d2822df439a5be87a2c25b0e37",
+        "size": 2429,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/6/official/rep-1/native/pit/request.json",
+        "sha256": "08a66c8368209e4dd417f132ca0f920ed14106db07ed3d99c3a53de4aabf9fc1",
+        "size": 1608,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/6/official/rep-1/result.json",
+        "sha256": "ae34140c050baf2f7415060ba272d19485905c98995eadb51077241814827340",
+        "size": 908,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/6/official/rep-1/timing.json",
+        "sha256": "7e873342453350c66f65655bf2a24bee61cd1a825829ab63b9b801d63dc765c3",
+        "size": 126,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "runs/9",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/9/official",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/9/official/rep-1",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "runs/9/official/rep-1/input.json",
+        "sha256": "0d97a190fcc9c8f342cd59565134b59ffced2d1955fbb0cd804c4654f540a64f",
+        "size": 4430,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/9/official/rep-1/mutants.jsonl",
+        "sha256": "8d36f0ab16b439cbd2daab20203edc6f9a1ddfcfe3532ca3b65fac8e6b76861f",
+        "size": 647195,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "runs/9/official/rep-1/native",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/9/official/rep-1/native/pit",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/9/official/rep-1/native/pit/execution",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/9/official/rep-1/native/pit/execution/native",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/9/official/rep-1/native/pit/execution/native/output",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/9/official/rep-1/native/pit/execution/native/output/raw",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "runs/9/official/rep-1/native/pit/execution/native/output/raw/mutations.xml",
+        "sha256": "901b0bc2cc4904120e26952dea45f6eeec7166a74e9bd93b81e447c08a885238",
+        "size": 653680,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/9/official/rep-1/native/pit/execution/receipt.json",
+        "sha256": "ec80c2bd0cbf7c4662f60b53531d483ab89640f9cb72285ed9dc3d02c38f0388",
+        "size": 9990,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/9/official/rep-1/native/pit/execution/stderr.log",
+        "sha256": "267b424c657cc11fb13f284c6cc083165d89b6655cdcf43a0940fc8f623ff38e",
+        "size": 706325,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/9/official/rep-1/native/pit/execution/stdout.log",
+        "sha256": "1ae8b37d979ff56116a0517c763b0ff13666c305d00c4a4a3c15d6f08745a784",
+        "size": 21196981,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "runs/9/official/rep-1/native/pit/execution/verification",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "runs/9/official/rep-1/native/pit/execution/verification/receipt.json",
+        "sha256": "5a5e08bacfe54661cc9381955659a1eb56436b240b04c8c6df6a7ec5ff1b077c",
+        "size": 9352,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/9/official/rep-1/native/pit/execution/verification/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/9/official/rep-1/native/pit/execution/verification/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/9/official/rep-1/native/pit/filter",
+        "sha256": "fb7d9f229cb4d4f1bd8bfb4838eac76d7bd5b0c5e3b56647cb12f294939b5099",
+        "size": 2581,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/9/official/rep-1/native/pit/request.json",
+        "sha256": "128a4fb659eb81b84c09b13942704df6ed7a2ddaaebb198dab94d18bf9dedd10",
+        "size": 1698,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/9/official/rep-1/result.json",
+        "sha256": "b152b9b71a68301b27d6aad4d99b7deb04f0ba5d9c7d4d05d2f539cf3a305d11",
+        "size": 909,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/9/official/rep-1/timing.json",
+        "sha256": "3fcbfaf6fb768b7fd763cf5e09bbdadd9f48b81949ed5c2ab128963e37f3673e",
+        "size": 126,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "runs/full",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/full/official",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/full/official/rep-1",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "runs/full/official/rep-1/input.json",
+        "sha256": "40d493be86dd4a4869af299dd8f8ddbcc83805d5c245c1cf3fde49ed0d27832b",
+        "size": 4557,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/full/official/rep-1/mutants.jsonl",
+        "sha256": "e85dab6375c089eac8037f28436af05610facbf88eb9b3379479a6c2933f92cf",
+        "size": 652651,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "runs/full/official/rep-1/native",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/full/official/rep-1/native/pit",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/full/official/rep-1/native/pit/execution",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/full/official/rep-1/native/pit/execution/native",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/full/official/rep-1/native/pit/execution/native/output",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/full/official/rep-1/native/pit/execution/native/output/raw",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "runs/full/official/rep-1/native/pit/execution/native/output/raw/mutations.xml",
+        "sha256": "17cbdd1597cf9e186d25bbafc754ec85d38d4ecc05984ceeaa78e3fbc32f5572",
+        "size": 653071,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/full/official/rep-1/native/pit/execution/receipt.json",
+        "sha256": "718bb1628938cd9f252a7b63ee40ba0b4d1a0b9710a4a76a952ea864899ffffe",
+        "size": 9990,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/full/official/rep-1/native/pit/execution/stderr.log",
+        "sha256": "586597bf4d798ac57daf87c326a7c67b7553759cf11ee1ed597a35ac872f6f91",
+        "size": 704852,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/full/official/rep-1/native/pit/execution/stdout.log",
+        "sha256": "86f64a439a43a2a4afe4d32dbab11169a1f998268c5fc9337a1ce98173b769db",
+        "size": 21196375,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "runs/full/official/rep-1/native/pit/execution/verification",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "runs/full/official/rep-1/native/pit/execution/verification/receipt.json",
+        "sha256": "4dbabc3d16041227e433a05cb2375f51e091a3d1749860d202c5283233f94e4b",
+        "size": 9352,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/full/official/rep-1/native/pit/execution/verification/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/full/official/rep-1/native/pit/execution/verification/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/full/official/rep-1/native/pit/filter",
+        "sha256": "4a37777a2c14a8a83ae2262c342e3de3ce11e942c1dbb1618824cd3b24c9a95a",
+        "size": 2725,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/full/official/rep-1/native/pit/request.json",
+        "sha256": "65fadb02c63b632d18cc3bbea592e7f1388cc56b775a2b1b7e501fce02197d2d",
+        "size": 1784,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/full/official/rep-1/result.json",
+        "sha256": "f51b26c4a37ce05811fd6e73dd6768c7c5fb324299dccdf2e59bebe9e962a704",
+        "size": 921,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/full/official/rep-1/timing.json",
+        "sha256": "0233d15ae614619d0604982b022fa67243c03ad7c0abf93990579ec42688322b",
+        "size": 126,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "scopes.json",
+        "sha256": "2fdb1ab51d21d99e35e8353e89e333f53de9fb59419e69c9c44954390ec893fb",
+        "size": 17044,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "summary.json",
+        "sha256": "38b2e0b8c9080f2717d8b1970f3517b7c37512390036a30a8b44cea95191ea49",
+        "size": 4459,
+        "type": "file"
+      }
+    ],
+    "reproduction.tar.gz": [
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/__init__.py",
+        "sha256": "c195c2d8ab60303dbf1df6e47639908b6b4ce97f68d82110f9b5d26bb7a2ace6",
+        "size": 81,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/__main__.py",
+        "sha256": "efddf35c936c8159ed638d1b52b35ac330ca4a107f82e70dc48ce29415902574",
+        "size": 150,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/acceptance/__init__.py",
+        "sha256": "f18807cc16e7c4ed02cad7792b4557ff5c1da0970a4ec5d556e9f497ae2f48cc",
+        "size": 36,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/acceptance/candidate.py",
+        "sha256": "8b09278069c23556ec9cc938c59367dc7e0d98280a10bb4f7806d693efcecfab",
+        "size": 7446,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/acceptance/conditions.py",
+        "sha256": "db160c1864b5997abe59f75440a1c448ebe0cd765f5f86822b4f436fbeb5da67",
+        "size": 9734,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/acceptance/corpus.py",
+        "sha256": "51b495d2392b9606c58e2a89eb308f38097d73fcff15f6379e46ab6ac4623894",
+        "size": 5331,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/acceptance/decisions.py",
+        "sha256": "6e012ae1e6a5d2761fc3fdd13a0b436786207713f70695afc6cb57aa86e92de4",
+        "size": 7974,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/acceptance/models.py",
+        "sha256": "19f84bd56089ab41beb692fde733600e1ce3b97dcfcb996f3b8387a4555b01c6",
+        "size": 188,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/adapters/__init__.py",
+        "sha256": "56263707182565af090d39e3db8c2ad82f414e47a1581b8dd2dd5aed225784ce",
+        "size": 34,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/adapters/cosmic_ray/__init__.py",
+        "sha256": "bac65d0debaa2ae9ad29a87761f2c0051806b85e01b03bc008dc46460f4f409c",
+        "size": 36,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/adapters/cosmic_ray/audit.py",
+        "sha256": "7073ef4cdf431d9a0ca27b85ce6196b07b72135099bcd123de424b4485206173",
+        "size": 9442,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/adapters/cosmic_ray/capabilities.py",
+        "sha256": "602b6df766f2645a37b813402c0deeedf774befcbedcd8d54d95c12d43d2ce9b",
+        "size": 4771,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/adapters/cosmic_ray/configuration.py",
+        "sha256": "23570ad0efa38d165d7fbd267fdac54f7ab7876b646e230901dce97d630cfe1f",
+        "size": 5147,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/adapters/cosmic_ray/execution.py",
+        "sha256": "9c80eca39affe53b7d618f0e9ddd3e31b72cce515e045785083075a67e9d7273",
+        "size": 10514,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/adapters/cosmic_ray/mapping.py",
+        "sha256": "f50a07b46b457159ebaa970ca537d8d67b1fd624ebdb80ca3a6f0e1b61048105",
+        "size": 2899,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/adapters/cosmic_ray/models.py",
+        "sha256": "07bca6860f1c3d4f047befb402b7a8d5470a821b6b572dab61c3c362d30d7100",
+        "size": 455,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/adapters/cosmic_ray/timeout_observer.py",
+        "sha256": "9684cfa16e6fb20e466d45f2fac866d256d4b7e54b0256360f8e32a4718a98d9",
+        "size": 8816,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/adapters/pit/__init__.py",
+        "sha256": "02a024bf8f3e449044e5fbca6807a1cb745635b70fc7ee346a052216e5ba2bc9",
+        "size": 29,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/adapters/pit/audit.py",
+        "sha256": "26060b891634cba317f293ca03d2900873969f916f679b28a95c88e9d175eecb",
+        "size": 10833,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/adapters/pit/execution.py",
+        "sha256": "4b8b22a4269a640caea323b82540609be70b38608568764c168728afbaa871ec",
+        "size": 2678,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/adapters/pit/filters.py",
+        "sha256": "bbdc16ba62439a72fbee070f5caf6ae353d8d2155a7690cc3a97c4e93e8e5d2f",
+        "size": 6555,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/adapters/pit/mapping.py",
+        "sha256": "b0c839ea194c7468ea0dc5475e47e78a6dc910c5010024e2b5020dd4bc5bc65a",
+        "size": 12704,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/adapters/pit/models.py",
+        "sha256": "0ce362d75fa704698ea2641d59a22330e738a3c713af63aa9428dd9fd9ead492",
+        "size": 1297,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/adapters/pit/parser.py",
+        "sha256": "5d1ea775ce51e1edcdf8adad817e235aa51e14fd99d6c3a4ac67b26f7521e5bb",
+        "size": 4580,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/artifacts.py",
+        "sha256": "2a3fa46bb4796879e3cb3997719b5882af4cc961f31a55ba57eef7392c4b0f27",
+        "size": 281,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/aws_vm.py",
+        "sha256": "b956afd97c149a85bfb5f95db5a623dc15ecab877456581b575d13a61255bf86",
+        "size": 450,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/baseline.py",
+        "sha256": "17e2c25f4b7b8598a094bdc617c8353935ba700727bafedb4cea2864b8ab71c9",
+        "size": 252,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/cli.py",
+        "sha256": "b00a93675758b3c58f69cc12f953ca8738c9a55b1d3f94c1910658a0c2305174",
+        "size": 9428,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/config.py",
+        "sha256": "e1ee0c150613e3d0dbf4d2cc1f8dabee37485c789521cdfd3134052c9166b16d",
+        "size": 409,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/configuration/__init__.py",
+        "sha256": "ea00f164b4877ccca8d0e9776e8224a617a4d853faff19aa7a5ceb8f34a48d58",
+        "size": 39,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/configuration/config.py",
+        "sha256": "9264037d8f4833690d0b55ec0dc1bbb189abea16f69c33caeb95d85bb0c05795",
+        "size": 10717,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/configuration/profiles.py",
+        "sha256": "ce66e0cd9676fb43af35f3a07e755156d4aa61d6bdd88487b7e0c524ba88bfad",
+        "size": 4850,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/corpus.py",
+        "sha256": "818eadd6f3c41cec000e5699b6e55d24b4d03ec3e54c48079defc79102b52f91",
+        "size": 546,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/cosmic_ray.py",
+        "sha256": "0c6769ac1647dd3bc0f6d135c1cc539bc9e37ca29864a7466425543c7ba41f98",
+        "size": 807,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/cosmic_timeout.py",
+        "sha256": "9083b3fb3eec3b0d8c06a98e0cb86ba29b6156ac2396d36caff414309516f084",
+        "size": 270,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/evidence/__init__.py",
+        "sha256": "e847e39af8781f060eb9e0efe65b742e8640c42fed4bcf26949d87e46ec6b12e",
+        "size": 34,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/evidence/artifacts.py",
+        "sha256": "2bb8b1bf618adb0d2bd6952951a30478b6b4706906dd553cc6f477aeab669c59",
+        "size": 3365,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/evidence/paths.py",
+        "sha256": "b5ecb3a1796ecc65c525d2df873aab3e958a0c294b61a25d32be773438e0dd4e",
+        "size": 2159,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/evidence/run_receipts.py",
+        "sha256": "80318cc2af44ff0de9d2dc0d29534bffe64104691dded97199883791cddcd7e3",
+        "size": 2015,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/execution/__init__.py",
+        "sha256": "735f24a7d2b517dec26771fbd6e9f2e3a64998ef5130152eb04740af31439463",
+        "size": 35,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/execution/baseline.py",
+        "sha256": "3bbc73f33e0809a72d1e71c619614916fd4c289aa4c2509a2d819c29138ec7e6",
+        "size": 9343,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/execution/conditions.py",
+        "sha256": "b1e2ce6d0eec98f017aae6aa1772c40fac7dcba3cda3846ed0aa36ea12fd7308",
+        "size": 4762,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/execution/contracts.py",
+        "sha256": "73a13235dac989ea509e16334d5ba603831fe6a4958b5700638461e626f486d0",
+        "size": 1709,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/execution/models.py",
+        "sha256": "b9de9def4237ef947961e360ddb1369f537da1845d5f843d94332e78e0705ced",
+        "size": 450,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/execution/oci_executor.py",
+        "sha256": "9e1173fa8af6363d619d9d3318c9f1e7469a5a2e2c249b8e1a1e5043dd5dbe9b",
+        "size": 18475,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/execution/prerequisites.py",
+        "sha256": "83c720a5c518a5f77918f93d782aa444b69938fd9d3d7328e0ebc50cb12796d3",
+        "size": 5292,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/execution/qualification.py",
+        "sha256": "b1056934d675b37988d710d6c8364266c426166c5c15f474b7d8a43c5795ea79",
+        "size": 8528,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/execution/qualification_audit.py",
+        "sha256": "64d0e78857305c1f7c191ca85347db02c4de3620a8dfdb82878faff00ae5a25f",
+        "size": 8635,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/execution/qualification_entrypoints.py",
+        "sha256": "6232194aeb4d9e87a416651080e97988359194262c0efb1b95cc298a82fd3042",
+        "size": 2197,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/execution/runner.py",
+        "sha256": "82f8efd8892cd3f21d4ec0d6a8167ed5deedb8f38cc1cc4076e606f02427c951",
+        "size": 5364,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/execution/samples.py",
+        "sha256": "331ae1de5954654e13ab216110ed4187b086dcabbc22b521acdaa1e13e1f4869",
+        "size": 2631,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/execution/workspace.py",
+        "sha256": "539e3adc8d2c01cc45df55b092276a57ca777be3967745263d1d395286abb7d8",
+        "size": 2694,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/history/__init__.py",
+        "sha256": "fc886dace32bfc41699a4086977fa90a719bc7b8ec85e947058dcb6c7160816c",
+        "size": 33,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/history/git.py",
+        "sha256": "a6555b2b8412e233e007120777c96bf47e2f7da7e9bfa2c9acb6a6ce092b5f06",
+        "size": 16409,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/history/models.py",
+        "sha256": "9082bafb25a2ed4299c148d34cea4224fb499d49eb3a8334b1b1da0bcf3ac9eb",
+        "size": 2877,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/history/scopes.py",
+        "sha256": "24f4611283b399c5fe903ff0ca5e72c37ae92e79885305c6df6f6f6834b7aaaa",
+        "size": 12864,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/history_scopes.py",
+        "sha256": "75f449cb520a095fcd825f382ce7defa235dee7393db2f2cdcdee43281b92560",
+        "size": 1130,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/infrastructure/__init__.py",
+        "sha256": "810664e2a3c85bee5c8cbb9647024116aa99a299ad1ad748d2b179c7b9eca9ef",
+        "size": 40,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/infrastructure/aws_s3.py",
+        "sha256": "35fbcf14c2c1a60178d0a0e58807bb4ac3a7941e93ec47c469afe8838af72652",
+        "size": 7056,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/infrastructure/batch/__init__.py",
+        "sha256": "ded20c4f76dc122ee43968861e323ee355191fbac68be5e6894d2172cb21fb20",
+        "size": 81,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/infrastructure/batch/bootstrap-batch.sh",
+        "sha256": "29122f574498eabbf95f81982e36c21918f8db8ddfde28468465ff44c7dc8dc2",
+        "size": 1353,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/infrastructure/batch/bootstrap-vm.sh",
+        "sha256": "3492f71a4f0588650f4f1ef21ff9765aa8fcb748e441c34fc5c8f672a9ad0cf9",
+        "size": 1423,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/infrastructure/batch/cli.py",
+        "sha256": "c555593a70a87b77abecb014d0b7270237b71e60ba1a120a229a1138087bffff",
+        "size": 4896,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/infrastructure/batch/common.py",
+        "sha256": "93d9efdc9520333f078a98ce05505e44cb74379273c74d8f230a19c01c1a8924",
+        "size": 3052,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/infrastructure/batch/dispatch.py",
+        "sha256": "554a555901ee9de3df69bc4e62240d14fba7caaa4d3ca8565b58a60a54b91b03",
+        "size": 5436,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/infrastructure/batch/ec2.py",
+        "sha256": "02ae7406258296bf934986384f8c1ab3b4a29fecdf72b875bf4772f270e16240",
+        "size": 9494,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/infrastructure/batch/monitor.py",
+        "sha256": "587244ad1c97d48db44055968331c2cd7a1ffcd8fae70bbd4b950fe50249f411",
+        "size": 4784,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/infrastructure/batch/plan.py",
+        "sha256": "8e6fbbfbb8a461057d693e60f2c45c8bcaf8f289572c3f9c409fd454d9f2e30b",
+        "size": 10875,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/infrastructure/batch/progress.py",
+        "sha256": "1b7915659c4f518a0ced627537f77f9b64da36bf447574cdf97ff100c747eea6",
+        "size": 4430,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/infrastructure/batch/worker.py",
+        "sha256": "978c81885dabb3ad915177d1683537b8118d00510023791d13428f612559f40f",
+        "size": 13880,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/infrastructure/environment.py",
+        "sha256": "524054020572b7f6acf4b1a97f4c37a81a7f7201398a474b1b643f384c3aae33",
+        "size": 3659,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/infrastructure/launcher.py",
+        "sha256": "d974c67ccfadd89d8bf7bcc099ca18735a722249d607f15468cf39db4ec3295e",
+        "size": 7784,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/infrastructure/package_transport.py",
+        "sha256": "4119c7ece53acbe9bba4f3ef7bf12550428a3d59667a4bbf5d08a40f93fb35df",
+        "size": 7142,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/java_mapping.py",
+        "sha256": "a63062f9ff6f878581e68d5ea9add00cda654aca83379f60aaa15e0be1c96821",
+        "size": 323,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/oci_executor.py",
+        "sha256": "491bbbecf32df034b6baed4c16e3318903c48a4f989bee2a5fa381159df83390",
+        "size": 268,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/paths.py",
+        "sha256": "3ec55f0ed25b4432de77ab0274b2f4fc1f4af80990c2788741a06c6b844ad091",
+        "size": 193,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/pit.py",
+        "sha256": "15f11755ffcb76c58175e63e41643fe96cfa7d16b23a35792d39cb1e02dc45b9",
+        "size": 692,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/profiles.py",
+        "sha256": "689713d35ebbd908baff04cad88551c8b7f98aecf5166a716f81d4db010481ef",
+        "size": 223,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/profiles/cosmic-ray.json",
+        "sha256": "f8c7f655a9e28303ed4d8354a05ec08f5b42cacb140b0f6d3b4ea7a99acac5fc",
+        "size": 2413,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/profiles/pit.json",
+        "sha256": "155d4e7eac2f61c8eef04a8881a4b4b59e4a2a4c20fb05598da44df1db72f605",
+        "size": 2478,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/python_mapping.py",
+        "sha256": "fb3b44aa553e31997cf89e4d8e849d6fdf7672fc6d69b067fe4613a53da1f379",
+        "size": 209,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/qualification.py",
+        "sha256": "d3a1c11bedd8355472341078422e6fdd009c2ffc7e43a3d0361d08b3d40f68e5",
+        "size": 527,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/report.py",
+        "sha256": "515829219c25a6091496cdbb568e2f79f6a533c9320962377677871198d53e37",
+        "size": 681,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/reporting/__init__.py",
+        "sha256": "250f7789ce22313d815988c278c2288ac3ad962996cfdec3dd44e1effc762ac0",
+        "size": 35,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/reporting/comparison.py",
+        "sha256": "0fee2d549bcc298d091136ce9f1556248a9a77f39161d23e1df42c7707c5992d",
+        "size": 3409,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/reporting/conditions.py",
+        "sha256": "5b53b432e8a41bf0f0ab03e6292f24f4cc806f01f7b3e705fd0383d6e7fc63ae",
+        "size": 8649,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/reporting/document.py",
+        "sha256": "8daedfa9aae8bd110b61246c79bf353a1a3030afa51b0657833052c9a84b3dcd",
+        "size": 4294,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/reporting/models.py",
+        "sha256": "708e3663a734b5d7087cc45dbb6a7b8f13bc2192b9fb4a2eac3eb1b45faa1a4b",
+        "size": 166,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/reporting/reading.py",
+        "sha256": "19131f12b6927181913a57c1d5ee43b1cb57075c27d1e479ae3cac20391c350f",
+        "size": 1177,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/reporting/rendering.py",
+        "sha256": "f110ab92cc3352e54d6f56d42be79ff47d9608feb1591036de4b65c73a3b8c0e",
+        "size": 3100,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/reporting/report.py",
+        "sha256": "8d04bf815cb9fddd8f2c9c1ad0ecdf027e05bb45334c71ce3d3e65f240f33d2b",
+        "size": 1677,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/reporting/summary.py",
+        "sha256": "0c418c880e67a298be2e3b12754e64c3510c15e5fa0c95dfebd481b62c830a4b",
+        "size": 2347,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/reproducibility/__init__.py",
+        "sha256": "94ea64fbc2450c3d9e0cdc0e3466c736f3c2a8b252c521a087a9995c6a05aeec",
+        "size": 77,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/reproducibility/archive.py",
+        "sha256": "32e0c939f231422a5ca512eb563d1820ce971c91982006d1c0fb3dcca15dafba",
+        "size": 4953,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/reproducibility/catalog.py",
+        "sha256": "e5e1791b9ea636bb318270baaf875fe581ca32e8cf5d1a98cedb97127251e3bb",
+        "size": 4455,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/reproducibility/manifest.py",
+        "sha256": "658b01e8785b3e1a49abca21b92403e9a4bc83e76ff593ad9481d1218e24f17e",
+        "size": 11886,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/reproducibility/package.py",
+        "sha256": "8dbe790d1f90abc9f1d1a606600b619c62027db519e42578427cca74650262a6",
+        "size": 16256,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/reproducibility/restore.py",
+        "sha256": "db463a9543c7cdb78200936e5b0ad243b7353033b5e2d1885fcfe3d97c669b4c",
+        "size": 9130,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/resources.py",
+        "sha256": "2b6233c6acfa223d100a78b8965ce9820a99cef4124b543c4fa059495facdf03",
+        "size": 2120,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/results/__init__.py",
+        "sha256": "53ef732376e2d07c21b782cf5f7269ba0087ce7a98143652e22c5f288138d091",
+        "size": 528,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/results/models.py",
+        "sha256": "515bb5c5a1f5270f09bdc1b2c3419b3ff0d5c1bb498d7186dedb9deeea2aacdc",
+        "size": 693,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/results/normalization.py",
+        "sha256": "211b97c96890ee68bc24270f64866fab163b97fae723de1a017fd9bbcc5934ac",
+        "size": 3892,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/results/records.py",
+        "sha256": "915e65bf9d9cf0e8b6582e6518136335fc972889bf100824dd4d6c98674f96bf",
+        "size": 3722,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/results/statistics.py",
+        "sha256": "03d3f99db51ad0905cb5f18a4f5e2bcf735ba2604b1f2c330c57361782af000f",
+        "size": 1045,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/runner.py",
+        "sha256": "85dcd35f7d3159bcfa1c7fc5b2f9b823fb8d7aeeabfafbe7b85de464bd6dfac7",
+        "size": 579,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "images/tool.tar",
+        "sha256": "a2193de7751f7131d307a458a48594cbf2c7aff55dbb1aed0a2d6b96bc22e454",
+        "size": 442920448,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "repository.bundle",
+        "sha256": "633b5655949a502ca1ac1520b7521622145eb074f802ae2b25f9d177736b7426",
+        "size": 41409716,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "workspace/build-context",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/build-context/Dockerfile",
+        "sha256": "03608ce29801d3162d88c50ced6c5b694ef553e256453d3dee1ffc027f254bce",
+        "size": 946,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/build-context/pit-pom.xml",
+        "sha256": "7fef6035b6d885d286f73ea1642eccde5b67b5e24c49b756042d6f33772d238e",
+        "size": 22455,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/build-context/run-pit",
+        "sha256": "64ddae38e04101172084c81e58ca7626c0061751379a868521908c4bd86a085d",
+        "size": 100,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/build-context/source.tar.gz",
+        "sha256": "a9220169d47d0b61e80a3b4cd6e238848aba3235a82832f6f386c3445b268c6e",
+        "size": 37011464,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "workspace/collect-control",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/collect-control/collection-decision.json",
+        "sha256": "5ad61637c0eee2f9202df592aaf61a6f70478aebce13008da1051434c8c624c9",
+        "size": 1273,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/collect-control/configuration.json",
+        "sha256": "1be23e1593ae22d3ebc6855dd07ac87f04dc5de627fb55ecb1b38fb75b767516",
+        "size": 1084,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/collect-control/environment.json",
+        "sha256": "007e43f402866a92493a97d9c10618a1cf7945be0e52439aca2a456949292279",
+        "size": 697,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/collect-control/report.log",
+        "sha256": "2dcebd7636c7f9af5d5a4dfc399e8e1d73c44d92517246f40ce4cb839635147f",
+        "size": 301,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/collect-control/result.json",
+        "sha256": "e3747944eb6c0f93837dd6dc0f368bea4c9bdd4ca84274b6b0d48617f8dd003e",
+        "size": 2117,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/collect-control/run.log",
+        "sha256": "72bb55ee919f76227577fb3078c5625f8720f9d292c6c094d36eac12fa1712e5",
+        "size": 170,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/collect-control/status.json",
+        "sha256": "36e424803b0b54ef01a1c912293b90c00dd541154c736ab1e4a0a09b199fcc91",
+        "size": 2117,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "workspace/dispatch-control",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "workspace/dispatch-control/aws",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/dispatch-control/aws/bootstrap-batch.sh",
+        "sha256": "29122f574498eabbf95f81982e36c21918f8db8ddfde28468465ff44c7dc8dc2",
+        "size": 1353,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/dispatch-control/aws/bootstrap-vm.sh",
+        "sha256": "3492f71a4f0588650f4f1ef21ff9765aa8fcb748e441c34fc5c8f672a9ad0cf9",
+        "size": 1423,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/dispatch-control/batch-plan.json",
+        "sha256": "c92da02d904f55c170a49e49d57c5aace9a39fcd687b2f6726f3f8145ee9b21b",
+        "size": 1369,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "workspace/dispatch-control/documentation",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/dispatch-control/documentation/architecture-pt-br.md",
+        "sha256": "b443e1a435fa43ad007a732b2c6f52b03416042cb44ffd97f6de37b875078b26",
+        "size": 3304,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/dispatch-control/documentation/automatic-decisions-pt-br.md",
+        "sha256": "204f6fcc417fb28c821dfa9a854fa8babacda637576ba246e5fb03c87ff234dc",
+        "size": 1235,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/dispatch-control/documentation/aws-vm-pt-br.md",
+        "sha256": "d28b58294d8a134d83d0647169bd5d4ece51fdb25ade629fefe8655bd1f23545",
+        "size": 1605,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/dispatch-control/documentation/operator-profiles-pt-br.md",
+        "sha256": "a22ef7f9dedf398a1f2ffc56293bd28b920cd60132b9d23ed5dab05c6e13c300",
+        "size": 1790,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/dispatch-control/documentation/optimized-flow-pt-br.md",
+        "sha256": "676e19f5ad0f98d592c69b3c206e4a963422383123c9f2916e33dd24a2b49243",
+        "size": 1777,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/dispatch-control/documentation/protocol-pt-br.md",
+        "sha256": "0caa12bb1819b48e7c603cf05aa777996f9e3cb52b930d90095a78bc6791221b",
+        "size": 3812,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/dispatch-control/documentation/reproducibility-pt-br.md",
+        "sha256": "e05658a56b9c6352cfb4ee516b741c92f8e380e6d70b16050a5ff09066f5b913",
+        "size": 2058,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/dispatch-control/documentation/s3-transport-pt-br.md",
+        "sha256": "ea245bd1d7e6401adc887e5fea92760008fdcd5caebf00dcfb1b9be0cec0b4bf",
+        "size": 1889,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/dispatch-control/documentation/status-pt-br.md",
+        "sha256": "4d22a383bdd04e549451ed22a65a6323488d916bc41825edd6b50d45a91a7128",
+        "size": 1613,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/dispatch-control/documentation/two-vm-coordination-pt-br.md",
+        "sha256": "df6cf84877886f3dadfe0b8ab75479e7ae50ecc4fa8be0504539bf3efc56eba1",
+        "size": 2837,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/dispatch-control/status.json",
+        "sha256": "fa4012ae6d26662a455bf1738a2b749d141994ed46b5540af1490a6c0c5279e9",
+        "size": 50,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/dispatch-control/task.json",
+        "sha256": "bab31eabdaeb85d0c7fd713426c15a7faca924837ebc5eb42687d9cf3c9eebee",
+        "size": 324,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/inputs/config.json",
+        "sha256": "1be23e1593ae22d3ebc6855dd07ac87f04dc5de627fb55ecb1b38fb75b767516",
+        "size": 1084,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/inputs/screening.csv",
+        "sha256": "3376888dc59bd4aa372f291db8eafdb8ac45b2981be445154a4ea65363dce6fb",
+        "size": 770994,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "workspace/prepare-control",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/prepare-control/baseline.log",
+        "sha256": "6e1fda4bd4753f8b9fc07cdf36897856b1fd5b2af7c0c1cf196460e9a90eab04",
+        "size": 157,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/prepare-control/configuration.json",
+        "sha256": "1be23e1593ae22d3ebc6855dd07ac87f04dc5de627fb55ecb1b38fb75b767516",
+        "size": 1084,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/prepare-control/environment.json",
+        "sha256": "007e43f402866a92493a97d9c10618a1cf7945be0e52439aca2a456949292279",
+        "size": 697,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/prepare-control/qualify.log",
+        "sha256": "dfc4426a6596dcf171a197d0a6706788aa6072d8a3372717f92cc0ad1e0c720c",
+        "size": 212,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/prepare-control/result.json",
+        "sha256": "7dec7609bd2b3c7c54a7d5b642a46ab71bb03163d01990dc54a13a45fe1fae3a",
+        "size": 2970,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/prepare-control/scopes.log",
+        "sha256": "6a31fdc71f518ea65b49a30f0a3443ac75d4484a522d65aa635e3136ec902954",
+        "size": 119,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/prepare-control/status.json",
+        "sha256": "b191ba943bad5e8b8c12c12d3e34b2cec963074dd02eb4156d7a5072ce27b93f",
+        "size": 2970,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/prepare-control/validate.log",
+        "sha256": "3708f6daa247c88830f7f89ff7da73ae0068c9a8f24db0543a4875b184ea6b16",
+        "size": 67,
+        "type": "file"
+      }
+    ]
+  },
+  "attempt_id": "attempt-1",
+  "batch_id": "mutation-pilot-2026-10-31",
+  "controller_sha256": "65969658c688782f00b24689728440ee4c6d0a544197d2b095a88ebd6e0c6e31",
+  "environment": {
+    "git": "git version 2.43.0",
+    "image": {
+      "architecture": "amd64",
+      "id": "sha256:61dbc5204fcf0d89e7b2587b5fd75f619b6dd2d6b7fc3dde97e719a45f6f1c97",
+      "os": "linux"
+    },
+    "image_capture_error": null,
+    "machine": "x86_64",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "system": "Linux"
+  },
+  "files": [
+    {
+      "mode": 420,
+      "path": "README.md",
+      "sha256": "b8366654b7a8b1ef5f3f20fa1edd8d551456a40ca3fd935ca05cc066da830dd8",
+      "size": 1908,
+      "type": "file"
+    },
+    {
+      "mode": 420,
+      "path": "decision.json",
+      "sha256": "1117b5eb81165ad36fcfd7b3814b95fc69665ad54ea22e1c914474c1973748fc",
+      "size": 5157,
+      "type": "file"
+    },
+    {
+      "mode": 420,
+      "path": "evidence.tar.gz",
+      "sha256": "c59185618f4037ae7ae1e6b4cfc38e22802fa8f90328fe23ae6a263c13d4bf03",
+      "size": 4741931,
+      "type": "file"
+    },
+    {
+      "mode": 420,
+      "path": "metrics.csv",
+      "sha256": "1c61fed20d17b85ab233425725dc87cf9b2eb5ffcc963339ab7a997801208596",
+      "size": 376,
+      "type": "file"
+    },
+    {
+      "mode": 420,
+      "path": "reproduction.tar.gz",
+      "sha256": "213edeeec402f84b877b26fc48fc315b3cd8df9b129ebb2d05242ecdca9d68f5",
+      "size": 518803695,
+      "type": "file"
+    },
+    {
+      "mode": 420,
+      "path": "summary.json",
+      "sha256": "38b2e0b8c9080f2717d8b1970f3517b7c37512390036a30a8b44cea95191ea49",
+      "size": 4459,
+      "type": "file"
+    }
+  ],
+  "kind": "official",
+  "language": "java",
+  "project_id": "commons-csv",
+  "schema_version": 3,
+  "workspace": {
+    "build_context": "build-context",
+    "config": "inputs/config.json",
+    "controls": [
+      "dispatch-control",
+      "prepare-control",
+      "collect-control"
+    ],
+    "dockerfile": "build-context/Dockerfile",
+    "output": "output",
+    "platform": "posix",
+    "repository": "repository",
+    "root": "/opt/tcc-mutation/mutation-pilot-2026-10-31/commons-csv/attempt-1",
+    "screening_reference": "inputs/screening.csv"
+  }
+}

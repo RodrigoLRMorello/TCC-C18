@@ -15,7 +15,10 @@ mutation-analysis verify-package --package PACKAGE
 
 Only one importer writes the catalog at a time. S3 receipts are stored separately
 in mutation-transfers. Publication of commits and LFS objects is a separate step.
-The collection currently awaits the final project runs. Technical validation
-fixtures are recorded under mutation-validation and are not scientific observations.
+The catalog currently includes the integration pilot mutation-pilot-2026-10-31,
+whose original anchors remain preserved. These observations precede the
+common-cutoff anchor selection and are not the final campaign. Its import and
+restoration closure is documented under mutation-validation/pilot-2026-10-31.
+Technical fixtures are recorded separately under mutation-validation/flow-validation.
 
 See the [reproduction guide](../../../docs/tracks/mutation/reproducibility-pt-br.md).

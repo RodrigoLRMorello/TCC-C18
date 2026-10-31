@@ -1,0 +1,12 @@
+{
+  "attempt_id": "attempt-1",
+  "batch_id": "mutation-pilot-2026-10-31",
+  "file_count": 7,
+  "manifest_sha256": "ce04474f6a6d1a2969b952ca3a66bb77c1bd2738b260cc66359880eb36311a87",
+  "package_bytes": 168849321,
+  "package_uri": "s3://tcc-c18-mutation-150444860789-us-east-2/mutation/mutation-pilot-2026-10-31/httpx/attempt-1/packages/ce04474f6a6d1a2969b952ca3a66bb77c1bd2738b260cc66359880eb36311a87",
+  "project_id": "httpx",
+  "schema_version": 1,
+  "state": "verified",
+  "verification": "sha256-readback"
+}
