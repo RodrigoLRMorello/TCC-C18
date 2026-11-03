@@ -6,6 +6,11 @@ O estudo compara a análise de toda a produção (`full`) com janelas de 3, 6, 9
 
 ## Seleção e ambiente
 
+O corpus preserva os repositórios aprovados na triagem. O critério de atividade
+recente é considerado na seleção dos projetos e não é reaplicado na definição
+das âncoras. Um projeto cuja última atualização anteceda os seis meses do corte
+continua no estudo; sua versão é escolhida pelo mesmo procedimento dos demais.
+
 A campanha usa uma data e hora de corte comum em UTC. Para cada projeto,
 identificar a branch padrão anunciada pelo HEAD remoto, registrar seu topo e
 percorrer a cadeia first-parent desse topo. Escolher o primeiro commit cuja
@@ -38,6 +43,21 @@ O checkout deve estar limpo e conter o histórico necessário. Raízes de produ�
 exclusões, suíte, versões, imagem, comandos, timeouts, operadores e paralelismo
 são fixados antes da coleta. A suíte é a suíte padrão do projeto, incluindo suas
 exclusões versionadas e adaptações explicitamente documentadas nos insumos.
+No Commons Text, a [adaptação documentada](../../../tools/mutation-analysis/projects/commons-text/README.md)
+omite um teste de estresse que exige pelo menos 7 GiB e dois testes de DNS/HTTPS
+externos. A resolução do hostname local é configurada para a JVM sem abrir a
+rede; os 16 testes afetados apenas por esse hostname continuam habilitados.
+A mesma suíte adaptada e o mesmo resolvedor devem ser usados na baseline e em
+todas as janelas. Patches, hashes e justificativas integram os insumos
+reproduzíveis. A exceção não autoriza omitir outros testes com falha.
+
+No Python, o timeout por mutante é definido na configuração do projeto e
+aplicado ao comando completo de testes do Cosmic Ray. No Java, Maven e Gradle
+usam o limite nativo do PIT por teste: fator 1,25 e constante de 4.000 ms.
+Os parâmetros são fixados entre as janelas de cada projeto. Timeouts permanecem
+inconclusivos; baseline, construção e etapas nativas mantêm limites separados.
+O limite temporal não impede falta de memória. Pacotes e lotes já congelados
+preservam seus parâmetros; mudanças exigem preparação e qualificação novas.
 
 Os [perfis de operadores](operator-profiles-pt-br.md) têm uma fonte única em JSON.
 Todos os mutantes elegíveis dos operadores selecionados são executados. Não há
