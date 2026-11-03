@@ -1,0 +1,34 @@
+{
+  "as_of_utc": "2026-10-31T22:53:07.690702+00:00",
+  "scope": "Local technical preparation; no official collection or EC2 launch",
+  "controller_sha256": "d4e634e1c5233b26f9d0dfed513860798030c75918a4effa78dc50e870381b64",
+  "controller_tests": {
+    "discovered": 306,
+    "passed": 289,
+    "skipped": 17,
+    "failures": 0,
+    "errors": 0,
+    "skip_reason": "16 optional native checks were disabled; Git LFS is unavailable in the controller image"
+  },
+  "history_regression": {
+    "before": "historical colon name rejected",
+    "after": "26 history tests passed; artifact path protections unchanged"
+  },
+  "input_projects": 6,
+  "input_files": 40,
+  "inspected_source_blobs_verified": 19,
+  "native_preparation": {
+    "container": "tcc-first-env-native-3",
+    "state_at_snapshot": "running",
+    "volume": "tcc-first-environments-20261031",
+    "attempt": "attempt-3"
+  },
+  "memory_observation": {
+    "project_id": "commons-text",
+    "local_docker_memory_gib": 4,
+    "state": "image-build-blocked",
+    "reason": "Java heap space in TextStringBuilderTest; initial 1 GiB allocation precedes the upstream memory-abort handler",
+    "next_check": "Use the planned 8 GiB environment before changing the suite or recipe"
+  },
+  "scientific_acceptance": "not-evaluated"
+}

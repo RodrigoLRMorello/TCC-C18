@@ -1,3 +1,7 @@
 batch_id,project_id,attempt_id,kind,language,anchor_sha,manifest_sha256,package_path,package_bytes
+mutation-campaign-ready-2026-11-01-a,commons-codec,attempt-1,official,java,315fd72b289a0c47adef636acb637517399a2dfe,b10cb3563dfebb12fdf1d08c20a82f2e40e483fd13ac47589c070b3bbf830c65,mutation-campaign-ready-2026-11-01-a/commons-codec/attempt-1,350451447
+mutation-campaign-ready-2026-11-01-a,commons-csv,attempt-1,official,java,b34eae57d98f48824794f42de504f0a13b19ec9f,b8defa66663087e11b65a3b17c89f6ccfa5be6d1375fbc0d6c51b322ba7670d3,mutation-campaign-ready-2026-11-01-a/commons-csv/attempt-1,516240735
 mutation-pilot-2026-10-31,commons-csv,attempt-1,official,java,33a8b59e82c49b10add9c40c771836a4d54788a9,433fa34feff5cb452b4da5220f25485788175a8de1a2f5454e65fc30ceb3670e,mutation-pilot-2026-10-31/commons-csv/attempt-1,523647073
 mutation-pilot-2026-10-31,httpx,attempt-1,official,python,b5addb64f0161ff6bfe94c124ef76f6a1fba5254,ce04474f6a6d1a2969b952ca3a66bb77c1bd2738b260cc66359880eb36311a87,mutation-pilot-2026-10-31/httpx/attempt-1,168849321
+mutation-python-60s-2026-11-02,jinja,attempt-1,official,python,5ef70112a1ff19c05324ff889dd30405b1002044,5e54b3e9f06fda2ab06cc7c41f7826465da5726283677bd696f8474d70196e2c,mutation-python-60s-2026-11-02/jinja/attempt-1,115453741
+mutation-python-60s-2026-11-02,werkzeug,attempt-1,diagnostic,python,2adaad1ab68312fa46efb07ff072b15b720e2444,efdb7258d9e538d2a9e3c2ed76945bfafb2c9c4c2e04e75d20248d1f185f27f2,mutation-python-60s-2026-11-02/werkzeug/attempt-1,133134925

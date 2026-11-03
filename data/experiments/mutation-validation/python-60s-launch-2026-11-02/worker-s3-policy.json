@@ -1,0 +1,25 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "TransferPython60sBatchObjects",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject",
+        "s3:AbortMultipartUpload",
+        "s3:ListMultipartUploadParts"
+      ],
+      "Resource": [
+        "arn:aws:s3:::tcc-c18-mutation-150444860789-us-east-2/mutation/mutation-python-60s-2026-11-02/*",
+        "arn:aws:s3:::tcc-c18-mutation-150444860789-us-east-2/mutation-control/mutation-python-60s-2026-11-02/*"
+      ]
+    },
+    {
+      "Sid": "DistinguishMissingBatchKeys",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::tcc-c18-mutation-150444860789-us-east-2"
+    }
+  ]
+}

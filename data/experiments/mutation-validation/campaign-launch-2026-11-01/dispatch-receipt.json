@@ -1,0 +1,16 @@
+{
+  "batch_id": "mutation-campaign-ready-2026-11-01-a",
+  "started_at_utc": "2026-11-01T23:30:19.366983+00:00",
+  "workers": [
+    {
+      "instance_id": "i-07f4ca393564f6fde",
+      "state": "acknowledged",
+      "worker_id": "worker-1"
+    },
+    {
+      "instance_id": "i-043c1dfb74ce635b1",
+      "state": "acknowledged",
+      "worker_id": "worker-2"
+    }
+  ]
+}

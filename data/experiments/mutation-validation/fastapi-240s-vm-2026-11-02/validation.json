@@ -1,0 +1,41 @@
+{
+  "scope": "Completed technical preparation only; no official collection or scientific acceptance",
+  "preparation_id": "fastapi-240s-2026-11-02",
+  "instance_id": "i-043c1dfb74ce635b1",
+  "anchor_sha": "45cb2252c737906f37544f5ba6bee0295fb81468",
+  "controller_sha256": "8c2c7720dbf709136a81f8e5445159cfc923afe9793d069b075e46c6886f37e5",
+  "completed_at_utc": "2026-11-02T22:20:27.194404+00:00",
+  "qualification_state": "complete",
+  "collection_decision": "ready-for-collection",
+  "candidate_acceptance": "not-evaluated",
+  "mutant_timeout_seconds": 240,
+  "baseline_duration_seconds": 117.927976346,
+  "baseline_summary": "=========== 4732 passed, 20 skipped, 1 xfailed in 109.78s (0:01:49) ============",
+  "native_checks": 7,
+  "executed_mutants": 18,
+  "status_counts": {
+    "killed": 16,
+    "survived": 2,
+    "timeout": 0,
+    "error": 0,
+    "invalid": 0
+  },
+  "timeout_fraction": 0.0,
+  "timeouts": [],
+  "native_outcome_note": "Cosmic Ray timeout outcomes are identified by the structured observer and remain inconclusive.",
+  "original_checkout_clean": true,
+  "no_active_containers": true,
+  "no_active_tmux_session": true,
+  "image_and_workspace_retained_on_ebs": true,
+  "captured_at_utc": "2026-11-03T00:32:43.779578+00:00",
+  "archive": {
+    "remote_path": "/home/ubuntu/tcc-preparation/fastapi-240s-2026-11-02/evidence/fastapi-qualification.tar.gz",
+    "bytes": 38521832,
+    "sha256": "d1e4c9d9dea5eff1a2b5ee7706e20b8647887da580ac2b22d76d7f6eae0d1720",
+    "files": 1425,
+    "member_checksums_verified": true,
+    "snapshot_verified": true
+  },
+  "instance_state": "stopped",
+  "stop_receipt": "ec2-stop.json"
+}

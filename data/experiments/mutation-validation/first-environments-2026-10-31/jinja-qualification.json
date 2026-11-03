@@ -1,0 +1,30 @@
+{
+  "project_id": "jinja",
+  "kind": "technical-preparation",
+  "as_of_utc": "2026-10-31T22:39:48.076520+00:00",
+  "anchor_sha": "5ef70112a1ff19c05324ff889dd30405b1002044",
+  "controller_sha256": "d4e634e1c5233b26f9d0dfed513860798030c75918a4effa78dc50e870381b64",
+  "image_digest": "sha256:a91bd5e9f51bd63fcc6b4e5658863b38923ba8111c03be627e4838195b289e38",
+  "baseline": {
+    "passed": 911,
+    "failed": 0
+  },
+  "qualification": {
+    "state": "complete",
+    "tool_version": "8.7.0",
+    "selected_mutants": 20,
+    "source_files_tested": 7,
+    "duration_seconds": 822.446101675
+  },
+  "archive": {
+    "path": "jinja-qualification.tar.gz",
+    "bytes": 1104985,
+    "sha256": "8364e3350524b48d8bb89149bbdccf4463f16476d0bf89bbc86c9b7449a071f6",
+    "files": 749
+  },
+  "scientific_acceptance": "not-evaluated",
+  "readback": {
+    "archive_sha256_verified": true,
+    "sqlite_databases_checked": 64
+  }
+}

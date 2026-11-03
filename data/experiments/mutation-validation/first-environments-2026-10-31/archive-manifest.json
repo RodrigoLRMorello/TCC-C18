@@ -1,0 +1,89 @@
+{
+  "files": [
+    {
+      "path": "completed-native/jinja/baseline.log",
+      "bytes": 75090,
+      "sha256": "802a1df5241c83701d30ca4306016062509650545af76a02be923d468b734565"
+    },
+    {
+      "path": "completed-native/jinja/project.lock.json",
+      "bytes": 2831,
+      "sha256": "dcfb2972fbf8befd30e90c99322b4bca950844cb9de19ab1412d1f981f411a90"
+    },
+    {
+      "path": "controller/source.tar.gz",
+      "bytes": 206524,
+      "sha256": "a373f02d188acaedc56fabee4d5048b4df10316cb4fbda496778cc0888cacd03"
+    },
+    {
+      "path": "controller/tests.log",
+      "bytes": 54147,
+      "sha256": "7c3c389c518db9f6da4851eeffcee7f17567992f0722448812daf67c1355a227"
+    },
+    {
+      "path": "dependency-resolution/fastapi/Dockerfile",
+      "bytes": 1140,
+      "sha256": "2903db4c9a93d3a220edd9b9c2a7a6e6d77a2c849823280201700bcea6e6933f"
+    },
+    {
+      "path": "dependency-resolution/jinja/Dockerfile",
+      "bytes": 1088,
+      "sha256": "237872cd8f0274ae905294b0193327f3a8b244d4d04c420a3700ca9020a69f7c"
+    },
+    {
+      "path": "dependency-resolution/werkzeug/Dockerfile",
+      "bytes": 1103,
+      "sha256": "f4d75fb1e6ea1e2d6b50c55708cc855fad34eaaf596814a5ca0cd06b53164ba5"
+    },
+    {
+      "path": "diagnostics/commons-text-memory.log",
+      "bytes": 221611,
+      "sha256": "b5b3db4c03e9a7d6503335aedc58e4812aa1a44d3ddb88ff4d39618a70e2c0c6"
+    },
+    {
+      "path": "diagnostics/jinja-historical-path.log",
+      "bytes": 126,
+      "sha256": "c760527afc7f4068cd2914467ed2be85606e8a68375f51d3460f67ac3eb6c0ea"
+    },
+    {
+      "path": "diagnostics/jinja-root-baseline.log",
+      "bytes": 75612,
+      "sha256": "dfb940634331fa2a849472303a98a128f2866e466f7b2662031b0d25f26908f2"
+    },
+    {
+      "path": "exploratory-builds/commons-codec.log",
+      "bytes": 349855,
+      "sha256": "77a702111be7dcfc186193f6d602c18e63a107fb126477816a5b2b9d9634dd9f"
+    },
+    {
+      "path": "exploratory-builds/commons-csv.log",
+      "bytes": 306631,
+      "sha256": "6bc61a5d8bd0beafd660b6ffc86171a2f32e531b67beaee95d45797abe85703e"
+    },
+    {
+      "path": "inputs/check-inputs.py",
+      "bytes": 2217,
+      "sha256": "5ff4d94acfe85df52b638563d8d448c02279881667d3192383b85e8ca94ff445"
+    },
+    {
+      "path": "inputs/source-checks.json",
+      "bytes": 3183,
+      "sha256": "aeaff17671b09300214bed7a4f4b5cf5b1f8f252151e91b50abbd02a259ca706"
+    },
+    {
+      "path": "native-preparation/run-native.py",
+      "bytes": 3618,
+      "sha256": "e7fc7c2f04405016a618571f63a284837516b72c350d0547241847527c7e30ff"
+    },
+    {
+      "path": "regression/after.log",
+      "bytes": 4406,
+      "sha256": "39aa4af96dfd8ac8fbaaaf0d7203f7c7fbd4d829de71ebac021348dd967aaeb6"
+    },
+    {
+      "path": "regression/before.log",
+      "bytes": 3004,
+      "sha256": "fd14bb6e02384aedb986e17bf93139328ec52304ac617dc2648f3a0f326aee88"
+    }
+  ]
+}

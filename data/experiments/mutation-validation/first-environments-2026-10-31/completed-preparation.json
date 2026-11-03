@@ -1,0 +1,101 @@
+{
+  "as_of_utc": "2026-11-01T01:00:30.406737+00:00",
+  "kind": "technical-preparation",
+  "attempt": "attempt-3",
+  "queue_exit_code": 1,
+  "projects": [
+    {
+      "project_id": "jinja",
+      "stages": {
+        "clone": 0,
+        "checkout": 0,
+        "scopes": 0,
+        "baseline": 0,
+        "qualify": 0
+      },
+      "qualification": "complete",
+      "reason": null,
+      "archive": "jinja-qualification.tar.gz",
+      "bytes": 1104985,
+      "sha256": "8364e3350524b48d8bb89149bbdccf4463f16476d0bf89bbc86c9b7449a071f6"
+    },
+    {
+      "project_id": "commons-csv",
+      "stages": {
+        "clone": 0,
+        "checkout": 0,
+        "scopes": 0,
+        "baseline": 0,
+        "qualify": 0
+      },
+      "qualification": "complete",
+      "reason": null,
+      "archive": "commons-csv-qualification.tar.gz",
+      "bytes": 692157,
+      "sha256": "5354d977f27a2a6269673a83328b38da952b9f9cec746485d55cf112f9a19555"
+    },
+    {
+      "project_id": "werkzeug",
+      "stages": {
+        "clone": 0,
+        "checkout": 0,
+        "scopes": 0,
+        "baseline": 0,
+        "qualify": 0
+      },
+      "qualification": "complete",
+      "reason": null,
+      "archive": "werkzeug-qualification.tar.gz",
+      "bytes": 1793545,
+      "sha256": "0f433d2c95bb414453f459f3599b36d1ecca41a7f1a6eaa8110ce458333fee5e"
+    },
+    {
+      "project_id": "commons-codec",
+      "stages": {
+        "clone": 0,
+        "checkout": 0,
+        "scopes": 0,
+        "baseline": 0,
+        "qualify": 1
+      },
+      "qualification": "blocked",
+      "reason": "unsupported original Surefire exclusion pattern: **/*PerformanceTest.java",
+      "archive": "commons-codec-qualification.tar.gz",
+      "bytes": 555441,
+      "sha256": "ec3a16e2f977101cb4478fc57e349c124c1fbf350d879499d0782d35f95df0b0"
+    },
+    {
+      "project_id": "fastapi",
+      "stages": {
+        "clone": 0,
+        "checkout": 0,
+        "scopes": 1
+      },
+      "qualification": "not-run",
+      "reason": null,
+      "archive": "fastapi-qualification.tar.gz",
+      "bytes": 846,
+      "sha256": "3d4eb35c06561eac2bf9fdee7b0e89ee784b2313027cb258f43fd6481ef791fe"
+    },
+    {
+      "project_id": "commons-text",
+      "stages": {
+        "clone": 0,
+        "checkout": 0,
+        "scopes": 0,
+        "baseline": 1
+      },
+      "qualification": "not-run",
+      "reason": null,
+      "archive": "commons-text-qualification.tar.gz",
+      "bytes": 31277,
+      "sha256": "286f65996ae3043331371ccdaff40bf1e6c5a3a4db256755cd78d4f71f8b65ff"
+    }
+  ],
+  "scientific_acceptance": "not-evaluated",
+  "readback": {
+    "archive_checksums_verified": true,
+    "files_read": 2621,
+    "sqlite_databases_checked": 184
+  }
+}

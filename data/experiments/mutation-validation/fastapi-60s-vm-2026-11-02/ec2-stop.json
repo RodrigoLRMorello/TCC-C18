@@ -1,0 +1,8 @@
+{
+  "observed_at_utc": "2026-11-02T19:44:43.371749+00:00",
+  "instance_id": "i-043c1dfb74ce635b1",
+  "state": "stopped",
+  "only_fastapi_instance_stopped": true,
+  "image_and_workspace_retained_on_ebs": true,
+  "evidence_verified_before_stop": true
+}

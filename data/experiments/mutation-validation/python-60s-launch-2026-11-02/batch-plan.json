@@ -1,0 +1,53 @@
+{
+  "anchor_selection_sha256": "5a3067b091a740ca2e5cf4e9c85ba97446ee73aea5316d209271bcfb4495c2cf",
+  "batch_id": "mutation-python-60s-2026-11-02",
+  "control_destination": "s3://tcc-c18-mutation-150444860789-us-east-2/mutation-control",
+  "controller_sha256": "9e7000ca2fddb98e24b8328d9d547a1e132f00d000a20edb39caffa24673b3fd",
+  "destination": "s3://tcc-c18-mutation-150444860789-us-east-2/mutation",
+  "inputs_sha256": "413ce3a77b9d99489e6b848351d91e99320e703290381625945188cd1b4a6204",
+  "minimum_free_gib": 5,
+  "region": "us-east-2",
+  "schema_version": 1,
+  "tasks": [
+    {
+      "anchor_selection": {
+        "anchor_committer_date_utc": "2026-10-30T14:37:59+00:00",
+        "branch": "refs/heads/main",
+        "cutoff_utc": "2026-10-31T19:41:33+00:00",
+        "observed_head_sha": "2adaad1ab68312fa46efb07ff072b15b720e2444"
+      },
+      "anchor_sha": "2adaad1ab68312fa46efb07ff072b15b720e2444",
+      "attempt_id": "attempt-1",
+      "config_sha256": "32d7c17d29e5592ee94b5285a6a01a350ad7de47b23f424b61356c2d5b9224c2",
+      "language": "python",
+      "project_id": "werkzeug",
+      "repository_url": "https://github.com/pallets/werkzeug.git",
+      "worker_id": "worker-1"
+    },
+    {
+      "anchor_selection": {
+        "anchor_committer_date_utc": "2025-06-14T20:34:58+00:00",
+        "branch": "refs/heads/main",
+        "cutoff_utc": "2026-10-31T19:41:33+00:00",
+        "observed_head_sha": "5ef70112a1ff19c05324ff889dd30405b1002044"
+      },
+      "anchor_sha": "5ef70112a1ff19c05324ff889dd30405b1002044",
+      "attempt_id": "attempt-1",
+      "config_sha256": "73ae86c09948b228c63d090b3c0e92e8e19bc68d191976c5a2e685e2d9cc67c5",
+      "language": "python",
+      "project_id": "jinja",
+      "repository_url": "https://github.com/pallets/jinja.git",
+      "worker_id": "worker-2"
+    }
+  ],
+  "workers": [
+    {
+      "id": "worker-1",
+      "instance_id": "i-07f4ca393564f6fde"
+    },
+    {
+      "id": "worker-2",
+      "instance_id": "i-043c1dfb74ce635b1"
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "projects": [
+    "commons-csv",
+    "jinja",
+    "commons-codec",
+    "werkzeug",
+    "commons-text",
+    "fastapi"
+  ],
+  "files": [
+    {
+      "path": "tools/mutation-analysis/projects/commons-csv.json",
+      "sha256": "e2099e2e8fb7ad95fd9b38fa56499abf3e0387c6006b789b5b44864a6e7c91da"
+    },
+    {
+      "path": "tools/mutation-analysis/projects/jinja.json",
+      "sha256": "79ef00fcf7fbd098fc078c938c9edc5a2643d97c1c08e94cef8d3ccfa1528688"
+    },
+    {
+      "path": "tools/mutation-analysis/projects/commons-codec.json",
+      "sha256": "07f0e497fd4b8690c5abbc0628f11a6a3ee01ec1e529d1331f651b4d9ac51bc6"
+    },
+    {
+      "path": "tools/mutation-analysis/projects/werkzeug.json",
+      "sha256": "e4de9f8ff3293b6265c961f4f1211a09ace1fef9cd56d1f6580aef68b43ec0fe"
+    },
+    {
+      "path": "tools/mutation-analysis/projects/commons-text.json",
+      "sha256": "9867bf5b5b93d4e823d1371943bafb602778f2dbd4ed457770a6612e3ed53542"
+    },
+    {
+      "path": "tools/mutation-analysis/projects/fastapi.json",
+      "sha256": "d30a592e095caa3c39ead54d509e40b2d3ae3e81bf3f9d569a39f72ea479df37"
+    },
+    {
+      "path": "tools/mutation-analysis/projects/commons-csv/Dockerfile",
+      "sha256": "b1f2fa19702600f0ab6b8039a0a198e84522a7a61df9193100b265843a1a2329"
+    },
+    {
+      "path": "tools/mutation-analysis/projects/commons-csv/pit-pom.xml",
+      "sha256": "0abd5232c9cb9c14b4d0ffc61a75bb49484a9f50f6995164de6bad485e2f9c83"
+    },
+    {
+      "path": "tools/mutation-analysis/projects/commons-csv/run-pit",
+      "sha256": "64ddae38e04101172084c81e58ca7626c0061751379a868521908c4bd86a085d"
+    },
+    {
+      "path": "tools/mutation-analysis/projects/commons-csv/source.json",
+      "sha256": "c995f9b60b043db17ff2612470e635751661491ebd727db80a045d65b86e48e2"
+    },
+    {
+      "path": "tools/mutation-analysis/projects/commons-csv/source.tar.gz",
+      "sha256": "cbbff905c25be532b803cff1ec99a592185d0f211c53475aa44b9fc6107ea1c2"
+    },
+    {
+      "path": "tools/mutation-analysis/projects/jinja/Dockerfile",
+      "sha256": "452a2da04685f033199e65c8e70619769101bc0f4dba65f37f8ac22e7e4ea3e3"
+    },
+    {
+      "path": "tools/mutation-analysis/projects/jinja/requirements.lock",
+      "sha256": "6121f84ae712400fe628bac11626c7a2abd4692c9fa86bc7c41aeab8bf72c32b"
+    },
+    {
+      "path": "tools/mutation-analysis/projects/jinja/source.json",
+      "sha256": "82f685d102ee1f722f824c12f99521dde968c6c4c7ad25c3c51cd56bce0eafd4"
+    },
+    {
+      "path": "tools/mutation-analysis/projects/jinja/source.tar.gz",
+      "sha256": "76434a7f09c8a761d857853fa8d836037bc44ceb5d164a97507b4d765713e18a"
+    },
+    {
+      "path": "tools/mutation-analysis/projects/jinja/upstream-requirements.txt",
+      "sha256": "a6b5a9ec6d77730b98c0ac2212d43550ae9a54fe5cd3aed961e955cbcb49d791"
+    },
+    {
+      "path": "tools/mutation-analysis/projects/commons-codec/Dockerfile",
+      "sha256": "99bfc8ba09d128f418f7081b30cfd798141e082df2e5176b83dab7cfe00e3526"
+    },
+    {
+      "path": "tools/mutation-analysis/projects/commons-codec/pit-pom.xml",
+      "sha256": "a6eb23f7fc7236b7cf01054ec938ecf995794882d7056a144858cc307fda91c3"
+    },
+    {
+      "path": "tools/mutation-analysis/projects/commons-codec/run-pit",
+      "sha256": "64ddae38e04101172084c81e58ca7626c0061751379a868521908c4bd86a085d"
+    },
+    {
+      "path": "tools/mutation-analysis/projects/commons-codec/source.json",
+      "sha256": "955779ec826b50bbcf0e1bd659163da9ad31b1ddcb211803e105d21e85254ed0"
+    },
+    {
+      "path": "tools/mutation-analysis/projects/commons-codec/source.tar.gz",
+      "sha256": "e285ae51aff858b4e4302882d6cc49f9521a9adaf19604f78765537c410a19bd"
+    },
+    {
+      "path": "tools/mutation-analysis/projects/werkzeug/Dockerfile",
+      "sha256": "30dadab4bb6683ecb3a0856fc81519748cfa5658d00e744a4821b0a639088bc0"
+    },
+    {
+      "path": "tools/mutation-analysis/projects/werkzeug/requirements.lock",
+      "sha256": "bc9239dd09045aa7427ad9b4e54e58466147762ac94a12c3d4c3352518d6eb18"
+    },
+    {
+      "path": "tools/mutation-analysis/projects/werkzeug/source.json",
+      "sha256": "97adc3fb6667a568cec70d10e927af987d12d29733d1eb713116930082d96934"
+    },
+    {
+      "path": "tools/mutation-analysis/projects/werkzeug/source.tar.gz",
+      "sha256": "3c1417f6ffce5708b04f84b1b192e6134f471bfdb1e5559050efe1fce40579a3"
+    },
+    {
+      "path": "tools/mutation-analysis/projects/werkzeug/upstream-requirements.txt",
+      "sha256": "6b9540def70a3576e099c75622a71162ae31bdb4dc76a074235aac00fd991ea7"
+    },
+    {
+      "path": "tools/mutation-analysis/projects/commons-text/Dockerfile",
+      "sha256": "4d3d145ab36d0dc5edc0c2566d2646152bf8cc8c99d9a6300e9f1bd8d2a9d2d7"
+    },
+    {
+      "path": "tools/mutation-analysis/projects/commons-text/pit-pom.xml",
+      "sha256": "25ff200fb3d478b68d4402abcc31a98e99cce23d4bbd7e57bf408cc2a0eefacd"
+    },
+    {
+      "path": "tools/mutation-analysis/projects/commons-text/run-pit",
+      "sha256": "64ddae38e04101172084c81e58ca7626c0061751379a868521908c4bd86a085d"
+    },
+    {
+      "path": "tools/mutation-analysis/projects/commons-text/source.json",
+      "sha256": "c66042361937c6cd583aaeb9a569d9435f127e7662b10e02fef9dc4a8fd2c17c"
+    },
+    {
+      "path": "tools/mutation-analysis/projects/commons-text/source.tar.gz",
+      "sha256": "0888d712a5fe4d1f3f1f8e0d4f5ef83aa484851c439b151fd033aebf5324c69f"
+    },
+    {
+      "path": "tools/mutation-analysis/projects/fastapi/Dockerfile",
+      "sha256": "fe44c6b249a0573ec60803572ee77bef8d33803f1fa5a9233a1112387425b6b8"
+    },
+    {
+      "path": "tools/mutation-analysis/projects/fastapi/requirements.lock",
+      "sha256": "ea87f817e33be14d37c4842f643df1d44967ade7bb8151d11644cb67d357d359"
+    },
+    {
+      "path": "tools/mutation-analysis/projects/fastapi/source.json",
+      "sha256": "83696e6aa4f39a9922c87b0fc9b391105aff3bbe0dc5183d617506975ee1efcc"
+    },
+    {
+      "path": "tools/mutation-analysis/projects/fastapi/source.tar.gz",
+      "sha256": "37ed0359f34e1ca2d3204e6ec704e72e9485841e9778eba2624f570bae67ccf7"
+    },
+    {
+      "path": "tools/mutation-analysis/projects/fastapi/upstream-requirements.txt",
+      "sha256": "f89523d59fd2d0a0c745cada643b876dfb63f9781733e0544353e2da175e4a7e"
+    },
+    {
+      "path": "tools/mutation-analysis/projects/campaign-2026-10-31/anchor-selection.json",
+      "sha256": "5a3067b091a740ca2e5cf4e9c85ba97446ee73aea5316d209271bcfb4495c2cf"
+    },
+    {
+      "path": "data/processed/repository-test-validation-results.csv",
+      "sha256": "3376888dc59bd4aa372f291db8eafdb8ac45b2981be445154a4ea65363dce6fb"
+    },
+    {
+      "path": "tools/mutation-analysis/mutation_analysis/profiles/pit.json",
+      "sha256": "155d4e7eac2f61c8eef04a8881a4b4b59e4a2a4c20fb05598da44df1db72f605"
+    },
+    {
+      "path": "tools/mutation-analysis/mutation_analysis/profiles/cosmic-ray.json",
+      "sha256": "f8c7f655a9e28303ed4d8354a05ec08f5b42cacb140b0f6d3b4ea7a99acac5fc"
+    }
+  ]
+}

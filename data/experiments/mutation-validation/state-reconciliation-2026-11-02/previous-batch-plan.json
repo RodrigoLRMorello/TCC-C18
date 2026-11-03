@@ -1,0 +1,83 @@
+{
+  "anchor_selection_sha256": "5a3067b091a740ca2e5cf4e9c85ba97446ee73aea5316d209271bcfb4495c2cf",
+  "batch_id": "mutation-campaign-ready-2026-11-01-a",
+  "control_destination": "s3://tcc-c18-mutation-150444860789-us-east-2/mutation-control",
+  "controller_sha256": "10c5978a00d09d176228dd7818ffa9555d2f3a275621db0a62e84f4e4312f2c7",
+  "destination": "s3://tcc-c18-mutation-150444860789-us-east-2/mutation",
+  "inputs_sha256": "b5a309fe306a5973591a897abb31c6196cf51349ef55bdc17d674baf57f9e6d1",
+  "minimum_free_gib": 5,
+  "region": "us-east-2",
+  "schema_version": 1,
+  "tasks": [
+    {
+      "anchor_selection": {
+        "anchor_committer_date_utc": "2026-10-31T13:01:15+00:00",
+        "branch": "refs/heads/master",
+        "cutoff_utc": "2026-10-31T19:41:33+00:00",
+        "observed_head_sha": "7918b27424f4f6ba8e1864f5a17d6306295e29d1"
+      },
+      "anchor_sha": "b34eae57d98f48824794f42de504f0a13b19ec9f",
+      "attempt_id": "attempt-1",
+      "config_sha256": "2710e1ef31fedd3ca9b768cd824eb24859a401f47a91452cb22099ae29cdf6d1",
+      "language": "java",
+      "project_id": "commons-csv",
+      "repository_url": "https://github.com/apache/commons-csv.git",
+      "worker_id": "worker-1"
+    },
+    {
+      "anchor_selection": {
+        "anchor_committer_date_utc": "2025-06-14T20:34:58+00:00",
+        "branch": "refs/heads/main",
+        "cutoff_utc": "2026-10-31T19:41:33+00:00",
+        "observed_head_sha": "5ef70112a1ff19c05324ff889dd30405b1002044"
+      },
+      "anchor_sha": "5ef70112a1ff19c05324ff889dd30405b1002044",
+      "attempt_id": "attempt-1",
+      "config_sha256": "3de3ea89d5afb3925a142ed10a18fa2745a86eb7987f8e24695949034ec69ad4",
+      "language": "python",
+      "project_id": "jinja",
+      "repository_url": "https://github.com/pallets/jinja.git",
+      "worker_id": "worker-2"
+    },
+    {
+      "anchor_selection": {
+        "anchor_committer_date_utc": "2026-10-31T12:57:06+00:00",
+        "branch": "refs/heads/master",
+        "cutoff_utc": "2026-10-31T19:41:33+00:00",
+        "observed_head_sha": "7fa065c5b5f78c66322b9f33f5e396b2c2b62c27"
+      },
+      "anchor_sha": "315fd72b289a0c47adef636acb637517399a2dfe",
+      "attempt_id": "attempt-1",
+      "config_sha256": "0c615d6c843e0cfd9106b6e7711777142c2abd580907eaef27c5485ed2230932",
+      "language": "java",
+      "project_id": "commons-codec",
+      "repository_url": "https://github.com/apache/commons-codec.git",
+      "worker_id": "worker-1"
+    },
+    {
+      "anchor_selection": {
+        "anchor_committer_date_utc": "2026-10-30T14:37:59+00:00",
+        "branch": "refs/heads/main",
+        "cutoff_utc": "2026-10-31T19:41:33+00:00",
+        "observed_head_sha": "2adaad1ab68312fa46efb07ff072b15b720e2444"
+      },
+      "anchor_sha": "2adaad1ab68312fa46efb07ff072b15b720e2444",
+      "attempt_id": "attempt-1",
+      "config_sha256": "04ba17c54877dbe6fbf8b3df9b8823883db6b93e835338af91a6dbac62e18334",
+      "language": "python",
+      "project_id": "werkzeug",
+      "repository_url": "https://github.com/pallets/werkzeug.git",
+      "worker_id": "worker-2"
+    }
+  ],
+  "workers": [
+    {
+      "id": "worker-1",
+      "instance_id": "i-07f4ca393564f6fde"
+    },
+    {
+      "id": "worker-2",
+      "instance_id": "i-043c1dfb74ce635b1"
+    }
+  ]
+}

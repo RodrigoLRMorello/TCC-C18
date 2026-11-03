@@ -1,0 +1,57 @@
+[
+  {
+    "path": "spring-framework/.github/actions/build/action.yml",
+    "url": "https://github.com/spring-projects/spring-framework/blob/ed4e0f896bc01279196a2c370fbfd15c7b201eed/.github/actions/build/action.yml",
+    "sha256": "bd4f521d00b6457bd1aaf84eac0bdc8adddaf420ec9907f40a042dc88a3a30c0"
+  },
+  {
+    "path": "spring-framework/.github/actions/prepare-gradle-build/action.yml",
+    "url": "https://github.com/spring-projects/spring-framework/blob/ed4e0f896bc01279196a2c370fbfd15c7b201eed/.github/actions/prepare-gradle-build/action.yml",
+    "sha256": "83379714adbe366eb3c8ca15c7e7fc52d5c7bc9d87f3386731fadf870d6a83ea"
+  },
+  {
+    "path": "spring-framework/gradle/wrapper/gradle-wrapper.properties",
+    "url": "https://github.com/spring-projects/spring-framework/blob/ed4e0f896bc01279196a2c370fbfd15c7b201eed/gradle/wrapper/gradle-wrapper.properties",
+    "sha256": "70839bbe38c101499b2c65ee26c17365e01daa5bef158aded54c661f966dcdf3"
+  },
+  {
+    "path": "pandas/pixi.toml",
+    "url": "https://github.com/pandas-dev/pandas/blob/aac259de677878b6328f6272d5537a3922aa0735/pixi.toml",
+    "sha256": "bee701c453b84e02f6f35f51a5256b8b0cd70bf145837e0224bd2118307e3604"
+  },
+  {
+    "path": "pandas/.github/actions/run-tests/action.yml",
+    "url": "https://github.com/pandas-dev/pandas/blob/aac259de677878b6328f6272d5537a3922aa0735/.github/actions/run-tests/action.yml",
+    "sha256": "ce4ffd8bdda7a892c302ccd46da30c5e842429aa5b843f85762014a878c932d1"
+  },
+  {
+    "path": "pandas/.github/actions/setup-pixi/action.yml",
+    "url": "https://github.com/pandas-dev/pandas/blob/aac259de677878b6328f6272d5537a3922aa0735/.github/actions/setup-pixi/action.yml",
+    "sha256": "b7f8c7c705c5d8aed7c0f3cc4dbc685f6d7d09434274deac1fad421f22b0437f"
+  },
+  {
+    "path": "spring-framework/build.gradle",
+    "sha256": "dbbec1583805cc519eff2f2156162dc170defb34c1f4ee0cb119c1f9b1c50e64",
+    "source": "prior commit-pinned inspection"
+  },
+  {
+    "path": "spring-framework/settings.gradle",
+    "sha256": "6ec3ec6edae99fd4962c3c883753ad299ee9a6a84b189b0b6c19a9b13bb699ad",
+    "source": "prior commit-pinned inspection"
+  },
+  {
+    "path": "spring-framework/gradle.properties",
+    "sha256": "619faac43e8d420e8d1c3dccf4a85b506b4ef95f7a6ab4831809c088471e7da1",
+    "source": "prior commit-pinned inspection"
+  },
+  {
+    "path": "pandas/pyproject.toml",
+    "sha256": "c0d319449721348f7a35f1992ff8943d59db7defd26fa96cb155aec2b3bca6fc",
+    "source": "prior commit-pinned inspection"
+  },
+  {
+    "path": "pandas/meson.build",
+    "sha256": "97cc072e2b7e35f2ea310c2cc0ad5dff66d19d46c8b792f38de6bfa42309c9d4",
+    "source": "prior commit-pinned inspection"
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "observed_at_utc": "2026-11-02T19:14:57.472894+00:00",
+  "instance_id": "i-043c1dfb74ce635b1",
+  "instance_state": "running",
+  "preparation_status": {
+    "completed_at_utc": "2026-11-02T19:11:51.442593+00:00",
+    "controller_sha256": "76e64d28241e85db93628b5d3aeb19abff8788e1312dbde03b942cb37e072d85",
+    "exit_code": 0,
+    "instance_id": "i-043c1dfb74ce635b1",
+    "mutant_timeout_seconds": 60,
+    "official_collection": false,
+    "preparation_id": "fastapi-60s-2026-11-02",
+    "project_id": "fastapi",
+    "stage": "finished",
+    "started_at_utc": "2026-11-02T19:11:40.745191+00:00",
+    "state": "completed",
+    "updated_at_utc": "2026-11-02T19:11:51.219086+00:00"
+  },
+  "launcher_status": null
+}

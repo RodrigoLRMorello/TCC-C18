@@ -1,0 +1,92 @@
+{
+  "batch_id": "mutation-campaign-ready-2026-11-01-a",
+  "workers": [
+    {
+      "batch_id": "mutation-campaign-ready-2026-11-01-a",
+      "completed_at_utc": "2026-11-02T04:05:12.743769+00:00",
+      "disk_free_bytes": 52370468864,
+      "error": null,
+      "instance_id": "i-07f4ca393564f6fde",
+      "results": [
+        {
+          "archive_state": "verified",
+          "attempt_id": "attempt-1",
+          "cleanup_state": "completed",
+          "error": null,
+          "execution_state": "completed",
+          "image_cleanup": "removed",
+          "manifest_sha256": "b8defa66663087e11b65a3b17c89f6ccfa5be6d1375fbc0d6c51b322ba7670d3",
+          "package_kind": "official",
+          "project_id": "commons-csv",
+          "scientific_acceptance": "accepted",
+          "transfer_uri": "s3://tcc-c18-mutation-150444860789-us-east-2/mutation/mutation-campaign-ready-2026-11-01-a/commons-csv/attempt-1/transfer.json"
+        },
+        {
+          "archive_state": "verified",
+          "attempt_id": "attempt-1",
+          "cleanup_state": "completed",
+          "error": null,
+          "execution_state": "completed",
+          "image_cleanup": "removed",
+          "manifest_sha256": "b10cb3563dfebb12fdf1d08c20a82f2e40e483fd13ac47589c070b3bbf830c65",
+          "package_kind": "official",
+          "project_id": "commons-codec",
+          "scientific_acceptance": "accepted",
+          "transfer_uri": "s3://tcc-c18-mutation-150444860789-us-east-2/mutation/mutation-campaign-ready-2026-11-01-a/commons-codec/attempt-1/transfer.json"
+        }
+      ],
+      "schema_version": 1,
+      "started_at_utc": "2026-11-01T23:37:03.620694+00:00",
+      "state": "finished",
+      "worker_id": "worker-1",
+      "stale": false
+    },
+    {
+      "batch_id": "mutation-campaign-ready-2026-11-01-a",
+      "completed_at_utc": "2026-11-02T06:21:32.941054+00:00",
+      "disk_free_bytes": 52689768448,
+      "error": null,
+      "instance_id": "i-043c1dfb74ce635b1",
+      "results": [
+        {
+          "archive_state": "verified",
+          "attempt_id": "attempt-1",
+          "cleanup_state": "completed",
+          "error": "collect failed (exit 1); native controls preserved",
+          "execution_state": "failed",
+          "image_cleanup": "removed",
+          "manifest_sha256": "9922f10f0b501021453f8901441ae5c61293cf61a6f96b662994357ed23896c6",
+          "package_kind": "diagnostic",
+          "project_id": "jinja",
+          "scientific_acceptance": "not-evaluated",
+          "transfer_uri": "s3://tcc-c18-mutation-150444860789-us-east-2/mutation/mutation-campaign-ready-2026-11-01-a/jinja/attempt-1/transfer.json"
+        },
+        {
+          "archive_state": "verified",
+          "attempt_id": "attempt-1",
+          "cleanup_state": "completed",
+          "error": "collect failed (exit 1); native controls preserved",
+          "execution_state": "failed",
+          "image_cleanup": "removed",
+          "manifest_sha256": "f2fe31bd5ecf982b2d3c7c59b59d3dc81b7bef110bbaa779f53299d64b1154b3",
+          "package_kind": "diagnostic",
+          "project_id": "werkzeug",
+          "scientific_acceptance": "not-evaluated",
+          "transfer_uri": "s3://tcc-c18-mutation-150444860789-us-east-2/mutation/mutation-campaign-ready-2026-11-01-a/werkzeug/attempt-1/transfer.json"
+        }
+      ],
+      "schema_version": 1,
+      "started_at_utc": "2026-11-01T23:37:02.938675+00:00",
+      "state": "finished",
+      "worker_id": "worker-2",
+      "stale": false
+    }
+  ],
+  "counts": {
+    "total": 4,
+    "finished": 4,
+    "accepted": 2,
+    "archived": 4,
+    "archive_pending": 0
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "as_of_utc": "2026-11-01T01:08:03.845836+00:00",
+  "controller_sha256": "10c5978a00d09d176228dd7818ffa9555d2f3a275621db0a62e84f4e4312f2c7",
+  "tests": {
+    "discovered": 308,
+    "passed": 291,
+    "skipped": 17,
+    "failures": 0,
+    "errors": 0
+  },
+  "regressions_before": {
+    "tests": 2,
+    "failures": 1,
+    "errors": 1
+  },
+  "git_timeout_seconds": 300,
+  "supported_additional_surefire_pattern": "**/*Suffix.java",
+  "native_retry": {
+    "container": "tcc-first-env-native-4",
+    "attempt": "attempt-4",
+    "projects": [
+      "commons-codec",
+      "fastapi"
+    ],
+    "state": "started"
+  },
+  "scientific_acceptance": "not-evaluated",
+  "archive_members": [
+    {
+      "path": "controller-source.tar.gz",
+      "sha256": "4a4ed5b2ddae5abac10fd8c07b2719b98ad08a7b47ee2bb6d8d707624a615e3a"
+    },
+    {
+      "path": "controller-tests.log",
+      "sha256": "f1bd473c8bc2c5e8ac4b69789a8c55007d8a1b9ae0bf5190c4abd331e71f818c"
+    },
+    {
+      "path": "regressions-before.log",
+      "sha256": "d4c91140867612360121a20fbca43bfc2bc4ed30a5b2a0351fd3a7ac09018684"
+    }
+  ]
+}

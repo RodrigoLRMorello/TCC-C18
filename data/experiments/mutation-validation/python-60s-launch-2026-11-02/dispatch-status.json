@@ -1,0 +1,58 @@
+{
+  "batch_id": "mutation-python-60s-2026-11-02",
+  "workers": [
+    {
+      "batch_id": "mutation-python-60s-2026-11-02",
+      "current_task": {
+        "attempt_id": "attempt-1",
+        "project_id": "werkzeug"
+      },
+      "disk_free_bytes": 51988029440,
+      "instance_id": "i-07f4ca393564f6fde",
+      "launcher_status": {
+        "phase": "prepare",
+        "stage": "qualify",
+        "state": "running"
+      },
+      "results": [],
+      "schema_version": 1,
+      "stage": "prepare",
+      "started_at_utc": "2026-11-02T16:27:20.927435+00:00",
+      "state": "running",
+      "total_tasks": 1,
+      "updated_at_utc": "2026-11-02T16:28:27.288985+00:00",
+      "worker_id": "worker-1",
+      "stale": false
+    },
+    {
+      "batch_id": "mutation-python-60s-2026-11-02",
+      "current_task": {
+        "attempt_id": "attempt-1",
+        "project_id": "jinja"
+      },
+      "disk_free_bytes": 52390227968,
+      "instance_id": "i-043c1dfb74ce635b1",
+      "launcher_status": {
+        "phase": "prepare",
+        "stage": "qualify",
+        "state": "running"
+      },
+      "results": [],
+      "schema_version": 1,
+      "stage": "prepare",
+      "started_at_utc": "2026-11-02T16:27:21.335411+00:00",
+      "state": "running",
+      "total_tasks": 1,
+      "updated_at_utc": "2026-11-02T16:28:25.607420+00:00",
+      "worker_id": "worker-2",
+      "stale": false
+    }
+  ],
+  "counts": {
+    "total": 2,
+    "finished": 0,
+    "accepted": 0,
+    "archived": 0,
+    "archive_pending": 0
+  }
+}
