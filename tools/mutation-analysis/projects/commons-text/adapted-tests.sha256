@@ -1,0 +1,3 @@
+5dade7fa25d507d18f6417b5004af535fdbf4e9734cba3609f0f5c93ff18043b  src/test/java/org/apache/commons/text/TextStringBuilderTest.java
+7c1803c6171ac54cb707e8cef60f21dfd94db3ac25102fb8283314b91049e588  src/test/java/org/apache/commons/text/StringSubstitutorWithInterpolatorStringLookupTest.java
+8d6b29928b8bbe49a9980891ece119ccefc4ac034ebc95ed77b8750617677a39  src/test/java/org/apache/commons/text/lookup/UrlStringLookupTest.java

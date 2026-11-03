@@ -52,13 +52,14 @@ class CosmicRayTests(unittest.TestCase):
         return path
 
     def test_toml_exact_ten_ids_full_suite_shlex_timeout_and_local_distributor(self):
-        config = replace(self.config, baseline_argv=("python", "test script.py", "--name", "a'b"))
+        config = replace(self.config, baseline_argv=("python", "test script.py", "--name", "a'b"),
+                         mutant_timeout_seconds=60)
         path = materialize_cosmic_config(config, PythonSession(SOURCE, "session-0001"), self.root)
         data = tomllib.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(data["mutation-analysis"]["selected-operators"], list(config.profile.operators))
         self.assertEqual(data["cosmic-ray"]["operators"], {})
         self.assertEqual(data["cosmic-ray"]["module-path"], SOURCE)
-        self.assertEqual(data["cosmic-ray"]["timeout"], 10)
+        self.assertEqual(data["cosmic-ray"]["timeout"], 60)
         self.assertEqual(data["cosmic-ray"]["distributor"], {"name": "local"})
         self.assertEqual(shlex.split(data["cosmic-ray"]["test-command"]), list(config.baseline_argv))
         original = path.read_bytes()

@@ -1,0 +1,10 @@
+--- a/src/test/java/org/apache/commons/text/TextStringBuilderTest.java
++++ b/src/test/java/org/apache/commons/text/TextStringBuilderTest.java
+@@ -1540,6 +1540,7 @@
+     }
+ 
+     @Test
++    @org.junit.jupiter.api.Disabled("Memory stress test exceeds the fixed research worker budget")
+     void testOutOfMemoryError() {
+         // This test is memory hungry requiring at least 7GiB of memory.
+         // By default expansion will double the buffer size. If we repeat

@@ -1,0 +1,56 @@
+{
+  "purpose": "Preparation order, not a claim of execution readiness or a runtime forecast",
+  "first_recipes": [
+    "commons-csv",
+    "jinja",
+    "commons-codec",
+    "werkzeug",
+    "commons-text",
+    "fastapi"
+  ],
+  "early_large_environment_checks": [
+    "spring-framework",
+    "pandas"
+  ],
+  "remaining": [
+    "jfreechart",
+    "closure-compiler",
+    "commons-collections",
+    "commons-compress",
+    "gson",
+    "jackson-core",
+    "jackson-databind",
+    "jackson-dataformat-xml",
+    "jsoup",
+    "commons-lang",
+    "commons-math",
+    "mockito",
+    "keras",
+    "luigi",
+    "sanic",
+    "scrapy",
+    "spacy",
+    "thefuck",
+    "tornado",
+    "guava",
+    "junit5",
+    "spring-boot",
+    "maven",
+    "pytest",
+    "httpx",
+    "spring-security",
+    "spring-batch",
+    "spring-session",
+    "commons-configuration",
+    "aiohttp",
+    "celery",
+    "sqlalchemy",
+    "pydantic"
+  ],
+  "large_checks_scope": "Build, baseline and native qualification before extrapolating the full collection cost; no new scientific rejection threshold.",
+  "deferred_environment_decisions": [
+    "ansible",
+    "django",
+    "matplotlib"
+  ]
+}

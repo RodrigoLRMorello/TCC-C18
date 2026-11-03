@@ -1,0 +1,20 @@
+--- a/src/test/java/org/apache/commons/text/StringSubstitutorWithInterpolatorStringLookupTest.java
++++ b/src/test/java/org/apache/commons/text/StringSubstitutorWithInterpolatorStringLookupTest.java
+@@ -158,6 +158,7 @@
+     }
+ 
+     @Test
++    @org.junit.jupiter.api.Disabled("External DNS is unavailable in the isolated research execution")
+     void testDnsLookupAddress() throws UnknownHostException {
+         final StringSubstitutor strSubst =
+                 new StringSubstitutor(createInterpolatorWithLookups(DefaultStringLookup.DNS));
+--- a/src/test/java/org/apache/commons/text/lookup/UrlStringLookupTest.java
++++ b/src/test/java/org/apache/commons/text/lookup/UrlStringLookupTest.java
+@@ -62,6 +62,7 @@
+     }
+ 
+     @Test
++    @org.junit.jupiter.api.Disabled("External HTTPS is unavailable in the isolated research execution")
+     void testHttpScheme() {
+         assertNotNull(UrlStringLookup.INSTANCE.apply("UTF-8:https://www.apache.org"));
+         assertNotNull(UrlStringLookup.INSTANCE.apply("UTF-8:https://www.google.com"));

@@ -5,6 +5,10 @@ Independent temporal mutation analysis for Java/PIT 1.24.0 and Python/Cosmic Ray
 source selection has one official execution, including `full`. Identical windows
 share a measurement. All eligible mutants from the fixed profiles are executed.
 
+Python uses the configured per-mutant timeout for the complete test command.
+Java uses PIT's native test timeout (factor 1.25 and constant 4,000 ms).
+Baseline and native-stage timeouts are separate.
+
 ## Install
 
 ```sh

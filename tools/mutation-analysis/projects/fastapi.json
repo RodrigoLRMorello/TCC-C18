@@ -1,0 +1,30 @@
+{
+  "project_id": "fastapi",
+  "language": "python",
+  "repository_path": "repository",
+  "anchor_sha": "45cb2252c737906f37544f5ba6bee0295fb81468",
+  "production_roots": [
+    "fastapi"
+  ],
+  "excluded_paths": [],
+  "dockerfile": "fastapi/Dockerfile",
+  "build_context": "fastapi",
+  "container_user": "1000:1000",
+  "baseline_argv": [
+    "python",
+    "-m",
+    "pytest",
+    "-v",
+    "--tb=short",
+    "-n",
+    "0",
+    "tests",
+    "scripts/tests"
+  ],
+  "baseline_timeout_seconds": 1800,
+  "mutation_timeout_seconds": 172800,
+  "mutant_timeout_seconds": 240,
+  "workers": 1,
+  "screening_reference": "../../../data/processed/repository-test-validation-results.csv",
+  "screening_record": "https://github.com/FastAPI/FastAPI"
+}

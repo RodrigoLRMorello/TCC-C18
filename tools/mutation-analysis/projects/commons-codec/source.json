@@ -1,0 +1,8 @@
+{
+  "repository_url": "https://github.com/apache/commons-codec.git",
+  "anchor_sha": "315fd72b289a0c47adef636acb637517399a2dfe",
+  "archive_url": "https://codeload.github.com/apache/commons-codec/tar.gz/315fd72b289a0c47adef636acb637517399a2dfe",
+  "archive_sha256": "e285ae51aff858b4e4302882d6cc49f9521a9adaf19604f78765537c410a19bd",
+  "archive_bytes": 649088,
+  "archive_prefix": "commons-codec-315fd72b289a0c47adef636acb637517399a2dfe"
+}

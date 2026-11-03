@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+
+if sha256sum --check --status /opt/mutation/original-tests.sha256; then
+    git apply --check /opt/mutation/disable-memory-test.patch /opt/mutation/disable-network-tests.patch
+    git apply /opt/mutation/disable-memory-test.patch /opt/mutation/disable-network-tests.patch
+    sha256sum --check /opt/mutation/adapted-tests.sha256
+elif ! sha256sum --check --status /opt/mutation/adapted-tests.sha256; then
+    echo "Unexpected test sources; refusing the Commons Text test adaptations" >&2
+    exit 1
+fi
+
+echo "Commons Text: disabled only the documented memory stress, external DNS and external HTTPS methods"

@@ -2,7 +2,7 @@
   "project_id": "commons-csv",
   "language": "java",
   "repository_path": "repository",
-  "anchor_sha": "33a8b59e82c49b10add9c40c771836a4d54788a9",
+  "anchor_sha": "b34eae57d98f48824794f42de504f0a13b19ec9f",
   "production_roots": [
     "src/main/java"
   ],

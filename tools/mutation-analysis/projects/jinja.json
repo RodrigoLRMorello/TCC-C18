@@ -1,0 +1,26 @@
+{
+  "project_id": "jinja",
+  "language": "python",
+  "repository_path": "repository",
+  "anchor_sha": "5ef70112a1ff19c05324ff889dd30405b1002044",
+  "production_roots": [
+    "src/jinja2"
+  ],
+  "excluded_paths": [],
+  "dockerfile": "jinja/Dockerfile",
+  "build_context": "jinja",
+  "container_user": "1000:1000",
+  "baseline_argv": [
+    "python",
+    "-m",
+    "pytest",
+    "-v",
+    "--tb=short"
+  ],
+  "baseline_timeout_seconds": 1800,
+  "mutation_timeout_seconds": 172800,
+  "mutant_timeout_seconds": 60,
+  "workers": 1,
+  "screening_reference": "../../../data/processed/repository-test-validation-results.csv",
+  "screening_record": "https://github.com/pallets/jinja"
+}
