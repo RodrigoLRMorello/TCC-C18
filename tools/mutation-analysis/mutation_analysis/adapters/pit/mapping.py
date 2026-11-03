@@ -162,11 +162,12 @@ def _source_package(content: bytes) -> str:
     except UnicodeDecodeError as error:
         raise JavaMappingError("source package verification requires UTF-8") from error
     unicode_escape = r"\\u+([0-9a-fA-F]{4})"
-    # Java expands eligible Unicode escapes before lexing. Reject all ASCII
-    # escapes conservatively: they can introduce delimiters or line terminators.
-    # Non-ASCII escapes cannot change those delimiters, but are accepted only
-    # inside comments/literals, never in package names or other source tokens.
-    if any(int(match.group(1), 16) < 0x80 for match in re.finditer(unicode_escape, text)):
+    # Java expands eligible Unicode escapes before lexing. Keep printable ASCII
+    # and CR/LF blocked before masking: they can change tokens or delimiters.
+    # Other controls and non-ASCII escapes cannot change those delimiters, but
+    # are accepted only inside comments/literals, never in source tokens.
+    if any(0x20 <= int(match.group(1), 16) < 0x7F or int(match.group(1), 16) in {0x0A, 0x0D}
+           for match in re.finditer(unicode_escape, text)):
         raise JavaMappingError("Unicode-escaped Java source needs explicit package verification")
     # Remove comments and literals before recognizing a package declaration.
     text = re.sub(r'/\*.*?\*/|//[^\r\n]*|"""(?:\\.|(?!""")[^\\])*"""|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'',

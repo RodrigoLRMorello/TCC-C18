@@ -122,7 +122,45 @@ class JavaMappingTests(unittest.TestCase):
         with self.assertRaisesRegex(JavaMappingError, "verified source"):
             map_java_classes({"Foo.java": source}, self.root, ("target/classes",))
 
-    def test_ascii_unicode_escapes_block_before_comments_and_literals_are_removed(self):
+    def test_safe_ascii_control_escapes_in_comments_and_literals_preserve_exact_package(self):
+        self.write_class("a/Foo")
+        controls = [value for value in range(0x20) if value not in {0x0A, 0x0D}] + [0x7F]
+        for value in controls:
+            escape = ("\\u%04X" % value).encode("ascii")
+            bodies = (
+                b'String control = "' + escape + b'";',
+                b"char control = '" + escape + b"';",
+                b"/* " + escape + b" package b; */",
+                b"// " + escape + b" package b;\r\n",
+                b'String text = """\n' + escape + b' package b;\n""";',
+            )
+            for body in bodies:
+                with self.subTest(value=value, body=body):
+                    source = b"package a; class Foo { " + body + b" }"
+                    self.assertEqual(map_java_classes({"Foo.java": source}, self.root, ("target/classes",)),
+                                     {"Foo.java": ("a.Foo",)})
+        source = br'/* \uuuu000B */ package b; class Foo {}'
+        with self.assertRaisesRegex(JavaMappingError, "verified source"):
+            map_java_classes({"Foo.java": source}, self.root, ("target/classes",))
+
+    def test_ascii_control_escapes_in_source_tokens_remain_blocked(self):
+        self.write_class("a/Foo")
+        for value in [value for value in range(0x20) if value not in {0x0A, 0x0D}] + [0x7F]:
+            escape = ("\\u%04X" % value).encode("ascii")
+            for source in (b"package a" + escape + b"; class Foo {}",
+                           b"package a; class Foo { int x" + escape + b"; }"):
+                with self.subTest(source=source), self.assertRaisesRegex(JavaMappingError, "Unicode-escaped"):
+                    map_java_classes({"Foo.java": source}, self.root, ("target/classes",))
+
+    def test_printable_ascii_and_line_terminator_escapes_remain_blocked_in_literals(self):
+        self.write_class("a/Foo")
+        for value in [0x0A, 0x0D, *range(0x20, 0x7F)]:
+            escape = ("\\u%04X" % value).encode("ascii")
+            source = b'package a; class Foo { String x = "' + escape + b'"; }'
+            with self.subTest(value=value), self.assertRaisesRegex(JavaMappingError, "Unicode-escaped"):
+                map_java_classes({"Foo.java": source}, self.root, ("target/classes",))
+
+    def test_structural_ascii_escapes_block_before_comments_and_literals_are_removed(self):
         self.write_class("a/Foo")
         sources = (
             br'\u0070ackage a; class Foo {}',

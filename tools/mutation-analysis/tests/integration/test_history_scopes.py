@@ -183,6 +183,20 @@ class HistoryScopesTests(unittest.TestCase):
         with self.assertRaisesRegex(HistoryScopesError, "partial clone"):
             self.scopes(sha)
 
+    def test_git_queries_allow_five_minutes_and_still_report_timeout(self) -> None:
+        repository = _GitRepository(self.git.repository)
+
+        def slow_query(argv, **kwargs):
+            self.assertEqual(kwargs["timeout"], 300)
+            return subprocess.CompletedProcess(argv, 0, b"history", b"")
+
+        with patch("mutation_analysis.history.git.subprocess.run", side_effect=slow_query):
+            self.assertEqual(repository._run("log", "--first-parent"), b"history")
+        with patch("mutation_analysis.history.git.subprocess.run",
+                   side_effect=subprocess.TimeoutExpired(["git", "log"], 300)):
+            with self.assertRaisesRegex(HistoryScopesError, "timed out"):
+                repository._run("log", "--first-parent")
+
     def test_host_git_configuration_and_repository_variables_do_not_change_scopes(self) -> None:
         self.git.write("a.py", "value = 1\n")
         sha = self.git.commit("2026-01-01T00:00:00Z")
@@ -217,7 +231,7 @@ class HistoryScopesTests(unittest.TestCase):
         metadata = b":100644 100644 " + b"1" * 40 + b" " + b"2" * 40 + b" R90\0"
         entry, = _raw_changes(metadata + b"old name.py\0new name.py\0")
         self.assertEqual((entry.old_path, entry.new_path), ("old name.py", "new name.py"))
-        # The parser consumes the apparent header as a path; the existing portable
+        # The parser consumes the apparent header as a path; the Git metadata
         # path contract then rejects its control bytes rather than inventing a commit.
         with self.assertRaisesRegex(HistoryScopesError, "unsafe repository path"):
             _raw_changes(metadata + b"old.py\0\x01commit\x01new.py\0")

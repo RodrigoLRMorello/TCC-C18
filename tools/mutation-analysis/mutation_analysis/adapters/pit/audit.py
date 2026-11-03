@@ -53,11 +53,14 @@ def _original_suite_exclusions(
     # by guessing their meaning or accepting a candidate-specific allowlist.
     expected = []
     for pattern in patterns:
-        if not re.fullmatch(r"(?:\*\*/)?(?:[A-Za-z_$][\w$]*/)*[A-Za-z_$][\w$]*\.java", pattern):
+        exact = re.fullmatch(r"(?:\*\*/)?(?:[A-Za-z_$][\w$]*/)*[A-Za-z_$][\w$]*\.java", pattern)
+        suffix = re.fullmatch(r"\*\*/\*[A-Za-z_$][\w$]*\.java", pattern)
+        if not (exact or suffix):
             raise PitBlockedError(f"unsupported original Surefire exclusion pattern: {pattern}")
         prefix = r"(?:.*\.)*" if pattern.startswith("**/") else ""
         path = pattern[3:] if prefix else pattern
-        expected.append("^" + prefix + re.escape(path[:-5].replace("/", ".")) + "$")
+        literal = re.escape(path[:-5].replace("/", "."))
+        expected.append("^" + prefix + literal.replace(r"\*", ".*") + "$")
     baseline_logs = "\n".join(contained_path(root, f"baseline/{name}.log").read_text(encoding="utf-8")
                               for name in ("stdout", "stderr"))
     baseline_logs = re.sub(r"\x1b\[[0-9;]*m", "", baseline_logs)

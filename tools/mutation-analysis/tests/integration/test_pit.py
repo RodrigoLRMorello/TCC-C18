@@ -294,6 +294,26 @@ class PitExecutionTests(unittest.TestCase):
         self.assertEqual(audit["anchor_sha"], self.config.anchor_sha)
         self.assertEqual(audit["image_digest"], image)
 
+    def test_recursive_filename_suffix_preserves_native_surefire_exclusions(self):
+        root, native, image, pom, baseline = self.original_exclusion_evidence()
+        pattern = "**/*PerformanceTest.java"
+        pom = pom.replace(b"**/perf/PerformanceTest.java", pattern.encode())
+        baseline = baseline.replace("**/perf/PerformanceTest.java", pattern)
+        (root / "baseline/stdout.log").write_text(baseline, encoding="utf-8")
+        expected = r"^(?:.*\.)*.*PerformanceTest$"
+        with patch("mutation_analysis.execution.baseline.require_baseline", return_value={"image_digest": image}), \
+                patch("mutation_analysis.adapters.pit.audit._GitRepository") as git:
+            git.return_value.file_bytes.return_value = pom
+            evidence = _original_suite_exclusions(self.config, native, image, [expected])
+            for changed in ([], [expected, "^OtherTest$"], ["^OtherTest$"]):
+                with self.subTest(changed=changed), self.assertRaises(PitBlockedError):
+                    _original_suite_exclusions(self.config, native, image, changed)
+        self.assertEqual(evidence["surefire_excludes"], [pattern])
+        import re
+        for name in ("PerformanceTest", "p.PerformanceTest", "p.q.CodecPerformanceTest"):
+            self.assertRegex(name, expected)
+        self.assertIsNone(re.fullmatch(expected, "p.CodecPerformanceTestHelper"))
+
     def original_exclusion_evidence(self):
         root = self.output / self.config.project_id
         native = root / "qualification/native/full/enumeration"

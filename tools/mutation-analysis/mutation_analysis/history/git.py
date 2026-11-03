@@ -9,7 +9,6 @@ import subprocess
 from collections.abc import Sequence
 from datetime import datetime, timezone
 from pathlib import Path
-from mutation_analysis.evidence.paths import is_relative_posix_path
 from mutation_analysis.history.models import (
     HistoryScopesError,
     ShallowRepositoryError,
@@ -310,7 +309,10 @@ def _decode_git_path(value: bytes) -> str:
         path = value.decode("utf-8")
     except UnicodeDecodeError as error:
         raise HistoryScopesError("Git path is not valid UTF-8") from error
-    if not is_relative_posix_path(path):
+    # Git history contains literal names that need not be portable filenames.
+    # Artifact writers still enforce their separate portable path contract.
+    if (not path or any(ord(character) < 32 for character in path)
+            or any(part in {"", ".", ".."} for part in path.split("/"))):
         raise HistoryScopesError(f"Git returned an unsafe repository path: {path!r}")
     return path
 
