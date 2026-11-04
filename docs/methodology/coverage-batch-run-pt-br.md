@@ -117,7 +117,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 22 | pytest-dev/pytest | python | bloqueado | — / — | — | — | 5 | 1,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 23 | apache/commons-compress | java | falhou | 425 / 66 | 87,76 | 90,91 | 3.460 | 9,3 | cross-check: 3: differences: src/main/java/org/apache/commons/compress/archivers/se |
 | 24 | celery/celery | python | bloqueado | — / — | — | — | 9 | 2,9 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
-| 25 | junit-team/junit-framework | java | bloqueado | — / — | — | — | — | 2,3 | build: RuntimeError: image build failed: ADLE_USER_HOME=/opt/gradle-home ./gr |
+| 25 | junit-team/junit-framework | java | bloqueado | — / — | — | — | — | 3,0 | build: RuntimeError: image build failed: ADLE_USER_HOME=/opt/gradle-home ./gr |
 | 26 | pydantic/pydantic | python | bloqueado | — / — | — | — | 1 | 1,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 27 | apache/commons-lang | java | falhou | 264 / 186 | 76,72 | 76,43 | 36.067 | 9,8 | cross-check: 3: differences: src/main/java/org/apache/commons/lang3/concurrent/Memo |
 | 28 | explosion/spaCy | python | bloqueado | — / — | — | — | — | 10,9 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
@@ -247,14 +247,14 @@ Default configuration of the queue: discovered roots, default exclusions. Roots 
 
 ### 25. junit-team/junit-framework
 
-Gradle build (Kotlin DSL, multi-module). Build logic under gradle/ and the tooling tests are not production. Blocked at mining: identical package-info.java files are renamed and tie in their origin. **Parada em `build`:** RuntimeError: image build failed: ADLE_USER_HOME=/opt/gradle-home ./gradlew --no-daemon --continue \
+Gradle build (Kotlin DSL, multi-module). Build logic under gradle/ and the tooling tests are not production. Blocked at mining: identical package-info.java files are renamed and tie in their origin. Adjustment 1: the build needs a Java 25 toolchain, which the offline build cannot download; the image base has JDK 25. **Parada em `build`:** RuntimeError: image build failed: ADLE_USER_HOME=/opt/gradle-home ./gradlew --no-daemon --continue \
   24 | >>>         --init-script /opt/coverage/tcc.gradle testClasses tccResolve \
   25 | >>>     && rm -rf /tmp/anchor \
   26 | >>>     && chmod -R a+rX /opt/gradle-home
   27 |     
 --------------------
 ERROR: failed to build: failed to solve: process "/bin/sh -c cd /tmp/anchor     && GRADLE_USER_HOME=/opt/gradle-home ./gradlew --no-daemon --continue         --init-script /opt/coverage/tcc.gradle testClasses tccResolve     && rm -rf /tmp/anchor     && chmod -R a+rX /opt/gradle-home" did not complete successfully: exit code: 1
-
+ Rodadas de ajuste do ambiente: 1.
 
 ### 26. pydantic/pydantic
 

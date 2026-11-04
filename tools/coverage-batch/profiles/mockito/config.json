@@ -21,8 +21,11 @@
     ],
     "excluded": []
   },
-  "params": {},
-  "notes": "Gradle build (Kotlin DSL, multi-module). Production roots discovered from the tree of the anchor. Blocked at mining: a renamed file has a tie in its origin (ArgumentsAreDifferentException.java, cf55a936), which the pilot rule rejects. The Gradle model itself was not reached.",
+  "params": {
+    "base": "eclipse-temurin:25-jdk-noble"
+  },
+  "notes": "Gradle build (Kotlin DSL, multi-module). Production roots discovered from the tree of the anchor. Blocked at mining: a renamed file has a tie in its origin (ArgumentsAreDifferentException.java, cf55a936), which the pilot rule rejects. The Gradle model itself was not reached. Adjustment 1: the build needs a Java 25 toolchain that the offline build cannot download; the image base has JDK 25.",
   "slug": "mockito",
-  "anchor": "84ff0bf5db2fd95f28a41bd9edf4ab1df25ef45c"
+  "anchor": "84ff0bf5db2fd95f28a41bd9edf4ab1df25ef45c",
+  "adjust_rounds": 1
 }
