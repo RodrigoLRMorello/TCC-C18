@@ -37,8 +37,11 @@
     ],
     "excluded": []
   },
-  "params": {},
-  "notes": "Gradle build (Kotlin DSL, multi-module). Build logic under gradle/ and the tooling tests are not production. Blocked at mining: identical package-info.java files are renamed and tie in their origin.",
+  "params": {
+    "base": "eclipse-temurin:25-jdk-noble"
+  },
+  "notes": "Gradle build (Kotlin DSL, multi-module). Build logic under gradle/ and the tooling tests are not production. Blocked at mining: identical package-info.java files are renamed and tie in their origin. Adjustment 1: the build needs a Java 25 toolchain, which the offline build cannot download; the image base has JDK 25.",
   "slug": "junit-framework",
-  "anchor": "fa76160671d042909c6cad7ff574233fe170594c"
+  "anchor": "fa76160671d042909c6cad7ff574233fe170594c",
+  "adjust_rounds": 1
 }

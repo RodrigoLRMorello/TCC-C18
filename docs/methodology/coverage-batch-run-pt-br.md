@@ -121,7 +121,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 26 | pydantic/pydantic | python | bloqueado | — / — | — | — | 1 | 1,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 27 | apache/commons-lang | java | falhou | 264 / 186 | 76,72 | 76,43 | 36.067 | 9,8 | cross-check: 3: differences: src/main/java/org/apache/commons/lang3/concurrent/Memo |
 | 28 | explosion/spaCy | python | bloqueado | — / — | — | — | — | 10,9 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
-| 29 | spring-projects/spring-batch | java | bloqueado | — / — | — | — | 2.761 | 10,7 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
+| 29 | spring-projects/spring-batch | java | bloqueado | — / — | — | — | 2.761 | 14,4 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
 | 30 | ansible/ansible | python | bloqueado | — / — | — | — | — | 0,4 | mining: HistoryError: empty-production: no production file matches the project |
 | 31 | apache/commons-math | java | bloqueado | — / — | — | — | — | 22,7 | qualify: DockerError: the container could not be created: Error response from d |
 | 32 | django/django | python | bloqueado | — / — | — | — | 300 | 9,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
