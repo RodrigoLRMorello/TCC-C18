@@ -437,3 +437,5 @@ apache/maven,org.apache.maven.impl.model.profile.ExecutableFinderTest,"failed in
 apache/maven,org.apache.maven.impl.standalone.RequestTraceTest,"failed in the isolated baseline run (no network, read-only root)"
 apache/maven,org.apache.maven.impl.standalone.TestApiStandalone,"failed in the isolated baseline run (no network, read-only root)"
 spring-projects/spring-batch,org.springframework.batch.infrastructure.item.database.support.SqliteMaxValueIncrementerTests,"failed in the isolated baseline run (no network, read-only root)"
+matplotlib/matplotlib,lib/matplotlib/tests/test_animation.py::test_failing_ffmpeg,"failed in the isolated baseline run (no network, read-only root)"
+matplotlib/matplotlib,lib/matplotlib/tests/test_pyplot.py::test_copy_docstring_and_deprecators,"failed in the isolated baseline run (no network, read-only root)"

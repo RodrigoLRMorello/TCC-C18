@@ -1,0 +1,2 @@
+lib/matplotlib/tests/test_animation.py::test_failing_ffmpeg
+lib/matplotlib/tests/test_pyplot.py::test_copy_docstring_and_deprecators

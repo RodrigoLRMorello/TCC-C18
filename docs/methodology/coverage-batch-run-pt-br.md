@@ -83,8 +83,8 @@ executável ficam `not-applicable`, como no contrato do piloto.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **44 de 44** (11 concluídos, 27 bloqueados, 6 com falha).
-- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 11 concluídos: mínimo -0,68, mediana -0,08, máximo 0,68.
+- Repositórios processados: **44 de 44** (12 concluídos, 26 bloqueados, 6 com falha).
+- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 12 concluídos: mínimo -0,68, mediana -0,07, máximo 0,68.
 <!-- generated:summary:end -->
 
 ## 4. Situação por repositório
@@ -127,7 +127,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 32 | django/django | python | bloqueado | — / — | — | — | 300 | 9,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 33 | FasterXML/jackson-databind | java | bloqueado | — / — | — | — | — | 104,5 | build: RuntimeError: image build failed: t.failure.ignore=true test \
   24 /  |
-| 34 | matplotlib/matplotlib | python | bloqueado | — / — | — | — | — | 19,0 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
+| 34 | matplotlib/matplotlib | python | concluído | 154 / 61 | 77,83 | 77,78 | 10.261 | 89,7 |  |
 | 35 | jfree/jfreechart | java | concluído | 666 / 638 | 56,45 | 56,45 | 2.299 | 5,9 |  |
 | 36 | keras-team/keras | python | bloqueado | — / — | — | — | — | 7,8 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 37 | apache/maven | java | bloqueado | — / — | — | — | 3.479 | 22,5 | qualify: FlowError: the baseline of java-general is failed-tool: 4 failures and |
@@ -296,7 +296,7 @@ ERROR: failed to build: failed to solve: process "/bin/sh -c cd /tmp/anchor     
 
 ### 34. matplotlib/matplotlib
 
-Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: matplotlib compiled extensions (for example _c_internal_utils) exist only in the installed package; kept at install and restored into lib/ before the measured run; the package is in lib/, so lib is on the path. **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 137 Rodadas de ajuste do ambiente: 1.
+Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: matplotlib compiled extensions (for example _c_internal_utils) exist only in the installed package; kept at install and restored into lib/ before the measured run; the package is in lib/, so lib is on the path. 2 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`). Rodadas de ajuste do ambiente: 1.
 
 ### 35. jfree/jfreechart
 
