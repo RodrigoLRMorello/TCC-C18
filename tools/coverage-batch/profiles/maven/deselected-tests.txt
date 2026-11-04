@@ -1,0 +1,9 @@
+org.apache.maven.cling.invoker.mvn.MavenInvokerTest
+org.apache.maven.cling.invoker.mvn.resident.ResidentMavenInvokerTest
+org.apache.maven.cling.invoker.mvnup.goals.PluginUpgradeStrategyTest
+org.apache.maven.cling.invoker.mvnval.ValidateInvokerTest
+org.apache.maven.impl.model.ParentCycleDetectionTest
+org.apache.maven.impl.model.profile.ConditionProfileActivatorTest
+org.apache.maven.impl.model.profile.ExecutableFinderTest
+org.apache.maven.impl.standalone.RequestTraceTest
+org.apache.maven.impl.standalone.TestApiStandalone

@@ -410,5 +410,6 @@
   "params": {},
   "notes": "Default configuration of the queue: discovered roots, default exclusions.",
   "slug": "maven",
-  "anchor": "02bbaf5320504941968e5f4761f6639cf7e621db"
+  "anchor": "02bbaf5320504941968e5f4761f6639cf7e621db",
+  "deselect_rounds": 2
 }
