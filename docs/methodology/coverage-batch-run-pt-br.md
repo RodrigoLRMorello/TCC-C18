@@ -112,7 +112,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 17 | apache/commons-configuration | java | falhou | 267 / 30 | 91,60 | 93,68 | 2.935 | 7,5 | cross-check: 6: differences: src/main/java/org/apache/commons/configuration2/tree/I |
 | 18 | sanic-org/sanic | python | bloqueado | — / — | — | — | 2 | 1,5 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 19 | FasterXML/jackson-core | java | falhou | 139 / 49 | 85,61 | 86,24 | 2.225 | 13,6 | cross-check: 3: differences: src/main/java/tools/jackson/core/json/WriterBasedJsonG |
-| 20 | scrapy/scrapy | python | bloqueado | — / — | — | — | 94 | 1,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
+| 20 | scrapy/scrapy | python | bloqueado | — / — | — | — | 3 | 1,9 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 21 | apache/commons-collections | java | concluído | 367 / 105 | 89,54 | 88,86 | 22.257 | 41,9 |  |
 | 22 | pytest-dev/pytest | python | bloqueado | — / — | — | — | 5 | 1,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 23 | apache/commons-compress | java | falhou | 425 / 66 | 87,76 | 90,91 | 3.460 | 9,3 | cross-check: 3: differences: src/main/java/org/apache/commons/compress/archivers/se |
@@ -228,7 +228,7 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 
 ### 20. scrapy/scrapy
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 2
+Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: test tools of scrapy installed (pytest-asyncio for the asyncio marks, pexpect, testfixtures, pytest-timeout) and the project installed. **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 3 Rodadas de ajuste do ambiente: 1.
 
 ### 21. apache/commons-collections
 
