@@ -124,7 +124,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 29 | spring-projects/spring-batch | java | bloqueado | — / — | — | — | — | 7,9 | build: RuntimeError: image build failed: failure.ignore=true test \
   24 / >> |
 | 30 | ansible/ansible | python | bloqueado | — / — | — | — | — | 0,4 | mining: HistoryError: empty-production: no production file matches the project |
-| 31 | apache/commons-math | java | bloqueado | — / — | — | — | 3.811 | 21,2 | run: FlowError: conditions/java-general-coverage-jacoco-6m/attempts/attempt |
+| 31 | apache/commons-math | java | bloqueado | — / — | — | — | — | 22,7 | qualify: DockerError: the container could not be created: Error response from d |
 | 32 | django/django | python | bloqueado | — / — | — | — | 300 | 9,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 33 | FasterXML/jackson-databind | java | bloqueado | — / — | — | — | — | 104,5 | build: RuntimeError: image build failed: t.failure.ignore=true test \
   24 /  |
@@ -278,7 +278,7 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 
 ### 31. apache/commons-math
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `run`:** FlowError: conditions/java-general-coverage-jacoco-6m/attempts/attempt-1: the container of the attempt is still running
+Default configuration of the queue: discovered roots, default exclusions. **Parada em `qualify`:** DockerError: the container could not be created: Error response from daemon: Conflict. The container name "/tcc-c18-java-1-general-coverage-attempt-1" is already in use by container "fbf1c5100b7458872f639fef2e222b55b63bd1527e1d91f04580453861d8c5aa". You have to remove (or rename) that container to be able to reuse that name.
 
 ### 32. django/django
 

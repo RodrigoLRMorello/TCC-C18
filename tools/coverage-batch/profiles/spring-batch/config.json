@@ -32,5 +32,6 @@
   "notes": "Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: the build uses Error Prone, which needs a JDK 25 javac option; the image uses the official Maven image on JDK 25 (maven:3.9-eclipse-temurin-25).",
   "slug": "spring-batch",
   "anchor": "76750dd772401ba5039c54c4e1d584ef500f2f32",
-  "adjust_rounds": 1
+  "adjust_rounds": 1,
+  "deselect_rounds": 1
 }
