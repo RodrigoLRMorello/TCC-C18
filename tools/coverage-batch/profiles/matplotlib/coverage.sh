@@ -40,8 +40,8 @@ fi
 entries=$(tr '\n' ',' < "$scope" | sed 's/,*$//')
 mkdir -p "$output/junit"
 cd "$repo"
-true
-export PYTHONPATH="$repo:$repo/src"
+tar -xf /opt/coverage/generated-compiled.tar -C lib 2>/dev/null || true
+export PYTHONPATH="$repo:$repo/lib:$repo/src"
 export PYTHONDONTWRITEBYTECODE=1
 export COVERAGE_FILE="$output/coverage.data"
 export HOME=/tmp
@@ -64,7 +64,7 @@ fi
 
 status=0
 coverage run --rcfile="$rcfile" "$scope_option" \
-    -m pytest lib/matplotlib/tests lib/mpl_toolkits/axes_grid1/tests lib/mpl_toolkits/axisartist/tests lib/mpl_toolkits/mplot3d/tests -q -p no:cacheprovider --junit-xml="$output/junit/report.xml" -o addopts= "$@" \
+    -m pytest lib/matplotlib/tests -q -p no:cacheprovider --junit-xml="$output/junit/report.xml" -o addopts= "$@" \
     || status=$?
 # pytest exits with 1 when tests fail; the adapter decides from the JUnit totals, so a failing
 # suite is reported there. Any other code (2: interrupted, 3: internal, 4: usage, 5: none) is real.

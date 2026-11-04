@@ -13,8 +13,11 @@
     ],
     "excluded": []
   },
-  "params": {},
-  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "params": {
+    "install": "python -m pip install -q -U pip >/dev/null 2>&1 || true; pip install --no-cache-dir -r requirements.txt || true; pip install --no-cache-dir . || true; true"
+  },
+  "notes": "Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: the test suite needs the project requirements (requirements.txt, with a backend), installed in the image before the package.",
   "slug": "keras",
-  "anchor": "cfebb2af8a202fcb31b8b86766f44eabe6295a7a"
+  "anchor": "cfebb2af8a202fcb31b8b86766f44eabe6295a7a",
+  "adjust_rounds": 1
 }
