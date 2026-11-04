@@ -83,8 +83,8 @@ executável ficam `not-applicable`, como no contrato do piloto.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **44 de 44** (12 concluídos, 26 bloqueados, 6 com falha).
-- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 12 concluídos: mínimo -0,68, mediana -0,07, máximo 0,68.
+- Repositórios processados: **44 de 44** (13 concluídos, 25 bloqueados, 6 com falha).
+- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 13 concluídos: mínimo -0,97, mediana -0,08, máximo 0,68.
 <!-- generated:summary:end -->
 
 ## 4. Situação por repositório
@@ -129,7 +129,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
   24 /  |
 | 34 | matplotlib/matplotlib | python | concluído | 154 / 61 | 77,83 | 77,78 | 10.261 | 89,7 |  |
 | 35 | jfree/jfreechart | java | concluído | 666 / 638 | 56,45 | 56,45 | 2.299 | 5,9 |  |
-| 36 | keras-team/keras | python | bloqueado | — / — | — | — | — | 7,8 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
+| 36 | keras-team/keras | python | concluído | 935 / 485 | 10,91 | 9,94 | 10 | 25,7 |  |
 | 37 | apache/maven | java | bloqueado | — / — | — | — | 3.479 | 22,5 | qualify: FlowError: the baseline of java-general is failed-tool: 4 failures and |
 | 38 | sqlalchemy/sqlalchemy | python | bloqueado | — / — | — | — | — | 32,0 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 39 | google/closure-compiler | java | bloqueado | — / — | — | — | — | 0,3 | mining: HistoryError: empty-production: no production file matches the project |
@@ -304,7 +304,7 @@ Default configuration of the queue: discovered roots, default exclusions.
 
 ### 36. keras-team/keras
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 4
+Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: the test suite needs the project requirements (requirements.txt, with a backend), installed in the image before the package. Rodadas de ajuste do ambiente: 1.
 
 ### 37. apache/maven
 
