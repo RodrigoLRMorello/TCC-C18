@@ -20,11 +20,11 @@
   "params": {
     "install": "python -m pip install -q -U pip >/dev/null 2>&1 || true; pip install --no-cache-dir --group tests >/dev/null 2>&1 || true; SETUPTOOLS_SCM_PRETEND_VERSION=9.1.1 pip install --no-cache-dir . || true; mkdir -p /opt/coverage/generated && cp src/_pytest/_version.py /opt/coverage/generated/ 2>/dev/null || true; true",
     "pre_run": "cp /opt/coverage/generated/_version.py src/_pytest/_version.py 2>/dev/null || true",
-    "pytest_options": "-o addopts= --ignore=testing/example_scripts",
+    "pytest_options": "--ignore=testing/example_scripts",
     "test_paths": "testing"
   },
-  "notes": "Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: _pytest/_version.py is generated at install time by setuptools_scm and is missing from the copy taken from Git, so the image keeps the generated file and the driver copies it into the run copy before the measured run. Adjustment 2: testing/example_scripts holds deliberately broken example projects for pytest's own tests; they are not collected (--ignore), the suite is testing/.",
+  "notes": "Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: _pytest/_version.py is generated at install time by setuptools_scm and is missing from the copy taken from Git, so the image keeps the generated file and the driver copies it into the run copy before the measured run. Adjustment 2: testing/example_scripts holds deliberately broken example projects for pytest's own tests; they are not collected (--ignore), the suite is testing/. Adjustment 3: the project's own addopts load the pytester plugin that its tests need, so they are kept; only testing/example_scripts is ignored.",
   "slug": "pytest",
   "anchor": "41d12cdbb4a35a7877768d93d8dc50a9117a8d8c",
-  "adjust_rounds": 2
+  "adjust_rounds": 3
 }

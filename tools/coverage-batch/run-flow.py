@@ -283,12 +283,15 @@ def main(slug: str) -> int:
         log(f"{slug}: stopped at {stage}: {summary['stop_reason']}")
         folder = work / "artifacts"
         if folder.exists():
-            failed = failing_tests(folder)
-            if failed:
-                summary["failing_tests"] = failed
-            totals = suite_totals(folder)
-            if totals and "tests_total" not in summary:
-                summary["tests_total"], summary["tests_skipped"] = totals[0], totals[1]
+            try:
+                failed = failing_tests(folder)
+                if failed:
+                    summary["failing_tests"] = failed
+                totals = suite_totals(folder)
+                if totals and "tests_total" not in summary:
+                    summary["tests_total"], summary["tests_skipped"] = totals[0], totals[1]
+            except Exception as problem:  # noqa: BLE001 - the summary must be written whatever the reports say
+                summary["stop_reason"] += f" (reports unreadable: {type(problem).__name__})"
     summary["total_seconds"] = round(time.monotonic() - started, 1)
     summary["finished_at_utc"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     (work / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
