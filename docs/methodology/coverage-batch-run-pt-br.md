@@ -126,7 +126,8 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 30 | ansible/ansible | python | bloqueado | — / — | — | — | — | 0,4 | mining: HistoryError: empty-production: no production file matches the project |
 | 31 | apache/commons-math | java | bloqueado | — / — | — | — | 3.811 | 21,2 | run: FlowError: conditions/java-general-coverage-jacoco-6m/attempts/attempt |
 | 32 | django/django | python | bloqueado | — / — | — | — | 300 | 9,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
-| 33 | FasterXML/jackson-databind | java | bloqueado | — / — | — | — | — | 4,5 | mining: HistoryError: ambiguous-provenance: src/main/java/tools/jackson/databi |
+| 33 | FasterXML/jackson-databind | java | bloqueado | — / — | — | — | — | 104,5 | build: RuntimeError: image build failed: t.failure.ignore=true test \
+  24 /  |
 | 34 | matplotlib/matplotlib | python | bloqueado | — / — | — | — | — | 4,1 | mining: HistoryError: ambiguous-provenance: lib/matplotlib/backends/qt_editor/ |
 | 35 | jfree/jfreechart | java | concluído | 666 / 638 | 56,45 | 56,45 | 2.299 | 5,9 |  |
 | 36 | keras-team/keras | python | bloqueado | — / — | — | — | — | 6,7 | mining: HistoryError: ambiguous-provenance: keras_core/backend/torch/rnn.py in |
@@ -285,7 +286,13 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 
 ### 33. FasterXML/jackson-databind
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `mining`:** HistoryError: ambiguous-provenance: src/main/java/tools/jackson/databind/ObjectMapper.java in 1b3a29ab27890a96f0d6adaeca9b6ce4e28763dc is as similar to backup/ObjectMapper.java as to src/main/java/com/fasterxml/jackson/databind/ObjectMapper.java
+Default configuration of the queue: discovered roots, default exclusions. **Parada em `build`:** RuntimeError: image build failed: t.failure.ignore=true test \
+  24 | >>>     && rm -rf /tmp/anchor /tmp/prefetch.exec \
+  25 | >>>     && chmod -R a+rX /opt/m2
+  26 |     
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c cd /tmp/anchor     && mvn -B -Dmaven.repo.local=/opt/m2 -Djacoco.skip=true          \"-DargLine=-javaagent:/opt/jacoco/jacocoagent.jar=destfile=/tmp/prefetch.exec -XX:+EnableDynamicAgentLoading\"         -DskipTests=false -Dmaven.test.failure.ignore=true test     && rm -rf /tmp/anchor /tmp/prefetch.exec     && chmod -R a+rX /opt/m2" did not complete successfully: exit code: 1
+
 
 ### 34. matplotlib/matplotlib
 
