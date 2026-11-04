@@ -48,7 +48,7 @@ fi
 # overrides -DargLine and would leave the agent out. Every <argLine> that does not already use a
 # property is made to include ${tcc.argLine}, which carries our agent and keeps the project options.
 # The rewrite is idempotent, so the baseline and the windows of the same copy get the same poms.
-find . -name pom.xml -not -path '*/target/*' -exec sed -i 's#<argLine>\([^$]\)#<argLine>${tcc.argLine} \1#g' {} +
+find . -name pom.xml -not -path '*/target/*' -exec perl -pi -e 's/<argLine>(?!\$\{(?:tcc\.)?argLine\})/<argLine>\${tcc.argLine} /g' {} +
 agent_option="-javaagent:$jacoco/jacocoagent.jar=$agent -XX:+EnableDynamicAgentLoading"
 status=0
 mvn -B -o -Dmaven.repo.local=/tmp/m2 -Dmaven.repo.local.tail=/opt/m2 -Djacoco.skip=true \

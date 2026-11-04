@@ -83,7 +83,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **44 de 44** (10 concluídos, 29 bloqueados, 5 com falha).
+- Repositórios processados: **44 de 44** (10 concluídos, 28 bloqueados, 6 com falha).
 - Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 10 concluídos: mínimo -0,68, mediana -0,07, máximo 0,68.
 <!-- generated:summary:end -->
 
@@ -123,7 +123,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 28 | explosion/spaCy | python | bloqueado | — / — | — | — | — | 10,9 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 29 | spring-projects/spring-batch | java | bloqueado | — / — | — | — | 2.761 | 14,4 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
 | 30 | ansible/ansible | python | bloqueado | — / — | — | — | — | 0,4 | mining: HistoryError: empty-production: no production file matches the project |
-| 31 | apache/commons-math | java | bloqueado | — / — | — | — | — | 22,7 | qualify: DockerError: the container could not be created: Error response from d |
+| 31 | apache/commons-math | java | falhou | 658 / 18 | 90,58 | 93,53 | 3.811 | 33,0 | cross-check: 9: differences: commons-math-core/src/main/java/org/apache/commons/mat |
 | 32 | django/django | python | bloqueado | — / — | — | — | 300 | 9,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 33 | FasterXML/jackson-databind | java | bloqueado | — / — | — | — | — | 104,5 | build: RuntimeError: image build failed: t.failure.ignore=true test \
   24 /  |
@@ -279,7 +279,7 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 
 ### 31. apache/commons-math
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `qualify`:** DockerError: the container could not be created: Error response from daemon: Conflict. The container name "/tcc-c18-java-1-general-coverage-attempt-1" is already in use by container "fbf1c5100b7458872f639fef2e222b55b63bd1527e1d91f04580453861d8c5aa". You have to remove (or rename) that container to be able to reuse that name.
+Default configuration of the queue: discovered roots, default exclusions. **Parada em `cross-check`:** 9: differences: commons-math-core/src/main/java/org/apache/commons/math4/core/jdkmath/AccurateMath.java is only in the derived view; commons-math-core/src/main/java/org/apache/commons/math4/core/jdkmath/JdkMath.java is only in the derived view; commons-math-legacy-core/src/main/java/org/apache/commons/math4/legacy/core/MathArrays.java is only in the derived view; 12: differences: commons-math-legacy/src/main/java/org/apache/commons/math4/legacy/optim/nonlinear/scalar/noderiv/BOBYQAOptimizer.java: covered_branches is 517 and the full result gives 518; commons-math-legacy/src/main/java/org/apache/commons/math4/legacy/optim/nonlinear/scalar/noderiv/BOBYQAOptimizer.java: branch_coverage is 0.828525641026 and the full result gives 0.830128205128; commons-math-legacy/src/main/java/org/apache/commons/math4/legacy/optim/nonlinear/scalar/noderiv/CMAESOptimizer.java: covered_lines is 412 and the full result gives 413
 
 ### 32. django/django
 
