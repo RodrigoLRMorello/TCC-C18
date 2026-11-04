@@ -128,7 +128,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 32 | django/django | python | bloqueado | — / — | — | — | 300 | 9,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 33 | FasterXML/jackson-databind | java | bloqueado | — / — | — | — | — | 104,5 | build: RuntimeError: image build failed: t.failure.ignore=true test \
   24 /  |
-| 34 | matplotlib/matplotlib | python | bloqueado | — / — | — | — | — | 4,1 | mining: HistoryError: ambiguous-provenance: lib/matplotlib/backends/qt_editor/ |
+| 34 | matplotlib/matplotlib | python | bloqueado | — / — | — | — | — | 8,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 35 | jfree/jfreechart | java | concluído | 666 / 638 | 56,45 | 56,45 | 2.299 | 5,9 |  |
 | 36 | keras-team/keras | python | bloqueado | — / — | — | — | — | 6,7 | mining: HistoryError: ambiguous-provenance: keras_core/backend/torch/rnn.py in |
 | 37 | apache/maven | java | bloqueado | — / — | — | — | — | 3,4 | mining: HistoryError: ambiguous-provenance: impl/maven-testing/src/main/java/o |
@@ -296,7 +296,7 @@ ERROR: failed to build: failed to solve: process "/bin/sh -c cd /tmp/anchor     
 
 ### 34. matplotlib/matplotlib
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `mining`:** HistoryError: ambiguous-provenance: lib/matplotlib/backends/qt_editor/__init__.py in b0dc1d51ac3541fd3121dc3a70a71bbdb726073a is as similar to lib/matplotlib/sphinxext/__init__.py as to lib/matplotlib/backends/qt4_editor/__init__.py
+Default configuration of the queue: discovered roots, default exclusions. **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 4
 
 ### 35. jfree/jfreechart
 

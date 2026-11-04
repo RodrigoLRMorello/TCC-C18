@@ -1,0 +1,23 @@
+# Frozen configuration of the coverage track: the repository cannot change it, because the driver
+# always passes --rcfile with this file. The exclusion pattern is the default of coverage.py
+# written with a character class: a line that starts with '#' inside a value is a comment of the
+# INI file, which would silently leave the list empty and exclude nothing.
+# The tests of the package are omitted: they are not production.
+[run]
+branch = True
+relative_files = True
+parallel = False
+cover_pylib = False
+omit =
+    lib/matplotlib/tests/*
+    lib/mpl_toolkits/axes_grid1/tests/*
+    lib/mpl_toolkits/axisartist/tests/*
+    lib/mpl_toolkits/mplot3d/tests/*
+
+[report]
+exclude_lines =
+    [#]\s*(pragma|PRAGMA)[:\s]?\s*(no|NO)\s*(cover|COVER)
+skip_empty = False
+
+[json]
+pretty_print = True
