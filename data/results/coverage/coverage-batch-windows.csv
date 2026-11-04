@@ -74,13 +74,13 @@ apache/commons-codec,java,12,80,26342,5384,5078,94.3165,2717,2485,91.4612,49.936
 apache/commons-codec,java,9,77,24988,5119,4815,94.0613,2655,2424,91.2994,48.23094,ok,completed
 apache/commons-codec,java,6,75,24303,5089,4785,94.0263,2645,2414,91.2665,44.854086,ok,completed
 apache/commons-codec,java,3,59,21447,4490,4224,94.0757,2423,2211,91.2505,47.256611,ok,completed
-apache/commons-math,java,full,658,141489,33518,30361,90.5812,14609,12537,85.817,116.637822,n/a,completed
-apache/commons-math,java,12,134,55880,15591,14212,91.1552,7338,6368,86.7811,108.53136,differences: commons-math-legacy/src/main/java/org/apache/commons/math4/legacy/optim/nonlinear/scalar/noderiv/BOBYQAOptimizer.java: covered_branches is 517 and the full result gives 518; commons-math-legacy/src/main/java/org/apache/commons/math4/legacy/optim/nonlinear/scalar/noderiv/BOBYQAOptimizer.java: branch_coverage is 0.828525641026 and the full result gives 0.830128205128; commons-math-legacy/src/main/java/org/apache/commons/math4/legacy/optim/nonlinear/scalar/noderiv/CMAESOptimizer.java: covered_lines is 412 and the full result gives 413,completed
-apache/commons-math,java,9,0,21386,0,0,,0,0,,100.009108,differences: commons-math-core/src/main/java/org/apache/commons/math4/core/jdkmath/AccurateMath.java is only in the derived view; commons-math-core/src/main/java/org/apache/commons/math4/core/jdkmath/JdkMath.java is only in the derived view; commons-math-legacy-core/src/main/java/org/apache/commons/math4/legacy/core/MathArrays.java is only in the derived view,failed-tool
-apache/commons-math,java,6,25,14788,4544,4223,92.9357,2222,1971,88.7039,97.300751,ok,completed
-apache/commons-math,java,3,18,9913,3077,2878,93.5327,1512,1351,89.3519,95.667156,ok,completed
 spring-projects/spring-batch,java,full,788,92708,19392,14700,75.8045,6455,4308,66.739,141.112422,n/a,completed
 spring-projects/spring-batch,java,12,267,54352,12925,9644,74.6151,4184,2702,64.5793,136.276361,ok,completed
 spring-projects/spring-batch,java,9,232,49188,11874,8927,75.1811,3828,2476,64.6813,135.993571,ok,completed
 spring-projects/spring-batch,java,6,228,48287,11632,8781,75.49,3777,2447,64.7869,136.391421,ok,completed
 spring-projects/spring-batch,java,3,222,47404,11423,8595,75.2429,3673,2361,64.2799,135.744036,ok,completed
+apache/commons-math,java,full,658,141489,33518,30361,90.5812,14609,12536,85.8101,114.83005,n/a,completed
+apache/commons-math,java,12,134,55880,15591,14212,91.1552,7338,6368,86.7811,108.522098,differences: commons-math-legacy/src/main/java/org/apache/commons/math4/legacy/optim/nonlinear/scalar/noderiv/CMAESOptimizer.java: covered_lines is 412 and the full result gives 413; commons-math-legacy/src/main/java/org/apache/commons/math4/legacy/optim/nonlinear/scalar/noderiv/CMAESOptimizer.java: missed_lines is 57 and the full result gives 56; commons-math-legacy/src/main/java/org/apache/commons/math4/legacy/optim/nonlinear/scalar/noderiv/CMAESOptimizer.java: line_coverage is 0.878464818763 and the full result gives 0.880597014925,completed
+apache/commons-math,java,9,44,21386,6252,5692,91.0429,2738,2409,87.9839,102.531357,ok,completed
+apache/commons-math,java,6,25,14788,4544,4223,92.9357,2222,1971,88.7039,96.232388,ok,completed
+apache/commons-math,java,3,18,9913,3077,2878,93.5327,1512,1351,89.3519,92.285493,ok,completed

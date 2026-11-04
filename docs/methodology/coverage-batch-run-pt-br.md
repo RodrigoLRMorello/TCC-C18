@@ -123,7 +123,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 28 | explosion/spaCy | python | bloqueado | — / — | — | — | — | 10,9 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 29 | spring-projects/spring-batch | java | concluído | 788 / 222 | 75,80 | 75,24 | 2.761 | 30,4 |  |
 | 30 | ansible/ansible | python | bloqueado | — / — | — | — | — | 0,4 | mining: HistoryError: empty-production: no production file matches the project |
-| 31 | apache/commons-math | java | falhou | 658 / 18 | 90,58 | 93,53 | 3.811 | 33,0 | cross-check: 9: differences: commons-math-core/src/main/java/org/apache/commons/mat |
+| 31 | apache/commons-math | java | falhou | 658 / 18 | 90,58 | 93,53 | 3.811 | 33,4 | cross-check: 12: differences: commons-math-legacy/src/main/java/org/apache/commons/ |
 | 32 | django/django | python | bloqueado | — / — | — | — | 300 | 9,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 33 | FasterXML/jackson-databind | java | bloqueado | — / — | — | — | — | 104,5 | build: RuntimeError: image build failed: t.failure.ignore=true test \
   24 /  |
@@ -278,7 +278,7 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 
 ### 31. apache/commons-math
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `cross-check`:** 9: differences: commons-math-core/src/main/java/org/apache/commons/math4/core/jdkmath/AccurateMath.java is only in the derived view; commons-math-core/src/main/java/org/apache/commons/math4/core/jdkmath/JdkMath.java is only in the derived view; commons-math-legacy-core/src/main/java/org/apache/commons/math4/legacy/core/MathArrays.java is only in the derived view; 12: differences: commons-math-legacy/src/main/java/org/apache/commons/math4/legacy/optim/nonlinear/scalar/noderiv/BOBYQAOptimizer.java: covered_branches is 517 and the full result gives 518; commons-math-legacy/src/main/java/org/apache/commons/math4/legacy/optim/nonlinear/scalar/noderiv/BOBYQAOptimizer.java: branch_coverage is 0.828525641026 and the full result gives 0.830128205128; commons-math-legacy/src/main/java/org/apache/commons/math4/legacy/optim/nonlinear/scalar/noderiv/CMAESOptimizer.java: covered_lines is 412 and the full result gives 413
+Default configuration of the queue: discovered roots, default exclusions. **Parada em `cross-check`:** 12: differences: commons-math-legacy/src/main/java/org/apache/commons/math4/legacy/optim/nonlinear/scalar/noderiv/CMAESOptimizer.java: covered_lines is 412 and the full result gives 413; commons-math-legacy/src/main/java/org/apache/commons/math4/legacy/optim/nonlinear/scalar/noderiv/CMAESOptimizer.java: missed_lines is 57 and the full result gives 56; commons-math-legacy/src/main/java/org/apache/commons/math4/legacy/optim/nonlinear/scalar/noderiv/CMAESOptimizer.java: line_coverage is 0.878464818763 and the full result gives 0.880597014925
 
 ### 32. django/django
 
