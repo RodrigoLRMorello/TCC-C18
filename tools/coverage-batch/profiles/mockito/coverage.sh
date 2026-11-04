@@ -26,7 +26,10 @@ if [ -n "$filter" ] && grep -q "$(printf '\r')" "$filter"; then
 fi
 
 export HOME=/tmp
-export GRADLE_USER_HOME=/tmp/gradle-home
+# The Gradle user home lives in the output folder: Gradle must load its native libraries from a
+# folder that allows execution, and /tmp in the container does not (noexec). The folder is removed
+# when the driver ends, so nothing of it stays in the artifacts.
+export GRADLE_USER_HOME="$output/gradle-home"
 export GRADLE_RO_DEP_CACHE=/opt/gradle-home/caches
 mkdir -p "$GRADLE_USER_HOME/wrapper" "$output/junit" "$output/exec"
 if [ ! -d "$GRADLE_USER_HOME/wrapper/dists" ]; then
@@ -108,3 +111,4 @@ java -XX:-UsePerfData -jar "$jacoco/jacococli.jar" report "$output/jacoco.exec" 
     --classfiles "$stage" $sources --name mockito --xml "$output/jacoco.xml"
 java -XX:-UsePerfData -jar "$jacoco/jacococli.jar" execinfo "$output/jacoco.exec" \
     > "$output/execinfo.txt"
+rm -rf "$GRADLE_USER_HOME"

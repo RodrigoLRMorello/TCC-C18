@@ -63,7 +63,17 @@ def ensure_config(repo_id: str, language: str) -> str:
     return slug
 
 
+def remove_stale_containers() -> None:
+    """Containers of earlier interrupted runs keep the names the next run needs; remove them."""
+    listing = subprocess.run(["sg", "docker", "-c", "docker ps -a --format '{{.Names}}'"],
+                             capture_output=True, text=True).stdout.split()
+    for name in listing:
+        if name.startswith("tcc-c18-"):
+            subprocess.run(["sg", "docker", "-c", f"docker rm -f {name}"], capture_output=True)
+
+
 def run_flow(slug: str) -> None:
+    remove_stale_containers()
     subprocess.run(["sg", "docker", "-c", f"../../../temporal-analysis-venv/bin/python run-flow.py {slug}"],
                    check=False)
 

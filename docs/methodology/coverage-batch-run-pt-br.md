@@ -107,7 +107,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 12 | aio-libs/aiohttp | python | bloqueado | — / — | — | — | — | 1,1 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 13 | jhy/jsoup | java | bloqueado | — / — | — | — | 2.631 | 5,0 | cross-check: CoverageError: missing-file: the full result does not cover the whole  |
 | 14 | spotify/luigi | python | bloqueado | — / — | — | — | 69 | 0,8 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
-| 15 | mockito/mockito | java | bloqueado | — / — | — | — | — | 1,8 | mining: ambiguous-provenance: src/org/mockito/exceptions/verification/Argument |
+| 15 | mockito/mockito | java | bloqueado | — / — | — | — | — | 8,9 | qualify: InvalidDocumentError: raw/preflight/java/1/general/coverage/attempt-1/ |
 | 16 | fastapi/fastapi | python | bloqueado | — / — | — | — | 34 | 1,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 17 | apache/commons-configuration | java | falhou | 267 / 30 | 91,60 | 93,68 | 2.935 | 7,5 | cross-check: 6: differences: src/main/java/org/apache/commons/configuration2/tree/I |
 | 18 | sanic-org/sanic | python | bloqueado | — / — | — | — | 2 | 1,5 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
@@ -207,7 +207,8 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 
 ### 15. mockito/mockito
 
-Gradle build (Kotlin DSL, multi-module). Production roots discovered from the tree of the anchor. Blocked at mining: a renamed file has a tie in its origin (ArgumentsAreDifferentException.java, cf55a936), which the pilot rule rejects. The Gradle model itself was not reached. **Parada em `mining`:** ambiguous-provenance: src/org/mockito/exceptions/verification/ArgumentsAreDifferentException.java in cf55a936 is as similar to NeverWantedButInvoked.java as to InvocationDiffersFromActual.java; the pilot rejects a tie in the origin of a renamed file instead of choosing one
+Gradle build (Kotlin DSL, multi-module). Production roots discovered from the tree of the anchor. Blocked at mining: a renamed file has a tie in its origin (ArgumentsAreDifferentException.java, cf55a936), which the pilot rule rejects. The Gradle model itself was not reached. **Parada em `qualify`:** InvalidDocumentError: raw/preflight/java/1/general/coverage/attempt-1/native-exit.json is invalid:
+  $.output_paths: must be in ascending order (reports unreadable: CoverageError)
 
 ### 16. fastapi/fastapi
 
