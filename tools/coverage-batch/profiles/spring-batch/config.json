@@ -26,8 +26,11 @@
     ],
     "excluded": []
   },
-  "params": {},
-  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "params": {
+    "base": "eclipse-temurin:25-jdk-noble"
+  },
+  "notes": "Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: the build uses Error Prone, which needs a JDK 25 javac option; the image uses a JDK 25 base.",
   "slug": "spring-batch",
-  "anchor": "76750dd772401ba5039c54c4e1d584ef500f2f32"
+  "anchor": "76750dd772401ba5039c54c4e1d584ef500f2f32",
+  "adjust_rounds": 1
 }
