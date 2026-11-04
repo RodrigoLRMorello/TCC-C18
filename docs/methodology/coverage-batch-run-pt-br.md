@@ -127,7 +127,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 32 | django/django | python | bloqueado | — / — | — | — | 300 | 9,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 33 | FasterXML/jackson-databind | java | bloqueado | — / — | — | — | — | 104,5 | build: RuntimeError: image build failed: t.failure.ignore=true test \
   24 /  |
-| 34 | matplotlib/matplotlib | python | bloqueado | — / — | — | — | — | 8,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
+| 34 | matplotlib/matplotlib | python | bloqueado | — / — | — | — | — | 7,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 35 | jfree/jfreechart | java | concluído | 666 / 638 | 56,45 | 56,45 | 2.299 | 5,9 |  |
 | 36 | keras-team/keras | python | bloqueado | — / — | — | — | — | 7,6 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 37 | apache/maven | java | bloqueado | — / — | — | — | 3.479 | 22,5 | qualify: FlowError: the baseline of java-general is failed-tool: 4 failures and |
