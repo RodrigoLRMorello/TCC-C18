@@ -121,8 +121,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 26 | pydantic/pydantic | python | bloqueado | — / — | — | — | 1 | 1,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 27 | apache/commons-lang | java | falhou | 264 / 186 | 76,72 | 76,43 | 36.067 | 9,8 | cross-check: 3: differences: src/main/java/org/apache/commons/lang3/concurrent/Memo |
 | 28 | explosion/spaCy | python | bloqueado | — / — | — | — | — | 10,9 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
-| 29 | spring-projects/spring-batch | java | bloqueado | — / — | — | — | — | 7,9 | build: RuntimeError: image build failed: failure.ignore=true test \
-  24 / >> |
+| 29 | spring-projects/spring-batch | java | bloqueado | — / — | — | — | 2.761 | 10,7 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
 | 30 | ansible/ansible | python | bloqueado | — / — | — | — | — | 0,4 | mining: HistoryError: empty-production: no production file matches the project |
 | 31 | apache/commons-math | java | bloqueado | — / — | — | — | — | 22,7 | qualify: DockerError: the container could not be created: Error response from d |
 | 32 | django/django | python | bloqueado | — / — | — | — | 300 | 9,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
@@ -264,13 +263,7 @@ Default configuration of the queue: discovered roots, default exclusions. Adjust
 
 ### 29. spring-projects/spring-batch
 
-Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: the build uses Error Prone, which needs a JDK 25 javac option; the image uses a JDK 25 base. **Parada em `build`:** RuntimeError: image build failed: failure.ignore=true test \
-  24 | >>>     && rm -rf /tmp/anchor /tmp/prefetch.exec \
-  25 | >>>     && chmod -R a+rX /opt/m2
-  26 |     
---------------------
-ERROR: failed to build: failed to solve: process "/bin/sh -c cd /tmp/anchor     && mvn -B -Dmaven.repo.local=/opt/m2 -Djacoco.skip=true          \"-DargLine=-javaagent:/opt/jacoco/jacocoagent.jar=destfile=/tmp/prefetch.exec -XX:+EnableDynamicAgentLoading\"         -DskipTests=false -Dmaven.test.failure.ignore=true test     && rm -rf /tmp/anchor /tmp/prefetch.exec     && chmod -R a+rX /opt/m2" did not complete successfully: exit code: 127
- Rodadas de ajuste do ambiente: 1.
+Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: the build uses Error Prone, which needs a JDK 25 javac option; the image uses the official Maven image on JDK 25 (maven:3.9-eclipse-temurin-25). **Parada em `qualify`:** FlowError: the baseline of java-general is failed-tool: the native command ended with 1 1 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`). Rodadas de ajuste do ambiente: 1.
 
 ### 30. ansible/ansible
 
