@@ -130,7 +130,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 34 | matplotlib/matplotlib | python | bloqueado | — / — | — | — | — | 8,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 35 | jfree/jfreechart | java | concluído | 666 / 638 | 56,45 | 56,45 | 2.299 | 5,9 |  |
 | 36 | keras-team/keras | python | bloqueado | — / — | — | — | — | 7,6 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
-| 37 | apache/maven | java | bloqueado | — / — | — | — | 3.479 | 21,0 | qualify: FlowError: the baseline of java-general is failed-tool: 4 failures and |
+| 37 | apache/maven | java | bloqueado | — / — | — | — | 3.479 | 22,5 | qualify: FlowError: the baseline of java-general is failed-tool: 4 failures and |
 | 38 | sqlalchemy/sqlalchemy | python | bloqueado | — / — | — | — | — | 32,0 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 39 | google/closure-compiler | java | bloqueado | — / — | — | — | — | 0,3 | mining: HistoryError: empty-production: no production file matches the project |
 | 40 | pandas-dev/pandas | python | bloqueado | — / — | — | — | — | 7,9 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
