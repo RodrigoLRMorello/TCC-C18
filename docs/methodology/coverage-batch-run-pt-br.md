@@ -125,7 +125,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
   24 / >> |
 | 30 | ansible/ansible | python | bloqueado | — / — | — | — | — | 0,4 | mining: HistoryError: empty-production: no production file matches the project |
 | 31 | apache/commons-math | java | bloqueado | — / — | — | — | 3.811 | 21,2 | run: FlowError: conditions/java-general-coverage-jacoco-6m/attempts/attempt |
-| 32 | django/django | python | bloqueado | — / — | — | — | — | 6,1 | mining: HistoryError: ambiguous-provenance: django/conf/locale/fy/formats.py i |
+| 32 | django/django | python | bloqueado | — / — | — | — | 300 | 9,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 33 | FasterXML/jackson-databind | java | bloqueado | — / — | — | — | — | 4,5 | mining: HistoryError: ambiguous-provenance: src/main/java/tools/jackson/databi |
 | 34 | matplotlib/matplotlib | python | bloqueado | — / — | — | — | — | 4,1 | mining: HistoryError: ambiguous-provenance: lib/matplotlib/backends/qt_editor/ |
 | 35 | jfree/jfreechart | java | concluído | 666 / 638 | 56,45 | 56,45 | 2.299 | 5,9 |  |
@@ -281,7 +281,7 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 
 ### 32. django/django
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `mining`:** HistoryError: ambiguous-provenance: django/conf/locale/fy/formats.py in 0be7f57a9067c1596ece496e50a796b2529452bc is as similar to django/conf/locale/zh_CN/formats.py as to django/conf/locale/fy_NL/formats.py
+Default configuration of the queue: discovered roots, default exclusions. **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 2
 
 ### 33. FasterXML/jackson-databind
 
