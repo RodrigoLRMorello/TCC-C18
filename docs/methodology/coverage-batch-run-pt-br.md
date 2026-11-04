@@ -121,7 +121,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 26 | pydantic/pydantic | python | bloqueado | — / — | — | — | 1 | 1,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 27 | apache/commons-lang | java | falhou | 264 / 186 | 76,72 | 76,43 | 36.067 | 9,8 | cross-check: 3: differences: src/main/java/org/apache/commons/lang3/concurrent/Memo |
 | 28 | explosion/spaCy | python | bloqueado | — / — | — | — | — | 10,9 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
-| 29 | spring-projects/spring-batch | java | bloqueado | — / — | — | — | 2.761 | 14,4 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
+| 29 | spring-projects/spring-batch | java | bloqueado | — / — | — | — | — | 18,0 | qualify: FlowError: the baseline of java-general is invalid: <testsuites> has n |
 | 30 | ansible/ansible | python | bloqueado | — / — | — | — | — | 0,4 | mining: HistoryError: empty-production: no production file matches the project |
 | 31 | apache/commons-math | java | falhou | 658 / 18 | 90,58 | 93,53 | 3.811 | 33,0 | cross-check: 9: differences: commons-math-core/src/main/java/org/apache/commons/mat |
 | 32 | django/django | python | bloqueado | — / — | — | — | 300 | 9,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
@@ -270,7 +270,7 @@ Default configuration of the queue: discovered roots, default exclusions. Adjust
 
 ### 29. spring-projects/spring-batch
 
-Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: the build uses Error Prone, which needs a JDK 25 javac option; the image uses the official Maven image on JDK 25 (maven:3.9-eclipse-temurin-25). **Parada em `qualify`:** FlowError: the baseline of java-general is failed-tool: the native command ended with 1 1 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`). Rodadas de ajuste do ambiente: 1.
+Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: the build uses Error Prone, which needs a JDK 25 javac option; the image uses the official Maven image on JDK 25 (maven:3.9-eclipse-temurin-25). **Parada em `qualify`:** FlowError: the baseline of java-general is invalid: <testsuites> has no <testsuite> (reports unreadable: CoverageError) 1 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`). Rodadas de ajuste do ambiente: 1.
 
 ### 30. ansible/ansible
 
