@@ -14,8 +14,11 @@
     ],
     "excluded": []
   },
-  "params": {},
-  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "params": {
+    "install": "python -m pip install -q -U pip >/dev/null 2>&1 || true; pip install --no-cache-dir . || true; pip install --no-cache-dir pytest-asyncio pexpect testfixtures pytest-twisted pytest-timeout mitmproxy pyftpdlib sybil >/dev/null 2>&1 || pip install --no-cache-dir pytest-asyncio pexpect testfixtures pytest-timeout || true; true"
+  },
+  "notes": "Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: test tools of scrapy installed (pytest-asyncio for the asyncio marks, pexpect, testfixtures, pytest-timeout) and the project installed.",
   "slug": "scrapy",
-  "anchor": "e1b3f4d75b99b4192a92fe34e9efefa11aad6e71"
+  "anchor": "e1b3f4d75b99b4192a92fe34e9efefa11aad6e71",
+  "adjust_rounds": 1
 }

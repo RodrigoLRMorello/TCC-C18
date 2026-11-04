@@ -2,7 +2,7 @@
 # image by digest, each JaCoCo jar by its SHA-256 and the source by its commit. The Maven
 # dependencies are resolved once here by running the suite of the anchor, so that every condition
 # runs offline (-o) on top of this read-only repository.
-FROM maven@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+FROM eclipse-temurin@sha256:95e350ad1eb738f943e141640f7e3d797e483359a3b33c3864255bfd1ad71f8a
 
 RUN install -d -m 755 /opt/jacoco /opt/coverage /opt/m2
 RUN (getent group 1000 >/dev/null || groupadd --gid 1000 runner) \

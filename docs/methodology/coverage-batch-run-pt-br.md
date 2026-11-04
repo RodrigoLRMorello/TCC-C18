@@ -121,8 +121,8 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 26 | pydantic/pydantic | python | bloqueado | — / — | — | — | 1 | 1,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 27 | apache/commons-lang | java | falhou | 264 / 186 | 76,72 | 76,43 | 36.067 | 9,8 | cross-check: 3: differences: src/main/java/org/apache/commons/lang3/concurrent/Memo |
 | 28 | explosion/spaCy | python | bloqueado | — / — | — | — | — | 10,9 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
-| 29 | spring-projects/spring-batch | java | bloqueado | — / — | — | — | — | 8,9 | build: RuntimeError: image build failed: t.failure.ignore=true test \
-  24 /  |
+| 29 | spring-projects/spring-batch | java | bloqueado | — / — | — | — | — | 7,9 | build: RuntimeError: image build failed: failure.ignore=true test \
+  24 / >> |
 | 30 | ansible/ansible | python | bloqueado | — / — | — | — | — | 0,4 | mining: HistoryError: empty-production: no production file matches the project |
 | 31 | apache/commons-math | java | bloqueado | — / — | — | — | — | 17,4 | mining: HistoryError: ambiguous-provenance: src/java/org/apache/commons/math/a |
 | 32 | django/django | python | bloqueado | — / — | — | — | — | 6,1 | mining: HistoryError: ambiguous-provenance: django/conf/locale/fy/formats.py i |
@@ -263,13 +263,13 @@ Default configuration of the queue: discovered roots, default exclusions. Adjust
 
 ### 29. spring-projects/spring-batch
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `build`:** RuntimeError: image build failed: t.failure.ignore=true test \
+Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: the build uses Error Prone, which needs a JDK 25 javac option; the image uses a JDK 25 base. **Parada em `build`:** RuntimeError: image build failed: failure.ignore=true test \
   24 | >>>     && rm -rf /tmp/anchor /tmp/prefetch.exec \
   25 | >>>     && chmod -R a+rX /opt/m2
   26 |     
 --------------------
-ERROR: failed to build: failed to solve: process "/bin/sh -c cd /tmp/anchor     && mvn -B -Dmaven.repo.local=/opt/m2 -Djacoco.skip=true          \"-DargLine=-javaagent:/opt/jacoco/jacocoagent.jar=destfile=/tmp/prefetch.exec -XX:+EnableDynamicAgentLoading\"         -DskipTests=false -Dmaven.test.failure.ignore=true test     && rm -rf /tmp/anchor /tmp/prefetch.exec     && chmod -R a+rX /opt/m2" did not complete successfully: exit code: 1
-
+ERROR: failed to build: failed to solve: process "/bin/sh -c cd /tmp/anchor     && mvn -B -Dmaven.repo.local=/opt/m2 -Djacoco.skip=true          \"-DargLine=-javaagent:/opt/jacoco/jacocoagent.jar=destfile=/tmp/prefetch.exec -XX:+EnableDynamicAgentLoading\"         -DskipTests=false -Dmaven.test.failure.ignore=true test     && rm -rf /tmp/anchor /tmp/prefetch.exec     && chmod -R a+rX /opt/m2" did not complete successfully: exit code: 127
+ Rodadas de ajuste do ambiente: 1.
 
 ### 30. ansible/ansible
 
