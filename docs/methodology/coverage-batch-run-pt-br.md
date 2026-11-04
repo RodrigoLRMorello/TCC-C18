@@ -124,7 +124,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 29 | spring-projects/spring-batch | java | bloqueado | — / — | — | — | — | 7,9 | build: RuntimeError: image build failed: failure.ignore=true test \
   24 / >> |
 | 30 | ansible/ansible | python | bloqueado | — / — | — | — | — | 0,4 | mining: HistoryError: empty-production: no production file matches the project |
-| 31 | apache/commons-math | java | bloqueado | — / — | — | — | — | 17,4 | mining: HistoryError: ambiguous-provenance: src/java/org/apache/commons/math/a |
+| 31 | apache/commons-math | java | bloqueado | — / — | — | — | 3.811 | 21,2 | run: FlowError: conditions/java-general-coverage-jacoco-6m/attempts/attempt |
 | 32 | django/django | python | bloqueado | — / — | — | — | — | 6,1 | mining: HistoryError: ambiguous-provenance: django/conf/locale/fy/formats.py i |
 | 33 | FasterXML/jackson-databind | java | bloqueado | — / — | — | — | — | 4,5 | mining: HistoryError: ambiguous-provenance: src/main/java/tools/jackson/databi |
 | 34 | matplotlib/matplotlib | python | bloqueado | — / — | — | — | — | 4,1 | mining: HistoryError: ambiguous-provenance: lib/matplotlib/backends/qt_editor/ |
@@ -277,7 +277,7 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 
 ### 31. apache/commons-math
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `mining`:** HistoryError: ambiguous-provenance: src/java/org/apache/commons/math/analysis/MultivariateRealFunction.java in 187dd35c9a6a4c727dbaa64ea4bf86a819621e42 is as similar to src/java/org/apache/commons/math/optimization/VectorialObjectiveFunction.java as to src/java/org/apache/commons/math/optimization/ScalarObjectiveFunction.java
+Default configuration of the queue: discovered roots, default exclusions. **Parada em `run`:** FlowError: conditions/java-general-coverage-jacoco-6m/attempts/attempt-1: the container of the attempt is still running
 
 ### 32. django/django
 
