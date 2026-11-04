@@ -16,8 +16,14 @@
     ],
     "excluded": []
   },
-  "params": {},
-  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "params": {
+    "install": "python -m pip install -q -U pip >/dev/null 2>&1 || true; pip install --no-cache-dir --group tests >/dev/null 2>&1 || true; pip install --no-cache-dir . || true; cd /opt/venv/lib/python3.12/site-packages && find matplotlib \\( -name '*.so' -o -name '_version.py' \\) > /tmp/so-list.txt && tar -cf /opt/coverage/generated-compiled.tar -T /tmp/so-list.txt 2>/dev/null || true; cd /tmp/anchor; true",
+    "pre_run": "tar -xf /opt/coverage/generated-compiled.tar -C lib 2>/dev/null || true",
+    "pythonpath_extra": ":$repo/lib:$repo/src",
+    "test_paths": "lib/matplotlib/tests"
+  },
+  "notes": "Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: matplotlib compiled extensions (for example _c_internal_utils) exist only in the installed package; kept at install and restored into lib/ before the measured run; the package is in lib/, so lib is on the path.",
   "slug": "matplotlib",
-  "anchor": "39b27ddaafe636f06776a2044b5df05d07648dc4"
+  "anchor": "39b27ddaafe636f06776a2044b5df05d07648dc4",
+  "adjust_rounds": 1
 }
