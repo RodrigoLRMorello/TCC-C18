@@ -130,7 +130,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
   24 /  |
 | 34 | matplotlib/matplotlib | python | bloqueado | — / — | — | — | — | 8,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 35 | jfree/jfreechart | java | concluído | 666 / 638 | 56,45 | 56,45 | 2.299 | 5,9 |  |
-| 36 | keras-team/keras | python | bloqueado | — / — | — | — | — | 6,7 | mining: HistoryError: ambiguous-provenance: keras_core/backend/torch/rnn.py in |
+| 36 | keras-team/keras | python | bloqueado | — / — | — | — | — | 7,6 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 37 | apache/maven | java | bloqueado | — / — | — | — | — | 3,4 | mining: HistoryError: ambiguous-provenance: impl/maven-testing/src/main/java/o |
 | 38 | sqlalchemy/sqlalchemy | python | bloqueado | — / — | — | — | — | 32,0 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 39 | google/closure-compiler | java | bloqueado | — / — | — | — | — | 0,3 | mining: HistoryError: empty-production: no production file matches the project |
@@ -304,7 +304,7 @@ Default configuration of the queue: discovered roots, default exclusions.
 
 ### 36. keras-team/keras
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `mining`:** HistoryError: ambiguous-provenance: keras_core/backend/torch/rnn.py in b2b8e1424c337a31c0ea2bff3c2df949444889b9 is as similar to keras_core/backend/jax/rnn.py as to keras_core/backend/pytorch/rnn.py
+Default configuration of the queue: discovered roots, default exclusions. **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 4
 
 ### 37. apache/maven
 
