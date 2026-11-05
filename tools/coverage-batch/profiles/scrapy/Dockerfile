@@ -14,7 +14,7 @@ RUN python -m venv /opt/venv \
 ENV PATH=/opt/venv/bin:$PATH
 
 ADD --keep-git-dir=false https://github.com/scrapy/scrapy.git#e1b3f4d75b99b4192a92fe34e9efefa11aad6e71 /tmp/anchor
-RUN cd /tmp/anchor && python -m pip install -q -U pip >/dev/null 2>&1 || true; pip install --no-cache-dir . || true; pip install --no-cache-dir pytest-asyncio pexpect testfixtures pytest-twisted pytest-timeout mitmproxy pyftpdlib sybil >/dev/null 2>&1 || pip install --no-cache-dir pytest-asyncio pexpect testfixtures pytest-timeout || true; true ; status=$? ; cd / && rm -rf /tmp/anchor ; chmod -R a+rX /opt/venv ; exit $status
+RUN cd /tmp/anchor && python -m pip install -q -U pip >/dev/null 2>&1 || true; pip install --no-cache-dir --group tests >/dev/null 2>&1 || true; pip install --no-cache-dir . || true; pip install --no-cache-dir flaky pytest-asyncio pexpect testfixtures pytest-timeout >/dev/null 2>&1 || true; true ; status=$? ; cd / && rm -rf /tmp/anchor ; chmod -R a+rX /opt/venv ; exit $status
 
 COPY --chmod=644 deselected-tests.txt /opt/coverage/deselected-tests.txt
 COPY --chmod=755 coverage.sh /opt/coverage/coverage.sh

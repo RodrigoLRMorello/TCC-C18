@@ -52,7 +52,7 @@ fi
 echo "deselected test classes: $(grep -c . "$deselected" 2>/dev/null || echo 0)"
 
 status=0
-./gradlew --no-daemon --offline --continue --init-script /opt/coverage/tcc.gradle test \
+./gradlew --no-daemon --no-configuration-cache --offline --continue --init-script /opt/coverage/tcc.gradle test \
     || status=$?
 # Gradle exits with 1 when tests fail; the adapter decides from the JUnit totals, so a failing suite
 # is reported there. Any other code is a real failure of the build.

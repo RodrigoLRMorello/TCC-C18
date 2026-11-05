@@ -22,7 +22,7 @@ RUN apt-get update -qq && apt-get install -y -qq openjdk-21-jdk-headless >/dev/n
 
 ADD --keep-git-dir=false {{URL}}#{{ANCHOR}} /tmp/anchor
 RUN cd /tmp/anchor \
-    && GRADLE_USER_HOME=/opt/gradle-home ./gradlew --no-daemon --continue \
+    && GRADLE_USER_HOME=/opt/gradle-home ./gradlew --no-daemon --no-configuration-cache --continue \
         --init-script /opt/coverage/tcc.gradle tccResolve \
     && rm -rf /tmp/anchor \
     && chmod -R a+rX /opt/gradle-home
