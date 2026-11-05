@@ -107,7 +107,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 12 | aio-libs/aiohttp | python | bloqueado | — / — | — | — | — | 1,1 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 13 | jhy/jsoup | java | bloqueado | — / — | — | — | 2.631 | 5,0 | cross-check: CoverageError: missing-file: the full result does not cover the whole  |
 | 14 | spotify/luigi | python | bloqueado | — / — | — | — | 69 | 0,8 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
-| 15 | mockito/mockito | java | bloqueado | — / — | — | — | — | 13,9 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
+| 15 | mockito/mockito | java | bloqueado | — / — | — | — | — | 12,1 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
 | 16 | fastapi/fastapi | python | bloqueado | — / — | — | — | 34 | 1,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 17 | apache/commons-configuration | java | falhou | 267 / 30 | 91,60 | 93,68 | 2.935 | 7,5 | cross-check: 6: differences: src/main/java/org/apache/commons/configuration2/tree/I |
 | 18 | sanic-org/sanic | python | bloqueado | — / — | — | — | 2 | 1,5 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |

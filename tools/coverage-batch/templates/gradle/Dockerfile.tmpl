@@ -18,10 +18,12 @@ ADD --chmod=644 \
     /opt/jacoco/jacococli.jar
 COPY --chmod=644 tcc.gradle /opt/coverage/tcc.gradle
 
+RUN apt-get update -qq && apt-get install -y -qq openjdk-21-jdk-headless >/dev/null && rm -rf /var/lib/apt/lists/*
+
 ADD --keep-git-dir=false {{URL}}#{{ANCHOR}} /tmp/anchor
 RUN cd /tmp/anchor \
     && GRADLE_USER_HOME=/opt/gradle-home ./gradlew --no-daemon --continue \
-        --init-script /opt/coverage/tcc.gradle testClasses tccResolve \
+        --init-script /opt/coverage/tcc.gradle tccResolve \
     && rm -rf /tmp/anchor \
     && chmod -R a+rX /opt/gradle-home
 

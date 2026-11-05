@@ -1,1 +1,1 @@
-eclipse-temurin:21-jdk-noble
+eclipse-temurin:25-jdk-noble
