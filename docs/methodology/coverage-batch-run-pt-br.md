@@ -134,7 +134,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 38 | sqlalchemy/sqlalchemy | python | bloqueado | — / — | — | — | — | 32,0 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 39 | google/closure-compiler | java | bloqueado | — / — | — | — | — | 0,3 | mining: HistoryError: empty-production: no production file matches the project |
 | 40 | pandas-dev/pandas | python | bloqueado | — / — | — | — | — | 7,9 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
-| 41 | spring-projects/spring-security | java | bloqueado | — / — | — | — | — | 7,6 | mining: HistoryError: ambiguous-provenance: web/src/main/java/org/springframew |
+| 41 | spring-projects/spring-security | java | bloqueado | — / — | — | — | — | 20,1 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
 | 42 | google/guava | java | bloqueado | — / — | — | — | — | 1,3 | mining: HistoryError: empty-production: no production file matches the project |
 | 43 | spring-projects/spring-boot | java | bloqueado | — / — | — | — | — | 18,6 | mining: HistoryError: ambiguous-provenance: smoke-test/spring-boot-smoke-test- |
 | 44 | spring-projects/spring-framework | java | bloqueado | — / — | — | — | — | 14,6 | mining: HistoryError: ambiguous-provenance: spring-web/src/main/java/org/sprin |
@@ -319,7 +319,7 @@ Default configuration of the queue: discovered roots, default exclusions. Adjust
 
 ### 41. spring-projects/spring-security
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `mining`:** HistoryError: ambiguous-provenance: web/src/main/java/org/springframework/security/web/util/matcher/ELRequestMatcher.java in 51171efa7a9c476360f300504a46f6a266a2412d is as similar to web/src/main/java/org/springframework/security/web/util/ELRequestMatcher.java as to web/src/main/java/org/springframework/security/web/util/matchers/ELRequestMatcher.java
+Default configuration of the queue: discovered roots, default exclusions. **Parada em `qualify`:** FlowError: the baseline of java-general is failed-tool: the native command ended with 1 (reports unreadable: CoverageError)
 
 ### 42. google/guava
 
