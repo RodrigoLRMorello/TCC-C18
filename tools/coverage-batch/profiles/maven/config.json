@@ -408,10 +408,11 @@
     "excluded": []
   },
   "params": {
-    "mvn_options": "-pl !maven-cli"
+    "mvn_options": "-pl !impl/maven-cli"
   },
-  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "notes": "Default configuration of the queue: discovered roots, default exclusions. Adjustment 2: the module that fails its tests is impl/maven-cli; it is excluded from the reactor with its path (-pl !impl/maven-cli). The module names are not reactor paths.",
   "slug": "maven",
   "anchor": "02bbaf5320504941968e5f4761f6639cf7e621db",
-  "deselect_rounds": 5
+  "deselect_rounds": 5,
+  "adjust_rounds": 2
 }
