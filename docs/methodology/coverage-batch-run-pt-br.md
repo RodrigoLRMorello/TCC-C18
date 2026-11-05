@@ -126,8 +126,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 30 | ansible/ansible | python | bloqueado | — / — | — | — | — | 0,4 | mining: HistoryError: empty-production: no production file matches the project |
 | 31 | apache/commons-math | java | falhou | 658 / 18 | 90,58 | 93,53 | 3.811 | 33,4 | cross-check: 12: differences: commons-math-legacy/src/main/java/org/apache/commons/ |
 | 32 | django/django | python | bloqueado | — / — | — | — | 300 | 9,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
-| 33 | FasterXML/jackson-databind | java | bloqueado | — / — | — | — | — | 104,5 | build: RuntimeError: image build failed: t.failure.ignore=true test \
-  24 /  |
+| 33 | FasterXML/jackson-databind | java | bloqueado | — / — | — | — | — | 107,3 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
 | 34 | matplotlib/matplotlib | python | concluído | 154 / 61 | 77,83 | 77,78 | 10.261 | 89,7 |  |
 | 35 | jfree/jfreechart | java | concluído | 666 / 638 | 56,45 | 56,45 | 2.299 | 5,9 |  |
 | 36 | keras-team/keras | python | concluído | 935 / 485 | 10,91 | 9,94 | 10 | 25,7 |  |
@@ -288,13 +287,7 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 
 ### 33. FasterXML/jackson-databind
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `build`:** RuntimeError: image build failed: t.failure.ignore=true test \
-  24 | >>>     && rm -rf /tmp/anchor /tmp/prefetch.exec \
-  25 | >>>     && chmod -R a+rX /opt/m2
-  26 |     
---------------------
-ERROR: failed to build: failed to solve: process "/bin/sh -c cd /tmp/anchor     && mvn -B -Dmaven.repo.local=/opt/m2 -Djacoco.skip=true          \"-DargLine=-javaagent:/opt/jacoco/jacocoagent.jar=destfile=/tmp/prefetch.exec -XX:+EnableDynamicAgentLoading\"         -DskipTests=false -Dmaven.test.failure.ignore=true test     && rm -rf /tmp/anchor /tmp/prefetch.exec     && chmod -R a+rX /opt/m2" did not complete successfully: exit code: 1
-
+Default configuration of the queue: discovered roots, default exclusions. **Parada em `qualify`:** FlowError: the baseline of java-general is failed-tool: the native command ended with 1 (reports unreadable: CoverageError)
 
 ### 34. matplotlib/matplotlib
 

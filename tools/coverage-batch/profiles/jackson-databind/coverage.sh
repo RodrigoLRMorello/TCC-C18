@@ -48,11 +48,17 @@ fi
 # overrides -DargLine and would leave the agent out. Every <argLine> that does not already use a
 # property is made to include ${tcc.argLine}, which carries our agent and keeps the project options.
 # The rewrite is idempotent, so the baseline and the windows of the same copy get the same poms.
-find . -name pom.xml -not -path '*/target/*' -exec sed -i 's#<argLine>\([^$]\)#<argLine>${tcc.argLine} \1#g' {} +
+find . -name pom.xml -not -path '*/target/*' -exec perl -pi -e 's/<argLine>(?!\$\{(?:tcc\.)?argLine\})/<argLine>\${tcc.argLine} /g' {} +
 agent_option="-javaagent:$jacoco/jacocoagent.jar=$agent -XX:+EnableDynamicAgentLoading"
+# Poms that read ${surefireArgLine} get it from the JaCoCo plugin of the project, which is skipped
+# here: when no pom defines it, it is defined empty so the reference does not reach the JVM literally.
+surefire_option=""
+if ! grep -rqs "<surefireArgLine>" --include=pom.xml .; then
+    surefire_option="-DsurefireArgLine="
+fi
 status=0
 mvn -B -o -Dmaven.repo.local=/tmp/m2 -Dmaven.repo.local.tail=/opt/m2 -Djacoco.skip=true \
-     $exclude_option \
+     $exclude_option $surefire_option \
     "-DargLine=$agent_option" "-Dtcc.argLine=$agent_option" \
     test || status=$?
 # Maven exits with 1 when tests fail; the adapter decides from the JUnit totals, so a failing suite
