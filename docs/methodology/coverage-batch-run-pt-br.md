@@ -130,7 +130,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 34 | matplotlib/matplotlib | python | concluído | 154 / 61 | 77,83 | 77,78 | 10.261 | 89,7 |  |
 | 35 | jfree/jfreechart | java | concluído | 666 / 638 | 56,45 | 56,45 | 2.299 | 5,9 |  |
 | 36 | keras-team/keras | python | concluído | 935 / 485 | 10,91 | 9,94 | 10 | 25,7 |  |
-| 37 | apache/maven | java | bloqueado | — / — | — | — | 3.479 | 22,5 | qualify: FlowError: the baseline of java-general is failed-tool: 4 failures and |
+| 37 | apache/maven | java | bloqueado | — / — | — | — | — | 13,9 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
 | 38 | sqlalchemy/sqlalchemy | python | bloqueado | — / — | — | — | — | 32,0 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 39 | google/closure-compiler | java | bloqueado | — / — | — | — | — | 0,3 | mining: HistoryError: empty-production: no production file matches the project |
 | 40 | pandas-dev/pandas | python | bloqueado | — / — | — | — | — | 7,9 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
@@ -303,7 +303,7 @@ Default configuration of the queue: discovered roots, default exclusions. Adjust
 
 ### 37. apache/maven
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `qualify`:** FlowError: the baseline of java-general is failed-tool: 4 failures and 0 errors 9 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`).
+Default configuration of the queue: discovered roots, default exclusions. **Parada em `qualify`:** FlowError: the baseline of java-general is failed-tool: the native command ended with 1 (reports unreadable: CoverageError) 9 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`).
 
 ### 38. sqlalchemy/sqlalchemy
 

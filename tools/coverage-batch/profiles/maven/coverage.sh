@@ -58,7 +58,7 @@ if ! grep -rqs "<surefireArgLine>" --include=pom.xml .; then
 fi
 status=0
 mvn -B -o -Dmaven.repo.local=/tmp/m2 -Dmaven.repo.local.tail=/opt/m2 -Djacoco.skip=true \
-     $exclude_option $surefire_option \
+    -pl !maven-cli $exclude_option $surefire_option \
     "-DargLine=$agent_option" "-Dtcc.argLine=$agent_option" \
     test || status=$?
 # Maven exits with 1 when tests fail; the adapter decides from the JUnit totals, so a failing suite

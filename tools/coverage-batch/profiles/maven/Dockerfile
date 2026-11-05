@@ -18,9 +18,9 @@ ADD --chmod=644 \
 
 ADD --keep-git-dir=false https://github.com/apache/maven.git#02bbaf5320504941968e5f4761f6639cf7e621db /tmp/anchor
 RUN cd /tmp/anchor \
-    && mvn -B -Dmaven.repo.local=/opt/m2 -Djacoco.skip=true  \
+    && mvn -B -Dmaven.repo.local=/opt/m2 -Djacoco.skip=true -pl !maven-cli \
         "-DargLine=-javaagent:/opt/jacoco/jacocoagent.jar=destfile=/tmp/prefetch.exec -XX:+EnableDynamicAgentLoading" \
-        -DskipTests=false -Dmaven.test.failure.ignore=true test \
+        -Dtest=NoSuchTestClass -Dsurefire.failIfNoSpecifiedTests=false -DfailIfNoTests=false test || true \
     && rm -rf /tmp/anchor /tmp/prefetch.exec \
     && chmod -R a+rX /opt/m2
 
