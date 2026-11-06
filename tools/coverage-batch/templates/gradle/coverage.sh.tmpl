@@ -41,6 +41,8 @@ cd "$repo"
 export TCC_JACOCO_AGENT="$jacoco/jacocoagent.jar"
 export TCC_JACOCO_OUT="$output"
 export TCC_DESELECTED="$deselected"
+export TCC_TMPDIR="$GRADLE_USER_HOME/tmp"
+mkdir -p "$TCC_TMPDIR"
 export TCC_JACOCO_INCLUDES=""
 if [ -n "$filter" ]; then
     TCC_JACOCO_INCLUDES=$(paste -sd: "$filter")

@@ -47,6 +47,13 @@ gradle.beforeProject { Project project ->
             test.jvmArgs("-javaagent:${agent}=${options}")
         }
 
+        // The test JVMs load native libraries (JNA, jansi) from java.io.tmpdir, and /tmp in the container
+        // does not allow execution: a folder of the repository copy is used instead.
+        def tmp = System.getenv('TCC_TMPDIR')
+        if (tmp != null) {
+            test.jvmArgs("-Djava.io.tmpdir=${tmp}", "-Djna.tmpdir=${tmp}", "-Djansi.tmpdir=${tmp}")
+        }
+
         def deselected = System.getenv('TCC_DESELECTED')
         if (deselected != null && new File(deselected).exists()) {
             new File(deselected).eachLine { String line ->
