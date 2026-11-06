@@ -15,9 +15,10 @@
 gradle.beforeProject { Project project ->
     project.tasks.register('tccResolve') {
         doLast {
-            ['compileClasspath', 'testCompileClasspath', 'testRuntimeClasspath'].each { name ->
-                def configuration = project.configurations.findByName(name)
-                if (configuration != null && configuration.canBeResolved) {
+            // Every configuration that can be resolved is downloaded, including the ones of build logic
+            // (such as the JaCoCo agent that junit-framework's documentation tests use).
+            project.configurations.each { configuration ->
+                if (configuration.canBeResolved) {
                     try {
                         configuration.files
                     } catch (Exception ignored) {
