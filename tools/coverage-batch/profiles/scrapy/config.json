@@ -20,5 +20,6 @@
   "notes": "Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: test tools of scrapy installed (pytest-asyncio for the asyncio marks, pexpect, testfixtures, pytest-timeout) and the project installed.",
   "slug": "scrapy",
   "anchor": "e1b3f4d75b99b4192a92fe34e9efefa11aad6e71",
-  "adjust_rounds": 1
+  "adjust_rounds": 1,
+  "deselect_rounds": 1
 }
