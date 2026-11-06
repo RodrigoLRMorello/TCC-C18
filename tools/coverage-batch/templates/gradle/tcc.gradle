@@ -61,13 +61,13 @@ gradle.beforeProject { Project project ->
             test.doFirst {
                 test.jvmArgumentProviders.removeAll { provider ->
                     try {
-                        provider.asArguments.any { it.toString().contains('jacocoagent') && !it.toString().contains(agent) }
+                        provider.asArguments.any { it.toString().contains('jacoco') && !it.toString().contains(agent) }
                     } catch (Throwable ignored) {
                         false // providers that do not expose their arguments (build-tool injections) stay
                     }
                 }
                 test.jvmArgs = test.jvmArgs.findAll { arg ->
-                    !(arg.toString().contains('jacocoagent') && !arg.toString().contains(agent))
+                    !(arg.toString().contains('jacoco') && !arg.toString().contains(agent))
                 }
             }
         }

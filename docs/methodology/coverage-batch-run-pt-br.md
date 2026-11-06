@@ -117,7 +117,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 22 | pytest-dev/pytest | python | bloqueado | — / — | — | — | 5 | 1,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 23 | apache/commons-compress | java | falhou | 425 / 66 | 87,76 | 90,91 | 3.460 | 9,3 | cross-check: 3: differences: src/main/java/org/apache/commons/compress/archivers/se |
 | 24 | celery/celery | python | bloqueado | — / — | — | — | 9 | 2,9 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
-| 25 | junit-team/junit-framework | java | bloqueado | — / — | — | — | — | 16,5 | qualify: FlowError: the baseline of java-general is invalid: <testsuites> has n |
+| 25 | junit-team/junit-framework | java | bloqueado | — / — | — | — | — | 15,8 | qualify: FlowError: the baseline of java-general is invalid: <testsuites> has n |
 | 26 | pydantic/pydantic | python | bloqueado | — / — | — | — | 1 | 1,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 27 | apache/commons-lang | java | falhou | 264 / 186 | 76,72 | 76,43 | 36.067 | 9,8 | cross-check: 3: differences: src/main/java/org/apache/commons/lang3/concurrent/Memo |
 | 28 | explosion/spaCy | python | bloqueado | — / — | — | — | — | 10,9 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
