@@ -51,6 +51,11 @@ else
 fi
 echo "deselected test classes: $(grep -c . "$deselected" 2>/dev/null || echo 0)"
 
+# The copy of the repository is exported without its Git folder, and some build tasks (the jar
+# manifests of junit-framework) ask Git for the revision: a throwaway repository is made in the copy.
+if [ ! -d "$repo/.git" ]; then
+    git init -q && git add -A && git -c user.email=tcc@local -c user.name=tcc commit -qm anchor >/dev/null 2>&1 || true
+fi
 status=0
 ./gradlew --no-daemon -Dorg.gradle.unsafe.isolated-projects=false -Dorg.gradle.configuration-cache=false --offline --continue --init-script /opt/coverage/tcc.gradle test \
     || status=$?
