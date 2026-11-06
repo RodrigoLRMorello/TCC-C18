@@ -46,9 +46,11 @@ fi
 # The JaCoCo plugin of the project is skipped, so only this agent runs.
 # A pom may set <argLine> in its own configuration (for example the surefire plugin of jsoup), which
 # overrides -DargLine and would leave the agent out. Every <argLine> that does not already use a
-# property is made to include ${tcc.argLine}, which carries our agent and keeps the project options.
+# property is made to include ${argLine}, which carries our agent and keeps the project options.
 # The rewrite is idempotent, so the baseline and the windows of the same copy get the same poms.
-find . -name pom.xml -not -path '*/target/*' -exec perl -pi -e 's/<argLine>(?!\$\{(?:tcc\.)?argLine\})/<argLine>\${tcc.argLine} /g' {} +
+# Only one property carries the agent: Maven joins every -D argument into one environment string,
+# which the kernel refuses past 128 KB, and the full window's agent option is already about 107 KB.
+find . -name pom.xml -not -path '*/target/*' -exec perl -pi -e 's/<argLine>(?!\$\{argLine\})/<argLine>\${argLine} /g' {} +
 agent_option="-javaagent:$jacoco/jacocoagent.jar=$agent -XX:+EnableDynamicAgentLoading"
 # Poms that read ${surefireArgLine} get it from the JaCoCo plugin of the project, which is skipped
 # here: when no pom defines it, it is defined empty so the reference does not reach the JVM literally.
@@ -59,7 +61,7 @@ fi
 status=0
 mvn -B -o -Dmaven.repo.local=/tmp/m2 -Dmaven.repo.local.tail=/opt/m2 -Djacoco.skip=true \
     {{MVN_OPTIONS}} $exclude_option $surefire_option \
-    "-DargLine=$agent_option" "-Dtcc.argLine=$agent_option" \
+    "-DargLine=$agent_option" \
     test || status=$?
 # Maven exits with 1 when tests fail; the adapter decides from the JUnit totals, so a failing suite
 # is reported there and the reports are still written. Any other code is a real failure of the build.

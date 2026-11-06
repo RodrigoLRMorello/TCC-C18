@@ -104,3 +104,8 @@ scrapy/scrapy,python,12,189,37790,16802,13641,81.1868,4432,3474,78.3845,700.4766
 scrapy/scrapy,python,9,189,37790,16802,13641,81.1868,4432,3474,78.3845,702.591456,ok,completed
 scrapy/scrapy,python,6,184,37667,16731,13578,81.1547,4420,3465,78.3937,704.375149,ok,completed
 scrapy/scrapy,python,3,177,37427,16672,13537,81.196,4412,3458,78.3772,700.268432,ok,completed
+apache/maven,java,full,1957,256673,54824,32993,60.1798,24723,12595,50.9445,489.510971,n/a,completed
+apache/maven,java,12,540,126080,31340,20529,65.5041,14939,8548,57.2194,476.125328,ok,completed
+apache/maven,java,9,506,121389,30352,20049,66.055,14522,8391,57.7813,472.853756,differences: impl/maven-di/src/main/java/org/apache/maven/di/impl/InjectorImpl.java: covered_branches is 120 and the full result gives 121; impl/maven-di/src/main/java/org/apache/maven/di/impl/InjectorImpl.java: branch_coverage is 0.857142857143 and the full result gives 0.864285714286,completed
+apache/maven,java,6,486,118895,29780,19622,65.8899,14308,8256,57.702,477.546704,differences: impl/maven-di/src/main/java/org/apache/maven/di/impl/InjectorImpl.java: covered_branches is 120 and the full result gives 121; impl/maven-di/src/main/java/org/apache/maven/di/impl/InjectorImpl.java: branch_coverage is 0.857142857143 and the full result gives 0.864285714286,completed
+apache/maven,java,3,409,106509,27033,17652,65.298,13018,7428,57.0595,473.616149,differences: impl/maven-di/src/main/java/org/apache/maven/di/impl/InjectorImpl.java: covered_branches is 120 and the full result gives 121; impl/maven-di/src/main/java/org/apache/maven/di/impl/InjectorImpl.java: branch_coverage is 0.857142857143 and the full result gives 0.864285714286,completed

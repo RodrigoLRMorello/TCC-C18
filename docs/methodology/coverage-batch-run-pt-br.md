@@ -83,7 +83,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **44 de 44** (14 concluídos, 23 bloqueados, 7 com falha).
+- Repositórios processados: **44 de 44** (14 concluídos, 22 bloqueados, 8 com falha).
 - Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 14 concluídos: mínimo -0,97, mediana -0,07, máximo 0,68.
 <!-- generated:summary:end -->
 
@@ -129,7 +129,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 34 | matplotlib/matplotlib | python | concluído | 154 / 61 | 77,83 | 77,78 | 10.261 | 89,7 |  |
 | 35 | jfree/jfreechart | java | concluído | 666 / 638 | 56,45 | 56,45 | 2.299 | 5,9 |  |
 | 36 | keras-team/keras | python | concluído | 935 / 485 | 10,91 | 9,94 | 10 | 25,7 |  |
-| 37 | apache/maven | java | bloqueado | — / — | — | — | 2.761 | 70,7 | cross-check: CoverageError: missing-file: the full result does not cover the whole  |
+| 37 | apache/maven | java | falhou | 1957 / 409 | 60,18 | 65,30 | 2.761 | 78,7 | cross-check: 3: differences: impl/maven-di/src/main/java/org/apache/maven/di/impl/I |
 | 38 | sqlalchemy/sqlalchemy | python | bloqueado | — / — | — | — | — | 32,0 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 39 | google/closure-compiler | java | bloqueado | — / — | — | — | — | 0,3 | mining: HistoryError: empty-production: no production file matches the project |
 | 40 | pandas-dev/pandas | python | bloqueado | — / — | — | — | — | 7,9 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
@@ -294,7 +294,7 @@ Default configuration of the queue: discovered roots, default exclusions. Adjust
 
 ### 37. apache/maven
 
-Default configuration of the queue: discovered roots, default exclusions. Adjustment 2: the module that fails its tests is impl/maven-cli; it is excluded from the reactor with its path (-pl !impl/maven-cli). The module names are not reactor paths. module-info.java files are excluded: they compile to module descriptors, not to measurable classes, and the report does not cover them. **Parada em `cross-check`:** CoverageError: missing-file: the full result does not cover the whole window: ['api/maven-api-cli/src/main/java/org/apache/maven/api/cli/ParserRequest.java', 'api/maven-api-cli/src/main/java/org/apache/maven/api/cli/Tools.java', 'api/maven-api-cli/src/main/java/org/apache/maven/api/cli/mvn/MavenOptions.java'] 9 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`). Rodadas de ajuste do ambiente: 2.
+Default configuration of the queue: discovered roots, default exclusions. Adjustment 2: the module that fails its tests is impl/maven-cli; it is excluded from the reactor with its path (-pl !impl/maven-cli). The module names are not reactor paths. module-info.java files are excluded: they compile to module descriptors, not to measurable classes, and the report does not cover them. **Parada em `cross-check`:** 3: differences: impl/maven-di/src/main/java/org/apache/maven/di/impl/InjectorImpl.java: covered_branches is 120 and the full result gives 121; impl/maven-di/src/main/java/org/apache/maven/di/impl/InjectorImpl.java: branch_coverage is 0.857142857143 and the full result gives 0.864285714286; 6: differences: impl/maven-di/src/main/java/org/apache/maven/di/impl/InjectorImpl.java: covered_branches is 120 and the full result gives 121; impl/maven-di/src/main/java/org/apache/maven/di/impl/InjectorImpl.java: branch_coverage is 0.857142857143 and the full result gives 0.864285714286; 9: differences: impl/maven-di/src/main/java/org/apache/maven/di/impl/InjectorImpl.java: covered_branches is 120 and the full result gives 121; impl/maven-di/src/main/java/org/apache/maven/di/impl/InjectorImpl.java: branch_coverage is 0.857142857143 and the full result gives 0.864285714286 9 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`). Rodadas de ajuste do ambiente: 2.
 
 ### 38. sqlalchemy/sqlalchemy
 
