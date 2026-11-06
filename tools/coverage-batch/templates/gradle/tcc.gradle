@@ -54,6 +54,20 @@ gradle.beforeProject { Project project ->
             test.jvmArgs("-Djava.io.tmpdir=${tmp}", "-Djna.tmpdir=${tmp}", "-Djansi.tmpdir=${tmp}")
         }
 
+        // Builds with their own JaCoCo wiring (junit-framework) add a second agent to the test JVM, which
+        // fails at start (duplicate class definition): every JaCoCo agent that is not ours is removed
+        // right before the test task forks.
+        if (out != null && agent != null) {
+            test.doFirst {
+                test.jvmArgumentProviders.removeAll { provider ->
+                    provider.asArguments.any { it.toString().contains('jacocoagent') && !it.toString().contains(agent) }
+                }
+                test.jvmArgs = test.jvmArgs.findAll { arg ->
+                    !(arg.toString().contains('jacocoagent') && !arg.toString().contains(agent))
+                }
+            }
+        }
+
         def deselected = System.getenv('TCC_DESELECTED')
         if (deselected != null && new File(deselected).exists()) {
             new File(deselected).eachLine { String line ->
