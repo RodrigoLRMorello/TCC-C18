@@ -17,11 +17,11 @@
     ]
   },
   "params": {
-    "install": "python -m pip install -q -U pip >/dev/null 2>&1 || true; pip install --no-cache-dir --group tests >/dev/null 2>&1 || true; pip install --no-cache-dir . || true; pip install --no-cache-dir flaky pytest-asyncio pexpect testfixtures pytest-timeout pytest-twisted pyftpdlib sybil mitmproxy >/dev/null 2>&1 || pip install --no-cache-dir flaky pytest-asyncio pexpect testfixtures pytest-timeout pytest-twisted pyftpdlib sybil || true; true"
+    "install": "python -m pip install -q -U pip >/dev/null 2>&1 || true; pip install --no-cache-dir --group tests >/dev/null 2>&1 || true; pip install --no-cache-dir . || true; pip install --no-cache-dir flaky pytest-asyncio pexpect testfixtures pytest-timeout pytest-twisted pyftpdlib sybil mitmproxy >/dev/null 2>&1 || pip install --no-cache-dir flaky pytest-asyncio pexpect testfixtures pytest-timeout pytest-twisted pyftpdlib sybil || true; pip install --no-cache-dir 'w3lib==2.5.0' 'pytest<9.2' >/dev/null 2>&1 || true; true"
   },
-  "notes": "Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: test tools of scrapy installed (pytest-asyncio for the asyncio marks, pexpect, testfixtures, pytest-timeout) and the project installed. Scope decision: scrapy/templates holds the project scaffolding copied by 'scrapy startproject' (files with placeholders, not imported by the package), so the templates are out of the production scope; the tests never import them, and coverage.py cannot analyse them.",
+  "notes": "Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: test tools of scrapy installed (pytest-asyncio for the asyncio marks, pexpect, testfixtures, pytest-timeout) and the project installed. Scope decision: scrapy/templates holds the project scaffolding copied by 'scrapy startproject' (files with placeholders, not imported by the package), so the templates are out of the production scope; the tests never import them, and coverage.py cannot analyse them. Adjustment 2: the scrapy test suite pins the dependencies the project itself pins: w3lib 2.5.0 (tox.ini) instead of the latest, which turns a DeprecationWarning of w3lib into an error in 190 tests of test_http_response_text, and pytest below 9.2, which turns a PytestDeprecationWarning into an error in test_commands. With these pins, the only tests still excluded are the five of TestRealWebsite, which need the internet and cannot run in the isolated container; the 670 others of the first exclusion list run and pass.",
   "slug": "scrapy",
   "anchor": "e1b3f4d75b99b4192a92fe34e9efefa11aad6e71",
-  "adjust_rounds": 1,
-  "deselect_rounds": 1
+  "adjust_rounds": 2,
+  "deselect_rounds": 2
 }

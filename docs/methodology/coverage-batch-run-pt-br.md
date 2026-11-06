@@ -112,7 +112,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 17 | apache/commons-configuration | java | falhou | 267 / 30 | 91,60 | 93,68 | 2.935 | 7,5 | cross-check: 6: differences: src/main/java/org/apache/commons/configuration2/tree/I |
 | 18 | sanic-org/sanic | python | bloqueado | — / — | — | — | 2 | 1,5 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 19 | FasterXML/jackson-core | java | falhou | 139 / 49 | 85,61 | 86,24 | 2.225 | 13,6 | cross-check: 3: differences: src/main/java/tools/jackson/core/json/WriterBasedJsonG |
-| 20 | scrapy/scrapy | python | concluído | 197 / 177 | 79,44 | 79,44 | 5.934 | 81,0 |  |
+| 20 | scrapy/scrapy | python | concluído | 197 / 177 | 81,18 | 81,20 | 6.646 | 82,8 |  |
 | 21 | apache/commons-collections | java | concluído | 367 / 105 | 89,54 | 88,86 | 22.257 | 41,9 |  |
 | 22 | pytest-dev/pytest | python | bloqueado | — / — | — | — | 5 | 1,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 23 | apache/commons-compress | java | falhou | 425 / 66 | 87,76 | 90,91 | 3.460 | 9,3 | cross-check: 3: differences: src/main/java/org/apache/commons/compress/archivers/se |
@@ -226,7 +226,7 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 
 ### 20. scrapy/scrapy
 
-Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: test tools of scrapy installed (pytest-asyncio for the asyncio marks, pexpect, testfixtures, pytest-timeout) and the project installed. Scope decision: scrapy/templates holds the project scaffolding copied by 'scrapy startproject' (files with placeholders, not imported by the package), so the templates are out of the production scope; the tests never import them, and coverage.py cannot analyse them. 675 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`). Rodadas de ajuste do ambiente: 1.
+Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: test tools of scrapy installed (pytest-asyncio for the asyncio marks, pexpect, testfixtures, pytest-timeout) and the project installed. Scope decision: scrapy/templates holds the project scaffolding copied by 'scrapy startproject' (files with placeholders, not imported by the package), so the templates are out of the production scope; the tests never import them, and coverage.py cannot analyse them. Adjustment 2: the scrapy test suite pins the dependencies the project itself pins: w3lib 2.5.0 (tox.ini) instead of the latest, which turns a DeprecationWarning of w3lib into an error in 190 tests of test_http_response_text, and pytest below 9.2, which turns a PytestDeprecationWarning into an error in test_commands. With these pins, the only tests still excluded are the five of TestRealWebsite, which need the internet and cannot run in the isolated container; the 670 others of the first exclusion list run and pass. 9 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`). Rodadas de ajuste do ambiente: 2.
 
 ### 21. apache/commons-collections
 
