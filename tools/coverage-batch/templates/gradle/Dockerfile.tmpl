@@ -18,7 +18,7 @@ ADD --chmod=644 \
     /opt/jacoco/jacococli.jar
 COPY --chmod=644 tcc.gradle /opt/coverage/tcc.gradle
 
-RUN apt-get update -qq && apt-get install -y -qq openjdk-21-jdk-headless >/dev/null && rm -rf /var/lib/apt/lists/*
+RUN apt-get update -qq && apt-get install -y -qq openjdk-21-jdk-headless git >/dev/null && rm -rf /var/lib/apt/lists/*
 
 ADD --keep-git-dir=false {{URL}}#{{ANCHOR}} /tmp/anchor
 RUN cd /tmp/anchor \

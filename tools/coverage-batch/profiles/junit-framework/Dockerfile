@@ -18,7 +18,7 @@ ADD --chmod=644 \
     /opt/jacoco/jacococli.jar
 COPY --chmod=644 tcc.gradle /opt/coverage/tcc.gradle
 
-RUN apt-get update -qq && apt-get install -y -qq openjdk-21-jdk-headless >/dev/null && rm -rf /var/lib/apt/lists/*
+RUN apt-get update -qq && apt-get install -y -qq openjdk-21-jdk-headless git >/dev/null && rm -rf /var/lib/apt/lists/*
 
 ADD --keep-git-dir=false https://github.com/junit-team/junit-framework.git#fa76160671d042909c6cad7ff574233fe170594c /tmp/anchor
 RUN cd /tmp/anchor \
