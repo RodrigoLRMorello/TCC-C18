@@ -20,7 +20,7 @@ ADD --keep-git-dir=false https://github.com/jhy/jsoup.git#0c508f17a52d294aa846f4
 RUN cd /tmp/anchor \
     && mvn -B -Dmaven.repo.local=/opt/m2 -Djacoco.skip=true  \
         "-DargLine=-javaagent:/opt/jacoco/jacocoagent.jar=destfile=/tmp/prefetch.exec -XX:+EnableDynamicAgentLoading" \
-        -DskipTests=false -Dmaven.test.failure.ignore=true test \
+        -Dmaven.test.failure.ignore=true test || true \
     && rm -rf /tmp/anchor /tmp/prefetch.exec \
     && chmod -R a+rX /opt/m2
 
