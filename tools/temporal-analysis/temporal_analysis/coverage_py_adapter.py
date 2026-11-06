@@ -353,21 +353,33 @@ def _read_file(path: str, entry: Mapping[str, Any]) -> NativeFile:
     summary = entry.get("summary")
     if not isinstance(summary, dict):
         raise CoverageError("malformed-report", f"{path} has no summary")
-    covered_branches = len(_arcs(path, entry, "executed_branches"))
+    executed_branches = _arcs(path, entry, "executed_branches")
     missing_branches = len(_arcs(path, entry, "missing_branches"))
     counted = {
         "covered_lines": len(executed),
         "missing_lines": len(missing),
         "excluded_lines": len(excluded),
         "num_statements": len(executed | missing),
-        "covered_branches": covered_branches,
         "missing_branches": missing_branches,
-        "num_branches": covered_branches + missing_branches,
     }
     for name, value in counted.items():
         if summary.get(name) != value:
             reason = f"{path} summarizes {name} as {summary.get(name)!r} and its lists give {value}"
             raise CoverageError("malformed-report", reason)
+    # coverage.py counts a branch as covered unless it is missing, so an arc from a line marked
+    # "no branch" is covered without being executed: the executed arcs fit inside the covered ones.
+    covered_branches = summary.get("covered_branches")
+    num_branches = summary.get("num_branches")
+    if (
+        not isinstance(covered_branches, int) or not isinstance(num_branches, int)
+        or covered_branches + missing_branches != num_branches
+        or covered_branches < len(executed_branches)
+    ):
+        reason = (
+            f"{path} summarizes {covered_branches!r} covered of {num_branches!r} branches with "
+            f"{missing_branches} missing, and its lists give {len(executed_branches)} executed"
+        )
+        raise CoverageError("malformed-report", reason)
     return NativeFile(
         path=path,
         executed=executed,

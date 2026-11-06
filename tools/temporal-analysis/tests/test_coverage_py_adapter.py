@@ -100,6 +100,25 @@ class TestReport(AdapterTestCase):
                     lambda d: d["files"][f"{MAIN}/partial.py"]["summary"].update({name: value}),
                 ))
 
+    def test_a_branch_covered_by_a_no_branch_pragma_counts_as_covered(self) -> None:
+        # coverage.py keeps the arcs of a "no branch" line out of the missing list, and counts them
+        # as covered: the summary says 2 covered of 3, with one arc executed and one not.
+        def pragma(document: dict) -> None:
+            summary = document["files"][f"{MAIN}/partial.py"]["summary"]
+            summary.update({"num_branches": 3, "covered_branches": 2})
+
+        report = edited("baseline", pragma)
+        partial = next(f for f in report.files if f.path == f"{MAIN}/partial.py")
+        self.assertEqual((partial.covered_branches, partial.missing_branches), (2, 1))
+
+    def test_fewer_covered_branches_than_executed_arcs_is_refused(self) -> None:
+        def inconsistent(document: dict) -> None:
+            summary = document["files"][f"{MAIN}/partial.py"]["summary"]
+            summary.update({"num_branches": 2, "covered_branches": 0, "missing_branches": 2})
+            document["files"][f"{MAIN}/partial.py"]["missing_branches"].append([5, 8])
+
+        self.assert_error("malformed-report", lambda: edited("baseline", inconsistent))
+
     def test_a_line_that_is_executed_and_missing_at_once_is_refused(self) -> None:
         self.assert_error("inconsistent-lines", lambda: edited(
             "baseline", lambda d: d["files"][f"{MAIN}/partial.py"]["missing_lines"].append(4),
