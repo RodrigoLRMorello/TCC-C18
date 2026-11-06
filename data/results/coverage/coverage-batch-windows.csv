@@ -99,3 +99,8 @@ FasterXML/jackson-databind,java,12,404,136825,38452,32264,83.9072,21373,16355,76
 FasterXML/jackson-databind,java,9,369,131168,37044,31278,84.4347,20793,15984,76.872,80.632981,differences: src/main/java/tools/jackson/databind/type/MapLikeType.java: covered_branches is 26 and the full result gives 25; src/main/java/tools/jackson/databind/type/MapLikeType.java: branch_coverage is 0.650000000000 and the full result gives 0.625000000000; src/main/java/tools/jackson/databind/type/ReferenceType.java: covered_branches is 20 and the full result gives 19,completed
 FasterXML/jackson-databind,java,6,326,121026,34815,29434,84.544,19692,15219,77.2852,80.824288,differences: src/main/java/tools/jackson/databind/type/MapLikeType.java: covered_branches is 26 and the full result gives 25; src/main/java/tools/jackson/databind/type/MapLikeType.java: branch_coverage is 0.650000000000 and the full result gives 0.625000000000; src/main/java/tools/jackson/databind/type/ReferenceType.java: covered_branches is 20 and the full result gives 19,completed
 FasterXML/jackson-databind,java,3,113,68803,21251,18100,85.1725,12530,9838,78.5156,73.098268,ok,completed
+scrapy/scrapy,python,full,197,37854,16835,13373,79.4357,4440,3305,74.4369,671.153934,n/a,completed
+scrapy/scrapy,python,12,189,37790,16802,13348,79.4429,4432,3299,74.4359,660.840816,ok,completed
+scrapy/scrapy,python,9,189,37790,16802,13348,79.4429,4432,3299,74.4359,667.040084,ok,completed
+scrapy/scrapy,python,6,184,37667,16731,13285,79.4035,4420,3290,74.4344,670.959422,ok,completed
+scrapy/scrapy,python,3,177,37427,16672,13244,79.4386,4412,3283,74.4107,666.850893,ok,completed
