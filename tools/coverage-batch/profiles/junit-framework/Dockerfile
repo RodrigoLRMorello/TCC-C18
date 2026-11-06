@@ -22,7 +22,7 @@ RUN apt-get update -qq && apt-get install -y -qq openjdk-21-jdk-headless >/dev/n
 
 ADD --keep-git-dir=false https://github.com/junit-team/junit-framework.git#fa76160671d042909c6cad7ff574233fe170594c /tmp/anchor
 RUN cd /tmp/anchor \
-    && GRADLE_USER_HOME=/opt/gradle-home ./gradlew --no-daemon --no-configuration-cache --continue \
+    && GRADLE_USER_HOME=/opt/gradle-home ./gradlew --no-daemon -Dorg.gradle.unsafe.isolated-projects=false -Dorg.gradle.configuration-cache=false --continue \
         --init-script /opt/coverage/tcc.gradle tccResolve \
     && rm -rf /tmp/anchor \
     && chmod -R a+rX /opt/gradle-home
