@@ -44,7 +44,7 @@ gradle.beforeProject { Project project ->
             if (includes != null && !includes.isEmpty()) {
                 options += ",includes=${includes}"
             }
-            test.jvmArgs("-javaagent:${agent}=${options}", '-XX:+EnableDynamicAgentLoading')
+            test.jvmArgs("-javaagent:${agent}=${options}")
         }
 
         def deselected = System.getenv('TCC_DESELECTED')
