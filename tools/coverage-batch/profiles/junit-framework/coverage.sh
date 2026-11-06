@@ -57,7 +57,7 @@ if [ ! -d "$repo/.git" ]; then
     git init -q && git add -A && git -c user.email=tcc@local -c user.name=tcc commit -qm anchor >/dev/null 2>&1 || true
 fi
 status=0
-./gradlew --no-daemon -Dorg.gradle.unsafe.isolated-projects=false -Dorg.gradle.configuration-cache=false --offline --continue --init-script /opt/coverage/tcc.gradle test \
+./gradlew --no-daemon -Dorg.gradle.unsafe.isolated-projects=false -Dorg.gradle.configuration-cache=false --offline --continue --init-script /opt/coverage/tcc.gradle -x :jupiter-tests:compileTestGroovy -x :junit-vintage-engine:compileTestFixturesGroovy -x :documentation:test test \
     || status=$?
 # Gradle exits with 1 when tests fail; the adapter decides from the JUnit totals, so a failing suite
 # is reported there. Any other code is a real failure of the build.

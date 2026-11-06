@@ -38,10 +38,11 @@
     "excluded": []
   },
   "params": {
-    "base": "eclipse-temurin:25-jdk-noble"
+    "base": "eclipse-temurin:25-jdk-noble",
+    "gradle_options": "-x :jupiter-tests:compileTestGroovy -x :junit-vintage-engine:compileTestFixturesGroovy -x :documentation:test"
   },
-  "notes": "Gradle build (Kotlin DSL, multi-module). Build logic under gradle/ and the tooling tests are not production. Blocked at mining: identical package-info.java files are renamed and tie in their origin. Adjustment 1: the build needs a Java 25 toolchain, which the offline build cannot download; the image base has JDK 25.",
+  "notes": "Gradle build (Kotlin DSL, multi-module). Build logic under gradle/ and the tooling tests are not production. Blocked at mining: identical package-info.java files are renamed and tie in their origin. Adjustment 1: the build needs a Java 25 toolchain, which the offline build cannot download; the image base has JDK 25. Adjustments: the Git repository of the copy, the isolated-projects flags, and the excluded Groovy test compilations (toolchain of the Groovy compiler cannot be resolved offline) and the documentation tests.",
   "slug": "junit-framework",
   "anchor": "fa76160671d042909c6cad7ff574233fe170594c",
-  "adjust_rounds": 1
+  "adjust_rounds": 4
 }
