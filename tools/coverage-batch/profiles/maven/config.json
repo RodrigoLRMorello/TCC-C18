@@ -405,12 +405,31 @@
       "android",
       "graalvm"
     ],
-    "excluded": []
+    "excluded": [
+      "api/maven-api-annotations/src/main/java/module-info.java",
+      "api/maven-api-cli/src/main/java/module-info.java",
+      "api/maven-api-core/src/main/java/module-info.java",
+      "api/maven-api-di/src/main/java/module-info.java",
+      "api/maven-api-metadata/src/main/java/module-info.java",
+      "api/maven-api-model/src/main/java/module-info.java",
+      "api/maven-api-plugin/src/main/java/module-info.java",
+      "api/maven-api-settings/src/main/java/module-info.java",
+      "api/maven-api-spi/src/main/java/module-info.java",
+      "api/maven-api-toolchain/src/main/java/module-info.java",
+      "api/maven-api-xml/src/main/java/module-info.java",
+      "impl/maven-di/src/main/java/module-info.java",
+      "impl/maven-impl/src/main/java/module-info.java",
+      "impl/maven-jline/src/main/java/module-info.java",
+      "impl/maven-logging/src/main/java/module-info.java",
+      "impl/maven-support/src/main/java/module-info.java",
+      "impl/maven-utils/src/main/java/module-info.java",
+      "impl/maven-xml/src/main/java/module-info.java"
+    ]
   },
   "params": {
     "mvn_options": "-pl !impl/maven-cli"
   },
-  "notes": "Default configuration of the queue: discovered roots, default exclusions. Adjustment 2: the module that fails its tests is impl/maven-cli; it is excluded from the reactor with its path (-pl !impl/maven-cli). The module names are not reactor paths.",
+  "notes": "Default configuration of the queue: discovered roots, default exclusions. Adjustment 2: the module that fails its tests is impl/maven-cli; it is excluded from the reactor with its path (-pl !impl/maven-cli). The module names are not reactor paths. module-info.java files are excluded: they compile to module descriptors, not to measurable classes, and the report does not cover them.",
   "slug": "maven",
   "anchor": "02bbaf5320504941968e5f4761f6639cf7e621db",
   "deselect_rounds": 5,

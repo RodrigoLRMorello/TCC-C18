@@ -129,7 +129,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 34 | matplotlib/matplotlib | python | concluído | 154 / 61 | 77,83 | 77,78 | 10.261 | 89,7 |  |
 | 35 | jfree/jfreechart | java | concluído | 666 / 638 | 56,45 | 56,45 | 2.299 | 5,9 |  |
 | 36 | keras-team/keras | python | concluído | 935 / 485 | 10,91 | 9,94 | 10 | 25,7 |  |
-| 37 | apache/maven | java | bloqueado | — / — | — | — | 2.761 | 71,0 | cross-check: CoverageError: missing-file: the full result does not cover the whole  |
+| 37 | apache/maven | java | bloqueado | — / — | — | — | 2.761 | 70,7 | cross-check: CoverageError: missing-file: the full result does not cover the whole  |
 | 38 | sqlalchemy/sqlalchemy | python | bloqueado | — / — | — | — | — | 32,0 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 39 | google/closure-compiler | java | bloqueado | — / — | — | — | — | 0,3 | mining: HistoryError: empty-production: no production file matches the project |
 | 40 | pandas-dev/pandas | python | bloqueado | — / — | — | — | — | 7,9 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
@@ -301,7 +301,7 @@ Default configuration of the queue: discovered roots, default exclusions. Adjust
 
 ### 37. apache/maven
 
-Default configuration of the queue: discovered roots, default exclusions. Adjustment 2: the module that fails its tests is impl/maven-cli; it is excluded from the reactor with its path (-pl !impl/maven-cli). The module names are not reactor paths. **Parada em `cross-check`:** CoverageError: missing-file: the full result does not cover the whole window: ['api/maven-api-annotations/src/main/java/module-info.java', 'api/maven-api-cli/src/main/java/module-info.java', 'api/maven-api-cli/src/main/java/org/apache/maven/api/cli/ParserRequest.java'] 9 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`). Rodadas de ajuste do ambiente: 2.
+Default configuration of the queue: discovered roots, default exclusions. Adjustment 2: the module that fails its tests is impl/maven-cli; it is excluded from the reactor with its path (-pl !impl/maven-cli). The module names are not reactor paths. module-info.java files are excluded: they compile to module descriptors, not to measurable classes, and the report does not cover them. **Parada em `cross-check`:** CoverageError: missing-file: the full result does not cover the whole window: ['api/maven-api-cli/src/main/java/org/apache/maven/api/cli/ParserRequest.java', 'api/maven-api-cli/src/main/java/org/apache/maven/api/cli/Tools.java', 'api/maven-api-cli/src/main/java/org/apache/maven/api/cli/mvn/MavenOptions.java'] 9 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`). Rodadas de ajuste do ambiente: 2.
 
 ### 38. sqlalchemy/sqlalchemy
 
