@@ -623,15 +623,14 @@ class TestProvenance(unittest.TestCase):
                            roots=self.ROOTS)
         return shas, scopes
 
-    def test_a_rename_with_an_equal_source_is_refused(self) -> None:
+    def test_a_rename_with_an_equal_source_that_changes_no_window_is_accepted(self) -> None:
+        # Both origins are older than every window, so the choice moves no file (amendment of 4.1).
         before = {"src/one.py": self.SHARED, "src/two.py": self.SHARED, "src/three.py": self.OTHER}
         after = {"src/two.py": self.SHARED, "src/three.py": self.OTHER, "src/moved.py": self.SHARED}
 
-        with self.assertRaises(HistoryError) as context:
-            self.mine(before, after)
+        shas, scopes = self.mine(before, after)
 
-        self.assertEqual(context.exception.code, "ambiguous-provenance")
-        self.assertIn("src/moved.py", context.exception.message)
+        self.assertIn("src/moved.py", scopes.path_sets()["full"])
 
     def test_a_copy_with_equal_sources_that_are_both_kept_is_accepted(self) -> None:
         before = {"src/one.py": self.SHARED, "src/two.py": self.SHARED, "src/gone.py": self.OTHER}
@@ -746,3 +745,55 @@ class TestProvenance(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FakeRepository:
+    """Only the history of the alternative origin, as git log --first-parent would list it."""
+
+    def __init__(self, dates: list[str]) -> None:
+        self.dates = dates
+
+    def run(self, *arguments: str) -> bytes:
+        return "".join(f"{date}\n" for date in self.dates).encode()
+
+
+class TestTieWindows(unittest.TestCase):
+    """The amended rule of Section 4.1: a tie refuses only when the choice moves a window.
+
+    The rename commit itself is an eligible modification of the file, with its own date; the older
+    modifications come from the chosen origin, and from the alternative origin when it is the choice.
+    """
+
+    CUTOFFS = {"3": datetime(2026, 2, 1, tzinfo=timezone.utc)}
+    ANCHOR = datetime(2026, 5, 1, tzinfo=timezone.utc)
+
+    def check(self, commit_date: str, chosen_older: list[str], alternative_older: list[str]) -> bool:
+        from temporal_analysis.git_history import Change, Commit
+        from temporal_analysis.temporal_scopes import Lineages, Modification, ProvenanceEvent, tie_changes_windows
+        parsed = lambda text: datetime.fromisoformat(text).astimezone(UTC)  # noqa: E731
+        commit_when = parsed(commit_date)
+        commit = Commit(sha="tie", parents=("parent",), committer_date=commit_when, changes=())
+        change = Change("R", 90, "100644", "100644", "a", "b", "src/moved.py", "src/one.py")
+        alternative = Change("C", 90, "100644", "100644", "a", "b", "src/moved.py", "src/two.py")
+        mods = [Modification(distance=0, commit_sha="tie", committer_date=commit_when)]
+        mods += [Modification(distance=i + 1, commit_sha=f"old{i}", committer_date=parsed(date))
+                 for i, date in enumerate(chosen_older)]
+        lineages = Lineages(modifications={"src/moved.py": tuple(mods)}, provenance_events=())
+        event = ProvenanceEvent(commit, change)
+        return tie_changes_windows(FakeRepository(alternative_older), event, alternative, lineages,
+                                   self.ANCHOR, self.CUTOFFS)
+
+    def test_no_window_changes_when_both_origins_are_outside_the_window(self) -> None:
+        self.assertFalse(self.check("2025-06-01T00:00:00+00:00", ["2025-03-01T00:00:00+00:00"],
+                                    ["2025-01-01T00:00:00+00:00"]))
+
+    def test_the_choice_changes_the_window_when_only_the_chosen_origin_is_recent(self) -> None:
+        self.assertTrue(self.check("2025-06-01T00:00:00+00:00", ["2026-04-20T00:00:00+00:00"],
+                                   ["2025-01-01T00:00:00+00:00"]))
+
+    def test_a_rename_inside_the_window_settles_it_whatever_the_origin(self) -> None:
+        self.assertFalse(self.check("2026-04-01T00:00:00+00:00", ["2025-01-01T00:00:00+00:00"],
+                                    ["2025-01-01T00:00:00+00:00"]))
+
+    def test_no_history_to_compare_counts_as_a_change(self) -> None:
+        self.assertTrue(self.check("2025-06-01T00:00:00+00:00", ["2026-04-20T00:00:00+00:00"], []))

@@ -259,6 +259,8 @@ def mine_unit(
         raise HistoryError("empty-production", "no production file matches the project profile")
     history = repository.first_parent_history(anchor)
     lineages = trace_lineages(history, [file.path for file in production])
+    anchor_date = history[0].committer_date
+    cutoffs = {window: calendar_cutoff(anchor_date, int(window)) for window in RESTRICTED_WINDOWS}
     checks = 0
     for event in lineages.provenance_events:
         if not needs_tie_check(event):
@@ -270,14 +272,16 @@ def mine_unit(
             reason = f"{event.change.path} disappears from {event.commit.sha} without its source"
             raise HistoryError("inconsistent-history", reason)
         if is_source_tie(event.change, alternative):
-            reason = (
-                f"{event.change.path} in {event.commit.sha} is as similar to "
-                f"{alternative.source_path} as to {event.change.source_path}"
-            )
-            raise HistoryError("ambiguous-provenance", reason)
+            # Amendment of Section 4.1 (see the methodology document of the coverage batch): a tie
+            # refuses the candidate only when the choice of origin moves a file to another window.
+            if tie_changes_windows(repository, event, alternative, lineages, anchor_date, cutoffs):
+                reason = (
+                    f"{event.change.path} in {event.commit.sha} is as similar to "
+                    f"{alternative.source_path} as to {event.change.source_path}, and the choice "
+                    "moves the file to another window"
+                )
+                raise HistoryError("ambiguous-provenance", reason)
     loc = repository.line_counts(file.blob for file in production)
-    anchor_date = history[0].committer_date
-    cutoffs = {window: calendar_cutoff(anchor_date, int(window)) for window in RESTRICTED_WINDOWS}
     windows: dict[str, dict[str, ScopeFile]] = {}
     for window in WINDOWS:
         selected = {}
@@ -374,3 +378,44 @@ def _check_representable(path: str) -> None:
     if not RELATIVE_PATH.search(path):
         reason = f"{path!r} cannot be written as a repository path of the datasets"
         raise HistoryError("unrepresentable-path", reason)
+
+
+def tie_changes_windows(
+    repository: GitRepository,
+    event: ProvenanceEvent,
+    alternative: Change,
+    lineages: Lineages,
+    anchor_date: datetime,
+    cutoffs: Mapping[str, datetime],
+) -> bool:
+    """Whether the choice between two equally similar origins changes the window of a file.
+
+    Each anchor file continued through the tie is compared under both origins: the newest eligible
+    modification decides the window, so the choice matters when some cutoff separates the two.
+    An alternative with no history to compare is treated as a change, since it cannot be shown
+    to be harmless.
+    """
+    if event.commit.first_parent is None:
+        return True
+    owners = [
+        path for path, mods in lineages.modifications.items()
+        if any(m.commit_sha == event.commit.sha for m in mods)
+    ]
+    if not owners:
+        return True
+    older = repository.run(
+        "log", "--first-parent", "--format=%cI", event.commit.first_parent, "--",
+        alternative.source_path or alternative.path,
+    ).decode().split()
+    older_dates = [datetime.fromisoformat(value) for value in older]
+    for path in owners:
+        mods = lineages.modifications[path]
+        distance = next(m.distance for m in mods if m.commit_sha == event.commit.sha)
+        chosen = [m.committer_date for m in mods]
+        alternative_dates = [m.committer_date for m in mods if m.distance <= distance] + older_dates
+        if not alternative_dates:
+            return True
+        for cutoff in cutoffs.values():
+            if (max(chosen) >= cutoff) != (max(alternative_dates) >= cutoff):
+                return True
+    return False
