@@ -83,8 +83,8 @@ executável ficam `not-applicable`, como no contrato do piloto.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **44 de 44** (14 concluídos, 22 bloqueados, 8 com falha).
-- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 14 concluídos: mínimo -0,97, mediana -0,07, máximo 0,68.
+- Repositórios processados: **44 de 44** (15 concluídos, 21 bloqueados, 8 com falha).
+- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 15 concluídos: mínimo -0,97, mediana -0,07, máximo 1,17.
 <!-- generated:summary:end -->
 
 ## 4. Situação por repositório
@@ -105,7 +105,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 10 | tornadoweb/tornado | python | concluído | 35 / 23 | 83,92 | 84,60 | 1.440 | 7,0 |  |
 | 11 | apache/commons-text | java | concluído | 113 / 13 | 98,68 | 98,24 | 1.944 | 6,9 |  |
 | 12 | aio-libs/aiohttp | python | bloqueado | — / — | — | — | — | 1,1 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
-| 13 | jhy/jsoup | java | bloqueado | — / — | — | — | 2.631 | 5,1 | cross-check: CoverageError: missing-file: the full result does not cover the whole  |
+| 13 | jhy/jsoup | java | concluído | 105 / 62 | 92,06 | 93,22 | 2.631 | 5,3 |  |
 | 14 | spotify/luigi | python | bloqueado | — / — | — | — | 69 | 0,8 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 15 | mockito/mockito | java | bloqueado | — / — | — | — | — | 12,1 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
 | 16 | fastapi/fastapi | python | bloqueado | — / — | — | — | 34 | 1,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
@@ -198,7 +198,7 @@ Default configuration of the queue: discovered roots, default exclusions. Adjust
 
 ### 13. jhy/jsoup
 
-Default configuration of the queue: discovered roots, default exclusions. Roots set by hand: src/main/java11 is a multi-release source folder (Java 11 classes under META-INF/versions/11), which the discovery does not recognise; it is production code. **Parada em `cross-check`:** CoverageError: missing-file: the full result does not cover the whole window: ['src/main/java/org/jsoup/Connection.java', 'src/main/java/org/jsoup/Progress.java', 'src/main/java/org/jsoup/helper/HttpConnection.java']
+Default configuration of the queue: discovered roots, default exclusions. Roots set by hand: src/main/java11 is a multi-release source folder (Java 11 classes under META-INF/versions/11), which the discovery does not recognise; it is production code.
 
 ### 14. spotify/luigi
 

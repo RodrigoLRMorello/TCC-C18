@@ -109,3 +109,8 @@ apache/maven,java,12,540,126080,31340,20529,65.5041,14939,8548,57.2194,476.12532
 apache/maven,java,9,506,121389,30352,20049,66.055,14522,8391,57.7813,472.853756,differences: impl/maven-di/src/main/java/org/apache/maven/di/impl/InjectorImpl.java: covered_branches is 120 and the full result gives 121; impl/maven-di/src/main/java/org/apache/maven/di/impl/InjectorImpl.java: branch_coverage is 0.857142857143 and the full result gives 0.864285714286,completed
 apache/maven,java,6,486,118895,29780,19622,65.8899,14308,8256,57.702,477.546704,differences: impl/maven-di/src/main/java/org/apache/maven/di/impl/InjectorImpl.java: covered_branches is 120 and the full result gives 121; impl/maven-di/src/main/java/org/apache/maven/di/impl/InjectorImpl.java: branch_coverage is 0.857142857143 and the full result gives 0.864285714286,completed
 apache/maven,java,3,409,106509,27033,17652,65.298,13018,7428,57.0595,473.616149,differences: impl/maven-di/src/main/java/org/apache/maven/di/impl/InjectorImpl.java: covered_branches is 120 and the full result gives 121; impl/maven-di/src/main/java/org/apache/maven/di/impl/InjectorImpl.java: branch_coverage is 0.857142857143 and the full result gives 0.864285714286,completed
+jhy/jsoup,java,full,105,31491,11647,10722,92.058,6954,6104,87.7768,33.278777,n/a,completed
+jhy/jsoup,java,12,72,29420,11107,10344,93.1305,6766,5999,88.6639,32.988328,ok,completed
+jhy/jsoup,java,9,72,29420,11107,10344,93.1305,6766,5999,88.6639,33.170955,ok,completed
+jhy/jsoup,java,6,67,28577,10802,10053,93.0661,6552,5808,88.6447,34.164084,ok,completed
+jhy/jsoup,java,3,62,27889,10596,9878,93.2239,6458,5726,88.6652,34.934209,ok,completed

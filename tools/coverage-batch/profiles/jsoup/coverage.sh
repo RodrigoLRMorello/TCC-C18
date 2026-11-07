@@ -109,6 +109,11 @@ if [ -n "$filter" ]; then
         path="$(printf '%s' "$class" | tr . /).class"
         for dir in $classdirs; do
             if [ -f "$dir/$path" ]; then printf '%s\n' "$dir/$path" >> /tmp/report-list.txt; fi
+            # Multi-release classes (for example the Java 11 sources of jsoup) are compiled under
+            # META-INF/versions/<n>; the baseline report reads them there, so the window must too.
+            for release in "$dir"/META-INF/versions/*/"$path"; do
+                if [ -f "$release" ]; then printf '%s\n' "$release" >> /tmp/report-list.txt; fi
+            done
         done
     done < "$filter"
 else
