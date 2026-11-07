@@ -258,6 +258,7 @@ def main(slug: str) -> int:
 
         stage = "cross-check"
         full = next(run for run in runs if run.window == "full")
+        log(f"{slug}: the full result has {len(full.results)} files")
         checks = {}
         for run in runs:
             if run.window == "full":
