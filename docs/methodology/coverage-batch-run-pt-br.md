@@ -134,7 +134,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 39 | google/closure-compiler | java | bloqueado | — / — | — | — | — | 0,3 | mining: HistoryError: empty-production: no production file matches the project |
 | 40 | pandas-dev/pandas | python | bloqueado | — / — | — | — | — | 7,9 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 41 | spring-projects/spring-security | java | bloqueado | — / — | — | — | — | 20,1 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
-| 42 | google/guava | java | bloqueado | — / — | — | — | — | 1,3 | mining: HistoryError: empty-production: no production file matches the project |
+| 42 | google/guava | java | bloqueado | — / — | — | — | — | 20,9 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
 | 43 | spring-projects/spring-boot | java | bloqueado | — / — | — | — | — | 18,6 | mining: HistoryError: ambiguous-provenance: smoke-test/spring-boot-smoke-test- |
 | 44 | spring-projects/spring-framework | java | bloqueado | — / — | — | — | — | 14,6 | mining: HistoryError: ambiguous-provenance: spring-web/src/main/java/org/sprin |
 <!-- generated:status:end -->
@@ -314,7 +314,7 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 
 ### 42. google/guava
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `mining`:** HistoryError: empty-production: no production file matches the project profile
+Adjustment 1: explicit roots. The parent pom sets <sourceDirectory>src</sourceDirectory> and <testSourceDirectory>test</testSourceDirectory> for every module, so the discovery (src/main/java) found nothing. Production is the core library guava/src; the suite is guava-tests/test and guava-testlib/test. guava-testlib/src (a library of test helpers), guava-gwt and the android/ flavour (a separate Maven project) are out of the production scope. The Maven template now maps a target/classes folder to production through the module of each root, which also covers this layout. **Parada em `qualify`:** FlowError: the baseline of java-general is failed-tool: the native command ended with 1 (reports unreadable: CoverageError) Rodadas de ajuste do ambiente: 1.
 
 ### 43. spring-projects/spring-boot
 
