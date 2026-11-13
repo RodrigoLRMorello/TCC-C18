@@ -488,3 +488,4 @@ ansible/ansible,"test/units/module_utils/basic/test_set_mode_if_different.py::te
 ansible/ansible,"test/units/module_utils/basic/test_set_mode_if_different.py::test_mode_unchanged_when_already_0660[u+rw-x,g+rw-x,o-rwx-False-stdin7]","failed in the isolated baseline run (no network, read-only root)"
 ansible/ansible,"test/units/module_utils/basic/test_set_mode_if_different.py::test_mode_unchanged_when_already_0660[u+rw-x,g+rw-x,o-rwx-True-stdin6]","failed in the isolated baseline run (no network, read-only root)"
 google/guava,com.google.common.io.MoreFilesTest,"failed in the isolated baseline run (no network, read-only root)"
+google/guava,com.google.common.util.concurrent.UninterruptibleFutureTest,"failed in the isolated baseline run (no network, read-only root)"
