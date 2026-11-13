@@ -1,0 +1,5 @@
+test/units/config/manager/test_find_ini_config_file.py::TestFindIniFile::test_cwd_does_not_exist
+test/units/config/manager/test_find_ini_config_file.py::TestFindIniFile::test_cwd_warning_on_writable
+test/units/config/manager/test_find_ini_config_file.py::TestFindIniFile::test_cwd_warning_on_writable_no_warning_set
+test/units/config/manager/test_find_ini_config_file.py::TestFindIniFile::test_no_cwd_cfg_no_warning_on_writable
+test/units/config/manager/test_find_ini_config_file.py::TestFindIniFile::test_no_warning_on_writable_if_env_used
