@@ -14,7 +14,7 @@ RUN python -m venv /opt/venv \
 ENV PATH=/opt/venv/bin:$PATH
 
 ADD --keep-git-dir=false https://github.com/spotify/luigi.git#f5feb7a4655ad73ef56f0ab04d7903ab43b63e12 /tmp/anchor
-RUN cd /tmp/anchor && python -m pip install -q -U pip >/dev/null 2>&1 || true; pip install --no-cache-dir --group tests >/dev/null 2>&1 || true; pip install --no-cache-dir ".[test]" || pip install --no-cache-dir ".[tests]" || pip install --no-cache-dir ".[dev]" || pip install --no-cache-dir . || true; for f in requirements-dev.txt requirements_dev.txt requirements-test.txt test-requirements.txt requirements/test.txt requirements/dev.txt requirements/tests.txt requirements/tests-pinned.txt requirements/dev-pinned.txt; do [ -f "$f" ] && pip install --no-cache-dir -r "$f" || true; done; true ; status=$? ; cd / && rm -rf /tmp/anchor ; chmod -R a+rX /opt/venv ; exit $status
+RUN cd /tmp/anchor && python -m pip install -q -U pip >/dev/null 2>&1 || true; pip install --no-cache-dir uv && uv export --frozen --no-default-groups --group common --no-emit-project --no-hashes --python 3.12 -o /tmp/locked.txt && grep -v -E '^(coverage|pytest-cov|codecov)==' /tmp/locked.txt > /tmp/locked-kept.txt && pip install --no-cache-dir --no-deps -r /tmp/locked-kept.txt && pip uninstall -y -q uv ; status=$? ; cd / && rm -rf /tmp/anchor ; chmod -R a+rX /opt/venv ; exit $status
 
 COPY --chmod=644 deselected-tests.txt /opt/coverage/deselected-tests.txt
 COPY --chmod=755 coverage.sh /opt/coverage/coverage.sh

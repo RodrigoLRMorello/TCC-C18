@@ -1,0 +1,1 @@
+test/lock_test.py::LockTest::test_cleans_old_pid_entries

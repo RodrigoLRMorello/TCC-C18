@@ -13,8 +13,14 @@
     ],
     "excluded": []
   },
-  "params": {},
-  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "params": {
+    "install": "python -m pip install -q -U pip >/dev/null 2>&1 || true; pip install --no-cache-dir uv && uv export --frozen --no-default-groups --group common --no-emit-project --no-hashes --python 3.12 -o /tmp/locked.txt && grep -v -E '^(coverage|pytest-cov|codecov)==' /tmp/locked.txt > /tmp/locked-kept.txt && pip install --no-cache-dir --no-deps -r /tmp/locked-kept.txt && pip uninstall -y -q uv",
+    "pre_run": "export LUIGI_CONFIG_PATH=$repo/test/testconfig/luigi.cfg AWS_DEFAULT_REGION=us-east-1 AWS_ACCESS_KEY_ID=accesskey AWS_SECRET_ACCESS_KEY=secretkey\n# The project's CI runs on GitHub Actions; its tests marked skipOnTravisAndGithubActions (network,\n# or flaky in CI by the project's own account) are skipped there, and here too.\nexport GITHUB_ACTIONS=true CI=true",
+    "pytest_options": "-o addopts= --strict-markers --ignore-glob='**/_*' --doctest-modules -m 'not minicluster and not gcloud and not mysql and not postgres and not unixsocket and not azureblob and not dropbox'"
+  },
+  "notes": "Adjustment 1: the earlier run installed none of the test dependencies (59 test modules failed to import) and cleared the project's pytest options. The project tests against its uv.lock (tox uses the uv lock runner), so the image exports the test group 'common' from the lock and installs it as it is, except coverage 5.5, pytest-cov and codecov: the measuring tool stays the pinned coverage.py. The suite keeps the project's options --strict-markers, --doctest-modules and --ignore-glob='**/_*' (files starting with _ are not tests) and the environment of tox (LUIGI_CONFIG_PATH, fake AWS credentials). It runs the tests of every tox environment that needs no external service (core, contrib, apache, aws, scheduler): the markers minicluster, gcloud, mysql, postgres, unixsocket, azureblob and dropbox are left out, 36 tests. Adjustment 2: 18 tests failed in the isolated container (AWS Batch over the network, moto multipart uploads, the server tests of _ServerTest); all of them carry the project's skipOnTravisAndGithubActions mark, so the runs set GITHUB_ACTIONS=true and CI=true, as on the project's CI, and they are skipped. test/lock_test.py::LockTest::test_cleans_old_pid_entries asserts that its own pid is above 10, which a fresh container does not give; it is deselected. Without coverage, the suite took 10.3 min in the container (1790 passed).",
   "slug": "luigi",
-  "anchor": "f5feb7a4655ad73ef56f0ab04d7903ab43b63e12"
+  "anchor": "f5feb7a4655ad73ef56f0ab04d7903ab43b63e12",
+  "adjust_rounds": 2,
+  "deselect_rounds": 1
 }

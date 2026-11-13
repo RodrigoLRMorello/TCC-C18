@@ -115,9 +115,9 @@ Os demais resultados `failed` continuam sem decisão.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **44 de 44** (15 concluídos, 19 bloqueados, 10 com falha, 2 deles aceitos como válidos).
-- Resultados válidos: **17** (15 concluídos e 2 aceitos).
-- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 17 resultados válidos: mínimo -0,97, mediana -0,07, máximo 1,17.
+- Repositórios processados: **44 de 44** (16 concluídos, 18 bloqueados, 10 com falha, 2 deles aceitos como válidos).
+- Resultados válidos: **18** (16 concluídos e 2 aceitos).
+- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 18 resultados válidos: mínimo -0,97, mediana -0,05, máximo 5,07.
 <!-- generated:summary:end -->
 
 ## 4. Situação por repositório
@@ -139,7 +139,7 @@ Os demais resultados `failed` continuam sem decisão.
 | 11 | apache/commons-text | java | concluído | 113 / 13 | 98,68 | 98,24 | 1.944 | 6,9 |  |
 | 12 | aio-libs/aiohttp | python | bloqueado | — / — | — | — | — | 1,1 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 13 | jhy/jsoup | java | concluído | 105 / 62 | 92,06 | 93,22 | 2.631 | 5,3 |  |
-| 14 | spotify/luigi | python | bloqueado | — / — | — | — | 69 | 0,8 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
+| 14 | spotify/luigi | python | concluído | 102 / 3 | 70,88 | 75,96 | 1.847 | 48,9 |  |
 | 15 | mockito/mockito | java | bloqueado | — / — | — | — | — | 12,1 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
 | 16 | fastapi/fastapi | python | bloqueado | — / — | — | — | 34 | 1,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 17 | apache/commons-configuration | java | falhou | 267 / 30 | 91,60 | 93,68 | 2.935 | 7,5 | cross-check: 6: differences: src/main/java/org/apache/commons/configuration2/tree/I |
@@ -235,7 +235,7 @@ Default configuration of the queue: discovered roots, default exclusions. Roots 
 
 ### 14. spotify/luigi
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 2
+Adjustment 1: the earlier run installed none of the test dependencies (59 test modules failed to import) and cleared the project's pytest options. The project tests against its uv.lock (tox uses the uv lock runner), so the image exports the test group 'common' from the lock and installs it as it is, except coverage 5.5, pytest-cov and codecov: the measuring tool stays the pinned coverage.py. The suite keeps the project's options --strict-markers, --doctest-modules and --ignore-glob='**/_*' (files starting with _ are not tests) and the environment of tox (LUIGI_CONFIG_PATH, fake AWS credentials). It runs the tests of every tox environment that needs no external service (core, contrib, apache, aws, scheduler): the markers minicluster, gcloud, mysql, postgres, unixsocket, azureblob and dropbox are left out, 36 tests. Adjustment 2: 18 tests failed in the isolated container (AWS Batch over the network, moto multipart uploads, the server tests of _ServerTest); all of them carry the project's skipOnTravisAndGithubActions mark, so the runs set GITHUB_ACTIONS=true and CI=true, as on the project's CI, and they are skipped. test/lock_test.py::LockTest::test_cleans_old_pid_entries asserts that its own pid is above 10, which a fresh container does not give; it is deselected. Without coverage, the suite took 10.3 min in the container (1790 passed). 1 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`). Rodadas de ajuste do ambiente: 2.
 
 ### 15. mockito/mockito
 
