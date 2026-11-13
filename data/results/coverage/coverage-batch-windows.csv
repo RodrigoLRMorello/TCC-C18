@@ -114,3 +114,8 @@ jhy/jsoup,java,12,72,29420,11107,10344,93.1305,6766,5999,88.6639,32.988328,ok,co
 jhy/jsoup,java,9,72,29420,11107,10344,93.1305,6766,5999,88.6639,33.170955,ok,completed
 jhy/jsoup,java,6,67,28577,10802,10053,93.0661,6552,5808,88.6447,34.164084,ok,completed
 jhy/jsoup,java,3,62,27889,10596,9878,93.2239,6458,5726,88.6652,34.934209,ok,completed
+ansible/ansible,python,full,588,137512,62937,30678,48.744,18346,8324,45.3723,748.795498,n/a,completed
+ansible/ansible,python,12,221,95575,45479,20874,45.8981,13530,5854,43.2668,530.67497,differences: lib/ansible/module_utils/basic.py: covered_lines is 812 and the full result gives 810; lib/ansible/module_utils/basic.py: missed_lines is 321 and the full result gives 323; lib/ansible/module_utils/basic.py: line_coverage is 0.716681376876 and the full result gives 0.714916151809,completed
+ansible/ansible,python,9,206,91010,43696,19853,45.4344,12798,5526,43.1786,520.611709,ok,completed
+ansible/ansible,python,6,149,71657,34589,15699,45.3873,10500,4401,41.9143,464.703762,ok,completed
+ansible/ansible,python,3,105,58807,28736,13745,47.832,9154,3906,42.6699,433.313096,ok,completed
