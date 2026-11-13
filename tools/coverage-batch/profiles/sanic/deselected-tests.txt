@@ -1,4 +1,5 @@
 tests/test_cli.py::test_server_run_with_repl
+tests/test_http.py::test_chunked_trailer_smuggle_fragmented
 tests/test_keep_alive_timeout.py::test_keep_alive_client_timeout
 tests/test_routes.py::test_websocket_route_with_subprotocols[None-None]
 tests/test_routes.py::test_websocket_route_with_subprotocols[subprotocols2-None]
