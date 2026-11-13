@@ -134,7 +134,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 39 | google/closure-compiler | java | bloqueado | — / — | — | — | — | 0,3 | mining: HistoryError: empty-production: no production file matches the project |
 | 40 | pandas-dev/pandas | python | bloqueado | — / — | — | — | — | 7,9 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 41 | spring-projects/spring-security | java | bloqueado | — / — | — | — | — | 20,1 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
-| 42 | google/guava | java | bloqueado | — / — | — | — | — | 20,9 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
+| 42 | google/guava | java | bloqueado | — / — | — | — | 1.723.128 | 46,1 | consolidate: InvalidDocumentError: raw/preflight/java/1/general/history-evidence.js |
 | 43 | spring-projects/spring-boot | java | bloqueado | — / — | — | — | — | 18,6 | mining: HistoryError: ambiguous-provenance: smoke-test/spring-boot-smoke-test- |
 | 44 | spring-projects/spring-framework | java | bloqueado | — / — | — | — | — | 14,6 | mining: HistoryError: ambiguous-provenance: spring-web/src/main/java/org/sprin |
 <!-- generated:status:end -->
@@ -314,7 +314,8 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 
 ### 42. google/guava
 
-Adjustment 1: explicit roots. The parent pom sets <sourceDirectory>src</sourceDirectory> and <testSourceDirectory>test</testSourceDirectory> for every module, so the discovery (src/main/java) found nothing. Production is the core library guava/src; the suite is guava-tests/test and guava-testlib/test. guava-testlib/src (a library of test helpers), guava-gwt and the android/ flavour (a separate Maven project) are out of the production scope. The Maven template now maps a target/classes folder to production through the module of each root, which also covers this layout. **Parada em `qualify`:** FlowError: the baseline of java-general is failed-tool: the native command ended with 1 (reports unreadable: CoverageError) Rodadas de ajuste do ambiente: 1.
+Adjustment 1: explicit roots. The parent pom sets <sourceDirectory>src</sourceDirectory> and <testSourceDirectory>test</testSourceDirectory> for every module, so the discovery (src/main/java) found nothing. Production is the core library guava/src; the suite is guava-tests/test and guava-testlib/test. guava-testlib/src (a library of test helpers), guava-gwt and the android/ flavour (a separate Maven project) are out of the production scope. The Maven template now maps a target/classes folder to production through the module of each root, which also covers this layout. Adjustment 2: the build declares JDK toolchains (temurin 27 to compile, temurin 21 to test) through org.mvnsearch:toolchains-maven-plugin, which downloads missing JDKs into ~/.m2/jdks and registers them in ~/.m2/toolchains.xml. The prefetch (with network) installed them under /root, which the offline run (another user, another user.home) did not see, so it tried to download again and failed. Maven now runs with -Duser.home=/opt/maven-home in the prefetch and in every condition: the JDKs and the toolchains file are inside the image and readable offline. **Parada em `consolidate`:** InvalidDocumentError: raw/preflight/java/1/general/history-evidence.json is invalid:
+  $.test_roots: must be in ascending order 1 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`). Rodadas de ajuste do ambiente: 2.
 
 ### 43. spring-projects/spring-boot
 

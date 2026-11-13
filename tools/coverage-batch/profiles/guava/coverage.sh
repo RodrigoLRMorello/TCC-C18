@@ -58,6 +58,8 @@ surefire_option=""
 if ! grep -rqs "<surefireArgLine>" --include=pom.xml .; then
     surefire_option="-DsurefireArgLine="
 fi
+# The same Maven user home as the prefetch (empty unless the profile moves it into the image).
+export MAVEN_OPTS="${MAVEN_OPTS:-} -Duser.home=/opt/maven-home"
 status=0
 mvn -B -o -Dmaven.repo.local=/tmp/m2 -Dmaven.repo.local.tail=/opt/m2 -Djacoco.skip=true \
      $exclude_option $surefire_option \

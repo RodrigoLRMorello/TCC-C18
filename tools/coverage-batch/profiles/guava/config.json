@@ -6,8 +6,8 @@
       "guava/src"
     ],
     "tests": [
-      "guava-tests/test",
-      "guava-testlib/test"
+      "guava-testlib/test",
+      "guava-tests/test"
     ],
     "exclude": [
       "integration",
@@ -23,9 +23,12 @@
     ],
     "excluded": []
   },
-  "params": {},
-  "notes": "Adjustment 1: explicit roots. The parent pom sets <sourceDirectory>src</sourceDirectory> and <testSourceDirectory>test</testSourceDirectory> for every module, so the discovery (src/main/java) found nothing. Production is the core library guava/src; the suite is guava-tests/test and guava-testlib/test. guava-testlib/src (a library of test helpers), guava-gwt and the android/ flavour (a separate Maven project) are out of the production scope. The Maven template now maps a target/classes folder to production through the module of each root, which also covers this layout.",
+  "params": {
+    "maven_home_opts": "-Duser.home=/opt/maven-home"
+  },
+  "notes": "Adjustment 1: explicit roots. The parent pom sets <sourceDirectory>src</sourceDirectory> and <testSourceDirectory>test</testSourceDirectory> for every module, so the discovery (src/main/java) found nothing. Production is the core library guava/src; the suite is guava-tests/test and guava-testlib/test. guava-testlib/src (a library of test helpers), guava-gwt and the android/ flavour (a separate Maven project) are out of the production scope. The Maven template now maps a target/classes folder to production through the module of each root, which also covers this layout. Adjustment 2: the build declares JDK toolchains (temurin 27 to compile, temurin 21 to test) through org.mvnsearch:toolchains-maven-plugin, which downloads missing JDKs into ~/.m2/jdks and registers them in ~/.m2/toolchains.xml. The prefetch (with network) installed them under /root, which the offline run (another user, another user.home) did not see, so it tried to download again and failed. Maven now runs with -Duser.home=/opt/maven-home in the prefetch and in every condition: the JDKs and the toolchains file are inside the image and readable offline.",
   "slug": "guava",
   "anchor": "37535d73f0416f30e0301efe61a8eb8ede44c1b7",
-  "adjust_rounds": 1
+  "adjust_rounds": 2,
+  "deselect_rounds": 1
 }
