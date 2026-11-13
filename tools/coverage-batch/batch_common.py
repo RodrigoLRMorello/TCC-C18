@@ -81,6 +81,7 @@ def render_profile(config: dict[str, Any]) -> Path:
     }
     defaults = {
         "MVN_OPTIONS": "",
+        "MAVEN_HOME_OPTS": "",
         "PYTHONPATH_EXTRA": ":$repo/src",
         "TEST_PATHS": " ".join(config["roots"]["tests"]) or ".",
         # The project's own addopts often load coverage plugins (--cov) that the image does not have;
