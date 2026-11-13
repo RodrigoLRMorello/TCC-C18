@@ -139,3 +139,8 @@ sanic-org/sanic,python,12,76,23080,8993,7768,86.3783,2988,2234,74.7657,206.10052
 sanic-org/sanic,python,9,76,23080,8993,7769,86.3894,2988,2235,74.7992,205.054947,differences: sanic/worker/manager.py: covered_lines is 233 and the full result gives 237; sanic/worker/manager.py: missed_lines is 42 and the full result gives 38; sanic/worker/manager.py: line_coverage is 0.847272727273 and the full result gives 0.861818181818,completed
 sanic-org/sanic,python,6,76,23080,8993,7769,86.3894,2988,2235,74.7992,217.250419,differences: sanic/worker/manager.py: covered_lines is 233 and the full result gives 237; sanic/worker/manager.py: missed_lines is 42 and the full result gives 38; sanic/worker/manager.py: line_coverage is 0.847272727273 and the full result gives 0.861818181818,completed
 sanic-org/sanic,python,3,7,3678,1243,1120,90.1046,342,263,76.9006,202.843921,ok,completed
+aio-libs/aiohttp,python,full,52,27478,13212,12903,97.6612,4382,4038,92.1497,300.64627,n/a,completed
+aio-libs/aiohttp,python,12,46,26786,12894,12594,97.6733,4328,3992,92.2366,294.063219,ok,completed
+aio-libs/aiohttp,python,9,43,26496,12782,12482,97.6529,4328,3992,92.2366,299.765789,ok,completed
+aio-libs/aiohttp,python,6,41,25942,12541,12245,97.6397,4296,3962,92.2253,300.183854,ok,completed
+aio-libs/aiohttp,python,3,32,23817,11723,11432,97.5177,4052,3727,91.9793,301.863314,ok,completed

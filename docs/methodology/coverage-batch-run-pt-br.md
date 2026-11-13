@@ -115,9 +115,9 @@ Os demais resultados `failed` continuam sem decisão.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **44 de 44** (17 concluídos, 16 bloqueados, 11 com falha, 2 deles aceitos como válidos).
-- Resultados válidos: **19** (17 concluídos e 2 aceitos).
-- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 19 resultados válidos: mínimo -0,97, mediana -0,05, máximo 5,07.
+- Repositórios processados: **44 de 44** (18 concluídos, 15 bloqueados, 11 com falha, 2 deles aceitos como válidos).
+- Resultados válidos: **20** (18 concluídos e 2 aceitos).
+- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 20 resultados válidos: mínimo -0,97, mediana -0,05, máximo 5,07.
 <!-- generated:summary:end -->
 
 ## 4. Situação por repositório
@@ -137,7 +137,7 @@ Os demais resultados `failed` continuam sem decisão.
 | 9 | apache/commons-codec | java | concluído | 90 / 59 | 94,17 | 94,08 | 19.818 | 5,9 |  |
 | 10 | tornadoweb/tornado | python | concluído | 35 / 23 | 83,92 | 84,60 | 1.440 | 7,0 |  |
 | 11 | apache/commons-text | java | concluído | 113 / 13 | 98,68 | 98,24 | 1.944 | 6,9 |  |
-| 12 | aio-libs/aiohttp | python | bloqueado | — / — | — | — | — | 1,1 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
+| 12 | aio-libs/aiohttp | python | concluído | 52 / 32 | 97,66 | 97,52 | 5.500 | 35,1 |  |
 | 13 | jhy/jsoup | java | concluído | 105 / 62 | 92,06 | 93,22 | 2.631 | 5,3 |  |
 | 14 | spotify/luigi | python | concluído | 102 / 3 | 70,88 | 75,96 | 1.847 | 48,9 |  |
 | 15 | mockito/mockito | java | bloqueado | — / — | — | — | — | 12,1 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
@@ -227,7 +227,7 @@ Default configuration of the queue: discovered roots, default exclusions. 4 test
 
 ### 12. aio-libs/aiohttp
 
-Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: the project's pytest addopts load the pytest_cov plugin, which the image does not have; the image uses -o addopts= (the project's own options are not needed to run the suite). Adjustment 2: the C accelerators cannot be built from the Git tree (the generated .c files are missing), so the image installs aiohttp in pure Python (AIOHTTP_NO_EXTENSIONS=1); the runtime dependency multidict is then installed with it. **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 1 Rodadas de ajuste do ambiente: 2.
+Adjustments 1 to 3 (earlier run): the project's addopts load pytest-cov; the C accelerators cannot be built from the Git tree (the generated llhttp parser and Cython sources are not tracked), so aiohttp is used in pure Python (AIOHTTP_NO_EXTENSIONS=1), one of the variants of the project's CI matrix (no-extensions: Y); the test requirements were installed after the package, but the pytest-aiohttp plugin was still missing and the baseline stopped. Adjustment 4: the test environment is the one of the CI: requirements/test.in constrained by the pip-compile pins of requirements/test.txt (with coverage 7.16.1 in place of 7.16.2, the measuring tool), pytest-cov removed, and the project installed without extensions (the suite imports it from the repository copy). The suite keeps the options of pytest.ini that change what runs (--doctest-modules, --strict-markers, -p no:aiohttp, the 120 s timeout, warnings as errors) and the markers of the CI command (not dev_mode and not autobahn), and runs serially. Without coverage it took 4.2 min in the container: 5024 passed, 462 skipped (433 of them test only the C parser), no failure. Rodadas de ajuste do ambiente: 4.
 
 ### 13. jhy/jsoup
 
