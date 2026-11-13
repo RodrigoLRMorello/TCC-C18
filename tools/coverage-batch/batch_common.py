@@ -87,6 +87,10 @@ def render_profile(config: dict[str, Any]) -> Path:
         # the suite runs without them, so the options are cleared for every Python repository.
         "PYTEST_OPTIONS": "-o addopts=",
         "PRE_RUN": "true",
+        # A suite that forks one process per test measures each fork in parallel (coverage.py
+        # patches fork and _exit); every other suite keeps the single data file.
+        "COVERAGE_PARALLEL": "False",
+        "COVERAGE_PATCH": "",
         "GRADLE_OPTIONS": "",
         "INSTALL": (
             'python -m pip install -q -U pip >/dev/null 2>&1 || true; '
@@ -106,6 +110,9 @@ def render_profile(config: dict[str, Any]) -> Path:
         values[key.upper()] = str(value)
     if config["build"] == "python" and "OMIT" not in values:
         values["OMIT"] = "\n".join(f"    {root}/*" for root in config["roots"]["tests"])
+    if config["build"] == "python" and "SUITE" not in values:
+        # Built after the parameters, so it carries the test paths of the profile already resolved.
+        values["SUITE"] = f'run_pytest "$output/junit/report.xml" {values["TEST_PATHS"]} "$@"'
     for source in sorted(template.iterdir()):
         if source.name.startswith("base-image"):
             continue
