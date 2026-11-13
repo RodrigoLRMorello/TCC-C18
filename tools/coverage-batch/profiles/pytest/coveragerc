@@ -7,17 +7,17 @@
 branch = True
 relative_files = True
 parallel = False
+
 cover_pylib = False
 omit =
-    testing/example_scripts/collect/collect_init_tests/tests/*
-    testing/example_scripts/collect/package_infinite_recursion/tests/*
-    testing/example_scripts/customdirectory/tests/*
-    testing/freeze/tests/*
+    testing/*
+    src/_pytest/_version.py
 
 [report]
 exclude_lines =
     [#]\s*(pragma|PRAGMA)[:\s]?\s*(no|NO)\s*(cover|COVER)
 skip_empty = False
+
 
 [json]
 pretty_print = True

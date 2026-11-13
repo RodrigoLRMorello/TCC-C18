@@ -496,3 +496,4 @@ sanic-org/sanic,tests/test_keep_alive_timeout.py::test_keep_alive_client_timeout
 sanic-org/sanic,tests/test_routes.py::test_websocket_route_with_subprotocols[None-None],"failed in the isolated baseline run (no network, read-only root)"
 sanic-org/sanic,tests/test_routes.py::test_websocket_route_with_subprotocols[subprotocols2-None],"failed in the isolated baseline run (no network, read-only root)"
 sanic-org/sanic,tests/test_tls.py::test_cert_sni_list,"failed in the isolated baseline run (no network, read-only root)"
+pytest-dev/pytest,testing/test_legacypath.py::test_cache_makedir,"failed in the isolated baseline run (no network, read-only root)"
