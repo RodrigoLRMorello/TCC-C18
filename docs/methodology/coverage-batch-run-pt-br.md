@@ -115,7 +115,7 @@ Os demais resultados `failed` continuam sem decisão.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **44 de 44** (17 concluídos, 17 bloqueados, 10 com falha, 2 deles aceitos como válidos).
+- Repositórios processados: **44 de 44** (17 concluídos, 16 bloqueados, 11 com falha, 2 deles aceitos como válidos).
 - Resultados válidos: **19** (17 concluídos e 2 aceitos).
 - Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 19 resultados válidos: mínimo -0,97, mediana -0,05, máximo 5,07.
 <!-- generated:summary:end -->
@@ -143,7 +143,7 @@ Os demais resultados `failed` continuam sem decisão.
 | 15 | mockito/mockito | java | bloqueado | — / — | — | — | — | 12,1 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
 | 16 | fastapi/fastapi | python | concluído | 52 / 22 | 99,63 | 99,71 | 4.753 | 24,0 |  |
 | 17 | apache/commons-configuration | java | falhou | 267 / 30 | 91,60 | 93,68 | 2.935 | 7,5 | cross-check: 6: differences: src/main/java/org/apache/commons/configuration2/tree/I |
-| 18 | sanic-org/sanic | python | bloqueado | — / — | — | — | 2 | 1,5 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
+| 18 | sanic-org/sanic | python | falhou | 132 / 7 | 87,05 | 90,10 | 1.930 | 24,4 | cross-check: 6: differences: sanic/server/websockets/impl.py: covered_lines is 210  |
 | 19 | FasterXML/jackson-core | java | falhou | 139 / 49 | 85,61 | 86,24 | 2.225 | 13,6 | cross-check: 3: differences: src/main/java/tools/jackson/core/json/WriterBasedJsonG |
 | 20 | scrapy/scrapy | python | concluído | 197 / 177 | 81,18 | 81,20 | 6.646 | 82,8 |  |
 | 21 | apache/commons-collections | java | concluído | 367 / 105 | 89,54 | 88,86 | 22.257 | 41,9 |  |
@@ -251,7 +251,7 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 
 ### 18. sanic-org/sanic
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 2
+Adjustment 1: explicit roots (the discovery took tests/, which has an __init__.py, for production; production is sanic) and the test dependencies of tox: the project with the extras test and http3 (the earlier run lacked aioquic for tests/http3), httpx and setuptools; pytest-cov is removed and the measuring tool stays the pinned coverage.py. The suite keeps the project's --strict-markers and runs serially, like the py310 tox environment. Adjustment 2: the project has no lock file, and the newest packages broke four tests (aioquic 1.8 passes an argument sanic does not accept; a newer uvicorn imports a websockets name that no longer exists). The dependencies are resolved as of the day after the anchor commit (uv pip install --exclude-newer 2026-06-01T00:00:00Z), which keeps them in the state the project was tested against. Adjustment 3: five tests are deselected. With the dependencies of that date, websockets 16.0 refuses a handshake without a shared subprotocol, which two parameters of test_websocket_route_with_subprotocols expect to succeed; test_cert_sni_list fails its TLS handshake in the container with either set of dependencies. These three failed every time. Two are unstable: test_server_run_with_repl forces a TTY and starts an interactive console, which hung the suite in two of three runs, and test_keep_alive_client_timeout depends on timing (it failed in one of two full runs). The project's CI retries a failing run up to three times. Without coverage the suite took 2.5 min in the container: 1912 passed. **Parada em `cross-check`:** 6: differences: sanic/server/websockets/impl.py: covered_lines is 210 and the full result gives 209; sanic/server/websockets/impl.py: missed_lines is 243 and the full result gives 244; sanic/server/websockets/impl.py: line_coverage is 0.463576158940 and the full result gives 0.461368653422; 9: differences: sanic/server/websockets/impl.py: covered_lines is 210 and the full result gives 209; sanic/server/websockets/impl.py: missed_lines is 243 and the full result gives 244; sanic/server/websockets/impl.py: line_coverage is 0.463576158940 and the full result gives 0.461368653422; 12: differences: sanic/__main__.py is only in the derived view; sanic/__version__.py is only in the derived view; sanic/app.py is only in the derived view 5 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`). Rodadas de ajuste do ambiente: 3.
 
 ### 19. FasterXML/jackson-core
 

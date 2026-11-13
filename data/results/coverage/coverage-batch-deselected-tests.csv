@@ -490,3 +490,8 @@ ansible/ansible,"test/units/module_utils/basic/test_set_mode_if_different.py::te
 google/guava,com.google.common.io.MoreFilesTest,"failed in the isolated baseline run (no network, read-only root)"
 google/guava,com.google.common.util.concurrent.UninterruptibleFutureTest,"failed in the isolated baseline run (no network, read-only root)"
 spotify/luigi,test/lock_test.py::LockTest::test_cleans_old_pid_entries,"failed in the isolated baseline run (no network, read-only root)"
+sanic-org/sanic,tests/test_cli.py::test_server_run_with_repl,"failed in the isolated baseline run (no network, read-only root)"
+sanic-org/sanic,tests/test_keep_alive_timeout.py::test_keep_alive_client_timeout,"failed in the isolated baseline run (no network, read-only root)"
+sanic-org/sanic,tests/test_routes.py::test_websocket_route_with_subprotocols[None-None],"failed in the isolated baseline run (no network, read-only root)"
+sanic-org/sanic,tests/test_routes.py::test_websocket_route_with_subprotocols[subprotocols2-None],"failed in the isolated baseline run (no network, read-only root)"
+sanic-org/sanic,tests/test_tls.py::test_cert_sni_list,"failed in the isolated baseline run (no network, read-only root)"
