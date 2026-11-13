@@ -181,10 +181,11 @@ def main(slug: str) -> int:
         stage = "mining"
         log(f"{slug}: mining the five windows at {anchor[:10]}")
         repository = GitRepository(clone_dir)
+        # The evidence documents require sorted roots; a config written by hand may list them in any order.
         roots = Roots(
-            production=tuple(config["roots"]["production"]),
-            tests=tuple(config["roots"]["tests"]),
-            excluded=tuple(config["roots"]["excluded"]),
+            production=tuple(sorted(config["roots"]["production"])),
+            tests=tuple(sorted(config["roots"]["tests"])),
+            excluded=tuple(sorted(config["roots"]["excluded"])),
         )
         unit_id = f"{config['language']}-general"
         scopes = mine_unit(
