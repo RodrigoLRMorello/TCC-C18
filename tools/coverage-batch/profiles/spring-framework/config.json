@@ -63,8 +63,12 @@
     ],
     "excluded": []
   },
-  "params": {},
-  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "params": {
+    "gradle_options": "-x :buildSrc:test"
+  },
+  "notes": "Default configuration of the queue: discovered roots, default exclusions. Rerun with the amended tie rule: the mining passed (51 min). Adjustment 1: the first baseline ran only the tests of buildSrc (the build logic, not the product) and stopped on MultiReleaseJarPluginTests in 1.5 min; -x :buildSrc:test leaves them out (checked with --dry-run: every module test task stays in the plan), and the buildSrc class is dropped from the deselection list. Open: spring-core alone ran 5,340 tests offline with the agent, 7 of them failing on the synthetic members JaCoCo adds (tests that list declared methods); the full suite, with the build's own org.gradle.parallel=true and -Xmx2048m, exhausted the 7.7 GB of memory of the machine and was stopped, so the repository is not rerun yet.",
   "slug": "spring-framework",
-  "anchor": "62c0f6f59e6be8cd4f20046cceceb5b31f56f63c"
+  "anchor": "62c0f6f59e6be8cd4f20046cceceb5b31f56f63c",
+  "deselect_rounds": 1,
+  "adjust_rounds": 1
 }
