@@ -40,7 +40,8 @@ fi
 entries=$(tr '\n' ',' < "$scope" | sed 's/,*$//')
 mkdir -p "$output/junit"
 cd "$repo"
-export PYTHONPATH="$repo:$repo/src"
+export INLINE_SNAPSHOT_DEFAULT_FLAGS=review
+export PYTHONPATH="$repo:$repo/docs_src"
 export PYTHONDONTWRITEBYTECODE=1
 export COVERAGE_FILE="$output/coverage.data"
 export HOME=/tmp
@@ -62,15 +63,29 @@ else
 fi
 
 status=0
-coverage run --rcfile="$rcfile" "$scope_option" \
-    -m pytest tests -q -p no:cacheprovider --junit-xml="$output/junit/report.xml" -o addopts= "$@" \
-    || status=$?
+# One pytest run under coverage: run_pytest <junit file> <pytest arguments...>. The suite below calls
+# it once by default; a project whose own runner splits the suite (ansible-test runs its unit tests in
+# three contexts) calls it once per run, always passing "$@" (the deselected tests) at the end.
 # pytest exits with 1 when tests fail; the adapter decides from the JUnit totals, so a failing
 # suite is reported there. Any other code (2: interrupted, 3: internal, 4: usage, 5: none) is real.
-if [ "$status" -ne 0 ] && [ "$status" -ne 1 ]; then
-    exit "$status"
-fi
+run_pytest() {
+    junit=$1
+    shift
+    code=0
+    coverage run --rcfile="$rcfile" "$scope_option" \
+        -m pytest -q -p no:cacheprovider --junit-xml="$junit" -o addopts= --strict-config --strict-markers --ignore=docs_src "$@" || code=$?
+    if [ "$code" -ne 0 ] && [ "$code" -ne 1 ]; then
+        exit "$code"
+    fi
+    if [ "$code" -eq 1 ]; then status=1; fi
+}
+run_pytest "$output/junit/report.xml" scripts/tests tests "$@"
 
+# Processes that measure in parallel (a suite that forks one process per test) leave one data file
+# each; they are merged into the data file before the report.
+if ls "$output"/coverage.data.* >/dev/null 2>&1; then
+    coverage combine --rcfile="$rcfile" -q
+fi
 coverage json --rcfile="$rcfile" -o "$output/coverage.json"
 coverage debug data > "$output/measured.txt"
 exit "$status"
