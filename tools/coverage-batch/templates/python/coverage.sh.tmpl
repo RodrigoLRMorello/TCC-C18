@@ -82,9 +82,17 @@ run_pytest() {
 {{SUITE}}
 
 # Processes that measure in parallel (a suite that forks one process per test) leave one data file
-# each; they are merged into the data file before the report.
-if ls "$output"/coverage.data.* >/dev/null 2>&1; then
-    coverage combine --rcfile="$rcfile" -q
+# each; they are merged into the data file before the report. Only a profile that measures in
+# parallel writes such files itself. Otherwise they come from a test that runs coverage.py on its own
+# (fastapi runs "coverage run -m fastapi" with the project's configuration): it inherits
+# COVERAGE_FILE, but that is not this measurement, so the files are discarded and never merged,
+# since merging would replace this measurement with theirs.
+if [ "{{COVERAGE_PARALLEL}}" = "True" ]; then
+    if ls "$output"/coverage.data.* >/dev/null 2>&1; then
+        coverage combine --rcfile="$rcfile" -q
+    fi
+else
+    rm -f "$output"/coverage.data.*
 fi
 coverage json --rcfile="$rcfile" -o "$output/coverage.json"
 coverage debug data > "$output/measured.txt"

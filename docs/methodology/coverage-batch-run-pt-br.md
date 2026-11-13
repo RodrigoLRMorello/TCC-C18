@@ -115,9 +115,9 @@ Os demais resultados `failed` continuam sem decisão.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **44 de 44** (16 concluídos, 18 bloqueados, 10 com falha, 2 deles aceitos como válidos).
-- Resultados válidos: **18** (16 concluídos e 2 aceitos).
-- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 18 resultados válidos: mínimo -0,97, mediana -0,05, máximo 5,07.
+- Repositórios processados: **44 de 44** (17 concluídos, 17 bloqueados, 10 com falha, 2 deles aceitos como válidos).
+- Resultados válidos: **19** (17 concluídos e 2 aceitos).
+- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 19 resultados válidos: mínimo -0,97, mediana -0,05, máximo 5,07.
 <!-- generated:summary:end -->
 
 ## 4. Situação por repositório
@@ -141,7 +141,7 @@ Os demais resultados `failed` continuam sem decisão.
 | 13 | jhy/jsoup | java | concluído | 105 / 62 | 92,06 | 93,22 | 2.631 | 5,3 |  |
 | 14 | spotify/luigi | python | concluído | 102 / 3 | 70,88 | 75,96 | 1.847 | 48,9 |  |
 | 15 | mockito/mockito | java | bloqueado | — / — | — | — | — | 12,1 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
-| 16 | fastapi/fastapi | python | bloqueado | — / — | — | — | 4.753 | 4,2 | qualify: FlowError: the baseline of python-general is invalid: the run did not  |
+| 16 | fastapi/fastapi | python | concluído | 52 / 22 | 99,63 | 99,71 | 4.753 | 24,0 |  |
 | 17 | apache/commons-configuration | java | falhou | 267 / 30 | 91,60 | 93,68 | 2.935 | 7,5 | cross-check: 6: differences: src/main/java/org/apache/commons/configuration2/tree/I |
 | 18 | sanic-org/sanic | python | bloqueado | — / — | — | — | 2 | 1,5 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 19 | FasterXML/jackson-core | java | falhou | 139 / 49 | 85,61 | 86,24 | 2.225 | 13,6 | cross-check: 3: differences: src/main/java/tools/jackson/core/json/WriterBasedJsonG |
@@ -243,7 +243,7 @@ Gradle build (Kotlin DSL, multi-module). Production roots discovered from the tr
 
 ### 16. fastapi/fastapi
 
-Adjustment 1: explicit roots. The discovery took tests/ (it has an __init__.py) for production; production is fastapi and the suite is tests and scripts/tests, as scripts/test.sh runs it. The earlier run installed none of the test dependencies (25 test modules failed to import, python-multipart among them). The project's CI runs 'uv sync --no-dev --group tests --extra all' against its uv.lock; the same packages are exported from the lock and installed as they are, except coverage and pytest-cov (the measuring tool stays the pinned coverage.py). docs_src is on the path (the tutorial tests import the documentation examples) and the project's pytest options are kept (--strict-config, --strict-markers, --ignore=docs_src, warnings as errors, a 20 s timeout per test), with INLINE_SNAPSHOT_DEFAULT_FLAGS=review as in the CI workflow. Adjustment 2: one telemetry test failed because the OpenTelemetry FastAPI instrumentor looks for the installed fastapi distribution; the CI installs the project, so the image installs it too (no dependencies), while the suite still imports fastapi from the repository copy, which comes first on the path (checked: fastapi.__file__ is in the copy). Without coverage the suite took 1.9 min in the container: 4732 passed, 20 skipped, 1 xfailed, and no file of the copy was changed. **Parada em `qualify`:** FlowError: the baseline of python-general is invalid: the run did not measure branches Rodadas de ajuste do ambiente: 2.
+Adjustment 1: explicit roots. The discovery took tests/ (it has an __init__.py) for production; production is fastapi and the suite is tests and scripts/tests, as scripts/test.sh runs it. The earlier run installed none of the test dependencies (25 test modules failed to import, python-multipart among them). The project's CI runs 'uv sync --no-dev --group tests --extra all' against its uv.lock; the same packages are exported from the lock and installed as they are, except coverage and pytest-cov (the measuring tool stays the pinned coverage.py). docs_src is on the path (the tutorial tests import the documentation examples) and the project's pytest options are kept (--strict-config, --strict-markers, --ignore=docs_src, warnings as errors, a 20 s timeout per test), with INLINE_SNAPSHOT_DEFAULT_FLAGS=review as in the CI workflow. Adjustment 2: one telemetry test failed because the OpenTelemetry FastAPI instrumentor looks for the installed fastapi distribution; the CI installs the project, so the image installs it too (no dependencies), while the suite still imports fastapi from the repository copy, which comes first on the path (checked: fastapi.__file__ is in the copy). Without coverage the suite took 1.9 min in the container: 4732 passed, 20 skipped, 1 xfailed, and no file of the copy was changed. Adjustment 3: the first baseline had no branch data. tests/test_fastapi_cli.py runs 'coverage run -m fastapi' in a subprocess, with the project's own coverage configuration (parallel, no branches); it inherited COVERAGE_FILE and left coverage.data.* files in the output folder, and the Python template merged them over this measurement. The template now merges parallel files only for a profile that measures in parallel (ansible) and discards them otherwise. Rodadas de ajuste do ambiente: 3.
 
 ### 17. apache/commons-configuration
 
