@@ -122,7 +122,7 @@ executável ficam `not-applicable`, como no contrato do piloto.
 | 27 | apache/commons-lang | java | falhou | 264 / 186 | 76,72 | 76,43 | 36.067 | 9,8 | cross-check: 3: differences: src/main/java/org/apache/commons/lang3/concurrent/Memo |
 | 28 | explosion/spaCy | python | bloqueado | — / — | — | — | — | 10,9 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 29 | spring-projects/spring-batch | java | concluído | 788 / 222 | 75,80 | 75,24 | 2.761 | 30,4 |  |
-| 30 | ansible/ansible | python | bloqueado | — / — | — | — | — | 0,4 | mining: HistoryError: empty-production: no production file matches the project |
+| 30 | ansible/ansible | python | bloqueado | — / — | — | — | — | 30,0 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 31 | apache/commons-math | java | falhou | 658 / 18 | 90,58 | 93,53 | 3.811 | 33,4 | cross-check: 12: differences: commons-math-legacy/src/main/java/org/apache/commons/ |
 | 32 | django/django | python | bloqueado | — / — | — | — | 300 | 9,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 33 | FasterXML/jackson-databind | java | falhou | 577 / 113 | 83,76 | 85,17 | 7.555 | 115,4 | cross-check: 6: differences: src/main/java/tools/jackson/databind/type/MapLikeType. |
@@ -266,7 +266,7 @@ Default configuration of the queue: discovered roots, default exclusions. Adjust
 
 ### 30. ansible/ansible
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `mining`:** HistoryError: empty-production: no production file matches the project profile
+Adjustment 1: explicit roots. The automatic discovery took lib/ansible/plugins/test (the Jinja test plugins, production code) for a test folder and left no production file; production is lib/ansible and the suite is the pytest unit tests of test/units (test/integration runs through ansible-test, not pytest). ansible-core requires Python 3.13, so the base image is python:3.13. Only the runtime and unit-test requirements are installed, not ansible itself, so the suite imports the repository copy (lib, plus test for the units package and test/lib for ansible_test). **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 1 Rodadas de ajuste do ambiente: 1.
 
 ### 31. apache/commons-math
 

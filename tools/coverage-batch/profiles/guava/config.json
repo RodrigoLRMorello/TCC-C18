@@ -2,8 +2,13 @@
   "id": "google/guava",
   "build": "maven",
   "roots": {
-    "production": [],
-    "tests": [],
+    "production": [
+      "guava/src"
+    ],
+    "tests": [
+      "guava-tests/test",
+      "guava-testlib/test"
+    ],
     "exclude": [
       "integration",
       "samples",
@@ -19,7 +24,8 @@
     "excluded": []
   },
   "params": {},
-  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "notes": "Adjustment 1: explicit roots. The parent pom sets <sourceDirectory>src</sourceDirectory> and <testSourceDirectory>test</testSourceDirectory> for every module, so the discovery (src/main/java) found nothing. Production is the core library guava/src; the suite is guava-tests/test and guava-testlib/test. guava-testlib/src (a library of test helpers), guava-gwt and the android/ flavour (a separate Maven project) are out of the production scope. The Maven template now maps a target/classes folder to production through the module of each root, which also covers this layout.",
   "slug": "guava",
-  "anchor": "37535d73f0416f30e0301efe61a8eb8ede44c1b7"
+  "anchor": "37535d73f0416f30e0301efe61a8eb8ede44c1b7",
+  "adjust_rounds": 1
 }

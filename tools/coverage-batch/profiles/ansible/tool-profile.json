@@ -1,0 +1,98 @@
+{
+  "tool_profile_id": "ansible-coverage",
+  "tool": "coverage.py",
+  "tool_version": "7.16.1",
+  "track": "coverage",
+  "install_command": {
+    "argv": [
+      "coverage",
+      "--version"
+    ],
+    "cwd": "repo-root",
+    "env": {},
+    "timeout_seconds": 120,
+    "expected_exit_codes": [
+      0
+    ],
+    "expected_artifacts": []
+  },
+  "baseline_command": {
+    "argv": [
+      "/opt/coverage/coverage.sh",
+      "baseline",
+      "{repo}",
+      "{output}",
+      "{filter}"
+    ],
+    "cwd": "repo-root",
+    "env": {},
+    "timeout_seconds": 1800,
+    "expected_exit_codes": [
+      0
+    ],
+    "expected_artifacts": [
+      "coverage.json",
+      "junit/report.xml",
+      "measured.txt"
+    ]
+  },
+  "restricted_probe_command": {
+    "argv": [
+      "/opt/coverage/coverage.sh",
+      "restricted",
+      "{repo}",
+      "{output}",
+      "{filter}"
+    ],
+    "cwd": "repo-root",
+    "env": {},
+    "timeout_seconds": 1800,
+    "expected_exit_codes": [
+      0
+    ],
+    "expected_artifacts": [
+      "coverage.json",
+      "junit/report.xml",
+      "measured.txt"
+    ]
+  },
+  "run_command": {
+    "argv": [
+      "/opt/coverage/coverage.sh",
+      "restricted",
+      "{repo}",
+      "{output}",
+      "{filter}"
+    ],
+    "cwd": "repo-root",
+    "env": {},
+    "timeout_seconds": 1800,
+    "expected_exit_codes": [
+      0
+    ],
+    "expected_artifacts": [
+      "coverage.json",
+      "junit/report.xml",
+      "measured.txt"
+    ]
+  },
+  "native_format": "coverage-py-json-3",
+  "native_schema_path": "coverage-py-json-3.schema.json",
+  "filter_contract": {
+    "native_entity_type": "python-module",
+    "application_stage": "collection",
+    "serialization": "One repository path per line, sorted, in UTF-8 with LF: the files of the window. The baseline receives the production roots of the unit in the same slot, because coverage.py only analyses a file the suite never imports when it is told to walk those roots.",
+    "argument_binding": "coverage.sh joins the lines with ',' and passes them to coverage run as --include in a restricted run and as --source in the baseline. The two are never combined: with --source the --include list is ignored and every file of the tree is measured. The tests of the package are omitted by the frozen configuration in both modes.",
+    "observability_check": "coverage debug data of the run lists only files of the filter, the report lists no other file, and the log prints the effective scope of the run."
+  },
+  "status_mapping": {},
+  "evidence_paths": [
+    "native/baseline/coverage.json",
+    "native/baseline/junit/report.xml",
+    "native/baseline/measured.txt",
+    "native/probe/coverage.json",
+    "native/probe/measured.txt",
+    "native/window3/coverage.json",
+    "native/window3/measured.txt"
+  ]
+}

@@ -83,12 +83,23 @@ fi
 # generates from templates or annotation processors (target/generated-sources) have no tracked
 # source file, and the pilot maps every class to one, so they are left out of the report. When a
 # filter is given, the report reads only the class files of the filter, so it respects the scope too.
+# The module of a production root is the folder before /src/main/ (src/main/java, or a multi-release
+# src/main/java11), or the parent folder of a root outside that layout (guava/src belongs to guava).
+module_of() {
+    case "$1" in
+        src/main/*) echo "" ;;
+        */src/main/*) echo "${1%%/src/main/*}" ;;
+        */*) echo "${1%/*}" ;;
+        *) echo "" ;;
+    esac
+}
+production_modules=""
+for root in {{PRODUCTION_ROOTS}}; do production_modules="$production_modules[$(module_of "$root")]"; done
 classdirs=""
 for dir in $(find . -type d -path '*/target/classes' | LC_ALL=C sort); do
     rel=${dir#./}
     case "$rel" in target/classes) module="" ;; *) module=${rel%/target/classes} ;; esac
-    if [ -n "$module" ]; then root="$module/src/main/java"; else root="src/main/java"; fi
-    case " {{PRODUCTION_ROOTS}} " in *" $root "*) classdirs="$classdirs $dir" ;; esac
+    case "$production_modules" in *"[$module]"*) classdirs="$classdirs $dir" ;; esac
 done
 sources=""
 for root in {{PRODUCTION_ROOTS}}; do sources="$sources --sourcefiles $root"; done

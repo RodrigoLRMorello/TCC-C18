@@ -3,18 +3,23 @@
   "build": "python",
   "roots": {
     "production": [
-      "auto"
+      "lib/ansible"
     ],
     "tests": [
-      "auto"
+      "test/units"
     ],
     "exclude": [
       "benchmark"
     ],
     "excluded": []
   },
-  "params": {},
-  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "params": {
+    "base": "python:3.13",
+    "install": "python -m pip install -q -U pip >/dev/null 2>&1 || true; pip install --no-cache-dir -r requirements.txt -r test/lib/ansible_test/_data/requirements/units.txt -r test/units/requirements.txt",
+    "pythonpath_extra": ":$repo/lib:$repo/test:$repo/test/lib"
+  },
+  "notes": "Adjustment 1: explicit roots. The automatic discovery took lib/ansible/plugins/test (the Jinja test plugins, production code) for a test folder and left no production file; production is lib/ansible and the suite is the pytest unit tests of test/units (test/integration runs through ansible-test, not pytest). ansible-core requires Python 3.13, so the base image is python:3.13. Only the runtime and unit-test requirements are installed, not ansible itself, so the suite imports the repository copy (lib, plus test for the units package and test/lib for ansible_test).",
   "slug": "ansible",
-  "anchor": "4761c59c9639ff70d4db2b91b7361e121d482301"
+  "anchor": "4761c59c9639ff70d4db2b91b7361e121d482301",
+  "adjust_rounds": 1
 }
