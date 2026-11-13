@@ -25,7 +25,7 @@ from batch_common import CLONES, DATA, PROFILES, RAW, WORK
 TOOL_VERSIONS = {"jacoco": "0.8.15", "coverage.py": "7.16.1"}
 REPOSITORY_COLUMNS = [
     "position", "repo_id", "slug", "language", "build_system", "tool", "tool_version", "status",
-    "stop_stage", "stop_reason", "anchor_sha", "anchor_date_utc", "first_parent_commits",
+    "review", "stop_stage", "stop_reason", "anchor_sha", "anchor_date_utc", "first_parent_commits",
     "production_loc_order", "image_digest", "tests_total", "tests_skipped", "tests_deselected",
     "deselect_rounds", "adjust_rounds", "files_full", "total_seconds", "finished_at_utc", "notes",
 ]
@@ -92,6 +92,9 @@ def save(slug: str) -> dict:
         "deselect_rounds": config.get("deselect_rounds", 0),
         "adjust_rounds": config.get("adjust_rounds", 0),
         "files_full": full.get("files", ""),
+        # A decision taken after the run (for example, a failed cross-check accepted as valid); the
+        # status keeps the outcome of the run itself.
+        "review": config.get("review", ""),
         "notes": config.get("notes", ""),
     }
     repository_row = {key: blank(repository_row.get(key)) for key in REPOSITORY_COLUMNS}

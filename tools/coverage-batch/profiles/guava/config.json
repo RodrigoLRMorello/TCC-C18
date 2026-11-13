@@ -30,5 +30,6 @@
   "slug": "guava",
   "anchor": "37535d73f0416f30e0301efe61a8eb8ede44c1b7",
   "adjust_rounds": 3,
-  "deselect_rounds": 1
+  "deselect_rounds": 1,
+  "review": "accepted"
 }

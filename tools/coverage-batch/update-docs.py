@@ -19,6 +19,19 @@ DOC = REPO_ROOT / "docs" / "methodology" / "coverage-batch-run-pt-br.md"
 STATUS_PT = {"completed": "concluído", "blocked": "bloqueado", "failed": "falhou", "pending": "pendente"}
 
 
+def accepted(repo: dict) -> bool:
+    """A failed run whose result was accepted as valid afterwards (Section 2.6 of the document)."""
+    return repo.get("review", "") == "accepted"
+
+
+def valid(repo: dict) -> bool:
+    return repo["status"] == "completed" or accepted(repo)
+
+
+def status_label(repo: dict) -> str:
+    return f"{STATUS_PT[repo['status']]} (aceito)" if accepted(repo) else STATUS_PT[repo["status"]]
+
+
 def read(name: str) -> list[dict]:
     path = DATA / name
     if not path.exists():
@@ -57,7 +70,7 @@ def status_table() -> str:
         files = f"{full.get('files', '—')} / {three.get('files', '—')}"
         minutes = f"{float(repo['total_seconds']) / 60:.1f}".replace(".", ",") if repo["total_seconds"] else "—"
         lines.append(
-            f"| {item['position']} | {item['repo_id']} | {item['language']} | {STATUS_PT[repo['status']]} | {files} | "
+            f"| {item['position']} | {item['repo_id']} | {item['language']} | {status_label(repo)} | {files} | "
             f"{number(full.get('line_coverage_pct', ''))} | {number(three.get('line_coverage_pct', ''))} | "
             f"{integer(repo['tests_total'])} | {minutes} | {stop.replace('|', '/')} |"
         )
@@ -69,15 +82,21 @@ def summary_block() -> str:
     repositories = read("coverage-batch-repositories.csv")
     counts = {key: sum(1 for r in repositories if r["status"] == key) for key in STATUS_PT}
     done = len(repositories)
+    usable = [r for r in repositories if valid(r)]
+    n_accepted = sum(1 for r in repositories if accepted(r))
+    failed = f"{counts['failed']} com falha"
+    if n_accepted:
+        failed += f", {n_accepted} deles aceitos como válidos"
     text = [
         f"- Repositórios processados: **{done} de {len(order)}** "
-        f"({counts['completed']} concluídos, {counts['blocked']} bloqueados, {counts['failed']} com falha).",
+        f"({counts['completed']} concluídos, {counts['blocked']} bloqueados, {failed}).",
     ]
-    completed = [r for r in repositories if r["status"] == "completed"]
-    if completed:
+    if n_accepted:
+        text.append(f"- Resultados válidos: **{len(usable)}** ({counts['completed']} concluídos e {n_accepted} aceitos).")
+    if usable:
         windows = read("coverage-batch-windows.csv")
         deltas = []
-        for repo in completed:
+        for repo in usable:
             full = next((w for w in windows if w["repo_id"] == repo["repo_id"] and w["window"] == "full"), None)
             three = next((w for w in windows if w["repo_id"] == repo["repo_id"] and w["window"] == "3"), None)
             if full and three and full["line_coverage_pct"] and three["line_coverage_pct"]:
@@ -87,7 +106,7 @@ def summary_block() -> str:
             middle = deltas[len(deltas) // 2]
             text.append(
                 f"- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), "
-                f"nos {len(deltas)} concluídos: mínimo {number(str(deltas[0]))}, mediana {number(str(middle))}, "
+                f"nos {len(deltas)} resultados válidos: mínimo {number(str(deltas[0]))}, mediana {number(str(middle))}, "
                 f"máximo {number(str(deltas[-1]))}."
             )
     return "\n".join(text)
@@ -103,6 +122,8 @@ def notes_block() -> str:
             parts.append(repo["notes"])
         if repo["stop_stage"]:
             parts.append(f"**Parada em `{repo['stop_stage']}`:** {repo['stop_reason']}")
+        if accepted(repo):
+            parts.append("**Resultado aceito como válido** apesar da verificação cruzada (ver Seção 2.6).")
         if repo["tests_deselected"] not in ("", "0"):
             parts.append(f"{repo['tests_deselected']} teste(s) ou classe(s) excluídos por falharem no ambiente isolado "
                          f"(ver `coverage-batch-deselected-tests.csv`).")

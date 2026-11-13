@@ -30,5 +30,6 @@
   "slug": "ansible",
   "anchor": "4761c59c9639ff70d4db2b91b7361e121d482301",
   "adjust_rounds": 5,
-  "deselect_rounds": 1
+  "deselect_rounds": 1,
+  "review": "accepted"
 }
