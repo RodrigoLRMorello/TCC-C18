@@ -125,9 +125,9 @@ Os demais resultados `failed` continuam sem decisão.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **44 de 44** (20 concluídos, 13 bloqueados, 11 com falha, 3 deles aceitos como válidos).
-- Resultados válidos: **23** (20 concluídos e 3 aceitos).
-- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 23 resultados válidos: mínimo -0,97, mediana -0,01, máximo 5,07.
+- Repositórios processados: **44 de 44** (21 concluídos, 12 bloqueados, 11 com falha, 3 deles aceitos como válidos).
+- Resultados válidos: **24** (21 concluídos e 3 aceitos).
+- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 24 resultados válidos: mínimo -0,97, mediana -0,01, máximo 5,07.
 <!-- generated:summary:end -->
 
 ## 4. Situação por repositório
@@ -163,7 +163,7 @@ Os demais resultados `failed` continuam sem decisão.
 | 25 | junit-team/junit-framework | java | bloqueado | — / — | — | — | — | 16,3 | qualify: FlowError: the baseline of java-general is invalid: <testsuites> has n |
 | 26 | pydantic/pydantic | python | bloqueado | — / — | — | — | 1 | 1,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 27 | apache/commons-lang | java | falhou | 264 / 186 | 76,72 | 76,43 | 36.067 | 9,8 | cross-check: 3: differences: src/main/java/org/apache/commons/lang3/concurrent/Memo |
-| 28 | explosion/spaCy | python | bloqueado | — / — | — | — | — | 10,9 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
+| 28 | explosion/spaCy | python | concluído | 519 / 8 | 77,35 | 77,11 | 4.876 | 46,6 |  |
 | 29 | spring-projects/spring-batch | java | concluído | 788 / 222 | 75,80 | 75,24 | 2.761 | 30,4 |  |
 | 30 | ansible/ansible | python | falhou (aceito) | 588 / 105 | 48,74 | 47,83 | 6.838 | 88,1 | cross-check: 12: differences: lib/ansible/module_utils/basic.py: covered_lines is 8 |
 | 31 | apache/commons-math | java | falhou | 658 / 18 | 90,58 | 93,53 | 3.811 | 33,4 | cross-check: 12: differences: commons-math-legacy/src/main/java/org/apache/commons/ |
@@ -301,7 +301,7 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 
 ### 28. explosion/spaCy
 
-Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: spacy.symbols and the other compiled extensions exist only in the installed package; the install step keeps the .so files and the driver puts them in the run copy before the measured run. **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 4 Rodadas de ajuste do ambiente: 1.
+Adjustments 1 and 2 (earlier runs): the compiled extensions (spacy.symbols and the others) and spacy/git_info.py exist only in the installed package, so the image keeps them and the driver puts them in the run copy before the measured run. Adjustment 3: the earlier install hid its errors (every step ended with || true) and the package was not built, so the copy had no git_info.py. The image now installs as the CI does: requirements.txt, then the package built from the source (Cython extensions compiled, 4 build jobs), with every step checked. The build also copies requirements.txt, setup.cfg and pyproject.toml into spacy/tests/package as test.txt, test.cfg and test.toml, which test_build_dependencies reads (the CI runs the tests of the installed package, pytest --pyargs spacy); they go to the run copy with the extensions. git_info.py is left out of the measurement because it is not tracked, and the Cython sources (.pyx) are not measured by coverage.py. Six CLI tests need the internet (the model compatibility table and project clone/assets from GitHub) and are deselected. 667 tests are skipped by the project's own --slow option (the CI does not pass it either) and 520 need optional language packages (pymorphy3, sudachipy, pyvi, natto) that the requirements do not install. Without coverage the suite took 5.1 min in the container: 3610 passed, 1229 skipped. 6 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`). Rodadas de ajuste do ambiente: 3.
 
 ### 29. spring-projects/spring-batch
 

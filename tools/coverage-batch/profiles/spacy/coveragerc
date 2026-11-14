@@ -7,14 +7,17 @@
 branch = True
 relative_files = True
 parallel = False
+
 cover_pylib = False
 omit =
     spacy/tests/*
+    spacy/git_info.py
 
 [report]
 exclude_lines =
     [#]\s*(pragma|PRAGMA)[:\s]?\s*(no|NO)\s*(cover|COVER)
 skip_empty = False
+
 
 [json]
 pretty_print = True

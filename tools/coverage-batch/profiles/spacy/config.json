@@ -14,11 +14,16 @@
     "excluded": []
   },
   "params": {
-    "install": "python -m pip install -q -U pip >/dev/null 2>&1 || true; pip install --no-cache-dir --group tests >/dev/null 2>&1 || true; pip install --no-cache-dir . || true; cd /opt/venv/lib/python3.12/site-packages && find spacy \\( -name '*.so' -o -name git_info.py \\) > /tmp/so-list.txt && tar -cf /opt/coverage/generated-compiled.tar -T /tmp/so-list.txt 2>/dev/null || true; cd /tmp/anchor; true",
-    "pre_run": "tar -xf /opt/coverage/generated-compiled.tar 2>/dev/null || true"
+    "install": "python -m pip install -q -U pip >/dev/null 2>&1 || true; pip install --no-cache-dir -r requirements.txt && SPACY_NUM_BUILD_JOBS=4 pip install --no-cache-dir . && cd /opt/venv/lib/python3.12/site-packages && find spacy \\( -name '*.so' -o -name git_info.py -o -path 'spacy/tests/package/test.*' \\) > /tmp/so-list.txt && tar -cf /opt/coverage/generated-compiled.tar -T /tmp/so-list.txt && cd /tmp/anchor && python -c \"import coverage; assert coverage.__version__ == '7.16.1', coverage.__version__\"",
+    "pre_run": "tar -xf /opt/coverage/generated-compiled.tar",
+    "omit": [
+      "spacy/tests/*",
+      "spacy/git_info.py"
+    ]
   },
-  "notes": "Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: spacy.symbols and the other compiled extensions exist only in the installed package; the install step keeps the .so files and the driver puts them in the run copy before the measured run. Adjustment 2: spacy/git_info.py is also generated at build time, so the generated files kept at install are the compiled extensions and git_info.py.",
+  "notes": "Adjustments 1 and 2 (earlier runs): the compiled extensions (spacy.symbols and the others) and spacy/git_info.py exist only in the installed package, so the image keeps them and the driver puts them in the run copy before the measured run. Adjustment 3: the earlier install hid its errors (every step ended with || true) and the package was not built, so the copy had no git_info.py. The image now installs as the CI does: requirements.txt, then the package built from the source (Cython extensions compiled, 4 build jobs), with every step checked. The build also copies requirements.txt, setup.cfg and pyproject.toml into spacy/tests/package as test.txt, test.cfg and test.toml, which test_build_dependencies reads (the CI runs the tests of the installed package, pytest --pyargs spacy); they go to the run copy with the extensions. git_info.py is left out of the measurement because it is not tracked, and the Cython sources (.pyx) are not measured by coverage.py. Six CLI tests need the internet (the model compatibility table and project clone/assets from GitHub) and are deselected. 667 tests are skipped by the project's own --slow option (the CI does not pass it either) and 520 need optional language packages (pymorphy3, sudachipy, pyvi, natto) that the requirements do not install. Without coverage the suite took 5.1 min in the container: 3610 passed, 1229 skipped.",
   "slug": "spacy",
   "anchor": "cdeae95de4bb21f56cdec84bac44cf49b6a502df",
-  "adjust_rounds": 2
+  "adjust_rounds": 3,
+  "deselect_rounds": 1
 }

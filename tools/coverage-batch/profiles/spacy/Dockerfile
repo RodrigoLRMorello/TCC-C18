@@ -14,7 +14,7 @@ RUN python -m venv /opt/venv \
 ENV PATH=/opt/venv/bin:$PATH
 
 ADD --keep-git-dir=false https://github.com/explosion/spaCy.git#cdeae95de4bb21f56cdec84bac44cf49b6a502df /tmp/anchor
-RUN cd /tmp/anchor && python -m pip install -q -U pip >/dev/null 2>&1 || true; pip install --no-cache-dir --group tests >/dev/null 2>&1 || true; pip install --no-cache-dir . || true; cd /opt/venv/lib/python3.12/site-packages && find spacy -name '*.so' > /tmp/so-list.txt && tar -cf /opt/coverage/generated-compiled.tar -T /tmp/so-list.txt 2>/dev/null || true; cd /tmp/anchor; true ; status=$? ; cd / && rm -rf /tmp/anchor ; chmod -R a+rX /opt/venv ; exit $status
+RUN cd /tmp/anchor && python -m pip install -q -U pip >/dev/null 2>&1 || true; pip install --no-cache-dir -r requirements.txt && SPACY_NUM_BUILD_JOBS=4 pip install --no-cache-dir . && cd /opt/venv/lib/python3.12/site-packages && find spacy \( -name '*.so' -o -name git_info.py -o -path 'spacy/tests/package/test.*' \) > /tmp/so-list.txt && tar -cf /opt/coverage/generated-compiled.tar -T /tmp/so-list.txt && cd /tmp/anchor && python -c "import coverage; assert coverage.__version__ == '7.16.1', coverage.__version__" ; status=$? ; cd / && rm -rf /tmp/anchor ; chmod -R a+rX /opt/venv ; exit $status
 
 COPY --chmod=644 deselected-tests.txt /opt/coverage/deselected-tests.txt
 COPY --chmod=755 coverage.sh /opt/coverage/coverage.sh

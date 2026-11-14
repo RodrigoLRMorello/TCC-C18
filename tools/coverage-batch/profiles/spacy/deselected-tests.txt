@@ -1,0 +1,6 @@
+spacy/tests/test_cli_app.py::test_project_assets
+spacy/tests/test_cli_app.py::test_project_clone[]
+spacy/tests/test_cli_app.py::test_project_clone[--branch v3]
+spacy/tests/test_cli_app.py::test_project_clone[--repo https://github.com/explosion/projects --branch v3]
+spacy/tests/test_cli.py::test_download_compatibility
+spacy/tests/test_cli.py::test_validate_compatibility_table
