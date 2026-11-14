@@ -8,6 +8,30 @@ Start with README.md, summary.json and decision.json. Native evidence and the
 reproduction inputs are in evidence.tar.gz and reproduction.tar.gz, managed by
 Git LFS. Materialize LFS objects before verifying or restoring.
 
+For analysis, read `metrics.csv` and `summary.json` directly. To clone without
+downloading the archives, set `GIT_LFS_SKIP_SMUDGE=1` for the clone. From the
+repository root, download just the published attempt you need:
+
+```sh
+git lfs pull --include="data/experiments/mutation/BATCH/PROJECT/ATTEMPT/*.tar.gz" --exclude=""
+```
+
+If the objects are already in the local cache, use `git lfs checkout` with the
+same path pattern for a tracked attempt. To materialize a pointer in a local
+import that is still untracked, run the following in Git Bash with ARCHIVE set
+to the repository-relative archive path. The temporary file keeps the pointer
+intact if materialization fails.
+
+```sh
+git lfs smudge < "$ARCHIVE" > "$ARCHIVE.tmp" &&
+  git lfs pointer --file="$ARCHIVE.tmp" | cmp - "$ARCHIVE" &&
+  mv -- "$ARCHIVE.tmp" "$ARCHIVE"
+```
+
+Use `verify-package` after materializing both archives. If a local object
+pending LFS publication is missing, recover the complete package from its
+verified backup.
+
 ```sh
 mutation-analysis import-package --package PACKAGE --destination data/experiments/mutation
 mutation-analysis verify-package --package PACKAGE
