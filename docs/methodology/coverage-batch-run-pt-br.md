@@ -125,9 +125,9 @@ Os demais resultados `failed` continuam sem decisão.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **44 de 44** (19 concluídos, 14 bloqueados, 11 com falha, 3 deles aceitos como válidos).
-- Resultados válidos: **22** (19 concluídos e 3 aceitos).
-- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 22 resultados válidos: mínimo -0,97, mediana -0,01, máximo 5,07.
+- Repositórios processados: **44 de 44** (20 concluídos, 13 bloqueados, 11 com falha, 3 deles aceitos como válidos).
+- Resultados válidos: **23** (20 concluídos e 3 aceitos).
+- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 23 resultados válidos: mínimo -0,97, mediana -0,01, máximo 5,07.
 <!-- generated:summary:end -->
 
 ## 4. Situação por repositório
@@ -159,7 +159,7 @@ Os demais resultados `failed` continuam sem decisão.
 | 21 | apache/commons-collections | java | concluído | 367 / 105 | 89,54 | 88,86 | 22.257 | 41,9 |  |
 | 22 | pytest-dev/pytest | python | concluído | 80 / 51 | 94,96 | 95,98 | 4.774 | 60,8 |  |
 | 23 | apache/commons-compress | java | falhou | 425 / 66 | 87,76 | 90,91 | 3.460 | 9,3 | cross-check: 3: differences: src/main/java/org/apache/commons/compress/archivers/se |
-| 24 | celery/celery | python | bloqueado | — / — | — | — | 9 | 2,9 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
+| 24 | celery/celery | python | concluído | 161 / 84 | 91,53 | 92,90 | 33.011 | 29,4 |  |
 | 25 | junit-team/junit-framework | java | bloqueado | — / — | — | — | — | 16,3 | qualify: FlowError: the baseline of java-general is invalid: <testsuites> has n |
 | 26 | pydantic/pydantic | python | bloqueado | — / — | — | — | 1 | 1,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 27 | apache/commons-lang | java | falhou | 264 / 186 | 76,72 | 76,43 | 36.067 | 9,8 | cross-check: 3: differences: src/main/java/org/apache/commons/lang3/concurrent/Memo |
@@ -285,7 +285,7 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 
 ### 24. celery/celery
 
-Default configuration of the queue: discovered roots, default exclusions. Roots set by hand: the discovery took the t/ folder (tests and benchmarks) as production, and the report cannot analyse t/benchmarks/bench_worker.py. **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 2 337 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`).
+Roots set by hand: the discovery took the t/ folder (tests and benchmarks) as production; production is celery. Adjustment 1 (earlier run): t/integration and t/benchmarks were ignored, but the suite still collected t/smoke, whose 337 tests need Docker and were deselected, and the image lacked the test requirements (t/integration imports sqlalchemy). Adjustment 2: the suite is the one of the tox unit environment that the CI runs on CPython: the testpaths of pyproject.toml (t/unit) with the project's --strict-markers, the requirements test, pkgutils, test-ci-default and docs, the project itself, and the environment of tox.ini (BOTO_CONFIG, PYTHONIOENCODING, PYTHONUNBUFFERED); pytest-cov is removed and the measuring tool stays the pinned coverage.py. The 337 smoke deselections were dropped. Four tests of test_AsynPool create a pool of real worker processes of the default size, one per CPU, and never close it; on this 8-CPU machine their forks of the test process filled the 5 GB memory bound of the container (a first diagnostic without the bound froze the machine). They check the bookkeeping of the hub, not the processes, and are deselected. Adjustment 3: the Debian zone database of the image has no legacy names such as US/Eastern (they moved to tzdata-legacy), which eight time tests use, so the tzdata package is installed, the fallback the standard zoneinfo module looks for. test_App::test_uses_utc_timezone expects the local zone of the machine not to be UTC, and the runs set TZ=UTC; it is deselected. Without coverage the suite took 3 min in the container: 5314 passed, 20 skipped. 5 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`). Rodadas de ajuste do ambiente: 3.
 
 ### 25. junit-team/junit-framework
 
