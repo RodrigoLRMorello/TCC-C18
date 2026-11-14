@@ -1,0 +1,83 @@
+{
+  "automatic_decision": {
+    "anchor_sha": "2adaad1ab68312fa46efb07ff072b15b720e2444",
+    "controller_sha256": "8c2c7720dbf709136a81f8e5445159cfc923afe9793d069b075e46c6886f37e5",
+    "decision": "accepted",
+    "evidence": {
+      "decisions/collection.json": "f9675af59662ba8c18b8062d2d6dbcf38d1dd98eed464ec1de034eb85efb3db1",
+      "report.json": "93d9c98c34c76ca83978f67f53ab3134e357f0d1e817ebd72ef812e5937acdaa",
+      "runs/3/official/rep-1/input.json": "d933ab42d7e0393c8d1d35cd5627fdd1e6eb37112a123342d912299b7efbffda",
+      "runs/3/official/rep-1/mutants.jsonl": "aee39a1396515d6a5abdf74f48a21c25084d51f9452d50b261d2fd3d582cbbe1",
+      "runs/3/official/rep-1/result.json": "47c6c0e389a22928cce1ddf9b88b274406e1110e3bc2ffc5853f9db7de640f7e",
+      "runs/full/official/rep-1/input.json": "3097630569e3ef6dbd36090f3ddfddab768a01fc3252fbe0fb6b96d22c02a5d3",
+      "runs/full/official/rep-1/mutants.jsonl": "3b0e0bf774d3e10d879e37c3df9fd44b0cdea6a9bc178ced3d4a63f82aa6d78d",
+      "runs/full/official/rep-1/result.json": "f88ba89942bc267b1deb2ed07e5489a6689773f437752a207016de5948105947"
+    },
+    "phase": "acceptance",
+    "project_id": "werkzeug",
+    "reasons": [],
+    "repetition_count": 1,
+    "schema_version": 1,
+    "warnings": [
+      {
+        "count": 34,
+        "kind": "timeout",
+        "window": "full"
+      },
+      {
+        "count": 31,
+        "kind": "timeout",
+        "window": "3"
+      }
+    ]
+  },
+  "kind": "official",
+  "limitations": [
+    "Integrity and native audit do not grant scientific acceptance.",
+    "A new execution requires a fresh output and authorization."
+  ],
+  "native_audit": {
+    "collection_complete": true,
+    "collection_decision": {
+      "anchor_sha": "2adaad1ab68312fa46efb07ff072b15b720e2444",
+      "controller_sha256": "8c2c7720dbf709136a81f8e5445159cfc923afe9793d069b075e46c6886f37e5",
+      "decision": "ready-for-collection",
+      "evidence": {
+        "baseline/receipt.json": "8aa462103543f8bb2d9fc638b695ec4a67aaf9a2ecf849457801d8aa23108dcb",
+        "baseline/verification/receipt.json": "86ccb326f555b4c7382802023458c60caceb703cf4f70a28cf2b52d1c73a478a",
+        "image-build/receipt.json": "20b723daa6ca031eda1528242509888ae246f0efdd602d6f0c65601ca6b5327a",
+        "project.lock.json": "54bc3a00a0e1dce9dd0968466461a1e7298c0b28b795187da538be3ff7f5cbfc",
+        "qualification/decision.json": "e1fd4210fa3d1605da175b4a401803be79838647e01ae74b1d00c9707db2180a",
+        "qualification/profile.json": "41c0827b3540760d6e2fb7f720ca8700772ef968a160bae85f076844c934f378",
+        "scopes.json": "a29361c173250261f77915533efbb7f16978fb8d44484904df4568d6a6cb2854"
+      },
+      "phase": "collection",
+      "project_id": "werkzeug",
+      "reasons": [],
+      "repetition_count": 1,
+      "schema_version": 1,
+      "screening_record": "https://github.com/pallets/werkzeug",
+      "screening_rows_sha256": "dc7850534127a7bd16b75c16e3e35599674e9e138c7ded341bc311bc3bdc5e44",
+      "screening_sha256": "3376888dc59bd4aa372f291db8eafdb8ac45b2981be445154a4ea65363dce6fb"
+    },
+    "collection_ready": true,
+    "collection_started": true,
+    "development_complete": false,
+    "development_paths": [],
+    "flow_contract": "mutation-flow",
+    "native_checks_complete": true,
+    "official_paths": [
+      "runs/full/official/rep-1/input.json",
+      "runs/full/official/rep-1/result.json",
+      "runs/full/official/rep-1/mutants.jsonl",
+      "runs/3/official/rep-1/input.json",
+      "runs/3/official/rep-1/result.json",
+      "runs/3/official/rep-1/mutants.jsonl"
+    ],
+    "profile_qualified": true,
+    "reasons": []
+  },
+  "repetition_count": 1,
+  "schema_version": 3,
+  "scientific_acceptance": "accepted"
+}

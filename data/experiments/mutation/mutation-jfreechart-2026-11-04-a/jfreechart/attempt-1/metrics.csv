@@ -1,0 +1,3 @@
+window,repetition,state,duration_seconds,generated,killed,survived,uncovered,timeout,invalid,error,raw_score
+full,1,complete,2399.756283872,34277,10646,7493,16078,60,0,0,0.3111318935032294
+3,1,complete,2485.575729277,34277,10647,7493,16078,59,0,0,0.3111520252498685

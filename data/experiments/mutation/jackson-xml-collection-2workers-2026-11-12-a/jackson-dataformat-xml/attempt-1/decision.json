@@ -1,0 +1,125 @@
+{
+  "automatic_decision": {
+    "anchor_sha": "f3b67ae53803aeb1cf25471c02fdd5627b00c2e7",
+    "controller_sha256": "b0d0a0e5241ef2b7b48dc0388e47ceaecc301e4d433a9b0338c8253586b64a56",
+    "decision": "accepted",
+    "evidence": {
+      "decisions/collection.json": "cac35ac81185f991900f541d498755bd58cb1e82869fb41a2fb6b225e4e90b4d",
+      "report.json": "a3339b58334ecb495599f1c58c41a5e30e280ed27843c99a53bc668113c76f23",
+      "runs/3/official/rep-1/input.json": "0d3bd1175bee3d097f6fe10067ede35cc19712dcfe98c82010540e4f081e06a1",
+      "runs/3/official/rep-1/mutants.jsonl": "eb0cf81688966867a27dbdeb836bb06c25264d8c1069f01c4a3959c5dff35c61",
+      "runs/3/official/rep-1/result.json": "684cfd2eddd68cb53de065a3e9b5b367e78f8c2505612b3e09ac4fbe2cf8d5a6",
+      "runs/6/official/rep-1/input.json": "f5747604397bb23bf4261750f086e916018d282be9269002d25a83ebf936c600",
+      "runs/6/official/rep-1/mutants.jsonl": "aecc1580e2e072651f2c70ebe8637a5c9180887a1b6c962a35f6f6b80089d873",
+      "runs/6/official/rep-1/result.json": "52686ef1be0b17c7180dd4de782f9efd311f6f337286b388c37e71576cc08667",
+      "runs/9/official/rep-1/input.json": "84b0a0796fe0a2015537c59cac886ebc11a9c8777a835329b64093349050ace0",
+      "runs/9/official/rep-1/mutants.jsonl": "9eda3e91dceae6b0871437b3e619103886562385556ce555dba166bcc2b8f991",
+      "runs/9/official/rep-1/result.json": "557bbbdc613d047046626ec2c8159dd188d099a2805f3d9d7f20bdcff56da487",
+      "runs/full/official/rep-1/input.json": "44f02311ed4de862c47ce70bf0cc8bd18a3ec83a0f0ae924b728862226523cd1",
+      "runs/full/official/rep-1/mutants.jsonl": "eda5ad3c18bf4b77d2c91bc7ae88a36a06595d673bd22aee927b5f3f3a8b4a4c",
+      "runs/full/official/rep-1/result.json": "7d825f45cd2d6ed9564e9560725d23722e551969e568d7fb19f3240c94e450ff"
+    },
+    "phase": "acceptance",
+    "project_id": "jackson-dataformat-xml",
+    "reasons": [],
+    "repetition_count": 1,
+    "schema_version": 1,
+    "warnings": [
+      {
+        "count": 3,
+        "kind": "timeout",
+        "window": "full"
+      },
+      {
+        "count": 447,
+        "kind": "uncovered",
+        "window": "full"
+      },
+      {
+        "count": 3,
+        "kind": "timeout",
+        "window": "3"
+      },
+      {
+        "count": 418,
+        "kind": "uncovered",
+        "window": "3"
+      },
+      {
+        "count": 3,
+        "kind": "timeout",
+        "window": "6"
+      },
+      {
+        "count": 420,
+        "kind": "uncovered",
+        "window": "6"
+      },
+      {
+        "count": 3,
+        "kind": "timeout",
+        "window": "9"
+      },
+      {
+        "count": 431,
+        "kind": "uncovered",
+        "window": "9"
+      }
+    ]
+  },
+  "kind": "official",
+  "limitations": [
+    "Integrity and native audit do not grant scientific acceptance.",
+    "A new execution requires a fresh output and authorization."
+  ],
+  "native_audit": {
+    "collection_complete": true,
+    "collection_decision": {
+      "anchor_sha": "f3b67ae53803aeb1cf25471c02fdd5627b00c2e7",
+      "controller_sha256": "b0d0a0e5241ef2b7b48dc0388e47ceaecc301e4d433a9b0338c8253586b64a56",
+      "decision": "ready-for-collection",
+      "evidence": {
+        "baseline/receipt.json": "b38549a553ed81860328f6ae6fe26ac3a21e70df1b3a994e3ea1b0f6e91843cb",
+        "baseline/verification/receipt.json": "63f055f9ac919d3f2841a3170aab924bbac1c33cf0110269d3c479f843d8c9a8",
+        "image-build/receipt.json": "dc3ce98bcf5a9261e2f6dbfa47c5c2af40fa4c76d3322eae74c81583d97cea83",
+        "project.lock.json": "424cbe395110d87f5c09776408efeba58e613c3f4979cb2f46f4166b82e7e2eb",
+        "qualification/decision.json": "902c6ac028341b42aa5c03fb85a7e8a12ac05efbca4ee3db49869034f2ddf6de",
+        "qualification/profile.json": "c252a3cbfa879a5d97ab144431c06dd7afdbc244407e601797e72d04225cacc3",
+        "scopes.json": "676fe74d9f29abbb0b2fd50bf3b1c75b75972b640410a9ea0541ac1e1318498a"
+      },
+      "phase": "collection",
+      "project_id": "jackson-dataformat-xml",
+      "reasons": [],
+      "repetition_count": 1,
+      "schema_version": 1,
+      "screening_record": "https://github.com/FasterXML/jackson-dataformat-xml",
+      "screening_rows_sha256": "4968a02821b5a121ca6f4f2e8b77dd1ac1f5238ccb2e9bcde1f21b515f241195",
+      "screening_sha256": "3376888dc59bd4aa372f291db8eafdb8ac45b2981be445154a4ea65363dce6fb"
+    },
+    "collection_ready": true,
+    "collection_started": true,
+    "development_complete": false,
+    "development_paths": [],
+    "flow_contract": "mutation-flow",
+    "native_checks_complete": true,
+    "official_paths": [
+      "runs/full/official/rep-1/input.json",
+      "runs/full/official/rep-1/result.json",
+      "runs/full/official/rep-1/mutants.jsonl",
+      "runs/3/official/rep-1/input.json",
+      "runs/3/official/rep-1/result.json",
+      "runs/3/official/rep-1/mutants.jsonl",
+      "runs/6/official/rep-1/input.json",
+      "runs/6/official/rep-1/result.json",
+      "runs/6/official/rep-1/mutants.jsonl",
+      "runs/9/official/rep-1/input.json",
+      "runs/9/official/rep-1/result.json",
+      "runs/9/official/rep-1/mutants.jsonl"
+    ],
+    "profile_qualified": true,
+    "reasons": []
+  },
+  "repetition_count": 1,
+  "schema_version": 3,
+  "scientific_acceptance": "accepted"
+}

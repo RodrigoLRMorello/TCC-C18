@@ -1,0 +1,12 @@
+{
+  "attempt_id": "attempt-1",
+  "batch_id": "mutation-werkzeug-30s-2026-11-02",
+  "file_count": 7,
+  "manifest_sha256": "73e31421d573e4395550b4fa17774213a87cb8f10c1427147fd7843a2ac03e81",
+  "package_bytes": 180726616,
+  "package_uri": "s3://tcc-c18-mutation-150444860789-us-east-2/mutation/mutation-werkzeug-30s-2026-11-02/werkzeug/attempt-1/packages/73e31421d573e4395550b4fa17774213a87cb8f10c1427147fd7843a2ac03e81",
+  "project_id": "werkzeug",
+  "schema_version": 1,
+  "state": "verified",
+  "verification": "sha256-readback"
+}
