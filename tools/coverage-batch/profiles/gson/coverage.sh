@@ -44,10 +44,32 @@ if [ -s "$deselected" ]; then
 fi
 
 # The JaCoCo plugin of the project is skipped, so only this agent runs.
+# A pom may set <argLine> in its own configuration (for example the surefire plugin of jsoup), which
+# overrides -DargLine and would leave the agent out. Every <argLine> that does not already use a
+# property is made to include ${argLine}, which carries our agent and keeps the project options.
+# The rewrite is idempotent, so the baseline and the windows of the same copy get the same poms.
+# Only one property carries the agent: Maven joins every -D argument into one environment string,
+# which the kernel refuses past 128 KB, and the full window's agent option is already about 107 KB.
+find . -name pom.xml -not -path '*/target/*' -exec perl -pi -e 's/<argLine>(?!\$\{argLine\})/<argLine>\${argLine} /g' {} +
+agent_option="-javaagent:$jacoco/jacocoagent.jar=$agent -XX:+EnableDynamicAgentLoading"
+# Poms that read ${surefireArgLine} get it from the JaCoCo plugin of the project, which is skipped
+# here: when no pom defines it, it is defined empty so the reference does not reach the JVM literally.
+surefire_option=""
+if ! grep -rqs "<surefireArgLine>" --include=pom.xml .; then
+    surefire_option="-DsurefireArgLine="
+fi
+# The same Maven user home as the prefetch (empty unless the profile moves it into the image).
+export MAVEN_OPTS="${MAVEN_OPTS:-} "
+status=0
 mvn -B -o -Dmaven.repo.local=/tmp/m2 -Dmaven.repo.local.tail=/opt/m2 -Djacoco.skip=true \
-     $exclude_option \
-    "-DargLine=-javaagent:$jacoco/jacocoagent.jar=$agent -XX:+EnableDynamicAgentLoading" \
-    test
+    -pl '!metrics,!test-graal-native-image,!test-jpms,!test-shrinker' $exclude_option $surefire_option \
+    "-DargLine=$agent_option" \
+    test || status=$?
+# Maven exits with 1 when tests fail; the adapter decides from the JUnit totals, so a failing suite
+# is reported there and the reports are still written. Any other code is a real failure of the build.
+if [ "$status" -ne 0 ] && [ "$status" -ne 1 ]; then
+    exit "$status"
+fi
 
 # One JUnit document for the adapter: the report of every test class of every module.
 {
@@ -63,15 +85,26 @@ mvn -B -o -Dmaven.repo.local=/tmp/m2 -Dmaven.repo.local.tail=/opt/m2 -Djacoco.sk
 # generates from templates or annotation processors (target/generated-sources) have no tracked
 # source file, and the pilot maps every class to one, so they are left out of the report. When a
 # filter is given, the report reads only the class files of the filter, so it respects the scope too.
+# The module of a production root is the folder before /src/main/ (src/main/java, or a multi-release
+# src/main/java11), or the parent folder of a root outside that layout (guava/src belongs to guava).
+module_of() {
+    case "$1" in
+        src/main/*) echo "" ;;
+        */src/main/*) echo "${1%%/src/main/*}" ;;
+        */*) echo "${1%/*}" ;;
+        *) echo "" ;;
+    esac
+}
+production_modules=""
+for root in extras/src/main/java gson/src/main/java proto/src/main/java; do production_modules="$production_modules[$(module_of "$root")]"; done
 classdirs=""
 for dir in $(find . -type d -path '*/target/classes' | LC_ALL=C sort); do
     rel=${dir#./}
     case "$rel" in target/classes) module="" ;; *) module=${rel%/target/classes} ;; esac
-    if [ -n "$module" ]; then root="$module/src/main/java"; else root="src/main/java"; fi
-    case " extras/src/main/java gson/src/main/java metrics/src/main/java proto/src/main/java test-jpms/src/main/java test-shrinker/src/main/java " in *" $root "*) classdirs="$classdirs $dir" ;; esac
+    case "$production_modules" in *"[$module]"*) classdirs="$classdirs $dir" ;; esac
 done
 sources=""
-for root in extras/src/main/java gson/src/main/java metrics/src/main/java proto/src/main/java test-jpms/src/main/java test-shrinker/src/main/java; do sources="$sources --sourcefiles $root"; done
+for root in extras/src/main/java gson/src/main/java proto/src/main/java; do sources="$sources --sourcefiles $root"; done
 find . -path '*/target/generated-sources/*' -name '*.java' \
     | sed -e 's#.*/target/generated-sources/[^/]*/##' -e 's#\.java$##' \
     | sed -e 's#[.$]#\\&#g' | LC_ALL=C sort -u > /tmp/generated.txt
@@ -89,6 +122,11 @@ if [ -n "$filter" ]; then
         path="$(printf '%s' "$class" | tr . /).class"
         for dir in $classdirs; do
             if [ -f "$dir/$path" ]; then printf '%s\n' "$dir/$path" >> /tmp/report-list.txt; fi
+            # Multi-release classes (for example the Java 11 sources of jsoup) are compiled under
+            # META-INF/versions/<n>; the baseline report reads them there, so the window must too.
+            for release in "$dir"/META-INF/versions/*/"$path"; do
+                if [ -f "$release" ]; then printf '%s\n' "$release" >> /tmp/report-list.txt; fi
+            done
         done
     done < "$filter"
 else

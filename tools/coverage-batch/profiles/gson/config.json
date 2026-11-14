@@ -5,18 +5,12 @@
     "production": [
       "extras/src/main/java",
       "gson/src/main/java",
-      "metrics/src/main/java",
-      "proto/src/main/java",
-      "test-jpms/src/main/java",
-      "test-shrinker/src/main/java"
+      "proto/src/main/java"
     ],
     "tests": [
       "extras/src/test/java",
       "gson/src/test/java",
-      "proto/src/test/java",
-      "test-graal-native-image/src/test/java",
-      "test-jpms/src/test/java",
-      "test-shrinker/src/test/java"
+      "proto/src/test/java"
     ],
     "exclude": [
       "integration",
@@ -32,8 +26,11 @@
     ],
     "excluded": []
   },
-  "params": {},
-  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "params": {
+    "mvn_options": "-pl '!metrics,!test-graal-native-image,!test-jpms,!test-shrinker'"
+  },
+  "notes": "Adjustment 1: the first image build failed in the prefetch: test-jpms compiles its tests against the module com.google.gson, which exists only in the packaged jar (the module descriptor of gson is compiled as a multi-release class under META-INF/versions/9), not at the test phase. The reactor leaves out the modules that the project's own CI leaves out when it builds the artifacts (--projects '!metrics,!test-graal-native-image,!test-jpms,!test-shrinker'): the benchmarks and the three modules that test the packaged jar. The roots are set to match: production gson, extras and proto (src/main/java), with their tests; the discovery had taken the main folders of test-jpms and test-shrinker for production.",
   "slug": "gson",
-  "anchor": "57731049da3e415be3d5d34db1ca3b80f3c73810"
+  "anchor": "57731049da3e415be3d5d34db1ca3b80f3c73810",
+  "adjust_rounds": 1
 }

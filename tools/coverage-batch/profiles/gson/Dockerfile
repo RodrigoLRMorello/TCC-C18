@@ -4,7 +4,7 @@
 # runs offline (-o) on top of this read-only repository.
 FROM maven@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
 
-RUN install -d -m 755 /opt/jacoco /opt/coverage /opt/m2
+RUN install -d -m 755 /opt/jacoco /opt/coverage /opt/m2 /opt/maven-home
 RUN (getent group 1000 >/dev/null || groupadd --gid 1000 runner) \
     && (getent passwd 1000 >/dev/null || useradd --uid 1000 --gid 1000 --no-create-home --shell /usr/sbin/nologin runner)
 ADD --chmod=644 \
@@ -17,12 +17,14 @@ ADD --chmod=644 \
     /opt/jacoco/jacococli.jar
 
 ADD --keep-git-dir=false https://github.com/google/gson.git#57731049da3e415be3d5d34db1ca3b80f3c73810 /tmp/anchor
+# MAVEN_OPTS may move the Maven user home into the image (-Duser.home=/opt/maven-home), so that what a
+# build installs there during the prefetch, such as the JDKs of a toolchains plugin, is there offline.
 RUN cd /tmp/anchor \
-    && mvn -B -Dmaven.repo.local=/opt/m2 -Djacoco.skip=true  \
+    && MAVEN_OPTS="${MAVEN_OPTS:-} " mvn -B -Dmaven.repo.local=/opt/m2 -Djacoco.skip=true -pl '!metrics,!test-graal-native-image,!test-jpms,!test-shrinker' \
         "-DargLine=-javaagent:/opt/jacoco/jacocoagent.jar=destfile=/tmp/prefetch.exec -XX:+EnableDynamicAgentLoading" \
-        -DskipTests=false -Dmaven.test.failure.ignore=true test \
+        -Dmaven.test.failure.ignore=true test || true \
     && rm -rf /tmp/anchor /tmp/prefetch.exec \
-    && chmod -R a+rX /opt/m2
+    && chmod -R a+rX /opt/m2 /opt/maven-home
 
 COPY --chmod=644 deselected-tests.txt /opt/coverage/deselected-tests.txt
 COPY --chmod=755 coverage.sh /opt/coverage/coverage.sh

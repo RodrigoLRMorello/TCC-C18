@@ -125,9 +125,9 @@ Os demais resultados `failed` continuam sem decisão.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **44 de 44** (21 concluídos, 12 bloqueados, 11 com falha, 3 deles aceitos como válidos).
-- Resultados válidos: **24** (21 concluídos e 3 aceitos).
-- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 24 resultados válidos: mínimo -0,97, mediana -0,01, máximo 5,07.
+- Repositórios processados: **44 de 44** (22 concluídos, 11 bloqueados, 11 com falha, 3 deles aceitos como válidos).
+- Resultados válidos: **25** (22 concluídos e 3 aceitos).
+- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 25 resultados válidos: mínimo -0,97, mediana -0,01, máximo 5,07.
 <!-- generated:summary:end -->
 
 ## 4. Situação por repositório
@@ -141,8 +141,7 @@ Os demais resultados `failed` continuam sem decisão.
 | 4 | encode/httpx | python | concluído | 23 / 2 | 99,49 | 100,00 | 1.414 | 2,3 |  |
 | 5 | spring-projects/spring-session | java | falhou | 118 / 14 | 20,36 | 27,94 | 19 | 15,5 | cross-check: 12: differences: spring-session-data-redis/src/main/java/org/springfra |
 | 6 | pallets/jinja | python | concluído | 25 / 23 | 90,73 | 90,67 | 911 | 1,8 |  |
-| 7 | google/gson | java | bloqueado | — / — | — | — | — | 1,2 | build: RuntimeError: image build failed: t.failure.ignore=true test \
-  24 /  |
+| 7 | google/gson | java | concluído | 96 / 32 | 92,44 | 93,97 | 4.864 | 6,7 |  |
 | 8 | pallets/werkzeug | python | concluído | 54 / 49 | 79,27 | 79,19 | 1.018 | 3,9 |  |
 | 9 | apache/commons-codec | java | concluído | 90 / 59 | 94,17 | 94,08 | 19.818 | 5,9 |  |
 | 10 | tornadoweb/tornado | python | concluído | 35 / 23 | 83,92 | 84,60 | 1.440 | 7,0 |  |
@@ -211,13 +210,7 @@ Default configuration of the queue: discovered roots, default exclusions.
 
 ### 7. google/gson
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `build`:** RuntimeError: image build failed: t.failure.ignore=true test \
-  24 | >>>     && rm -rf /tmp/anchor /tmp/prefetch.exec \
-  25 | >>>     && chmod -R a+rX /opt/m2
-  26 |     
---------------------
-ERROR: failed to build: failed to solve: process "/bin/sh -c cd /tmp/anchor     && mvn -B -Dmaven.repo.local=/opt/m2 -Djacoco.skip=true          \"-DargLine=-javaagent:/opt/jacoco/jacocoagent.jar=destfile=/tmp/prefetch.exec -XX:+EnableDynamicAgentLoading\"         -DskipTests=false -Dmaven.test.failure.ignore=true test     && rm -rf /tmp/anchor /tmp/prefetch.exec     && chmod -R a+rX /opt/m2" did not complete successfully: exit code: 1
-
+Adjustment 1: the first image build failed in the prefetch: test-jpms compiles its tests against the module com.google.gson, which exists only in the packaged jar (the module descriptor of gson is compiled as a multi-release class under META-INF/versions/9), not at the test phase. The reactor leaves out the modules that the project's own CI leaves out when it builds the artifacts (--projects '!metrics,!test-graal-native-image,!test-jpms,!test-shrinker'): the benchmarks and the three modules that test the packaged jar. The roots are set to match: production gson, extras and proto (src/main/java), with their tests; the discovery had taken the main folders of test-jpms and test-shrinker for production. Rodadas de ajuste do ambiente: 1.
 
 ### 8. pallets/werkzeug
 
