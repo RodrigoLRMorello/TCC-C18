@@ -46,3 +46,24 @@ def java_sample(records: Sequence[PitMutation]) -> dict[str, object]:
             "opportunity_counts": {operator: sum(item.operator_native == operator for item in records)
                                    for operator in sorted(native_operators)},
             "absent_operators": sorted(set(native_operators) - selected.keys())}
+
+
+def java_next_fallback(
+    enumerated: Sequence[PitMutation], observed: Sequence[PitMutation], attempted: Sequence[str],
+) -> tuple[str, str] | None:
+    """Choose a deterministic untried source for the first unexecuted available operator."""
+    operators = sorted({record.operator_native for record in enumerated})
+    executed = {record.operator_native for record in observed
+                if record.number_of_tests_run > 0 and record.native_status in {"KILLED", "SURVIVED", "TIMED_OUT"}}
+    for operator in operators:
+        if operator in executed:
+            continue
+        counts: dict[str, int] = {}
+        for record in enumerated:
+            if record.operator_native == operator and record.source_path not in attempted:
+                counts[record.source_path] = counts.get(record.source_path, 0) + 1
+        if not counts:
+            raise ValueError(f"technical sample has an unexecuted operator: {operator}")
+        source = min(counts, key=lambda path: (-counts[path], path))
+        return operator, source
+    return None

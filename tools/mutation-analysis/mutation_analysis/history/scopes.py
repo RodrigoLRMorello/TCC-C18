@@ -84,7 +84,8 @@ def build_temporal_scopes(
     }
     full_evidence: list[ScopeEvidence] = []
     lineages = _trace_lineages(repository, tuple(item.source_path for item in inventory),
-                              history, changes_by_commit)
+                              history, changes_by_commit,
+                              min(cutoff_by_window.values()), anchor_date)
 
     for production_file in inventory:
         events = lineages[production_file.source_path]
@@ -165,11 +166,18 @@ def _trace_lineages(
     anchor_paths: Sequence[str],
     history: Sequence[_HistoryCommit],
     changes_by_commit: Mapping[str, Sequence[_DiffEntry]],
+    oldest_cutoff: datetime,
+    anchor_date: datetime,
 ) -> Mapping[str, tuple[_HistoryCommit, ...]]:
     """Move all anchor names together, stopping copies at their destination event."""
     names = {path: path for path in anchor_paths}
     events: dict[str, list[_HistoryCommit]] = {path: [] for path in names}
-    for commit in history:
+    relevant_suffix: list[bool] = [False] * len(history)
+    relevant = False
+    for index in range(len(history) - 1, -1, -1):
+        relevant |= oldest_cutoff <= history[index].committer_date_utc <= anchor_date
+        relevant_suffix[index] = relevant
+    for index, commit in enumerate(history):
         older_names: dict[str, str] = {}
         ended: set[str] = set()
         seen: set[str] = set()
@@ -198,6 +206,12 @@ def _trace_lineages(
                     if (alternative.kind in {"R", "C"}
                             and alternative.status[1:] == entry.status[1:]
                             and "R" in {entry.kind, alternative.kind}):
+                        if not relevant_suffix[index]:
+                            # This event is sufficient for full-scope evidence;
+                            # no older event can contribute to a temporal window.
+                            events[anchor_path].append(commit)
+                            ended.add(entry.new_path)
+                            continue
                         raise AmbiguousLineageError(
                             f"rename/copy lineage is ambiguous for {entry.new_path} at {commit.sha}"
                         )

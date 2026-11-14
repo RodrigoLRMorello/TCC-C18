@@ -267,6 +267,44 @@ class HistoryScopesTests(unittest.TestCase):
         with self.assertRaises(AmbiguousLineageError):
             self.scopes(sha)
 
+    def test_old_ambiguous_lineage_preserves_full_evidence(self) -> None:
+        self.git.write("a.py", "same = 1\n")
+        self.git.write("b.py", "same = 1\n")
+        self.git.commit("2020-01-01T00:00:00Z")
+        self.git.run("mv", "a.py", "c.py")
+        self.git.run("rm", "b.py")
+        renamed = self.git.commit("2021-01-01T00:00:00Z")
+        sha = self.git.commit("2026-01-01T00:00:00Z")
+        result = self.scopes(sha)
+        self.assertEqual(result.source_paths("full"), ("c.py",))
+        self.assertEqual(result.scopes["full"][0].evidence_commit_sha, renamed)
+        self.assertEqual(result.source_paths("12"), ())
+
+    def test_old_ambiguous_lineage_blocks_if_older_commit_has_recent_date(self) -> None:
+        self.git.write("a.py", "same = 1\n")
+        self.git.write("b.py", "same = 1\n")
+        self.git.commit("2025-06-01T00:00:00Z")
+        self.git.run("mv", "a.py", "c.py")
+        self.git.run("rm", "b.py")
+        self.git.commit("2021-01-01T00:00:00Z")
+        sha = self.git.commit("2026-01-01T00:00:00Z")
+        with self.assertRaises(AmbiguousLineageError):
+            self.scopes(sha)
+
+    def test_old_ambiguous_lineage_keeps_newer_window_evidence(self) -> None:
+        self.git.write("a.py", "same = 1\n")
+        self.git.write("b.py", "same = 1\n")
+        self.git.commit("2020-01-01T00:00:00Z")
+        self.git.run("mv", "a.py", "c.py")
+        self.git.run("rm", "b.py")
+        self.git.commit("2021-01-01T00:00:00Z")
+        self.git.write("c.py", "same = 2\n")
+        recent = self.git.commit("2025-12-01T00:00:00Z")
+        sha = self.git.commit("2026-01-01T00:00:00Z")
+        result = self.scopes(sha)
+        self.assertEqual(result.scopes["full"][0].evidence_commit_sha, recent)
+        self.assertEqual(result.scopes["3"][0].evidence_commit_sha, recent)
+
     def test_grafted_history_blocks(self) -> None:
         self.git.write("a.py", "a = 1\n")
         self.git.commit("2020-01-01T00:00:00Z")

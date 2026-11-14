@@ -27,7 +27,7 @@ from mutation_analysis.adapters.pit.audit import audit_pit_execution
 from mutation_analysis.adapters.pit.parser import parse_pit_xml
 from mutation_analysis.adapters.cosmic_ray.mapping import map_python_sessions
 from mutation_analysis.execution.contracts import scope_groups
-from mutation_analysis.execution.samples import java_sample, python_sample
+from mutation_analysis.execution.samples import java_next_fallback, java_sample, python_sample
 
 
 def audit_technical(
@@ -91,14 +91,24 @@ def audit_technical(
             raise RunBlockedError("Java compilation differs from the frozen build command")
         enumerated = {}
         groups = scope_groups(scopes)
+        fallbacks = decision.get("sample", {}).get("fallbacks", [])
+        if not isinstance(fallbacks, list) or any(
+            not isinstance(item, dict) or set(item) != {"operator", "source_path"} for item in fallbacks
+        ):
+            raise RunBlockedError("PIT fallback selection is malformed")
         expected = {(window, "enumeration") for window in set(groups.values())
-                    if scopes["windows"][window]["files"]} | {("sample", "mutation")}
+                    if scopes["windows"][window]["files"]} | {("sample", "mutation")} | {
+                        (f"fallback-{index:04d}", "mutation") for index in range(1, len(fallbacks) + 1)}
         if {(check.get("window"), check.get("stage")) for check in checks} != expected or len(checks) != len(expected):
             raise RunBlockedError("PIT technical checks do not cover distinct filters and sample")
         for check in checks:
             window, stage = check["window"], check["stage"]
-            selected = tuple(decision["sample"]["source_paths"]) if window == "sample" else tuple(
-                item["source_path"] for item in scopes["windows"][window]["files"])
+            if window == "sample":
+                selected = tuple(decision["sample"]["source_paths"])
+            elif window.startswith("fallback-"):
+                selected = (fallbacks[int(window.removeprefix("fallback-")) - 1]["source_path"],)
+            else:
+                selected = tuple(item["source_path"] for item in scopes["windows"][window]["files"])
             relative = f"qualification/native/{window}/{stage}"
             if check.get("evidence_directory") != relative:
                 raise RunBlockedError("PIT technical evidence path changed")
@@ -116,14 +126,33 @@ def audit_technical(
                 raise RunBlockedError("PIT technical check differs from native evidence")
             enumerated[window] = records
         sample = java_sample(enumerated["full"])
-        if sample != decision["sample"]:
+        recorded = dict(decision["sample"])
+        recorded.pop("fallbacks", None)
+        if sample != recorded:
             raise RunBlockedError("PIT technical selection differs from full enumeration")
         if {record.native_mutant_key for record in enumerated["full"] if record.source_path in sample["source_paths"]} != {
             record.native_mutant_key for record in enumerated["sample"]}:
             raise RunBlockedError("PIT sample changed native mutation identities")
-        for operator in sample["operator_sources"]:
-            if not any(record.operator_native == operator and record.number_of_tests_run > 0
-                       and record.native_status in {"KILLED", "SURVIVED", "TIMED_OUT"} for record in enumerated["sample"]):
+        observed = list(enumerated["sample"])
+        attempted = list(sample["source_paths"])
+        for index, fallback in enumerate(fallbacks, 1):
+            try:
+                choice = java_next_fallback(enumerated["full"], observed, attempted)
+            except ValueError as error:
+                raise RunBlockedError(str(error)) from error
+            if choice != (fallback["operator"], fallback["source_path"]):
+                raise RunBlockedError("PIT fallback differs from deterministic selection")
+            records = enumerated[f"fallback-{index:04d}"]
+            expected_keys = {record.native_mutant_key for record in enumerated["full"]
+                             if record.source_path == fallback["source_path"]}
+            if expected_keys != {record.native_mutant_key for record in records}:
+                raise RunBlockedError("PIT fallback changed native mutation identities")
+            attempted.append(fallback["source_path"])
+            observed.extend(records)
+        try:
+            if java_next_fallback(enumerated["full"], observed, attempted) is not None:
                 raise RunBlockedError("PIT sample lacks an executed available operator")
+        except ValueError as error:
+            raise RunBlockedError(str(error)) from error
         if len({tuple(check["target_tests"]) for check in checks}) != 1:
             raise RunBlockedError("PIT changed available tests during technical validation")

@@ -119,11 +119,16 @@ class AwsPhaseTests(unittest.TestCase):
         self.assertEqual(self.result()["candidate_acceptance"], "accepted")
         self.assertEqual((self.control / "collection-decision.json").read_bytes(), decision.read_bytes())
 
-    def test_environment_drift_blocks_collection(self):
+    def test_environment_drift_is_recorded_without_blocking_collection(self):
         self.prepare_collection()
-        with patch.object(aws_vm, "read_environment", return_value={"aws": {"instanceId": "other"}}):
-            self.assertEqual(self.execute("collect"), 1)
-        self.assertEqual(self.commands, [])
+        current = {"aws": {"instanceId": "other"}, "docker": {"MemTotal": 123}}
+        with patch.object(aws_vm, "read_environment", return_value=current), \
+                patch.object(aws_vm, "require_run_prerequisites",
+                             return_value=({"image_digest": "sha256:fixture"}, {}, {})):
+            self.assertEqual(self.execute("collect"), 0)
+        self.assertEqual([argv[5] for argv in self.commands], ["run", "report"])
+        self.assertEqual(json.loads((self.control / "environment.json").read_text()), current)
+        self.assertEqual(json.loads((self.root / "aws-vm.json").read_text()), self.environment)
 
     def test_partial_official_evidence_is_preserved(self):
         self.prepare_collection()

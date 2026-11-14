@@ -32,7 +32,7 @@ from mutation_analysis.adapters.pit.audit import audit_pit_execution
 from mutation_analysis.adapters.pit.execution import execute_pit
 from mutation_analysis.adapters.cosmic_ray.mapping import build_python_mapping
 from mutation_analysis.execution.contracts import FLOW_CONTRACT, scope_groups
-from mutation_analysis.execution.samples import java_sample, python_sample
+from mutation_analysis.execution.samples import java_next_fallback, java_sample, python_sample
 
 
 def _decision(
@@ -135,11 +135,27 @@ def qualify_java(
         expected = {record.native_mutant_key for record in full_records if record.source_path in paths}
         if expected != {record.native_mutant_key for record in records} or tests != audit["target_tests"]:
             raise PitBlockedError("PIT sample differs from native enumeration or complete available suite")
-        for operator in sample["operator_sources"]:
-            if not any(record.operator_native == operator and record.number_of_tests_run > 0
-                       and record.native_status in {"KILLED", "SURVIVED", "TIMED_OUT"} for record in records):
-                raise PitBlockedError(f"technical sample has an unexecuted operator: {operator}")
         checks.append({**audit, "window": "sample", "stage": "mutation", "evidence_directory": relative})
+        observed = list(records)
+        attempted = list(paths)
+        fallbacks = []
+        while choice := java_next_fallback(full_records, observed, attempted):
+            operator, source = choice
+            window = f"fallback-{len(fallbacks) + 1:04d}"
+            relative = f"qualification/native/{window}/mutation"
+            fallback_records = execute_pit(config, lock["image_digest"], mapping, (source,), root / relative,
+                                           dry_run=False, executor=executor)
+            audit = audit_pit_execution(config, root / relative, selected_classes(mapping, (source,)),
+                                        fallback_records, dry_run=False)
+            expected = {record.native_mutant_key for record in full_records if record.source_path == source}
+            if expected != {record.native_mutant_key for record in fallback_records} or tests != audit["target_tests"]:
+                raise PitBlockedError("PIT fallback differs from native enumeration or complete available suite")
+            checks.append({**audit, "window": window, "stage": "mutation", "evidence_directory": relative})
+            fallbacks.append({"operator": operator, "source_path": source})
+            attempted.append(source)
+            observed.extend(fallback_records)
+        if fallbacks:
+            sample["fallbacks"] = fallbacks
         validate_checkout(config.repository_path, config.anchor_sha)
         state = "complete"
     except (ValueError, OSError, OciExecutionError) as error:

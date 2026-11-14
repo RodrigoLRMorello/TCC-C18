@@ -14,7 +14,11 @@ nos artefatos é `mutation-flow`.
    apenas os recursos pertencentes à tentativa. Importar e restaurar para auditoria.
 
 A qualificação Python executa uma oportunidade por operador disponível; Java
-executa os arquivos representativos da amostra. A coleta oficial executa todos
+executa os arquivos representativos da amostra. Se um operador disponível não
+tiver mutante executado na amostra Java, a qualificação tenta outros arquivos
+enumerados para esse operador, em ordem decrescente de oportunidades e, em caso
+de empate, por caminho. As tentativas e seus resultados são auditados; esgotar
+os candidatos sem execução mantém o bloqueio. A coleta oficial executa todos
 os mutantes elegíveis. Cada mutante permanece isolado. O comando de mutação
 mantém os testes do baseline e pode interromper no primeiro teste que o mata.
 

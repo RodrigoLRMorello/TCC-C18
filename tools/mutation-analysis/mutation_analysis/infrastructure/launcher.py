@@ -66,9 +66,6 @@ def execute_phase(phase: str, config_path: Path, output: Path, control: Path) ->
         environment = read_environment()
         write_json_once(control, "environment.json", environment)
         if phase == "collect":
-            prepared = json.loads((root / "aws-vm.json").read_text(encoding="utf-8"))
-            if prepared != environment:
-                raise ValueError("VM, Docker or controller differs from preparation")
             lock, _, _ = require_run_prerequisites(config, output, "official")
             state["image_digest"] = lock["image_digest"]
             authorization_path = root / COLLECTION_PATH

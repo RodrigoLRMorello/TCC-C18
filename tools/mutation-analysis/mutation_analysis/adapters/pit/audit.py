@@ -14,6 +14,92 @@ from mutation_analysis.evidence.paths import contained_path
 from mutation_analysis.adapters.pit.models import PitBlockedError, PitMutation
 
 
+def _original_excluded_group(
+    config: ProjectConfig, output_dir: Path, image_digest: str, excluded_groups: Sequence[str],
+) -> dict[str, object]:
+    """Accept a single original Failsafe tag only with anchored baseline evidence."""
+    from mutation_analysis.execution.baseline import require_baseline
+
+    if config.build_system != "maven" or len(excluded_groups) != 1:
+        raise PitBlockedError("unsupported original excluded groups")
+    tag = excluded_groups[0]
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", tag):
+        raise PitBlockedError("unsupported original excluded group expression")
+    roots = [parent for parent in output_dir.resolve().parents
+             if parent.name == config.project_id and (parent / "project.lock.json").is_file()]
+    if len(roots) != 1:
+        raise PitBlockedError("original excluded group lacks baseline root")
+    root = roots[0]
+    if require_baseline(config, root.parent)["image_digest"] != image_digest:
+        raise PitBlockedError("excluded group and baseline image differ")
+    git = _GitRepository(config.repository_path)
+    pom_bytes = git.file_bytes(config.anchor_sha, "pom.xml")
+    try:
+        pom = ElementTree.fromstring(pom_bytes)
+    except ElementTree.ParseError as error:
+        raise PitBlockedError("original excluded group requires a valid anchor POM") from error
+    ns = "{http://maven.apache.org/POM/4.0.0}"
+    plugins = [plugin for plugin in pom.findall(f"{ns}build/{ns}plugins/{ns}plugin")
+               if plugin.findtext(f"{ns}artifactId") == "maven-failsafe-plugin"]
+    values = [node.text.strip() if node.text else "" for plugin in plugins
+              for node in plugin.findall(f"{ns}configuration/{ns}excludedGroups")]
+    if len(values) != 1:
+        raise PitBlockedError("original Failsafe excluded group is missing or ambiguous")
+    prop = re.fullmatch(r"\$\{([A-Za-z0-9_.-]+)\}", values[0])
+    if prop:
+        values = [node.text.strip() if node.text else ""
+                  for node in pom.findall(f"{ns}properties/{ns}{prop.group(1)}")]
+    if values != [tag]:
+        raise PitBlockedError("PIT excluded group differs from anchor POM")
+    logs = "\n".join(contained_path(root, f"baseline/{name}.log").read_text(encoding="utf-8")
+                     for name in ("stdout", "stderr"))
+    logs = re.sub(r"\x1b\[[0-9;]*m", "", logs)
+    blocks = re.findall(r"\[DEBUG\] Configuring mojo[^\r\n]*maven-failsafe-plugin:[^\r\n]*:integration-test[^\r\n]*\r?\n"
+                        r"(.*?)\[DEBUG\] -- end configuration --", logs, flags=re.DOTALL)
+    effective = (re.findall(r"\[DEBUG\]\s+\([sf]\) excludedGroups = ([^\r\n]+)", blocks[0])
+                 if len(blocks) == 1 else [])
+    if effective != [tag]:
+        raise PitBlockedError("PIT excluded group differs from effective baseline Failsafe")
+
+    sources = {}
+    for entry in git.tree_entries(config.anchor_sha):
+        if entry.object_type == "blob" and entry.path.startswith("src/test/") and entry.path.endswith(".java"):
+            try:
+                sources[entry.path] = git.file_bytes(config.anchor_sha, entry.path).decode("utf-8")
+            except UnicodeDecodeError as error:
+                raise PitBlockedError("excluded group sources must be UTF-8") from error
+    tagged = []
+    annotation = re.compile(r'@Tag\s*\(\s*"' + re.escape(tag) + r'"\s*\)\s*(?:public\s+)?class\s+(\w+)')
+    for path, source in sources.items():
+        if "@Tags" in source or re.search(r"@(?:[\w.]+\.)?Tag\s*\(\s*(?!\")", source):
+            raise PitBlockedError("excluded group tag usage requires separate verification")
+        if tag not in source:
+            continue
+        # Refuse composite annotations, method tags, and nonliteral uses rather
+        # than guessing whether a baseline test was removed by PIT globally.
+        matches = annotation.findall(source)
+        uses = re.findall(r'@Tag\s*\(\s*"' + re.escape(tag) + r'"\s*\)', source)
+        if len(matches) != len(uses) or "@interface" in source or re.search(r"@[\w.]+\.Tag\s*\(", source):
+            raise PitBlockedError("excluded group usage is not a simple class tag")
+        if matches:
+            package = re.search(r"\bpackage\s+([\w.]+)\s*;", source)
+            if len(matches) != 1 or not package:
+                raise PitBlockedError("excluded group class is ambiguous")
+            tagged.append((path, package.group(1) + "." + matches[0], matches[0]))
+    if not tagged:
+        raise PitBlockedError("excluded group has no verified tagged class")
+    for path, name, simple in tagged:
+        if re.search(r"\[INFO\]\s+Running\s+" + re.escape(name) + r"(?:\s|$)", logs):
+            raise PitBlockedError("excluded group removes a baseline test")
+        if any(re.search(r"\bextends\s+(?:[\w.]+\.)?" + re.escape(simple) + r"\b", text)
+               for text in sources.values()):
+            raise PitBlockedError("excluded group inheritance requires separate verification")
+    return {"contract": "original-failsafe-group-v1", "anchor_sha": config.anchor_sha,
+            "image_digest": image_digest, "group": tag,
+            "tagged_sources": [path for path, _, _ in tagged],
+            "baseline_receipt_path": "baseline/receipt.json"}
+
+
 def _original_suite_exclusions(
     config: ProjectConfig, output_dir: Path, image_digest: str, excluded_tests: Sequence[str],
 ) -> dict[str, object]:
@@ -101,8 +187,11 @@ def audit_pit_execution(
     summaries = re.findall(r">> Generated (\d+) mutations Killed \d+", logs)
     if len(summaries) != 1 or int(summaries[0]) != len(records):
         raise PitBlockedError("PIT summary and XML disagree or a complete native summary is missing")
-    options = re.findall(r"Running report with (ReportOptions\[[^\n]+)", logs)
-    if len(options) != 1:
+    # PIT can embed newlines in Maven's argLine; only indented continuation
+    # lines belong to the same log entry, never a subsequent PIT message.
+    options = re.findall(r"Running report with (ReportOptions\[[^\n]*(?:\n[ \t]+[^\n]*)*)", logs)
+    if (len(options) != 1 or not options[0].rstrip().endswith("]")
+            or options[0].count("[") != options[0].count("]")):
         raise PitBlockedError("PIT effective native ReportOptions are missing or ambiguous")
     native = options[0]
 
@@ -133,9 +222,12 @@ def audit_pit_execution(
     if set(collection("mutators")) != set(config.profile.operators) or collection("outputs") != ["XML"]:
         raise PitBlockedError("PIT ignored selected mutators or XML output")
     for key in ("excludedMethods", "excludedClasses",
-                "excludedGroups", "includedGroups", "excludedRunners", "includedTestMethods"):
+                "includedGroups", "excludedRunners", "includedTestMethods"):
         if collection(key):
             raise PitBlockedError(f"PIT candidate reduces the available suite or opportunities: {key}")
+    excluded_groups = collection("excludedGroups")
+    group_evidence = (_original_excluded_group(config, output_dir, request["image_digest"], excluded_groups)
+                      if excluded_groups else None)
     excluded_tests = collection("excludedTestClasses")
     baseline_debug = config.build_system == "maven" and any(
         argument in {"-X", "--debug"} for argument in config.baseline_argv)
@@ -173,6 +265,7 @@ def audit_pit_execution(
         "report_options": native, "receipt_path": "execution/receipt.json",
         "native_xml_path": "execution/native/output/raw/mutations.xml",
         **({"original_suite_exclusions": suite_exclusions} if suite_exclusions else {}),
+        **({"original_excluded_group": group_evidence} if group_evidence else {}),
     }
 
 

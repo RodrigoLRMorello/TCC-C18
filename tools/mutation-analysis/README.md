@@ -46,6 +46,13 @@ Operator definitions have one source: `mutation_analysis/profiles/pit.json` and
 same selection applies to full and every window. Versions, commands, tests,
 image, anchor and workers remain frozen throughout each project collection.
 
+The AWS launcher records the preparation environment in `aws-vm.json` and the
+environment of each launch in its control directory. Collection does not
+require those environment records to be identical. Existing prerequisite
+checks still bind the qualified configuration, anchor, image and controller;
+changing the controller may require a new preparation. Frozen launchers from
+older attempts retain their original behavior.
+
 `summary.json` is an analysis projection with counts, raw score, one observed
 duration and comparisons. `report.json` carries details, `metrics.csv` one row
 per canonical execution, and native XML/SQLite/dumps preserve the evidence.

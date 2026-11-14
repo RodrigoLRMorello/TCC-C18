@@ -9,6 +9,7 @@ import os
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 from xml.etree import ElementTree
 
@@ -37,6 +38,65 @@ class PitTests(unittest.TestCase):
         path = self.root / "mutations.xml"
         path.write_bytes(ElementTree.tostring(root, encoding="utf-8"))
         return path
+
+    def test_fallback_uses_deterministic_untried_sources_and_requires_execution(self):
+        from mutation_analysis.execution.samples import java_next_fallback
+
+        def record(source, status="NOT_STARTED", tests=0):
+            return SimpleNamespace(operator_native="increment", source_path=source,
+                                   native_status=status, number_of_tests_run=tests)
+
+        enumerated = [record("first"), record("z"), record("z"), record("a"), record("a")]
+        observed = [record("first", "NO_COVERAGE")]
+        self.assertEqual(java_next_fallback(enumerated, observed, ["first"]), ("increment", "a"))
+        observed.append(record("a", "NO_COVERAGE"))
+        self.assertEqual(java_next_fallback(enumerated, observed, ["first", "a"]), ("increment", "z"))
+        with self.assertRaisesRegex(ValueError, "unexecuted operator"):
+            java_next_fallback(enumerated, observed, ["first", "a", "z"])
+        observed.append(record("z", "KILLED", 1))
+        self.assertIsNone(java_next_fallback(enumerated, observed, ["first", "a", "z"]))
+
+    def test_fallback_audit_rejects_changed_source_and_mutant_identity(self):
+        from mutation_analysis.execution.qualification_audit import audit_technical, RunBlockedError
+        from mutation_analysis.execution.samples import java_sample
+
+        def record(source, key, status="NOT_STARTED", tests=0):
+            return SimpleNamespace(operator_native=MATH, source_path=source, native_mutant_key=key,
+                                   native_status=status, number_of_tests_run=tests)
+
+        full = [record("a.java", "a"), record("b.java", "b")]
+        sample = [record("a.java", "a", "NO_COVERAGE")]
+        fallback = [record("b.java", "b", "KILLED", 1)]
+        selection = java_sample(full)
+        selection["fallbacks"] = [{"operator": MATH, "source_path": "b.java"}]
+        checks = [{"window": window, "stage": stage,
+                   "evidence_directory": f"qualification/native/{window}/{stage}", "target_tests": ["tests"]}
+                  for window, stage in (("full", "enumeration"), ("sample", "mutation"),
+                                        ("fallback-0001", "mutation"))]
+        decision = {"mutation_argv": ["test"], "workers": 1, "native_checks": checks, "sample": selection}
+        config = SimpleNamespace(language="java", mutation_argv=("test",), workers=1, build_argv=("build",))
+        scopes = {"production_files": [{"source_path": "a.java"}, {"source_path": "b.java"}],
+                  "windows": {"full": {"files": [{"source_path": "a.java"}, {"source_path": "b.java"}]}}}
+        def parse(path, *_args, **_kwargs):
+            return full if "/full/" in path.as_posix() else fallback if "/fallback-" in path.as_posix() else sample
+
+        with patch("mutation_analysis.execution.qualification_audit._receipt", return_value={"argv": ["build"]}), \
+             patch("mutation_analysis.execution.qualification_audit.scope_groups", return_value={"full": "full"}), \
+             patch("mutation_analysis.execution.qualification_audit.selected_classes", return_value=("Class",)), \
+             patch("mutation_analysis.execution.qualification_audit.parse_pit_xml", side_effect=parse), \
+             patch("mutation_analysis.execution.qualification_audit.audit_pit_execution", return_value={"target_tests": ["tests"]}):
+            # Enumeration must remain a dry run; the execution records must not.
+            with patch("mutation_analysis.execution.qualification_audit._read", side_effect=lambda directory, _name: {
+                "workers": 1, "full_mutation_matrix": False,
+                "dry_run": "/full/" in directory.as_posix() + "/"}):
+                audit_technical(config, self.root, {"image_digest": "image"}, scopes, {}, decision)
+                selection["fallbacks"][0]["source_path"] = "tampered.java"
+                with self.assertRaisesRegex(RunBlockedError, "deterministic selection"):
+                    audit_technical(config, self.root, {"image_digest": "image"}, scopes, {}, decision)
+                selection["fallbacks"][0]["source_path"] = "b.java"
+                fallback[0].native_mutant_key = "tampered"
+                with self.assertRaisesRegex(RunBlockedError, "mutation identities"):
+                    audit_technical(config, self.root, {"image_digest": "image"}, scopes, {}, decision)
 
     def test_maven_exact_filter_fixed_profile_timeouts_xml_and_no_test_reduction(self):
         path = materialize_pit_filter(self.root, "maven", ("a.Foo$Inner", "a.Foo"), dry_run=True)
@@ -265,6 +325,24 @@ class PitExecutionTests(unittest.TestCase):
         audit = audit_pit_execution(self.config, self.output, classes, records, dry_run=False)
         self.assertEqual(audit["mutation_count"], 1)
         self.assertEqual(audit["tool_version"], "1.24.0")
+        multiline = options.replace(
+            "numberOfThreads=1",
+            "argLine=-ea\n    --add-opens java.base/java.lang=ALL-UNNAMED, numberOfThreads=1",
+        )
+        (execution / "stderr.log").write_text(multiline, encoding="utf-8")
+        audit_pit_execution(self.config, self.output, classes, records, dry_run=False)
+        with self.assertRaises(PitBlockedError):
+            (execution / "stderr.log").write_text(
+                multiline.replace("numberOfThreads=1", "numberOfThreads=2"), encoding="utf-8",
+            )
+            audit_pit_execution(self.config, self.output, classes, records, dry_run=False)
+        with self.assertRaisesRegex(PitBlockedError, "missing or ambiguous"):
+            (execution / "stderr.log").write_text(multiline[:-1], encoding="utf-8")
+            audit_pit_execution(self.config, self.output, classes, records, dry_run=False)
+        with self.assertRaisesRegex(PitBlockedError, "missing or ambiguous"):
+            (execution / "stderr.log").write_text(multiline + "\n" + options, encoding="utf-8")
+            audit_pit_execution(self.config, self.output, classes, records, dry_run=False)
+        (execution / "stderr.log").write_text(options, encoding="utf-8")
         for old, new in (("pitest-1.24.0", "pitest-1.19.0"),
                          ("numberOfThreads=1", "numberOfThreads=2"),
                          ("mutators=[" + ", ".join(load_profile("java").operators) + "]", "mutators=[ALL]"), ("excludedClasses=[]", "excludedClasses=[a.Foo]"),
@@ -293,6 +371,46 @@ class PitExecutionTests(unittest.TestCase):
         self.assertEqual(audit["surefire_excludes"], ["**/perf/PerformanceTest.java"])
         self.assertEqual(audit["anchor_sha"], self.config.anchor_sha)
         self.assertEqual(audit["image_digest"], image)
+
+    def test_original_failsafe_group_requires_equivalent_baseline_and_sources(self):
+        from mutation_analysis.adapters.pit.audit import _original_excluded_group
+
+        root, native, image, _, _ = self.original_exclusion_evidence()
+        pom = b'''<project xmlns="http://maven.apache.org/POM/4.0.0">
+            <properties><group.name>long-running</group.name></properties>
+            <build><plugins><plugin><artifactId>maven-failsafe-plugin</artifactId>
+            <configuration><excludedGroups>${group.name}</excludedGroups></configuration>
+            </plugin></plugins></build></project>'''
+        baseline = ("[DEBUG] Configuring mojo execution 'org.apache.maven.plugins:maven-failsafe-plugin:3.6.0:integration-test:default'\n"
+                    "[DEBUG]   (s) excludedGroups = long-running\n[DEBUG] -- end configuration --\n")
+        path = "src/test/java/example/SlowIT.java"
+        source = b'package example;\n@Tag("long-running")\npublic class SlowIT {}\n'
+        entries = [SimpleNamespace(object_type="blob", path=path)]
+        with patch("mutation_analysis.execution.baseline.require_baseline", return_value={"image_digest": image}), \
+                patch("mutation_analysis.adapters.pit.audit._GitRepository") as git:
+            git.return_value.tree_entries.return_value = entries
+            def contents(_sha, name):
+                return pom if name == "pom.xml" else source
+            git.return_value.file_bytes.side_effect = contents
+            log = root / "baseline/stdout.log"
+            log.write_text(baseline, encoding="utf-8")
+            evidence = _original_excluded_group(self.config, native, image, ["long-running"])
+            self.assertEqual(evidence["tagged_sources"], [path])
+            for changed in (baseline.replace("long-running", "other"), "", baseline + baseline,
+                            baseline + "[INFO] Running example.SlowIT\n"):
+                with self.subTest(log=changed), self.assertRaises(PitBlockedError):
+                    log.write_text(changed, encoding="utf-8")
+                    _original_excluded_group(self.config, native, image, ["long-running"])
+            log.write_text(baseline, encoding="utf-8")
+            for groups in ([], ["other"], ["long-running", "other"]):
+                with self.subTest(groups=groups), self.assertRaises(PitBlockedError):
+                    _original_excluded_group(self.config, native, image, groups)
+            for changed in (b'package example; class SlowIT { @Tag("long-running") void test() {} }',
+                            source + b' class Child extends SlowIT {}',
+                            source + b' @Tag(SOME_CONSTANT) class Other {}'):
+                with self.subTest(source=changed), self.assertRaises(PitBlockedError):
+                    source = changed
+                    _original_excluded_group(self.config, native, image, ["long-running"])
 
     def test_recursive_filename_suffix_preserves_native_surefire_exclusions(self):
         root, native, image, pom, baseline = self.original_exclusion_evidence()
