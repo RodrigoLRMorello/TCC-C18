@@ -119,6 +119,8 @@ class TestIsolation(ExecutorTestCase):
         # The memory is bounded and the container gets no swap beyond the bound.
         self.assertEqual(create[create.index("--memory") + 1], "5g")
         self.assertEqual(create[create.index("--memory-swap") + 1], "5g")
+        # A crashing process writes no core file on the host.
+        self.assertEqual(create[create.index("--ulimit") + 1], "core=0")
         self.assertEqual(create[create.index("--workdir") + 1], "/workspace/repo")
         environment = [create[index + 1] for index, item in enumerate(create) if item == "--env"]
         self.assertEqual(

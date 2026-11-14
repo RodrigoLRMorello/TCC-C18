@@ -26,6 +26,10 @@ TEMPORARY_MOUNT = "/tmp:rw,nosuid,size=1g"
 # bound, the kernel picks its victims among the desktop processes, which have the higher OOM scores,
 # and leaves the suite running. A suite that fits measures the same with or without the bound.
 MEMORY_LIMIT = "5g"
+# No core files. Some suites crash a child process on purpose (pytest tests its fault handler), and
+# the core pattern of the host hands every dump to the host's collector, outside the container, where
+# the dumps pile up on the disk of the machine. A crash is still a crash: only the file is not written.
+CORE_LIMIT = "core=0"
 STDOUT_LOG = "stdout.log"
 STDERR_LOG = "stderr.log"
 RECEIPT_RECORD = "native-exit.json"
@@ -240,6 +244,7 @@ def _create_arguments(
         "--tmpfs", TEMPORARY_MOUNT,
         "--memory", MEMORY_LIMIT,
         "--memory-swap", MEMORY_LIMIT,
+        "--ulimit", CORE_LIMIT,
         "--workdir", workdir,
         "--env", f"TZ={environment['timezone']}",
         "--env", f"LANG={environment['locale']}",
