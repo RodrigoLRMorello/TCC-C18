@@ -87,9 +87,9 @@ A verificação cruzada exige igualdade exata. Em suítes com código concorrent
 suíte pode cobrir algumas linhas a mais ou a menos de uma execução para outra, conforme a ordem
 em que as threads ou os processos chegam a cada ponto. Essa diferença não vem do recorte da janela.
 
-Em 13/11/2026, foi decidido considerar **válidos** os resultados do **ansible** e do **guava**.
-Nesses dois repositórios, as diferenças ficam todas em código concorrente e mudam a cobertura da
-janela em no máximo 0,05 ponto percentual.
+Em 13/11/2026, foi decidido considerar **válidos** os resultados do **ansible** e do **guava**, e,
+em 14/11/2026, pelo mesmo critério, o do **sanic**. Nesses três repositórios, as diferenças ficam
+todas em código concorrente e mudam a cobertura da janela em no máximo 0,08 ponto percentual.
 
 A tabela compara cada janela restrita com a `full` recortada nos mesmos arquivos. Foi feita
 arquivo a arquivo em `coverage-batch-files.csv`, porque a coluna `cross_check` guarda só as três
@@ -102,9 +102,19 @@ primeiras diferenças.
 | guava | 9 | `ClosingFuture` (+6 linhas), `LocalCache`, `AbstractFuture` | +6 de 36.095 (+0,017 pp) | +6 de 14.231 |
 | guava | 6 | `ClosingFuture` (+13 linhas), `AbstractFutureState`, `MoreExecutors`, `AbstractScheduledService` | +15 de 33.659 (+0,045 pp) | +6 de 13.322 |
 | guava | 3 | `ClosingFuture` (+7 linhas), `MapMakerInternalMap`, `MoreExecutors`, `AbstractFuture`, `AbstractScheduledService` | +6 de 28.803 (+0,021 pp) | +1 de 11.428 |
+| sanic | 12 | `worker/manager.py` (−4 linhas), `worker/process.py` (−2), `server/websockets/impl.py` (−1) | −7 de 8.993 (−0,078 pp) | −4 de 2.988 |
+| sanic | 9 | `worker/manager.py` (−4 linhas), `worker/process.py` (−2) | −6 de 8.993 (−0,067 pp) | −3 de 2.988 |
+| sanic | 6 | `worker/manager.py` (−4 linhas), `worker/process.py` (−2) | −6 de 8.993 (−0,067 pp) | −3 de 2.988 |
 
 No ansible, as janelas de 9, 6 e 3 meses passaram sem diferença. Os arquivos do guava ficam em
 `guava/src/com/google/common/`, nos pacotes `util/concurrent`, `cache`, `collect` e `hash`.
+
+No sanic, a janela de 3 meses passou sem diferença, e os arquivos ficam em `sanic/`. As linhas de
+`worker/manager.py` e `worker/process.py` são as do encerramento dos processos de worker
+(`process.join()`, que só roda quando o processo ainda está vivo no desligamento). A de
+`websockets/impl.py` é o fechamento de uma conexão (`raise WebsocketClosed`). Foi a `full` que
+cobriu essas linhas a mais. Na primeira execução do sanic, foram as janelas restritas, nos mesmos
+arquivos.
 
 A coluna `status` continua `failed`, porque é o resultado da execução, e a coluna `cross_check`
 continua com as diferenças. O aceite fica na coluna `review` (`accepted`) de
@@ -115,9 +125,9 @@ Os demais resultados `failed` continuam sem decisão.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **44 de 44** (19 concluídos, 14 bloqueados, 11 com falha, 2 deles aceitos como válidos).
-- Resultados válidos: **21** (19 concluídos e 2 aceitos).
-- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 21 resultados válidos: mínimo -0,97, mediana -0,05, máximo 5,07.
+- Repositórios processados: **44 de 44** (19 concluídos, 14 bloqueados, 11 com falha, 3 deles aceitos como válidos).
+- Resultados válidos: **22** (19 concluídos e 3 aceitos).
+- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 22 resultados válidos: mínimo -0,97, mediana -0,01, máximo 5,07.
 <!-- generated:summary:end -->
 
 ## 4. Situação por repositório
@@ -143,7 +153,7 @@ Os demais resultados `failed` continuam sem decisão.
 | 15 | mockito/mockito | java | bloqueado | — / — | — | — | — | 12,1 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
 | 16 | fastapi/fastapi | python | concluído | 52 / 22 | 99,63 | 99,71 | 4.753 | 24,0 |  |
 | 17 | apache/commons-configuration | java | falhou | 267 / 30 | 91,60 | 93,68 | 2.935 | 7,5 | cross-check: 6: differences: src/main/java/org/apache/commons/configuration2/tree/I |
-| 18 | sanic-org/sanic | python | falhou | 132 / 7 | 87,12 | 90,10 | 1.929 | 26,0 | cross-check: 6: differences: sanic/worker/manager.py: covered_lines is 233 and the  |
+| 18 | sanic-org/sanic | python | falhou (aceito) | 132 / 7 | 87,12 | 90,10 | 1.929 | 26,0 | cross-check: 6: differences: sanic/worker/manager.py: covered_lines is 233 and the  |
 | 19 | FasterXML/jackson-core | java | falhou | 139 / 49 | 85,61 | 86,24 | 2.225 | 13,6 | cross-check: 3: differences: src/main/java/tools/jackson/core/json/WriterBasedJsonG |
 | 20 | scrapy/scrapy | python | concluído | 197 / 177 | 81,18 | 81,20 | 6.646 | 82,8 |  |
 | 21 | apache/commons-collections | java | concluído | 367 / 105 | 89,54 | 88,86 | 22.257 | 41,9 |  |
@@ -251,7 +261,7 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 
 ### 18. sanic-org/sanic
 
-Adjustment 1: explicit roots (the discovery took tests/, which has an __init__.py, for production; production is sanic) and the test dependencies of tox: the project with the extras test and http3 (the earlier run lacked aioquic for tests/http3), httpx and setuptools; pytest-cov is removed and the measuring tool stays the pinned coverage.py. The suite keeps the project's --strict-markers and runs serially, like the py310 tox environment. Adjustment 2: the project has no lock file, and the newest packages broke four tests (aioquic 1.8 passes an argument sanic does not accept; a newer uvicorn imports a websockets name that no longer exists). The dependencies are resolved as of the day after the anchor commit (uv pip install --exclude-newer 2026-06-01T00:00:00Z), which keeps them in the state the project was tested against. Adjustment 3: five tests are deselected. With the dependencies of that date, websockets 16.0 refuses a handshake without a shared subprotocol, which two parameters of test_websocket_route_with_subprotocols expect to succeed; test_cert_sni_list fails its TLS handshake in the container with either set of dependencies. These three failed every time. Two are unstable: test_server_run_with_repl forces a TTY and starts an interactive console, which hung the suite in two of three runs, and test_keep_alive_client_timeout depends on timing (it failed in one of two full runs). The project's CI retries a failing run up to three times. Without coverage the suite took 2.5 min in the container: 1912 passed. Second run: tests/test_http.py::test_chunked_trailer_smuggle_fragmented passed in the baseline and in four conditions and failed only in the 12-month one (connection reset by peer), which left that window without data; it is deselected as unstable, as UninterruptibleFutureTest in guava. **Parada em `cross-check`:** 6: differences: sanic/worker/manager.py: covered_lines is 233 and the full result gives 237; sanic/worker/manager.py: missed_lines is 42 and the full result gives 38; sanic/worker/manager.py: line_coverage is 0.847272727273 and the full result gives 0.861818181818; 9: differences: sanic/worker/manager.py: covered_lines is 233 and the full result gives 237; sanic/worker/manager.py: missed_lines is 42 and the full result gives 38; sanic/worker/manager.py: line_coverage is 0.847272727273 and the full result gives 0.861818181818; 12: differences: sanic/server/websockets/impl.py: covered_lines is 209 and the full result gives 210; sanic/server/websockets/impl.py: missed_lines is 244 and the full result gives 243; sanic/server/websockets/impl.py: line_coverage is 0.461368653422 and the full result gives 0.463576158940 6 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`). Rodadas de ajuste do ambiente: 3.
+Adjustment 1: explicit roots (the discovery took tests/, which has an __init__.py, for production; production is sanic) and the test dependencies of tox: the project with the extras test and http3 (the earlier run lacked aioquic for tests/http3), httpx and setuptools; pytest-cov is removed and the measuring tool stays the pinned coverage.py. The suite keeps the project's --strict-markers and runs serially, like the py310 tox environment. Adjustment 2: the project has no lock file, and the newest packages broke four tests (aioquic 1.8 passes an argument sanic does not accept; a newer uvicorn imports a websockets name that no longer exists). The dependencies are resolved as of the day after the anchor commit (uv pip install --exclude-newer 2026-06-01T00:00:00Z), which keeps them in the state the project was tested against. Adjustment 3: five tests are deselected. With the dependencies of that date, websockets 16.0 refuses a handshake without a shared subprotocol, which two parameters of test_websocket_route_with_subprotocols expect to succeed; test_cert_sni_list fails its TLS handshake in the container with either set of dependencies. These three failed every time. Two are unstable: test_server_run_with_repl forces a TTY and starts an interactive console, which hung the suite in two of three runs, and test_keep_alive_client_timeout depends on timing (it failed in one of two full runs). The project's CI retries a failing run up to three times. Without coverage the suite took 2.5 min in the container: 1912 passed. Second run: tests/test_http.py::test_chunked_trailer_smuggle_fragmented passed in the baseline and in four conditions and failed only in the 12-month one (connection reset by peer), which left that window without data; it is deselected as unstable, as UninterruptibleFutureTest in guava. **Parada em `cross-check`:** 6: differences: sanic/worker/manager.py: covered_lines is 233 and the full result gives 237; sanic/worker/manager.py: missed_lines is 42 and the full result gives 38; sanic/worker/manager.py: line_coverage is 0.847272727273 and the full result gives 0.861818181818; 9: differences: sanic/worker/manager.py: covered_lines is 233 and the full result gives 237; sanic/worker/manager.py: missed_lines is 42 and the full result gives 38; sanic/worker/manager.py: line_coverage is 0.847272727273 and the full result gives 0.861818181818; 12: differences: sanic/server/websockets/impl.py: covered_lines is 209 and the full result gives 210; sanic/server/websockets/impl.py: missed_lines is 244 and the full result gives 243; sanic/server/websockets/impl.py: line_coverage is 0.461368653422 and the full result gives 0.463576158940 **Resultado aceito como válido** apesar da verificação cruzada (ver Seção 2.6). 6 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`). Rodadas de ajuste do ambiente: 3.
 
 ### 19. FasterXML/jackson-core
 
