@@ -41,6 +41,8 @@ cd "$repo"
 export TCC_JACOCO_AGENT="$jacoco/jacocoagent.jar"
 export TCC_JACOCO_OUT="$output"
 export TCC_DESELECTED="$deselected"
+export TCC_TMPDIR="$GRADLE_USER_HOME/tmp"
+mkdir -p "$TCC_TMPDIR"
 export TCC_JACOCO_INCLUDES=""
 if [ -n "$filter" ]; then
     TCC_JACOCO_INCLUDES=$(paste -sd: "$filter")
@@ -51,8 +53,13 @@ else
 fi
 echo "deselected test classes: $(grep -c . "$deselected" 2>/dev/null || echo 0)"
 
+# The copy of the repository is exported without its Git folder, and some build tasks (the jar
+# manifests of junit-framework) ask Git for the revision: a throwaway repository is made in the copy.
+if [ ! -d "$repo/.git" ]; then
+    git init -q && git add -A && git -c user.email=tcc@local -c user.name=tcc commit -qm anchor >/dev/null 2>&1 || true
+fi
 status=0
-./gradlew --no-daemon --offline --continue --init-script /opt/coverage/tcc.gradle test \
+./gradlew --no-daemon -Dorg.gradle.unsafe.isolated-projects=false -Dorg.gradle.configuration-cache=false --offline --continue --init-script /opt/coverage/tcc.gradle  test \
     || status=$?
 # Gradle exits with 1 when tests fail; the adapter decides from the JUnit totals, so a failing suite
 # is reported there. Any other code is a real failure of the build.

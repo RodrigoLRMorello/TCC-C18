@@ -15,9 +15,10 @@
 gradle.beforeProject { Project project ->
     project.tasks.register('tccResolve') {
         doLast {
-            ['compileClasspath', 'testCompileClasspath', 'testRuntimeClasspath'].each { name ->
-                def configuration = project.configurations.findByName(name)
-                if (configuration != null && configuration.canBeResolved) {
+            // Every configuration that can be resolved is downloaded, including the ones of build logic
+            // (such as the JaCoCo agent that junit-framework's documentation tests use).
+            project.configurations.each { configuration ->
+                if (configuration.canBeResolved) {
                     try {
                         configuration.files
                     } catch (Exception ignored) {
@@ -43,7 +44,32 @@ gradle.beforeProject { Project project ->
             if (includes != null && !includes.isEmpty()) {
                 options += ",includes=${includes}"
             }
-            test.jvmArgs("-javaagent:${agent}=${options}", '-XX:+EnableDynamicAgentLoading')
+            test.jvmArgs("-javaagent:${agent}=${options}")
+        }
+
+        // The test JVMs load native libraries (JNA, jansi) from java.io.tmpdir, and /tmp in the container
+        // does not allow execution: a folder of the repository copy is used instead.
+        def tmp = System.getenv('TCC_TMPDIR')
+        if (tmp != null) {
+            test.jvmArgs("-Djava.io.tmpdir=${tmp}", "-Djna.tmpdir=${tmp}", "-Djansi.tmpdir=${tmp}")
+        }
+
+        // Builds with their own JaCoCo wiring (junit-framework) add a second agent to the test JVM, which
+        // fails at start (duplicate class definition): every JaCoCo agent that is not ours is removed
+        // right before the test task forks.
+        if (out != null && agent != null) {
+            test.doFirst {
+                test.jvmArgumentProviders.removeAll { provider ->
+                    try {
+                        provider.asArguments.any { it.toString().contains('jacoco') && !it.toString().contains(agent) }
+                    } catch (Throwable ignored) {
+                        false // providers that do not expose their arguments (build-tool injections) stay
+                    }
+                }
+                test.jvmArgs = test.jvmArgs.findAll { arg ->
+                    !(arg.toString().contains('jacoco') && !arg.toString().contains(agent))
+                }
+            }
         }
 
         def deselected = System.getenv('TCC_DESELECTED')
