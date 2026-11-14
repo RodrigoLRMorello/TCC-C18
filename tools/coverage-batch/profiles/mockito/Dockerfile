@@ -21,9 +21,11 @@ COPY --chmod=644 tcc.gradle /opt/coverage/tcc.gradle
 RUN apt-get update -qq && apt-get install -y -qq openjdk-21-jdk-headless git >/dev/null && rm -rf /var/lib/apt/lists/*
 
 ADD --keep-git-dir=false https://github.com/mockito/mockito.git#84ff0bf5db2fd95f28a41bd9edf4ab1df25ef45c /tmp/anchor
+# Some dependencies are resolved only when a task runs (the Groovy and Kotlin compilers of a build),
+# never by tccResolve: a profile can name tasks that run here too (testClasses), with network.
 RUN cd /tmp/anchor \
     && GRADLE_USER_HOME=/opt/gradle-home ./gradlew --no-daemon -Dorg.gradle.unsafe.isolated-projects=false -Dorg.gradle.configuration-cache=false --continue \
-        --init-script /opt/coverage/tcc.gradle tccResolve \
+        --init-script /opt/coverage/tcc.gradle --max-workers=2 tccResolve testClasses \
     && rm -rf /tmp/anchor \
     && chmod -R a+rX /opt/gradle-home
 

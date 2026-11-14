@@ -96,6 +96,9 @@ def render_profile(config: dict[str, Any]) -> Path:
         # in folders without __init__.py, which the search for never-executed files skips otherwise.
         "COVERAGE_REPORT_OPTIONS": "",
         "GRADLE_OPTIONS": "",
+        # Extra tasks and options of the Gradle prefetch (image build, with network).
+        "GRADLE_PREFETCH_TASKS": "",
+        "GRADLE_PREFETCH_OPTIONS": "",
         "INSTALL": (
             'python -m pip install -q -U pip >/dev/null 2>&1 || true; '
             'pip install --no-cache-dir --group tests >/dev/null 2>&1 || true; '

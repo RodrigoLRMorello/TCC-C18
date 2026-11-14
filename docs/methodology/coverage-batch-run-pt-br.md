@@ -125,9 +125,9 @@ Os demais resultados `failed` continuam sem decisão.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **44 de 44** (22 concluídos, 11 bloqueados, 11 com falha, 3 deles aceitos como válidos).
-- Resultados válidos: **25** (22 concluídos e 3 aceitos).
-- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 25 resultados válidos: mínimo -0,97, mediana -0,01, máximo 5,07.
+- Repositórios processados: **44 de 44** (23 concluídos, 10 bloqueados, 11 com falha, 3 deles aceitos como válidos).
+- Resultados válidos: **26** (23 concluídos e 3 aceitos).
+- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 26 resultados válidos: mínimo -0,97, mediana 0,00, máximo 7,85.
 <!-- generated:summary:end -->
 
 ## 4. Situação por repositório
@@ -149,7 +149,7 @@ Os demais resultados `failed` continuam sem decisão.
 | 12 | aio-libs/aiohttp | python | concluído | 52 / 32 | 97,66 | 97,52 | 5.500 | 35,1 |  |
 | 13 | jhy/jsoup | java | concluído | 105 / 62 | 92,06 | 93,22 | 2.631 | 5,3 |  |
 | 14 | spotify/luigi | python | concluído | 102 / 3 | 70,88 | 75,96 | 1.847 | 48,9 |  |
-| 15 | mockito/mockito | java | bloqueado | — / — | — | — | — | 36,7 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
+| 15 | mockito/mockito | java | concluído | 497 / 20 | 88,06 | 95,91 | 2.673 | 36,5 |  |
 | 16 | fastapi/fastapi | python | concluído | 52 / 22 | 99,63 | 99,71 | 4.753 | 24,0 |  |
 | 17 | apache/commons-configuration | java | falhou | 267 / 30 | 91,60 | 93,68 | 2.935 | 7,5 | cross-check: 6: differences: src/main/java/org/apache/commons/configuration2/tree/I |
 | 18 | sanic-org/sanic | python | falhou (aceito) | 132 / 7 | 87,12 | 90,10 | 1.929 | 26,0 | cross-check: 6: differences: sanic/worker/manager.py: covered_lines is 233 and the  |
@@ -242,7 +242,7 @@ Adjustment 1: the earlier run installed none of the test dependencies (59 test m
 
 ### 15. mockito/mockito
 
-Gradle build (Kotlin DSL, multi-module). Production roots discovered from the tree of the anchor. Blocked at mining: a renamed file has a tie in its origin (ArgumentsAreDifferentException.java, cf55a936), which the pilot rule rejects. The Gradle model itself was not reached. Adjustment 1: the build needs a Java 25 toolchain that the offline build cannot download; the image base has JDK 25. **Parada em `qualify`:** FlowError: the baseline of java-general is failed-tool: the native command ended with 137 Rodadas de ajuste do ambiente: 1.
+Gradle build (Kotlin DSL, multi-module). Production roots discovered from the tree of the anchor (mockito-core, mockito-errorprone, mockito-junit-jupiter). The mining passed under the amended tie rule. Adjustment 1: the build needs a Java 25 toolchain that the offline build cannot download; the image base has JDK 25 (the tests run on the JDK that runs Gradle, mockito.test.java=auto). Adjustment 2: the build applies the Gradle jacoco plugin from a convention plugin, after the init script has configured each Test task, so the project's own agent (JaCoCo 0.8.13) reached the test JVMs next to ours and 294 of them aborted at start (duplicate class java.lang.$JaCoCo); the baseline then ran into the 30 min limit. The Gradle template now switches the jacoco extension off once the task graph is ready, when every task has it (checked: only our agent is on the command line). Adjustment 3: the build runs Gradle in parallel with a 2 GB daemon, and with one worker per CPU the daemon, the test JVMs and the Kotlin daemon exceeded the 5 GB memory bound of the container, which killed the daemon; Gradle runs with --max-workers=2 (peak 4 GB). The Groovy and Kotlin compilers of the integration tests are resolved only when those compilations run, so the prefetch of the image also runs testClasses (new template option). Without coverage settings, under our agent, the whole suite took 5.3 min in the container: 2673 tests in 21 test tasks, no failure. Rodadas de ajuste do ambiente: 3.
 
 ### 16. fastapi/fastapi
 
