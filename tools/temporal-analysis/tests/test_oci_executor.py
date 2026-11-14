@@ -116,6 +116,9 @@ class TestIsolation(ExecutorTestCase):
             create[create.index("--sysctl") + 1], "net.ipv4.ip_unprivileged_port_start=1024"
         )
         self.assertEqual(create[create.index("--tmpfs") + 1], "/tmp:rw,nosuid,size=1g")
+        # The memory is bounded and the container gets no swap beyond the bound.
+        self.assertEqual(create[create.index("--memory") + 1], "5g")
+        self.assertEqual(create[create.index("--memory-swap") + 1], "5g")
         self.assertEqual(create[create.index("--workdir") + 1], "/workspace/repo")
         environment = [create[index + 1] for index, item in enumerate(create) if item == "--env"]
         self.assertEqual(

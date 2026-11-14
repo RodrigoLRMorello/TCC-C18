@@ -60,7 +60,7 @@ continua. A contagem serve só para ordenar; as linhas por janela vêm da minera
 | Tempo | **30 minutos** por execução da suíte (`timeout_seconds` do perfil) |
 | Ajustes | Até **2 rodadas** de ajuste do ambiente (dependência, build, configuração) por repositório. Acima disso o repositório fica `blocked`, com a etapa e o motivo |
 | Repetição automática | Nenhuma. Uma condição que falha continua falhada |
-| Memória e disco | Um repositório por vez; ao fim, clone, imagem e cache são apagados e os artefatos nativos ficam compactados em `batch-raw/` (fora do repositório). A rodada para se o disco livre cair abaixo de 10 GB |
+| Memória e disco | Um repositório por vez; ao fim, clone, imagem e cache são apagados e os artefatos nativos ficam compactados em `batch-raw/` (fora do repositório). A rodada para se o disco livre cair abaixo de 10 GB. Desde 14/11/2026, cada contêiner tem um teto de **5 GB** de memória, sem swap (`MEMORY_LIMIT` em `oci_executor.py`), a partir do celery. Uma suíte que passar do teto é encerrada dentro do contêiner (código 137) e a execução falha. Antes disso, um diagnóstico do celery sem teto esgotou a memória da máquina e a travou. Nos repositórios Java, a JVM calcula o heap padrão a partir do teto do contêiner, e não mais da memória da máquina |
 
 ### 2.4. Desvios em relação à proposta do piloto
 

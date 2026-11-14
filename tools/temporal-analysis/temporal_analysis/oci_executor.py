@@ -21,6 +21,11 @@ OUTPUT_PATH = "/workspace/output"
 FILTER_PATH = "/workspace/filter"
 # Section 5: the only writable place outside the mounts, in memory and bounded.
 TEMPORARY_MOUNT = "/tmp:rw,nosuid,size=1g"
+# The memory of a container, with no swap beyond it. A suite that needs more is killed inside its
+# own container (exit code 137) and the attempt fails, instead of exhausting the host: without a
+# bound, the kernel picks its victims among the desktop processes, which have the higher OOM scores,
+# and leaves the suite running. A suite that fits measures the same with or without the bound.
+MEMORY_LIMIT = "5g"
 STDOUT_LOG = "stdout.log"
 STDERR_LOG = "stderr.log"
 RECEIPT_RECORD = "native-exit.json"
@@ -233,6 +238,8 @@ def _create_arguments(
         # libraries create, fails on them. This private in-memory folder is discarded with the
         # container, is shared with nothing and is bounded, so it changes no result.
         "--tmpfs", TEMPORARY_MOUNT,
+        "--memory", MEMORY_LIMIT,
+        "--memory-swap", MEMORY_LIMIT,
         "--workdir", workdir,
         "--env", f"TZ={environment['timezone']}",
         "--env", f"LANG={environment['locale']}",
