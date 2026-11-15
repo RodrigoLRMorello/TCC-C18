@@ -18,7 +18,9 @@ ADD --chmod=644 \
     /opt/jacoco/jacococli.jar
 COPY --chmod=644 tcc.gradle /opt/coverage/tcc.gradle
 
-RUN apt-get update -qq && apt-get install -y -qq openjdk-21-jdk-headless git >/dev/null && rm -rf /var/lib/apt/lists/*
+# A profile can add packages, such as another JDK that a task of the build asks for as its toolchain
+# (Gradle finds the JDKs under /usr/lib/jvm, and cannot download one offline).
+RUN apt-get update -qq && apt-get install -y -qq openjdk-21-jdk-headless git {{APT_PACKAGES}} >/dev/null && rm -rf /var/lib/apt/lists/*
 
 ADD --keep-git-dir=false {{URL}}#{{ANCHOR}} /tmp/anchor
 # Some dependencies are resolved only when a task runs (the Groovy and Kotlin compilers of a build),

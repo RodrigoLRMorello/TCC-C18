@@ -102,6 +102,8 @@ def render_profile(config: dict[str, Any]) -> Path:
         # Paths of the source that those prefetch tasks build and the offline build cannot (the
         # JavaScript bundle of spring-security, made by npm): kept in the image, put back before Gradle.
         "GRADLE_PREBUILT": "",
+        # Extra Ubuntu packages of the Gradle image (another JDK a build task asks for as its toolchain).
+        "APT_PACKAGES": "",
         "INSTALL": (
             'python -m pip install -q -U pip >/dev/null 2>&1 || true; '
             'pip install --no-cache-dir --group tests >/dev/null 2>&1 || true; '
