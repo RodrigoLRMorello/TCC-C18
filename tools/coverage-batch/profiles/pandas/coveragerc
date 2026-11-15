@@ -6,7 +6,8 @@
 [run]
 branch = True
 relative_files = True
-parallel = False
+parallel = True
+patch = _exit, fork, subprocess
 cover_pylib = False
 omit =
     pandas/tests/*
@@ -16,6 +17,7 @@ omit =
 exclude_lines =
     [#]\s*(pragma|PRAGMA)[:\s]?\s*(no|NO)\s*(cover|COVER)
 skip_empty = False
+
 
 [json]
 pretty_print = True

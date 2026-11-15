@@ -333,7 +333,7 @@ As linhas dos dois repositórios continuam em `coverage-batch-repositories.csv` 
 | 37 | apache/maven | java | falhou (aceito) | 1957 / 409 | 60,18 | 65,30 | 2.761 | 78,7 | cross-check: 3: differences: impl/maven-di/src/main/java/org/apache/maven/di/impl/I |
 | 38 | sqlalchemy/sqlalchemy | python | falhou (aceito) | 258 / 115 | 84,34 | 83,91 | 28.168 | 83,2 | cross-check: 6: differences: lib/sqlalchemy/orm/identity.py: covered_branches is 35 |
 | 39 | google/closure-compiler | java | bloqueado (excluído da amostra) | — / — | — | — | — | 0,3 | mining: HistoryError: empty-production: no production file matches the project |
-| 40 | pandas-dev/pandas | python | bloqueado | — / — | — | — | — | 7,9 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
+| 40 | pandas-dev/pandas | python | bloqueado | — / — | — | — | — | 33,9 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 41 | spring-projects/spring-security | java | bloqueado | — / — | — | — | — | 11,7 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
 | 42 | google/guava | java | falhou (aceito) | 611 / 218 | 91,46 | 91,71 | 1.723.117 | 121,5 | cross-check: 3: differences: guava/src/com/google/common/collect/MapMakerInternalMa |
 | 43 | spring-projects/spring-boot | java | bloqueado | — / — | — | — | — | 18,6 | mining: HistoryError: ambiguous-provenance: smoke-test/spring-boot-smoke-test- |
@@ -501,7 +501,7 @@ Default configuration of the queue: discovered roots, default exclusions. Build 
 
 ### 40. pandas-dev/pandas
 
-Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: pandas compiled extensions (pandas._libs.*) exist only in the installed package; kept at install, restored into the run copy before the measured run (same approach as spaCy). **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 4 Rodadas de ajuste do ambiente: 1.
+Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: pandas compiled extensions (pandas._libs.*) exist only in the installed package; kept at install, restored into the run copy before the measured run (same approach as spaCy). Adjustment 2: pandas/_version_meson.py is generated at build time (like the compiled extensions), so it is kept with them at install. Adjustment 3 (a third round, accepted on 2026-11-15 above the limit of two): pytest-xdist and the test extra the project declares ('.[test]': pytest and pytest-xdist) are installed, and every install step now stops the image build when it fails, instead of being ignored. The suite runs as in the CI of pandas: the tests marked single_cpu in one process and the others with pytest-xdist (-n auto), under coverage.py in parallel mode (patch = _exit, fork, subprocess, as in sqlalchemy), and the two JUnit reports are merged; in a single process the suite of more than 200,000 tests would not fit the 30 min limit. The optional dependencies are not installed, so the tests that need them are skipped by the suite itself. Machine: m7i.4xlarge on AWS, us-east-2c (16 vCPU, 62 GiB); its times are not comparable with those of the batch machine. Container memory bound: 48g (TCC_CONTAINER_MEMORY). **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 137 Rodadas de ajuste do ambiente: 3.
 
 ### 41. spring-projects/spring-security
 
