@@ -87,9 +87,10 @@ A verificação cruzada exige igualdade exata. Em suítes com código concorrent
 suíte pode cobrir algumas linhas a mais ou a menos de uma execução para outra, conforme a ordem
 em que as threads ou os processos chegam a cada ponto. Essa diferença não vem do recorte da janela.
 
-Em 13/11/2026, foi decidido considerar **válidos** os resultados do **ansible** e do **guava**, e,
-em 14/11/2026, pelo mesmo critério, o do **sanic**. Nesses três repositórios, as diferenças ficam
-todas em código concorrente e mudam a cobertura da janela em no máximo 0,08 ponto percentual.
+Em 13/11/2026, foi decidido considerar **válidos** os resultados do **ansible** e do **guava**,
+em 14/11/2026, pelo mesmo critério, o do **sanic**, e, em 15/11/2026, o do **django**. Nesses
+quatro repositórios, as diferenças ficam todas em código concorrente e mudam a cobertura da janela
+em no máximo 0,08 ponto percentual.
 
 A tabela compara cada janela restrita com a `full` recortada nos mesmos arquivos. Foi feita
 arquivo a arquivo em `coverage-batch-files.csv`, porque a coluna `cross_check` guarda só as três
@@ -105,6 +106,8 @@ primeiras diferenças.
 | sanic | 12 | `worker/manager.py` (−4 linhas), `worker/process.py` (−2), `server/websockets/impl.py` (−1) | −7 de 8.993 (−0,078 pp) | −4 de 2.988 |
 | sanic | 9 | `worker/manager.py` (−4 linhas), `worker/process.py` (−2) | −6 de 8.993 (−0,067 pp) | −3 de 2.988 |
 | sanic | 6 | `worker/manager.py` (−4 linhas), `worker/process.py` (−2) | −6 de 8.993 (−0,067 pp) | −3 de 2.988 |
+| django | 9 | `db/backends/base/base.py` (+3 linhas), `core/files/storage/filesystem.py` (+2) | +5 de 57.768 (+0,009 pp) | +2 de 17.816 |
+| django | 3 | `core/files/storage/filesystem.py` (+2 linhas) | +2 de 44.485 (+0,004 pp) | 0 de 14.210 |
 
 No ansible, as janelas de 9, 6 e 3 meses passaram sem diferença. Os arquivos do guava ficam em
 `guava/src/com/google/common/`, nos pacotes `util/concurrent`, `cache`, `collect` e `hash`.
@@ -116,6 +119,14 @@ No sanic, a janela de 3 meses passou sem diferença, e os arquivos ficam em `san
 cobriu essas linhas a mais. Na primeira execução do sanic, foram as janelas restritas, nos mesmos
 arquivos.
 
+No django, as janelas de 12 e 6 meses passaram sem diferença, e os arquivos ficam em `django/`. A
+suíte roda em paralelo, um processo por CPU. As linhas 128 e 129 de `filesystem.py` são o
+tratamento de `FileExistsError` em `_save`, que escolhe outro nome quando um arquivo com o mesmo
+nome surge entre a escolha do nome e a criação (uma corrida entre threads). As linhas 607 a 609 de
+`base.py` ficam em `close_if_unusable_or_obsolete` e só rodam quando houve um erro na conexão
+desde o último commit, o que depende da ordem em que os testes chegam a cada processo. Nas duas
+janelas, foi a execução restrita que cobriu as linhas a mais.
+
 A coluna `status` continua `failed`, porque é o resultado da execução, e a coluna `cross_check`
 continua com as diferenças. O aceite fica na coluna `review` (`accepted`) de
 `coverage-batch-repositories.csv`. Os valores de cada janela são os da execução restrita.
@@ -125,9 +136,9 @@ Os demais resultados `failed` continuam sem decisão.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **44 de 44** (24 concluídos, 8 bloqueados, 12 com falha, 3 deles aceitos como válidos).
-- Resultados válidos: **27** (24 concluídos e 3 aceitos).
-- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 27 resultados válidos: mínimo -0,97, mediana 0,00, máximo 16,40.
+- Repositórios processados: **44 de 44** (24 concluídos, 8 bloqueados, 12 com falha, 4 deles aceitos como válidos).
+- Resultados válidos: **28** (24 concluídos e 4 aceitos).
+- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 28 resultados válidos: mínimo -0,97, mediana 0,02, máximo 16,40.
 <!-- generated:summary:end -->
 
 ## 4. Situação por repositório
@@ -166,7 +177,7 @@ Os demais resultados `failed` continuam sem decisão.
 | 29 | spring-projects/spring-batch | java | concluído | 788 / 222 | 75,80 | 75,24 | 2.761 | 30,4 |  |
 | 30 | ansible/ansible | python | falhou (aceito) | 588 / 105 | 48,74 | 47,83 | 6.838 | 88,1 | cross-check: 12: differences: lib/ansible/module_utils/basic.py: covered_lines is 8 |
 | 31 | apache/commons-math | java | falhou | 658 / 18 | 90,58 | 93,53 | 3.811 | 33,4 | cross-check: 12: differences: commons-math-legacy/src/main/java/org/apache/commons/ |
-| 32 | django/django | python | falhou | 907 / 188 | 79,23 | 83,65 | 19.953 | 83,4 | cross-check: 3: differences: django/core/files/storage/filesystem.py: covered_lines |
+| 32 | django/django | python | falhou (aceito) | 907 / 188 | 79,23 | 83,65 | 19.953 | 83,4 | cross-check: 3: differences: django/core/files/storage/filesystem.py: covered_lines |
 | 33 | FasterXML/jackson-databind | java | falhou | 577 / 113 | 83,76 | 85,17 | 7.555 | 115,4 | cross-check: 6: differences: src/main/java/tools/jackson/databind/type/MapLikeType. |
 | 34 | matplotlib/matplotlib | python | concluído | 154 / 61 | 77,83 | 77,78 | 10.261 | 89,7 |  |
 | 35 | jfree/jfreechart | java | concluído | 666 / 638 | 56,45 | 56,45 | 2.299 | 5,9 |  |
@@ -310,7 +321,7 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 
 ### 32. django/django
 
-Adjustment 1: the earlier run collected the suite with pytest, which Django does not use (300 modules failed to collect). The suite is the CI command, python -Wall tests/runtests.py -v2, on SQLite (tests/test_sqlite.py) and in parallel, one process per CPU, with tests/requirements/py3.txt and the project installed (no dependencies; the suite imports the repository copy). Django's runner writes no JUnit report, so the run uses settings that extend test_sqlite with a DiscoverRunner that also writes the totals of its result, as the tornado profile does with tornado's runner. The test processes are forks of the runner, so coverage.py measures each one in parallel and merges them before the report. The roots are explicit: production django (django/test, the testing framework of the package, is production; the discovery had taken it for tests), tests tests/. Without coverage the suite took 6.9 min in the container with 8 processes: 19953 tests, OK, 1540 skipped. Adjustment 2: the first restricted probe measured files outside its filter. tests/runtests.py sets COVERAGE_PROCESS_START to the project's tests/.coveragerc so that Django measures its own subprocesses, and the forked test processes restarted coverage with that configuration, without our scope. With patch = _exit, fork, subprocess (as in ansible), coverage.py hands its own configuration, scope included, to every child through COVERAGE_PROCESS_CONFIG, which takes precedence: the test processes and the subprocesses that Django's runner means to measure (django-admin in admin_scripts) are measured with the frozen configuration and the window's scope. **Parada em `cross-check`:** 3: differences: django/core/files/storage/filesystem.py: covered_lines is 133 and the full result gives 131; django/core/files/storage/filesystem.py: missed_lines is 4 and the full result gives 6; django/core/files/storage/filesystem.py: line_coverage is 0.970802919708 and the full result gives 0.956204379562; 9: differences: django/core/files/storage/filesystem.py: covered_lines is 133 and the full result gives 131; django/core/files/storage/filesystem.py: missed_lines is 4 and the full result gives 6; django/core/files/storage/filesystem.py: line_coverage is 0.970802919708 and the full result gives 0.956204379562 Rodadas de ajuste do ambiente: 2.
+Adjustment 1: the earlier run collected the suite with pytest, which Django does not use (300 modules failed to collect). The suite is the CI command, python -Wall tests/runtests.py -v2, on SQLite (tests/test_sqlite.py) and in parallel, one process per CPU, with tests/requirements/py3.txt and the project installed (no dependencies; the suite imports the repository copy). Django's runner writes no JUnit report, so the run uses settings that extend test_sqlite with a DiscoverRunner that also writes the totals of its result, as the tornado profile does with tornado's runner. The test processes are forks of the runner, so coverage.py measures each one in parallel and merges them before the report. The roots are explicit: production django (django/test, the testing framework of the package, is production; the discovery had taken it for tests), tests tests/. Without coverage the suite took 6.9 min in the container with 8 processes: 19953 tests, OK, 1540 skipped. Adjustment 2: the first restricted probe measured files outside its filter. tests/runtests.py sets COVERAGE_PROCESS_START to the project's tests/.coveragerc so that Django measures its own subprocesses, and the forked test processes restarted coverage with that configuration, without our scope. With patch = _exit, fork, subprocess (as in ansible), coverage.py hands its own configuration, scope included, to every child through COVERAGE_PROCESS_CONFIG, which takes precedence: the test processes and the subprocesses that Django's runner means to measure (django-admin in admin_scripts) are measured with the frozen configuration and the window's scope. **Parada em `cross-check`:** 3: differences: django/core/files/storage/filesystem.py: covered_lines is 133 and the full result gives 131; django/core/files/storage/filesystem.py: missed_lines is 4 and the full result gives 6; django/core/files/storage/filesystem.py: line_coverage is 0.970802919708 and the full result gives 0.956204379562; 9: differences: django/core/files/storage/filesystem.py: covered_lines is 133 and the full result gives 131; django/core/files/storage/filesystem.py: missed_lines is 4 and the full result gives 6; django/core/files/storage/filesystem.py: line_coverage is 0.970802919708 and the full result gives 0.956204379562 **Resultado aceito como válido** apesar da verificação cruzada (ver Seção 2.6). Rodadas de ajuste do ambiente: 2.
 
 ### 33. FasterXML/jackson-databind
 
