@@ -334,7 +334,7 @@ As linhas dos dois repositórios continuam em `coverage-batch-repositories.csv` 
 | 38 | sqlalchemy/sqlalchemy | python | falhou (aceito) | 258 / 115 | 84,34 | 83,91 | 28.168 | 83,2 | cross-check: 6: differences: lib/sqlalchemy/orm/identity.py: covered_branches is 35 |
 | 39 | google/closure-compiler | java | bloqueado (excluído da amostra) | — / — | — | — | — | 0,3 | mining: HistoryError: empty-production: no production file matches the project |
 | 40 | pandas-dev/pandas | python | bloqueado | — / — | — | — | — | 7,9 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
-| 41 | spring-projects/spring-security | java | bloqueado | — / — | — | — | — | 20,1 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
+| 41 | spring-projects/spring-security | java | bloqueado | — / — | — | — | — | 11,7 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
 | 42 | google/guava | java | falhou (aceito) | 611 / 218 | 91,46 | 91,71 | 1.723.117 | 121,5 | cross-check: 3: differences: guava/src/com/google/common/collect/MapMakerInternalMa |
 | 43 | spring-projects/spring-boot | java | bloqueado | — / — | — | — | — | 18,6 | mining: HistoryError: ambiguous-provenance: smoke-test/spring-boot-smoke-test- |
 | 44 | spring-projects/spring-framework | java | bloqueado | — / — | — | — | — | 14,6 | mining: HistoryError: ambiguous-provenance: spring-web/src/main/java/org/sprin |
@@ -505,7 +505,7 @@ Default configuration of the queue: discovered roots, default exclusions. Adjust
 
 ### 41. spring-projects/spring-security
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `qualify`:** FlowError: the baseline of java-general is failed-tool: the native command ended with 1 (reports unreadable: CoverageError)
+Default configuration of the queue: discovered roots, default exclusions. Machine: m7i.4xlarge on AWS, us-east-2c (16 vCPU, 62 GiB); its times are not comparable with those of the batch machine. Container memory bound: 48g (TCC_CONTAINER_MEMORY). **Parada em `qualify`:** FlowError: the baseline of java-general is failed-tool: the native command ended with 1 (reports unreadable: CoverageError)
 
 ### 42. google/guava
 
