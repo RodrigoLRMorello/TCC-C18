@@ -8,13 +8,30 @@
 //   window runs the same suite (the tests that fail in the isolated environment).
 // - tccResolve: resolves the compile and test classpaths of every project once, so that the image
 //   can be built with the dependencies of the anchor and the conditions run offline.
+//
+// The hooks go through gradle.beforeProject: builds that restrict cross-project access (such as
+// junit-framework, whose convention plugins forbid 'allprojects' from init scripts) accept them.
 
-allprojects {
-    tasks.register('tccResolve') {
+// The jacoco plugin of a build attaches its extension to a Test task when the plugin is applied, which
+// can come after the hook below has configured the task (mockito applies it from a convention plugin):
+// the extension is switched off again once the task graph is ready, when every task has it, so the
+// project's own agent (a second JaCoCo runtime, which fails at start) never reaches the test JVM.
+gradle.taskGraph.whenReady { graph ->
+    graph.allTasks.findAll { it instanceof Test }.each { Test test ->
+        def jacocoExtension = test.extensions.findByName('jacoco')
+        if (jacocoExtension != null) {
+            jacocoExtension.enabled = false
+        }
+    }
+}
+
+gradle.beforeProject { Project project ->
+    project.tasks.register('tccResolve') {
         doLast {
-            ['compileClasspath', 'testCompileClasspath', 'testRuntimeClasspath'].each { name ->
-                def configuration = configurations.findByName(name)
-                if (configuration != null && configuration.canBeResolved) {
+            // Every configuration that can be resolved is downloaded, including the ones of build logic
+            // (such as the JaCoCo agent that junit-framework's documentation tests use).
+            project.configurations.each { configuration ->
+                if (configuration.canBeResolved) {
                     try {
                         configuration.files
                     } catch (Exception ignored) {
@@ -24,10 +41,8 @@ allprojects {
             }
         }
     }
-}
 
-allprojects {
-    tasks.withType(Test).configureEach { Test test ->
+    project.tasks.withType(Test).configureEach { Test test ->
         def jacocoExtension = test.extensions.findByName('jacoco')
         if (jacocoExtension != null) {
             jacocoExtension.enabled = false
@@ -42,7 +57,32 @@ allprojects {
             if (includes != null && !includes.isEmpty()) {
                 options += ",includes=${includes}"
             }
-            test.jvmArgs("-javaagent:${agent}=${options}", '-XX:+EnableDynamicAgentLoading')
+            test.jvmArgs("-javaagent:${agent}=${options}")
+        }
+
+        // The test JVMs load native libraries (JNA, jansi) from java.io.tmpdir, and /tmp in the container
+        // does not allow execution: a folder of the repository copy is used instead.
+        def tmp = System.getenv('TCC_TMPDIR')
+        if (tmp != null) {
+            test.jvmArgs("-Djava.io.tmpdir=${tmp}", "-Djna.tmpdir=${tmp}", "-Djansi.tmpdir=${tmp}")
+        }
+
+        // Builds with their own JaCoCo wiring (junit-framework) add a second agent to the test JVM, which
+        // fails at start (duplicate class definition): every JaCoCo agent that is not ours is removed
+        // right before the test task forks.
+        if (out != null && agent != null) {
+            test.doFirst {
+                test.jvmArgumentProviders.removeAll { provider ->
+                    try {
+                        provider.asArguments.any { it.toString().contains('jacoco') && !it.toString().contains(agent) }
+                    } catch (Throwable ignored) {
+                        false // providers that do not expose their arguments (build-tool injections) stay
+                    }
+                }
+                test.jvmArgs = test.jvmArgs.findAll { arg ->
+                    !(arg.toString().contains('jacoco') && !arg.toString().contains(agent))
+                }
+            }
         }
 
         def deselected = System.getenv('TCC_DESELECTED')

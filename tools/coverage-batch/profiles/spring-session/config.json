@@ -21,10 +21,12 @@
     "excluded": []
   },
   "params": {
-    "base": "eclipse-temurin:25-jdk-noble"
+    "base": "eclipse-temurin:25-jdk-noble",
+    "gradle_options": "--max-workers=2 '-Dorg.gradle.jvmargs=-Xmx1536m -XX:MaxMetaspaceSize=512m -Dfile.encoding=UTF-8'",
+    "gradle_prefetch_options": "--max-workers=4"
   },
-  "notes": "Gradle multi-module build (spring-session-core, -data-redis, -jdbc, ...). Production roots discovered from the tree of the anchor. Tests that need Docker/Redis may fail in the isolated environment and are deselected. Adjustment 1: the build compiles with a Java 25 toolchain and the offline build cannot download one, so the image base has JDK 25 installed. The sample tests that need Postgres and Redis (Testcontainers) fail in the isolated environment and are deselected by class in every window. Failed at cross-check in the 12-month window: RedisIndexedSessionRepository.java has 80 covered lines in the restricted run and 72 in the view derived from full, the same kind of run-to-run variation seen in tornado (tests that depend on Redis timing). Not repeated, by rule.",
+  "notes": "Gradle multi-module build (spring-session-core, -data-redis, -jdbc, ...). Production roots discovered from the tree of the anchor. Tests that need Docker/Redis may fail in the isolated environment and are deselected. Adjustment 1: the build compiles with a Java 25 toolchain and the offline build cannot download one, so the image base has JDK 25 installed. The sample tests that need Postgres and Redis (Testcontainers) fail in the isolated environment and are deselected by class in every window. Adjustment 2: the first run measured only 19 tests (docs and one sample). The test tasks of spring-session-core, -jdbc and -data-redis failed before running: the project's own jacoco plugin needed org.jacoco.agent 0.8.14, which was not in the offline cache, and the Gradle driver accepted the exit code 1 of that failure as if tests had failed. Its cross-check difference (8 lines of cleanupExpiredSessions in RedisIndexedSessionRepository, a cleanup scheduled at the start of every minute) was not the problem; the incomplete suite was. The repository is measured again with the current Gradle template: the image resolves every configuration of every project (the agent included), the project's jacoco extension is switched off once the task graph is ready, and the driver fails a condition when a task fails for a reason other than failing tests. The project gives the Gradle daemon a 4 GB heap (org.gradle.jvmargs=-Xmx4g in gradle.properties), which with the test JVMs in parallel does not fit in the 5 GB of the container (the first try was stopped when the machine ran low on memory): the conditions run with at most 2 workers and a 1.5 GB daemon heap, set on the command line, which changes neither the tests nor the measurement.",
   "slug": "spring-session",
-  "adjust_rounds": 1,
+  "adjust_rounds": 2,
   "deselect_rounds": 1
 }

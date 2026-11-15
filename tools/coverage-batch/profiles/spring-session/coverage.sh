@@ -26,7 +26,11 @@ if [ -n "$filter" ] && grep -q "$(printf '\r')" "$filter"; then
 fi
 
 export HOME=/tmp
-export GRADLE_USER_HOME=/tmp/gradle-home
+# The Gradle user home lives in the copy of the repository: Gradle loads its native libraries from
+# a folder that allows execution (/tmp in the container does not), and the output folder is not
+# used because the artifacts must not hold it. The folder is removed when the driver ends.
+export GRADLE_USER_HOME="$repo/.tcc-gradle-home"
+trap 'rm -rf "$GRADLE_USER_HOME"' EXIT
 export GRADLE_RO_DEP_CACHE=/opt/gradle-home/caches
 mkdir -p "$GRADLE_USER_HOME/wrapper" "$output/junit" "$output/exec"
 if [ ! -d "$GRADLE_USER_HOME/wrapper/dists" ]; then
@@ -37,6 +41,8 @@ cd "$repo"
 export TCC_JACOCO_AGENT="$jacoco/jacocoagent.jar"
 export TCC_JACOCO_OUT="$output"
 export TCC_DESELECTED="$deselected"
+export TCC_TMPDIR="$GRADLE_USER_HOME/tmp"
+mkdir -p "$TCC_TMPDIR"
 export TCC_JACOCO_INCLUDES=""
 if [ -n "$filter" ]; then
     TCC_JACOCO_INCLUDES=$(paste -sd: "$filter")
@@ -47,13 +53,38 @@ else
 fi
 echo "deselected test classes: $(grep -c . "$deselected" 2>/dev/null || echo 0)"
 
+# The copy of the repository is exported without its Git folder, and some build tasks (the jar
+# manifests of junit-framework) ask Git for the revision: a throwaway repository is made in the copy.
+if [ ! -d "$repo/.git" ]; then
+    git init -q && git add -A && git -c user.email=tcc@local -c user.name=tcc commit -qm anchor >/dev/null 2>&1 || true
+fi
 status=0
-./gradlew --no-daemon --offline --continue --init-script /opt/coverage/tcc.gradle test \
-    || status=$?
+# The error output of Gradle is kept to read below why each failed task failed, and passed on after.
+gradle_errors=/tmp/gradle-stderr.log
+./gradlew --no-daemon -Dorg.gradle.unsafe.isolated-projects=false -Dorg.gradle.configuration-cache=false --offline --continue --init-script /opt/coverage/tcc.gradle --max-workers=2 '-Dorg.gradle.jvmargs=-Xmx1536m -XX:MaxMetaspaceSize=512m -Dfile.encoding=UTF-8' test \
+    2> "$gradle_errors" || status=$?
+cat "$gradle_errors" >&2
 # Gradle exits with 1 when tests fail; the adapter decides from the JUnit totals, so a failing suite
 # is reported there. Any other code is a real failure of the build.
 if [ "$status" -ne 0 ] && [ "$status" -ne 1 ]; then
     exit "$status"
+fi
+# Gradle also exits with 1 when a task fails for any other reason, and with --continue the other
+# projects still run. A test task that cannot start leaves neither test results nor execution data,
+# so the measurement would silently miss its project: in spring-session, the JaCoCo agent of the
+# project's own plugin could not be resolved offline, and the tests of three modules never ran. Only
+# two causes are accepted: failing tests, and no tests at all when every test class of a project is
+# deselected. Any other failed task (a test task that did not start, a compilation) is a failure.
+awk '/^Execution failed for task / {
+         task = $0
+         if ((getline cause) > 0 && cause !~ /^> (There were failing tests|No tests found for given includes)/) {
+             print task " " cause
+         }
+     }' "$gradle_errors" > /tmp/gradle-failed-tasks.txt
+if [ -s /tmp/gradle-failed-tasks.txt ]; then
+    echo "tasks that failed for a reason other than failing tests:" >&2
+    cat /tmp/gradle-failed-tasks.txt >&2
+    exit 3
 fi
 
 # One JUnit document for the adapter: the report of every test class of every project.

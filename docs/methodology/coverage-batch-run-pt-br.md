@@ -215,16 +215,18 @@ plugin jacoco do próprio projeto pedia o agente `org.jacoco.agent:0.8.14`, que 
 offline. Rodaram só 19 testes, da documentação e de um exemplo. A diferença da verificação cruzada
 (8 linhas de `cleanupExpiredSessions` em `RedisIndexedSessionRepository`, +0,275 pp) é a limpeza
 agendada para o início de cada minuto (`0 * * * * *`). Ela só roda quando um contexto de teste
-está aberto nessa hora. Com a suíte incompleta, porém, o resultado não vale. O repositório será
-medido de novo com o modelo Gradle atual, que desliga o jacoco do projeto e baixa todas as
-configurações na construção da imagem, e com a regra nova da Seção 2.5.
+está aberto nessa hora. Com a suíte incompleta, porém, o resultado não valia. Em 15/11/2026, o
+repositório foi medido de novo com o modelo Gradle atual, que desliga o jacoco do projeto e baixa
+todas as configurações na construção da imagem, e com a regra nova da Seção 2.5. Rodaram 830
+testes, sem falhas, e as cinco janelas passaram na verificação cruzada sem diferença: o resultado
+agora é `completed`.
 
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **44 de 44** (24 concluídos, 8 bloqueados, 12 com falha, 11 deles aceitos como válidos).
-- Resultados válidos: **35** (24 concluídos e 11 aceitos).
-- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 35 resultados válidos: mínimo -0,97, mediana 0,25, máximo 16,40.
+- Repositórios processados: **44 de 44** (25 concluídos, 8 bloqueados, 11 com falha, 11 deles aceitos como válidos).
+- Resultados válidos: **36** (25 concluídos e 11 aceitos).
+- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 36 resultados válidos: mínimo -7,56, mediana 0,25, máximo 16,40.
 <!-- generated:summary:end -->
 
 ## 4. Situação por repositório
@@ -236,7 +238,7 @@ configurações na construção da imagem, e com a regra nova da Seção 2.5.
 | 2 | nvbn/thefuck | python | bloqueado | — / — | — | — | 1.881 | 0,3 | qualify: CoverageError: no-probe-target: no file of the 3-month window is cover |
 | 3 | FasterXML/jackson-dataformat-xml | java | concluído | 61 / 28 | 78,17 | 77,68 | 678 | 2,8 |  |
 | 4 | encode/httpx | python | concluído | 23 / 2 | 99,49 | 100,00 | 1.414 | 2,3 |  |
-| 5 | spring-projects/spring-session | java | falhou | 118 / 14 | 20,36 | 27,94 | 19 | 15,5 | cross-check: 12: differences: spring-session-data-redis/src/main/java/org/springfra |
+| 5 | spring-projects/spring-session | java | concluído | 118 / 14 | 77,48 | 69,91 | 830 | 22,3 |  |
 | 6 | pallets/jinja | python | concluído | 25 / 23 | 90,73 | 90,67 | 911 | 1,8 |  |
 | 7 | google/gson | java | concluído | 96 / 32 | 92,44 | 93,97 | 4.864 | 6,7 |  |
 | 8 | pallets/werkzeug | python | concluído | 54 / 49 | 79,27 | 79,19 | 1.018 | 3,9 |  |
@@ -299,7 +301,7 @@ Python, plain package. Test dependencies pinned as in the project's requirements
 
 ### 5. spring-projects/spring-session
 
-Gradle multi-module build (spring-session-core, -data-redis, -jdbc, ...). Production roots discovered from the tree of the anchor. Tests that need Docker/Redis may fail in the isolated environment and are deselected. Adjustment 1: the build compiles with a Java 25 toolchain and the offline build cannot download one, so the image base has JDK 25 installed. The sample tests that need Postgres and Redis (Testcontainers) fail in the isolated environment and are deselected by class in every window. Failed at cross-check in the 12-month window: RedisIndexedSessionRepository.java has 80 covered lines in the restricted run and 72 in the view derived from full, the same kind of run-to-run variation seen in tornado (tests that depend on Redis timing). Not repeated, by rule. **Parada em `cross-check`:** 12: differences: spring-session-data-redis/src/main/java/org/springframework/session/data/redis/RedisIndexedSessionRepository.java: covered_lines is 80 and the full result gives 72; spring-session-data-redis/src/main/java/org/springframework/session/data/redis/RedisIndexedSessionRepository.java: missed_lines is 278 and the full result gives 286; spring-session-data-redis/src/main/java/org/springframework/session/data/redis/RedisIndexedSessionRepository.java: line_coverage is 0.223463687151 and the full result gives 0.201117318436 4 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`). Rodadas de ajuste do ambiente: 1.
+Gradle multi-module build (spring-session-core, -data-redis, -jdbc, ...). Production roots discovered from the tree of the anchor. Tests that need Docker/Redis may fail in the isolated environment and are deselected. Adjustment 1: the build compiles with a Java 25 toolchain and the offline build cannot download one, so the image base has JDK 25 installed. The sample tests that need Postgres and Redis (Testcontainers) fail in the isolated environment and are deselected by class in every window. Adjustment 2: the first run measured only 19 tests (docs and one sample). The test tasks of spring-session-core, -jdbc and -data-redis failed before running: the project's own jacoco plugin needed org.jacoco.agent 0.8.14, which was not in the offline cache, and the Gradle driver accepted the exit code 1 of that failure as if tests had failed. Its cross-check difference (8 lines of cleanupExpiredSessions in RedisIndexedSessionRepository, a cleanup scheduled at the start of every minute) was not the problem; the incomplete suite was. The repository is measured again with the current Gradle template: the image resolves every configuration of every project (the agent included), the project's jacoco extension is switched off once the task graph is ready, and the driver fails a condition when a task fails for a reason other than failing tests. The project gives the Gradle daemon a 4 GB heap (org.gradle.jvmargs=-Xmx4g in gradle.properties), which with the test JVMs in parallel does not fit in the 5 GB of the container (the first try was stopped when the machine ran low on memory): the conditions run with at most 2 workers and a 1.5 GB daemon heap, set on the command line, which changes neither the tests nor the measurement. 4 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`). Rodadas de ajuste do ambiente: 2.
 
 ### 6. pallets/jinja
 
