@@ -3,8 +3,7 @@
   "build": "python",
   "roots": {
     "production": [
-      "lib/sqlalchemy",
-      "test"
+      "lib/sqlalchemy"
     ],
     "tests": [
       "test"
@@ -14,8 +13,14 @@
     ],
     "excluded": []
   },
-  "params": {},
-  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "params": {
+    "install": "python -m pip install -q -U pip >/dev/null 2>&1 || true; pip install --no-cache-dir uv && DISABLE_SQLALCHEMY_CEXT=1 uv pip install --python /opt/venv/bin/python --no-cache --exclude-newer 2026-10-27T00:00:00Z '.[asyncio]' 'pytest>=7.0.0,<10' 'pytest-xdist!=3.3.0' && (pip uninstall -y -q pytest-cov uv || true) && pip list 2>/dev/null | grep -i -E '^(coverage|pytest|pytest-xdist|greenlet|typing.extensions|sqlalchemy) ' && python -c \"import coverage; assert coverage.__version__ == '7.16.1', coverage.__version__\"",
+    "pytest_options": "-o addopts= --strict-markers -n 4 --max-worker-restart=5 --db sqlite -m 'not memory_intensive and not mypy'",
+    "coverage_parallel": "True",
+    "coverage_patch": "patch = _exit, fork, subprocess"
+  },
+  "notes": "Adjustment 1: the first run used the default configuration of the queue and was stopped at the 30 min limit of a suite with 57% of the tests run (exit code 137 at 1800 s): it ran the suite in one process, and the discovery had taken test/ for production. Production is lib/sqlalchemy (test/conftest.py puts the lib folder of the copy first on sys.path, so the suite imports the repository copy); the suite is the command of the project's tox environments: pytest -n4 --max-worker-restart=5 --db sqlite -m \"not memory_intensive and not mypy\", the project's addopts cleared (-v would print every test). coverage.py follows the pytest-xdist workers (patch = _exit, fork, subprocess, parallel data files merged before the report), as in ansible. The project has no lock file: the test dependencies (pytest, pytest-xdist, the asyncio extra with greenlet) are resolved as of the day after the anchor (uv pip install --exclude-newer 2026-10-27), and the Cython extensions are not built (DISABLE_SQLALCHEMY_CEXT=1), since the suite imports the pure-Python modules of the copy.",
   "slug": "sqlalchemy",
-  "anchor": "7663f5c48a2b2bbad70d3d79a86ae098605bb315"
+  "anchor": "7663f5c48a2b2bbad70d3d79a86ae098605bb315",
+  "adjust_rounds": 1
 }

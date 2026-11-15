@@ -235,7 +235,7 @@ A linha do repositório continua em `coverage-batch-repositories.csv` como regis
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **44 de 44** (25 concluídos, 8 bloqueados, 11 com falha, 11 deles aceitos como válidos).
+- Repositórios processados: **44 de 44** (25 concluídos, 7 bloqueados, 12 com falha, 11 deles aceitos como válidos).
 - Excluídos da amostra: **1** (closure-compiler; ver Seção 2.7). A amostra fica com **43** repositórios.
 - Resultados válidos: **36** (25 concluídos e 11 aceitos).
 - Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 36 resultados válidos: mínimo -7,56, mediana 0,25, máximo 16,40.
@@ -283,7 +283,7 @@ A linha do repositório continua em `coverage-batch-repositories.csv` como regis
 | 35 | jfree/jfreechart | java | concluído | 666 / 638 | 56,45 | 56,45 | 2.299 | 5,9 |  |
 | 36 | keras-team/keras | python | concluído | 935 / 485 | 10,91 | 9,94 | 10 | 25,7 |  |
 | 37 | apache/maven | java | falhou (aceito) | 1957 / 409 | 60,18 | 65,30 | 2.761 | 78,7 | cross-check: 3: differences: impl/maven-di/src/main/java/org/apache/maven/di/impl/I |
-| 38 | sqlalchemy/sqlalchemy | python | bloqueado | — / — | — | — | — | 32,0 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
+| 38 | sqlalchemy/sqlalchemy | python | falhou | 258 / 115 | 84,34 | 83,91 | 28.168 | 83,2 | cross-check: 6: differences: lib/sqlalchemy/orm/identity.py: covered_branches is 35 |
 | 39 | google/closure-compiler | java | bloqueado (excluído da amostra) | — / — | — | — | — | 0,3 | mining: HistoryError: empty-production: no production file matches the project |
 | 40 | pandas-dev/pandas | python | bloqueado | — / — | — | — | — | 7,9 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 41 | spring-projects/spring-security | java | bloqueado | — / — | — | — | — | 20,1 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
@@ -445,7 +445,7 @@ Default configuration of the queue: discovered roots, default exclusions. Adjust
 
 ### 38. sqlalchemy/sqlalchemy
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 137
+Adjustment 1: the first run used the default configuration of the queue and was stopped at the 30 min limit of a suite with 57% of the tests run (exit code 137 at 1800 s): it ran the suite in one process, and the discovery had taken test/ for production. Production is lib/sqlalchemy (test/conftest.py puts the lib folder of the copy first on sys.path, so the suite imports the repository copy); the suite is the command of the project's tox environments: pytest -n4 --max-worker-restart=5 --db sqlite -m "not memory_intensive and not mypy", the project's addopts cleared (-v would print every test). coverage.py follows the pytest-xdist workers (patch = _exit, fork, subprocess, parallel data files merged before the report), as in ansible. The project has no lock file: the test dependencies (pytest, pytest-xdist, the asyncio extra with greenlet) are resolved as of the day after the anchor (uv pip install --exclude-newer 2026-10-27), and the Cython extensions are not built (DISABLE_SQLALCHEMY_CEXT=1), since the suite imports the pure-Python modules of the copy. **Parada em `cross-check`:** 6: differences: lib/sqlalchemy/orm/identity.py: covered_branches is 35 and the full result gives 34; lib/sqlalchemy/orm/identity.py: branch_coverage is 0.833333333333 and the full result gives 0.809523809524; lib/sqlalchemy/orm/loading.py: covered_lines is 637 and the full result gives 638; 9: differences: lib/sqlalchemy/orm/dependency.py: covered_branches is 295 and the full result gives 294; lib/sqlalchemy/orm/dependency.py: branch_coverage is 0.899390243902 and the full result gives 0.896341463415; lib/sqlalchemy/sql/base.py: covered_lines is 912 and the full result gives 914; 12: differences: lib/sqlalchemy/orm/loading.py: covered_lines is 637 and the full result gives 638; lib/sqlalchemy/orm/loading.py: missed_lines is 28 and the full result gives 27; lib/sqlalchemy/orm/loading.py: line_coverage is 0.957894736842 and the full result gives 0.959398496241 Rodadas de ajuste do ambiente: 1.
 
 ### 39. google/closure-compiler
 
