@@ -28,7 +28,7 @@ ADD --keep-git-dir=false https://github.com/junit-team/junit-framework.git#fa761
 RUN cd /tmp/anchor \
     && (git init -q && git add -A && git -c user.email=tcc@local -c user.name=tcc commit -qm anchor >/dev/null 2>&1 || true) \
     && GRADLE_USER_HOME=/opt/gradle-home ./gradlew --no-daemon -Dorg.gradle.unsafe.isolated-projects=false -Dorg.gradle.configuration-cache=false --continue \
-        --init-script /opt/coverage/tcc.gradle --max-workers=1 -Pkotlin.compiler.execution.strategy=in-process '-Dorg.gradle.jvmargs=-Xmx1536m -XX:MaxMetaspaceSize=1g' tccResolve testClasses \
+        --init-script /opt/coverage/tcc.gradle  tccResolve testClasses \
     && rm -rf /tmp/anchor \
     && chmod -R a+rX /opt/gradle-home
 

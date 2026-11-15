@@ -61,7 +61,7 @@ fi
 status=0
 # The error output of Gradle is kept to read below why each failed task failed, and passed on after.
 gradle_errors=/tmp/gradle-stderr.log
-./gradlew --no-daemon -Dorg.gradle.unsafe.isolated-projects=false -Dorg.gradle.configuration-cache=false --offline --continue --init-script /opt/coverage/tcc.gradle --max-workers=1 -Pkotlin.compiler.execution.strategy=in-process '-Dorg.gradle.jvmargs=-Xmx1536m -XX:MaxMetaspaceSize=1g' -x :documentation:test -x :platform-tooling-support-tests:test -Ddevelocity.internal.testdistribution.enabled=false -Ddevelocity.internal.testdistribution.writeTraceFile=false test \
+./gradlew --no-daemon -Dorg.gradle.unsafe.isolated-projects=false -Dorg.gradle.configuration-cache=false --offline --continue --init-script /opt/coverage/tcc.gradle -x :documentation:test -x :platform-tooling-support-tests:test -Ddevelocity.internal.testdistribution.enabled=false -Ddevelocity.internal.testdistribution.writeTraceFile=false test \
     2> "$gradle_errors" || status=$?
 cat "$gradle_errors" >&2
 # Gradle exits with 1 when tests fail; the adapter decides from the JUnit totals, so a failing suite
