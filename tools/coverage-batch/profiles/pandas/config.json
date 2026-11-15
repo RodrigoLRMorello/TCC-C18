@@ -15,12 +15,15 @@
     "excluded": []
   },
   "params": {
-    "install": "python -m pip install -q -U pip >/dev/null 2>&1 || true; pip install --no-cache-dir --group tests >/dev/null 2>&1 || true; pip install --no-cache-dir . || true; cd /opt/venv/lib/python3.12/site-packages && find pandas \\( -name '*.so' -o -name '_version_meson.py' \\) > /tmp/so-list.txt && tar -cf /opt/coverage/generated-compiled.tar -T /tmp/so-list.txt 2>/dev/null || true; cd /tmp/anchor; true",
-    "pre_run": "tar -xf /opt/coverage/generated-compiled.tar 2>/dev/null || true",
-    "test_paths": "pandas"
+    "install": "python -m pip install -q -U pip >/dev/null 2>&1 || true; pip install --no-cache-dir '.[test]' && python -c \"import coverage, pytest, xdist; assert coverage.__version__ == '7.16.1', coverage.__version__\" && cd /opt/venv/lib/python3.12/site-packages && find pandas \\( -name '*.so' -o -name '_version_meson.py' \\) > /tmp/so-list.txt && tar -cf /opt/coverage/generated-compiled.tar -T /tmp/so-list.txt && cd /tmp/anchor",
+    "pre_run": "tar -xf /opt/coverage/generated-compiled.tar",
+    "test_paths": "pandas",
+    "coverage_parallel": "True",
+    "coverage_patch": "patch = _exit, fork, subprocess",
+    "suite": "# As in the CI of pandas: the tests marked single_cpu run in one process, the others with pytest-xdist.\nrun_pytest /tmp/junit-parallel.xml pandas -n auto -m 'not single_cpu' \"$@\"\nrun_pytest /tmp/junit-single-cpu.xml pandas -m single_cpu \"$@\"\n# One JUnit document for the adapter, with the suite of each run.\npython - \"$output/junit/report.xml\" /tmp/junit-parallel.xml /tmp/junit-single-cpu.xml <<'PY'\nimport sys, xml.etree.ElementTree as ET\nmerged = ET.Element(\"testsuites\")\nfor path in sys.argv[2:]:\n    top = ET.parse(path).getroot()\n    merged.extend(top.findall(\"testsuite\") if top.tag == \"testsuites\" else [top])\nET.ElementTree(merged).write(sys.argv[1], encoding=\"utf-8\", xml_declaration=True)\nPY"
   },
-  "notes": "Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: pandas compiled extensions (pandas._libs.*) exist only in the installed package; kept at install, restored into the run copy before the measured run (same approach as spaCy). Adjustment 2: pandas/_version_meson.py is generated at build time (like the compiled extensions), so it is kept with them at install.",
+  "notes": "Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: pandas compiled extensions (pandas._libs.*) exist only in the installed package; kept at install, restored into the run copy before the measured run (same approach as spaCy). Adjustment 2: pandas/_version_meson.py is generated at build time (like the compiled extensions), so it is kept with them at install. Adjustment 3 (a third round, accepted on 2026-11-15 above the limit of two): pytest-xdist and the test extra the project declares ('.[test]': pytest and pytest-xdist) are installed, and every install step now stops the image build when it fails, instead of being ignored. The suite runs as in the CI of pandas: the tests marked single_cpu in one process and the others with pytest-xdist (-n auto), under coverage.py in parallel mode (patch = _exit, fork, subprocess, as in sqlalchemy), and the two JUnit reports are merged; in a single process the suite of more than 200,000 tests would not fit the 30 min limit. The optional dependencies are not installed, so the tests that need them are skipped by the suite itself.",
   "slug": "pandas",
   "anchor": "ecdb4258a39cdfc8ba70ce1aa3edda1615b1defc",
-  "adjust_rounds": 2
+  "adjust_rounds": 3
 }
