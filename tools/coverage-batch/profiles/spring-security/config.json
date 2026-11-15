@@ -72,8 +72,13 @@
     ],
     "excluded": []
   },
-  "params": {},
-  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "params": {
+    "gradle_prefetch_tasks": ":spring-security-javascript:npm_run_assemble",
+    "gradle_prebuilt": "javascript/build/dist",
+    "gradle_options": "-x :spring-security-javascript:npm_run_assemble"
+  },
+  "notes": "Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: the web module packs a JavaScript bundle (spring-security-webauthn.js) that the spring-security-javascript module builds with npm and esbuild, through a Node.js distribution the Gradle node plugin downloads; offline, the first baseline (on AWS) stopped before any test (no cached org.nodejs:node:24.21.0). The image builds the bundle with network (npm_run_assemble), keeps javascript/build/dist, and the driver puts it back in the copy before Gradle, which skips the npm tasks (-x :spring-security-javascript:npm_run_assemble). The bundle is not Java and not measured; no test is left out.",
   "slug": "spring-security",
-  "anchor": "69927a0e79cbbf99075172010db725287cc450e3"
+  "anchor": "69927a0e79cbbf99075172010db725287cc450e3",
+  "adjust_rounds": 1
 }

@@ -99,6 +99,9 @@ def render_profile(config: dict[str, Any]) -> Path:
         # Extra tasks and options of the Gradle prefetch (image build, with network).
         "GRADLE_PREFETCH_TASKS": "",
         "GRADLE_PREFETCH_OPTIONS": "",
+        # Paths of the source that those prefetch tasks build and the offline build cannot (the
+        # JavaScript bundle of spring-security, made by npm): kept in the image, put back before Gradle.
+        "GRADLE_PREBUILT": "",
         "INSTALL": (
             'python -m pip install -q -U pip >/dev/null 2>&1 || true; '
             'pip install --no-cache-dir --group tests >/dev/null 2>&1 || true; '
