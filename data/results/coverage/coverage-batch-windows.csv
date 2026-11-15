@@ -169,3 +169,8 @@ mockito/mockito,java,12,55,13875,3047,2729,89.5635,1079,912,84.5227,289.132438,o
 mockito/mockito,java,9,53,12557,2668,2377,89.093,1007,852,84.6077,300.758505,ok,completed
 mockito/mockito,java,6,29,8782,1741,1600,91.9012,677,599,88.4786,309.62702,ok,completed
 mockito/mockito,java,3,20,7041,1174,1126,95.9114,425,396,93.1765,291.997968,ok,completed
+django/django,python,full,907,165889,76969,60984,79.2319,22058,19354,87.7414,706.851272,n/a,completed
+django/django,python,12,323,130672,61084,49866,81.6351,18726,16531,88.2783,668.752354,ok,completed
+django/django,python,9,295,122773,57768,47940,82.9871,17816,15750,88.4037,641.959266,differences: django/core/files/storage/filesystem.py: covered_lines is 133 and the full result gives 131; django/core/files/storage/filesystem.py: missed_lines is 4 and the full result gives 6; django/core/files/storage/filesystem.py: line_coverage is 0.970802919708 and the full result gives 0.956204379562,completed
+django/django,python,6,248,108946,50871,42510,83.5643,16006,14238,88.9541,650.480071,ok,completed
+django/django,python,3,188,94961,44485,37212,83.6507,14210,12655,89.057,619.478498,differences: django/core/files/storage/filesystem.py: covered_lines is 133 and the full result gives 131; django/core/files/storage/filesystem.py: missed_lines is 4 and the full result gives 6; django/core/files/storage/filesystem.py: line_coverage is 0.970802919708 and the full result gives 0.956204379562,completed
