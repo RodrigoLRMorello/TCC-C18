@@ -21,9 +21,14 @@ COPY --chmod=644 tcc.gradle /opt/coverage/tcc.gradle
 RUN apt-get update -qq && apt-get install -y -qq openjdk-21-jdk-headless git >/dev/null && rm -rf /var/lib/apt/lists/*
 
 ADD --keep-git-dir=false https://github.com/spring-projects/spring-framework.git#62c0f6f59e6be8cd4f20046cceceb5b31f56f63c /tmp/anchor
+# Some dependencies are resolved only when a task runs (the Groovy and Kotlin compilers of a build),
+# never by tccResolve: a profile can name tasks that run here too (testClasses), with network.
+# The source comes without its Git folder, and some of those tasks (the jar manifests of
+# junit-framework) ask Git for the revision: a throwaway repository is made, as in the conditions.
 RUN cd /tmp/anchor \
+    && (git init -q && git add -A && git -c user.email=tcc@local -c user.name=tcc commit -qm anchor >/dev/null 2>&1 || true) \
     && GRADLE_USER_HOME=/opt/gradle-home ./gradlew --no-daemon -Dorg.gradle.unsafe.isolated-projects=false -Dorg.gradle.configuration-cache=false --continue \
-        --init-script /opt/coverage/tcc.gradle tccResolve \
+        --init-script /opt/coverage/tcc.gradle  tccResolve  \
     && rm -rf /tmp/anchor \
     && chmod -R a+rX /opt/gradle-home
 

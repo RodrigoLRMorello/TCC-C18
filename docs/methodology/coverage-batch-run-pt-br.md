@@ -337,7 +337,7 @@ As linhas dos dois repositórios continuam em `coverage-batch-repositories.csv` 
 | 41 | spring-projects/spring-security | java | bloqueado | — / — | — | — | — | 11,7 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
 | 42 | google/guava | java | falhou (aceito) | 611 / 218 | 91,46 | 91,71 | 1.723.117 | 121,5 | cross-check: 3: differences: guava/src/com/google/common/collect/MapMakerInternalMa |
 | 43 | spring-projects/spring-boot | java | bloqueado | — / — | — | — | — | 18,6 | mining: HistoryError: ambiguous-provenance: smoke-test/spring-boot-smoke-test- |
-| 44 | spring-projects/spring-framework | java | bloqueado | — / — | — | — | — | 14,6 | mining: HistoryError: ambiguous-provenance: spring-web/src/main/java/org/sprin |
+| 44 | spring-projects/spring-framework | java | bloqueado | — / — | — | — | — | 49,6 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
 <!-- generated:status:end -->
 
 ## 5. Observações por repositório
@@ -517,7 +517,7 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 
 ### 44. spring-projects/spring-framework
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `mining`:** HistoryError: ambiguous-provenance: spring-web/src/main/java/org/springframework/http/support/Netty4HeadersAdapter.java in 3d2befc84a89f8d8a3e3834358e5b8c883052f63 is as similar to spring-web/src/main/java/org/springframework/http/server/reactive/NettyHeadersAdapter.java as to spring-web/src/main/java/org/springframework/http/client/reactive/NettyHeadersAdapter.java
+Default configuration of the queue: discovered roots, default exclusions. Rerun with the amended tie rule: the mining passed (51 min). Adjustment 1: the first baseline ran only the tests of buildSrc (the build logic, not the product) and stopped on MultiReleaseJarPluginTests in 1.5 min; -x :buildSrc:test leaves them out (checked with --dry-run: every module test task stays in the plan), and the buildSrc class is dropped from the deselection list. Open: spring-core alone ran 5,340 tests offline with the agent, 7 of them failing on the synthetic members JaCoCo adds (tests that list declared methods); the full suite, with the build's own org.gradle.parallel=true and -Xmx2048m, exhausted the 7.7 GB of memory of the machine and was stopped, so the repository is not rerun yet. Machine: m7i.4xlarge on AWS, us-east-2c (16 vCPU, 62 GiB); its times are not comparable with those of the batch machine. Container memory bound: 48g (TCC_CONTAINER_MEMORY). **Parada em `qualify`:** FlowError: the baseline of java-general is failed-tool: the native command ended with 3 Rodadas de ajuste do ambiente: 1.
 <!-- generated:notes:end -->
 
 ## 6. Arquivos de dados
