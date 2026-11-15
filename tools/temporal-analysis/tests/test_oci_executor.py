@@ -1,10 +1,12 @@
 from __future__ import annotations
 
+import os
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 from typing import Any
+from unittest import mock
 
 TESTS_ROOT = Path(__file__).resolve().parent
 PACKAGE_ROOT = TESTS_ROOT.parent
@@ -14,6 +16,7 @@ sys.path.insert(0, str(TESTS_ROOT))
 from temporal_analysis.artifacts import ArtifactsRoot
 from temporal_analysis.json_documents import InvalidDocumentError
 from temporal_analysis.oci_executor import (
+    MEMORY_VARIABLE,
     DockerCli,
     DockerError,
     DockerResult,
@@ -106,7 +109,9 @@ class TestIsolation(ExecutorTestCase):
     def test_the_container_follows_section_5_of_the_plan(self) -> None:
         docker = FakeDocker()
 
-        execute(docker, self.request())
+        with mock.patch.dict(os.environ, clear=False):
+            os.environ.pop(MEMORY_VARIABLE, None)
+            execute(docker, self.request())
         create = docker.call("create")
 
         self.assertEqual(create[create.index("--user") + 1], "1000:1000")
@@ -126,6 +131,25 @@ class TestIsolation(ExecutorTestCase):
         self.assertEqual(
             environment, ["TZ=UTC", "LANG=C.UTF-8", "LC_ALL=C.UTF-8", "FIXTURE_MODE=run"]
         )
+
+    def test_a_machine_with_more_memory_raises_the_bound(self) -> None:
+        docker = FakeDocker()
+
+        with mock.patch.dict(os.environ, {MEMORY_VARIABLE: "12G"}):
+            execute(docker, self.request())
+        create = docker.call("create")
+
+        self.assertEqual(create[create.index("--memory") + 1], "12g")
+        self.assertEqual(create[create.index("--memory-swap") + 1], "12g")
+
+    def test_an_invalid_memory_bound_stops_before_any_container(self) -> None:
+        docker = FakeDocker()
+
+        with mock.patch.dict(os.environ, {MEMORY_VARIABLE: "a lot"}):
+            with self.assertRaises(DockerError):
+                execute(docker, self.request())
+
+        self.assertEqual(docker.calls, [])
 
     def test_only_the_workspace_the_output_and_the_filter_are_mounted(self) -> None:
         docker = FakeDocker()

@@ -40,7 +40,9 @@ from temporal_analysis.coverage_results import (  # noqa: E402
 )
 from temporal_analysis.document_rules import load_checked_document  # noqa: E402
 from temporal_analysis.git_history import GitRepository  # noqa: E402
-from temporal_analysis.oci_executor import DockerCli, image_digest, is_available  # noqa: E402
+from temporal_analysis.oci_executor import (  # noqa: E402
+    DEFAULT_MEMORY_LIMIT, DockerCli, image_digest, is_available, memory_limit,
+)
 from temporal_analysis.pilot_flow import (  # noqa: E402
     Environment, consolidate_coverage, coverage_dataset_rows, qualify_coverage, run_condition,
 )
@@ -148,6 +150,9 @@ def main(slug: str) -> int:
         "tool": "coverage.py" if config["build"] == "python" else "jacoco",
         "status": "blocked", "stop_stage": None, "stop_reason": None,
         "started_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        # The memory bound of the containers (TCC_CONTAINER_MEMORY on a larger machine), checked here
+        # so that an invalid value stops the run before the clone.
+        "container_memory": memory_limit(), "container_memory_default": DEFAULT_MEMORY_LIMIT,
     }
     stage = "disk"
     try:

@@ -57,6 +57,15 @@ def write_rows(path: Path, columns: list[str], rows: list[dict]) -> None:
         writer.writerows(rows)
 
 
+def notes(config: dict, summary: dict) -> str:
+    """The notes of the profile, plus the memory bound of the containers when it is not the default."""
+    text = config.get("notes", "")
+    memory = summary.get("container_memory")
+    if memory and memory != summary.get("container_memory_default"):
+        text = f"{text} Container memory bound: {memory} (TCC_CONTAINER_MEMORY).".strip()
+    return text
+
+
 def replace_repository(name: str, columns: list[str], repo_id: str, new_rows: list[dict]) -> None:
     path = DATA / name
     kept = [row for row in read_rows(path) if row["repo_id"] != repo_id]
@@ -95,7 +104,7 @@ def save(slug: str) -> dict:
         # A decision taken after the run (for example, a failed cross-check accepted as valid); the
         # status keeps the outcome of the run itself.
         "review": config.get("review", ""),
-        "notes": config.get("notes", ""),
+        "notes": notes(config, summary),
     }
     repository_row = {key: blank(repository_row.get(key)) for key in REPOSITORY_COLUMNS}
     replace_repository("coverage-batch-repositories.csv", REPOSITORY_COLUMNS, repo_id, [repository_row])

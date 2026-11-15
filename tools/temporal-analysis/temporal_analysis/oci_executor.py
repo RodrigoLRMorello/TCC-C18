@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import re
 import shutil
 import subprocess
@@ -25,7 +26,11 @@ TEMPORARY_MOUNT = "/tmp:rw,nosuid,size=1g"
 # own container (exit code 137) and the attempt fails, instead of exhausting the host: without a
 # bound, the kernel picks its victims among the desktop processes, which have the higher OOM scores,
 # and leaves the suite running. A suite that fits measures the same with or without the bound.
-MEMORY_LIMIT = "5g"
+# The default fits the 7.6 GB machine of the batch; a machine with more memory raises the bound with
+# TCC_CONTAINER_MEMORY (a docker size, such as 12g), read when each attempt starts.
+DEFAULT_MEMORY_LIMIT = "5g"
+MEMORY_VARIABLE = "TCC_CONTAINER_MEMORY"
+MEMORY_SIZE = re.compile(r"[1-9][0-9]*[kmg]")
 # No core files. Some suites crash a child process on purpose (pytest tests its fault handler), and
 # the core pattern of the host hands every dump to the host's collector, outside the container, where
 # the dumps pile up on the disk of the machine. A crash is still a crash: only the file is not written.
@@ -153,6 +158,16 @@ def image_digest(docker: Docker, reference: str) -> str:
     return digest
 
 
+def memory_limit() -> str:
+    """The memory bound of a container: TCC_CONTAINER_MEMORY when it is set, the default otherwise."""
+    value = os.environ.get(MEMORY_VARIABLE, "").strip().lower()
+    if not value:
+        return DEFAULT_MEMORY_LIMIT
+    if MEMORY_SIZE.fullmatch(value) is None:
+        raise DockerError(f"{MEMORY_VARIABLE} must be a docker size such as 12g, not {value!r}")
+    return value
+
+
 def container_is_active(docker: Docker, name: str) -> bool:
     """True while the container of an attempt is still running (plan, Section 4.4)."""
     result = docker(["inspect", "--format", "{{.State.Running}}", name])
@@ -162,6 +177,7 @@ def container_is_active(docker: Docker, name: str) -> bool:
 def execute(docker: Docker, request: ExecutionRequest) -> ExecutionOutcome:
     """Run the command of an attempt in an isolated container and collect its evidence."""
     argv = [_replace_tokens(argument) for argument in request.command["argv"]]
+    memory = memory_limit()
     request.output_folder.mkdir(parents=True, exist_ok=True)
     started = completed = None
     exit_code = None
@@ -171,7 +187,7 @@ def execute(docker: Docker, request: ExecutionRequest) -> ExecutionOutcome:
         # Section 5: the repository is a disposable copy, thrown away with this folder.
         repository = Path(workspace) / "repo"
         shutil.copytree(request.repository, repository)
-        creation = docker(_create_arguments(request, repository, argv))
+        creation = docker(_create_arguments(request, repository, argv, memory))
         if creation.exit_code != 0:
             raise DockerError(f"the container could not be created: {creation.stderr.strip()}")
         try:
@@ -221,7 +237,7 @@ def preserve_execution(
 
 
 def _create_arguments(
-    request: ExecutionRequest, repository: Path, argv: Sequence[str]
+    request: ExecutionRequest, repository: Path, argv: Sequence[str], memory: str
 ) -> list[str]:
     """The isolation required by Section 5, written as arguments of docker create."""
     environment, command = request.environment, request.command
@@ -242,8 +258,8 @@ def _create_arguments(
         # libraries create, fails on them. This private in-memory folder is discarded with the
         # container, is shared with nothing and is bounded, so it changes no result.
         "--tmpfs", TEMPORARY_MOUNT,
-        "--memory", MEMORY_LIMIT,
-        "--memory-swap", MEMORY_LIMIT,
+        "--memory", memory,
+        "--memory-swap", memory,
         "--ulimit", CORE_LIMIT,
         "--workdir", workdir,
         "--env", f"TZ={environment['timezone']}",

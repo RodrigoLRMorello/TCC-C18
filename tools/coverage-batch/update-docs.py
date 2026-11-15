@@ -24,12 +24,21 @@ def accepted(repo: dict) -> bool:
     return repo.get("review", "") == "accepted"
 
 
+def excluded(repo: dict) -> bool:
+    """A repository taken out of the sample afterwards (Section 2.7 of the document)."""
+    return repo.get("review", "") == "excluded"
+
+
 def valid(repo: dict) -> bool:
-    return repo["status"] == "completed" or accepted(repo)
+    return (repo["status"] == "completed" or accepted(repo)) and not excluded(repo)
 
 
 def status_label(repo: dict) -> str:
-    return f"{STATUS_PT[repo['status']]} (aceito)" if accepted(repo) else STATUS_PT[repo["status"]]
+    if accepted(repo):
+        return f"{STATUS_PT[repo['status']]} (aceito)"
+    if excluded(repo):
+        return f"{STATUS_PT[repo['status']]} (excluído da amostra)"
+    return STATUS_PT[repo["status"]]
 
 
 def read(name: str) -> list[dict]:
@@ -91,6 +100,11 @@ def summary_block() -> str:
         f"- Repositórios processados: **{done} de {len(order)}** "
         f"({counts['completed']} concluídos, {counts['blocked']} bloqueados, {failed}).",
     ]
+    out = [r for r in repositories if excluded(r)]
+    if out:
+        names = ", ".join(r["slug"] for r in out)
+        text.append(f"- Excluídos da amostra: **{len(out)}** ({names}; ver Seção 2.7). "
+                    f"A amostra fica com **{len(order) - len(out)}** repositórios.")
     if n_accepted:
         text.append(f"- Resultados válidos: **{len(usable)}** ({counts['completed']} concluídos e {n_accepted} aceitos).")
     if usable:
@@ -124,6 +138,8 @@ def notes_block() -> str:
             parts.append(f"**Parada em `{repo['stop_stage']}`:** {repo['stop_reason']}")
         if accepted(repo):
             parts.append("**Resultado aceito como válido** apesar da verificação cruzada (ver Seção 2.6).")
+        if excluded(repo):
+            parts.append("**Excluído da amostra** (ver Seção 2.7).")
         if repo["tests_deselected"] not in ("", "0"):
             parts.append(f"{repo['tests_deselected']} teste(s) ou classe(s) excluídos por falharem no ambiente isolado "
                          f"(ver `coverage-batch-deselected-tests.csv`).")

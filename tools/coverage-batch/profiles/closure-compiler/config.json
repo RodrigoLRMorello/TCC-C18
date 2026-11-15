@@ -21,5 +21,6 @@
   "params": {},
   "notes": "Default configuration of the queue: discovered roots, default exclusions. Build system not identified by the listing; treated as Maven and may block.",
   "slug": "closure-compiler",
-  "anchor": "d9148828a8cc98ab7ceb768c4a0d5dc35f97fbfd"
+  "anchor": "d9148828a8cc98ab7ceb768c4a0d5dc35f97fbfd",
+  "review": "excluded"
 }

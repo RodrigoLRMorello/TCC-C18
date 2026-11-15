@@ -60,7 +60,7 @@ continua. A contagem serve só para ordenar; as linhas por janela vêm da minera
 | Tempo | **30 minutos** por execução da suíte (`timeout_seconds` do perfil) |
 | Ajustes | Até **2 rodadas** de ajuste do ambiente (dependência, build, configuração) por repositório. Acima disso o repositório fica `blocked`, com a etapa e o motivo |
 | Repetição automática | Nenhuma. Uma condição que falha continua falhada |
-| Memória e disco | Um repositório por vez; ao fim, clone, imagem e cache são apagados e os artefatos nativos ficam compactados em `batch-raw/` (fora do repositório). A rodada para se o disco livre cair abaixo de 10 GB. Desde 14/11/2026, cada contêiner tem um teto de **5 GB** de memória, sem swap (`MEMORY_LIMIT` em `oci_executor.py`), a partir do celery. Uma suíte que passar do teto é encerrada dentro do contêiner (código 137) e a execução falha. Antes disso, um diagnóstico do celery sem teto esgotou a memória da máquina e a travou. Nos repositórios Java, a JVM calcula o heap padrão a partir do teto do contêiner, e não mais da memória da máquina. Os contêineres também não gravam core dumps (`--ulimit core=0`, `CORE_LIMIT`): algumas suítes derrubam processos de propósito, e cada dump ia parar no disco da máquina, fora do contêiner (1,8 GB nas rodadas de 13/11). Um processo que cai continua caindo; só o arquivo não é gravado |
+| Memória e disco | Um repositório por vez; ao fim, clone, imagem e cache são apagados e os artefatos nativos ficam compactados em `batch-raw/` (fora do repositório). A rodada para se o disco livre cair abaixo de 10 GB. Desde 14/11/2026, cada contêiner tem um teto de **5 GB** de memória, sem swap (`DEFAULT_MEMORY_LIMIT` em `oci_executor.py`). Desde 15/11/2026, uma máquina com mais memória aumenta o teto pela variável de ambiente `TCC_CONTAINER_MEMORY` (por exemplo, `12g`). Quando é diferente do padrão, o valor usado fica registrado nas observações do repositório, a partir do celery. Uma suíte que passar do teto é encerrada dentro do contêiner (código 137) e a execução falha. Antes disso, um diagnóstico do celery sem teto esgotou a memória da máquina e a travou. Nos repositórios Java, a JVM calcula o heap padrão a partir do teto do contêiner, e não mais da memória da máquina. Os contêineres também não gravam core dumps (`--ulimit core=0`, `CORE_LIMIT`): algumas suítes derrubam processos de propósito, e cada dump ia parar no disco da máquina, fora do contêiner (1,8 GB nas rodadas de 13/11). Um processo que cai continua caindo; só o arquivo não é gravado |
 
 ### 2.4. Desvios em relação à proposta do piloto
 
@@ -221,10 +221,22 @@ todas as configurações na construção da imagem, e com a regra nova da Seçã
 testes, sem falhas, e as cinco janelas passaram na verificação cruzada sem diferença: o resultado
 agora é `completed`.
 
+### 2.7. Repositórios excluídos da amostra
+
+Em 15/11/2026, foi decidido excluir o **google/closure-compiler** da amostra. O build do projeto é
+Bazel (`MODULE.bazel` e `BUILD.bazel`), e a pasta `maven/` só tem os poms de publicação, sem a
+configuração dos testes. O método cobre os builds Maven e Gradle no Java, e medir o
+closure-compiler exigiria um fluxo novo, com o JaCoCo integrado ao Bazel. A execução de 26/10/2026
+parou na mineração, porque não havia raiz de produção no layout esperado (`src/main/java`).
+
+A linha do repositório continua em `coverage-batch-repositories.csv` como registro, com
+`review = excluded`, e a amostra passa de 44 para 43 repositórios.
+
 ## 3. Resumo
 
 <!-- generated:summary:start -->
 - Repositórios processados: **44 de 44** (25 concluídos, 8 bloqueados, 11 com falha, 11 deles aceitos como válidos).
+- Excluídos da amostra: **1** (closure-compiler; ver Seção 2.7). A amostra fica com **43** repositórios.
 - Resultados válidos: **36** (25 concluídos e 11 aceitos).
 - Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 36 resultados válidos: mínimo -7,56, mediana 0,25, máximo 16,40.
 <!-- generated:summary:end -->
@@ -272,7 +284,7 @@ agora é `completed`.
 | 36 | keras-team/keras | python | concluído | 935 / 485 | 10,91 | 9,94 | 10 | 25,7 |  |
 | 37 | apache/maven | java | falhou (aceito) | 1957 / 409 | 60,18 | 65,30 | 2.761 | 78,7 | cross-check: 3: differences: impl/maven-di/src/main/java/org/apache/maven/di/impl/I |
 | 38 | sqlalchemy/sqlalchemy | python | bloqueado | — / — | — | — | — | 32,0 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
-| 39 | google/closure-compiler | java | bloqueado | — / — | — | — | — | 0,3 | mining: HistoryError: empty-production: no production file matches the project |
+| 39 | google/closure-compiler | java | bloqueado (excluído da amostra) | — / — | — | — | — | 0,3 | mining: HistoryError: empty-production: no production file matches the project |
 | 40 | pandas-dev/pandas | python | bloqueado | — / — | — | — | — | 7,9 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 41 | spring-projects/spring-security | java | bloqueado | — / — | — | — | — | 20,1 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
 | 42 | google/guava | java | falhou (aceito) | 611 / 218 | 91,46 | 91,71 | 1.723.117 | 121,5 | cross-check: 3: differences: guava/src/com/google/common/collect/MapMakerInternalMa |
@@ -437,7 +449,7 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 
 ### 39. google/closure-compiler
 
-Default configuration of the queue: discovered roots, default exclusions. Build system not identified by the listing; treated as Maven and may block. **Parada em `mining`:** HistoryError: empty-production: no production file matches the project profile
+Default configuration of the queue: discovered roots, default exclusions. Build system not identified by the listing; treated as Maven and may block. **Parada em `mining`:** HistoryError: empty-production: no production file matches the project profile **Excluído da amostra** (ver Seção 2.7).
 
 ### 40. pandas-dev/pandas
 
@@ -487,7 +499,7 @@ repositório de novo substitui as linhas dele.
 | `build_system` | `maven`, `gradle` ou `python` |
 | `tool`, `tool_version` | `jacoco 0.8.15` ou `coverage.py 7.16.1` |
 | `status` | `completed`, `blocked` (parou antes de medir) ou `failed` (mediu, mas a verificação cruzada reprovou) |
-| `review` | Decisão tomada depois da execução: `accepted` para um resultado `failed` considerado válido (Seção 2.6); vazio quando não há decisão |
+| `review` | Decisão tomada depois da execução: `accepted` para um resultado `failed` considerado válido (Seção 2.6), `excluded` para um repositório retirado da amostra (Seção 2.7); vazio quando não há decisão |
 | `stop_stage`, `stop_reason` | Etapa em que parou (`clone`, `mining`, `build`, `qualify`, `consolidate`, `run`, `cross-check`) e o motivo |
 | `anchor_sha`, `anchor_date_utc` | Commit âncora e sua data |
 | `first_parent_commits` | Commits na linha principal |
