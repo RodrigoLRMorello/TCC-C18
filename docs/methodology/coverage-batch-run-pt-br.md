@@ -91,6 +91,17 @@ só o spring-session foi afetado. No Maven, o código 1 também cobre as duas si
 resultado perdeu módulo. As únicas falhas, na guava e no maven, são do último módulo da build, que
 não tem testes, e acontecem depois de todos os testes.
 
+A cópia do repositório que cada condição mede é gerada com `git archive` na âncora. Esse comando
+deixa de fora os caminhos marcados `export-ignore` no `.gitattributes`, que um projeto usa para
+enxugar os seus pacotes de distribuição. O pandas marca assim os seus dados de teste (`*.csv`,
+`*.dta`, `*.html`, `*.json`, `*.xml`, a pasta `pandas/tests/io/parser/data` e outros), e a primeira
+execução na AWS, em 15/11/2026, teve centenas de testes reprovados por arquivo ausente. Desde
+então, a cópia desliga o `export-ignore` (por `$GIT_DIR/info/attributes`, que tem precedência sobre
+o `.gitattributes` da árvore) e traz todos os arquivos versionados. O `export-subst` continua
+aplicado. Os `.gitattributes` dos 44 repositórios, na âncora de cada um, foram conferidos: fora o
+pandas, só o ansible tem `export-ignore`, e apenas em `.github/`, que não tem código nem testes
+medidos. Os resultados já salvos não mudam.
+
 ### 2.6. Resultados aceitos apesar da verificação cruzada
 
 A verificação cruzada exige igualdade exata. Em suítes com código concorrente, ou que depende do

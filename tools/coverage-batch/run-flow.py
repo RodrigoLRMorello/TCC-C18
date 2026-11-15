@@ -85,6 +85,17 @@ def clone(config: dict, target: Path) -> None:
 
 
 def export_tree(clone_dir: Path, anchor: str, target: Path) -> None:
+    """Write the tree of the anchor into target, with every tracked file.
+
+    git archive leaves out the paths marked export-ignore in .gitattributes, which a project uses to
+    keep its release archives small: pandas marks its test data that way (*.csv, *.dta, *.html and
+    others), and its tests would fail on the missing files. $GIT_DIR/info/attributes takes precedence
+    over the attributes of the tree, so it switches export-ignore off for the copy; export-subst
+    (the version file of matplotlib and pytest) is applied as before.
+    """
+    info = clone_dir / ".git" / "info"
+    info.mkdir(parents=True, exist_ok=True)
+    (info / "attributes").write_text("* -export-ignore\n", encoding="utf-8")
     shutil.rmtree(target, ignore_errors=True)
     target.mkdir(parents=True)
     archive = subprocess.run(
