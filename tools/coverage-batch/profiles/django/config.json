@@ -6,7 +6,6 @@
       "django"
     ],
     "tests": [
-      "django/test",
       "tests"
     ],
     "exclude": [
@@ -14,8 +13,16 @@
     ],
     "excluded": []
   },
-  "params": {},
-  "notes": "Default configuration of the queue: discovered roots, default exclusions.",
+  "params": {
+    "install": "python -m pip install -q -U pip >/dev/null 2>&1 || true; pip install --no-cache-dir -r tests/requirements/py3.txt && pip install --no-cache-dir --no-deps . && python -c \"import coverage; assert coverage.__version__ == '7.16.1', coverage.__version__\"",
+    "pre_run": "mkdir -p /tmp/tcc\ncat > /tmp/tcc/tcc_django_runner.py <<'PY'\n\"\"\"Django's own DiscoverRunner, which also writes the JUnit totals the coverage adapter reads.\"\"\"\nimport os\nfrom xml.etree import ElementTree\n\nfrom django.test.runner import DiscoverRunner\n\n\nclass JUnitTotalsRunner(DiscoverRunner):\n    def run_suite(self, suite, **kwargs):\n        result = super().run_suite(suite, **kwargs)\n        totals = ElementTree.Element(\n            \"testsuite\",\n            name=\"django.tests.runtests\",\n            tests=str(result.testsRun),\n            failures=str(len(result.failures) + len(result.unexpectedSuccesses)),\n            errors=str(len(result.errors)),\n            skipped=str(len(result.skipped) + len(result.expectedFailures)),\n        )\n        ElementTree.ElementTree(totals).write(os.environ[\"TCC_JUNIT\"], encoding=\"utf-8\", xml_declaration=True)\n        return result\nPY\ncat > /tmp/tcc/tcc_settings.py <<'PY'\n# The settings the CI runs with (tests/test_sqlite.py), with the runner that writes the JUnit totals.\nfrom test_sqlite import *  # noqa: F401,F403\n\nTEST_RUNNER = \"tcc_django_runner.JUnitTotalsRunner\"\nPY\nexport TCC_JUNIT=\"$output/junit/report.xml\"",
+    "pythonpath_extra": ":/tmp/tcc",
+    "suite": "code=0\npython -Wall -m coverage run --rcfile=\"$rcfile\" \"$scope_option\" tests/runtests.py -v2 --settings=tcc_settings || code=$?\nif [ \"$code\" -ne 0 ] && [ \"$code\" -ne 1 ]; then exit \"$code\"; fi\nif [ \"$code\" -eq 1 ]; then status=1; fi",
+    "coverage_parallel": "True",
+    "coverage_patch": "patch = _exit, fork"
+  },
+  "notes": "Adjustment 1: the earlier run collected the suite with pytest, which Django does not use (300 modules failed to collect). The suite is the CI command, python -Wall tests/runtests.py -v2, on SQLite (tests/test_sqlite.py) and in parallel, one process per CPU, with tests/requirements/py3.txt and the project installed (no dependencies; the suite imports the repository copy). Django's runner writes no JUnit report, so the run uses settings that extend test_sqlite with a DiscoverRunner that also writes the totals of its result, as the tornado profile does with tornado's runner. The test processes are forks of the runner, so coverage.py measures each one in parallel (patch = _exit, fork) and merges them before the report; other subprocesses stay unmeasured, as in every repository. The roots are explicit: production django (django/test, the testing framework of the package, is production; the discovery had taken it for tests), tests tests/. Without coverage the suite took 6.9 min in the container with 8 processes: 19953 tests, OK, 1540 skipped.",
   "slug": "django",
-  "anchor": "45fe4636d8d147b87040170a6cee4ab036ed2324"
+  "anchor": "45fe4636d8d147b87040170a6cee4ab036ed2324",
+  "adjust_rounds": 1
 }

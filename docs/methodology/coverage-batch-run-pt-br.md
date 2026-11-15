@@ -166,7 +166,7 @@ Os demais resultados `failed` continuam sem decisão.
 | 29 | spring-projects/spring-batch | java | concluído | 788 / 222 | 75,80 | 75,24 | 2.761 | 30,4 |  |
 | 30 | ansible/ansible | python | falhou (aceito) | 588 / 105 | 48,74 | 47,83 | 6.838 | 88,1 | cross-check: 12: differences: lib/ansible/module_utils/basic.py: covered_lines is 8 |
 | 31 | apache/commons-math | java | falhou | 658 / 18 | 90,58 | 93,53 | 3.811 | 33,4 | cross-check: 12: differences: commons-math-legacy/src/main/java/org/apache/commons/ |
-| 32 | django/django | python | bloqueado | — / — | — | — | 300 | 9,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
+| 32 | django/django | python | bloqueado | — / — | — | — | 39.906 | 29,7 | qualify: FlowError: the restricted probe of python-general is invalid: files ou |
 | 33 | FasterXML/jackson-databind | java | falhou | 577 / 113 | 83,76 | 85,17 | 7.555 | 115,4 | cross-check: 6: differences: src/main/java/tools/jackson/databind/type/MapLikeType. |
 | 34 | matplotlib/matplotlib | python | concluído | 154 / 61 | 77,83 | 77,78 | 10.261 | 89,7 |  |
 | 35 | jfree/jfreechart | java | concluído | 666 / 638 | 56,45 | 56,45 | 2.299 | 5,9 |  |
@@ -310,7 +310,7 @@ Default configuration of the queue: discovered roots, default exclusions. **Para
 
 ### 32. django/django
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 2
+Adjustment 1: the earlier run collected the suite with pytest, which Django does not use (300 modules failed to collect). The suite is the CI command, python -Wall tests/runtests.py -v2, on SQLite (tests/test_sqlite.py) and in parallel, one process per CPU, with tests/requirements/py3.txt and the project installed (no dependencies; the suite imports the repository copy). Django's runner writes no JUnit report, so the run uses settings that extend test_sqlite with a DiscoverRunner that also writes the totals of its result, as the tornado profile does with tornado's runner. The test processes are forks of the runner, so coverage.py measures each one in parallel (patch = _exit, fork) and merges them before the report; other subprocesses stay unmeasured, as in every repository. The roots are explicit: production django (django/test, the testing framework of the package, is production; the discovery had taken it for tests), tests tests/. Without coverage the suite took 6.9 min in the container with 8 processes: 19953 tests, OK, 1540 skipped. **Parada em `qualify`:** FlowError: the restricted probe of python-general is invalid: files outside the filter were measured: ['django/__init__.py', 'django/__main__.py', 'django/apps/__init__.py'] Rodadas de ajuste do ambiente: 1.
 
 ### 33. FasterXML/jackson-databind
 

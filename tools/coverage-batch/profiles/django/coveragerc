@@ -6,16 +6,17 @@
 [run]
 branch = True
 relative_files = True
-parallel = False
+parallel = True
+patch = _exit, fork
 cover_pylib = False
 omit =
-    django/test/*
     tests/*
 
 [report]
 exclude_lines =
     [#]\s*(pragma|PRAGMA)[:\s]?\s*(no|NO)\s*(cover|COVER)
 skip_empty = False
+
 
 [json]
 pretty_print = True
