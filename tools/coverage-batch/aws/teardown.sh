@@ -5,7 +5,7 @@
 #
 #     aws/teardown.sh
 set -eu
-region=${TCC_AWS_REGION:-us-east-1}
+region=${TCC_AWS_REGION:-us-east-2}
 name=tcc-c18-coverage
 key="$HOME/.ssh/tcc-c18-aws"
 ec2() { aws --region "$region" --output text ec2 "$@"; }

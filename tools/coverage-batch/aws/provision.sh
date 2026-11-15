@@ -4,13 +4,13 @@
 #
 #     aws/provision.sh
 #
-# Optional environment: TCC_AWS_REGION (us-east-1), TCC_AWS_INSTANCE_TYPE (m7i.4xlarge),
+# Optional environment: TCC_AWS_REGION (us-east-2, the only region the account allows), TCC_AWS_INSTANCE_TYPE (m7i.4xlarge),
 # TCC_AWS_VOLUME_GB (150). The machine is Ubuntu 24.04 (the release of the batch machine), on demand,
 # with a gp3 root volume that is deleted with it. Only SSH is open, and only to the current public
 # address of this machine. Stops without creating anything when a machine of the batch already
 # exists or when the vCPU quota of the account is too small. aws/teardown.sh removes everything.
 set -eu
-region=${TCC_AWS_REGION:-us-east-1}
+region=${TCC_AWS_REGION:-us-east-2}
 type=${TCC_AWS_INSTANCE_TYPE:-m7i.4xlarge}
 volume=${TCC_AWS_VOLUME_GB:-150}
 name=tcc-c18-coverage
@@ -82,6 +82,10 @@ instance=$(ec2 run-instances --image-id "$image" --instance-type "$type" --key-n
 echo "instance $instance: waiting until it runs"
 ec2 wait instance-running --instance-ids "$instance"
 ip=$(ec2 describe-instances --instance-ids "$instance" --query 'Reservations[0].Instances[0].PublicIpAddress')
+if [ "$ip" = "None" ]; then
+    echo "the machine $instance has no public address (subnet without auto-assign); it is billed: run aws/teardown.sh"
+    exit 1
+fi
 
 config="$HOME/.ssh/config"
 touch "$config"

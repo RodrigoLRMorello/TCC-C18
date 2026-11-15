@@ -7,11 +7,16 @@ batch machine, and remove everything at the end.
 
 | | |
 |---|---|
-| Machine | `m7i.4xlarge` (16 vCPU, 64 GiB), on demand, `us-east-1` |
+| Machine | `m7i.4xlarge` (16 vCPU, 64 GiB), on demand, `us-east-2` (the only region the organization policy of the account allows) |
 | System | Ubuntu 24.04, the release of the batch machine |
 | Disk | 150 GB gp3, deleted with the machine |
 | Access | SSH only, from the public address of the local machine, alias `tcc-aws` |
 | Container memory | `TCC_CONTAINER_MEMORY=48g` (the default of 5g fits the batch machine) |
+
+The account must be on the paid plan: an account on the free plan launches only the free-tier
+types (at most 2 vCPU and 8 GiB, no more than the batch machine), and `run-instances` refuses the
+others with `InvalidParameterCombination`. The organization policy of the account denies EC2 in
+every region but `us-east-2`.
 
 ## Sequence
 
