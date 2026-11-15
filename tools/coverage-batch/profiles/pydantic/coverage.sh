@@ -73,7 +73,7 @@ run_pytest() {
     shift
     code=0
     coverage run --rcfile="$rcfile" "$scope_option" \
-        -m pytest -q -p no:cacheprovider --junit-xml="$junit" --parallel-threads 1 "$@" || code=$?
+        -m pytest -q -p no:cacheprovider --junit-xml="$junit" --parallel-threads 1 --ignore=tests/pydantic_core/test_docstrings.py "$@" || code=$?
     if [ "$code" -ne 0 ] && [ "$code" -ne 1 ]; then
         exit "$code"
     fi

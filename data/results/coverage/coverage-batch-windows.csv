@@ -174,3 +174,8 @@ django/django,python,12,323,130672,61084,49866,81.6351,18726,16531,88.2783,668.7
 django/django,python,9,295,122773,57768,47940,82.9871,17816,15750,88.4037,641.959266,differences: django/core/files/storage/filesystem.py: covered_lines is 133 and the full result gives 131; django/core/files/storage/filesystem.py: missed_lines is 4 and the full result gives 6; django/core/files/storage/filesystem.py: line_coverage is 0.970802919708 and the full result gives 0.956204379562,completed
 django/django,python,6,248,108946,50871,42510,83.5643,16006,14238,88.9541,650.480071,ok,completed
 django/django,python,3,188,94961,44485,37212,83.6507,14210,12655,89.057,619.478498,differences: django/core/files/storage/filesystem.py: covered_lines is 133 and the full result gives 131; django/core/files/storage/filesystem.py: missed_lines is 4 and the full result gives 6; django/core/files/storage/filesystem.py: line_coverage is 0.970802919708 and the full result gives 0.956204379562,completed
+pydantic/pydantic,python,full,105,46715,17904,12409,69.3085,6292,3775,59.9968,151.78681,n/a,completed
+pydantic/pydantic,python,12,64,37571,13427,10785,80.3232,5096,3617,70.9772,147.553536,ok,completed
+pydantic/pydantic,python,9,60,35606,12602,10496,83.2884,4854,3558,73.3004,146.045288,ok,completed
+pydantic/pydantic,python,6,48,33122,11489,9909,86.2477,4378,3397,77.5925,149.44179,ok,completed
+pydantic/pydantic,python,3,44,31631,11015,9441,85.7104,4218,3245,76.9322,149.603292,ok,completed

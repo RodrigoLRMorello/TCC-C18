@@ -125,9 +125,9 @@ Os demais resultados `failed` continuam sem decisão.
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **44 de 44** (23 concluídos, 9 bloqueados, 12 com falha, 3 deles aceitos como válidos).
-- Resultados válidos: **26** (23 concluídos e 3 aceitos).
-- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 26 resultados válidos: mínimo -0,97, mediana 0,00, máximo 7,85.
+- Repositórios processados: **44 de 44** (24 concluídos, 8 bloqueados, 12 com falha, 3 deles aceitos como válidos).
+- Resultados válidos: **27** (24 concluídos e 3 aceitos).
+- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 27 resultados válidos: mínimo -0,97, mediana 0,00, máximo 16,40.
 <!-- generated:summary:end -->
 
 ## 4. Situação por repositório
@@ -160,7 +160,7 @@ Os demais resultados `failed` continuam sem decisão.
 | 23 | apache/commons-compress | java | falhou | 425 / 66 | 87,76 | 90,91 | 3.460 | 9,3 | cross-check: 3: differences: src/main/java/org/apache/commons/compress/archivers/se |
 | 24 | celery/celery | python | concluído | 161 / 84 | 91,53 | 92,90 | 33.011 | 29,4 |  |
 | 25 | junit-team/junit-framework | java | bloqueado | — / — | — | — | — | 16,3 | qualify: FlowError: the baseline of java-general is invalid: <testsuites> has n |
-| 26 | pydantic/pydantic | python | bloqueado | — / — | — | — | 4 | 0,7 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
+| 26 | pydantic/pydantic | python | concluído | 105 / 44 | 69,31 | 85,71 | 13.509 | 17,8 |  |
 | 27 | apache/commons-lang | java | falhou | 264 / 186 | 76,72 | 76,43 | 36.067 | 9,8 | cross-check: 3: differences: src/main/java/org/apache/commons/lang3/concurrent/Memo |
 | 28 | explosion/spaCy | python | concluído | 519 / 8 | 77,35 | 77,11 | 4.876 | 46,6 |  |
 | 29 | spring-projects/spring-batch | java | concluído | 788 / 222 | 75,80 | 75,24 | 2.761 | 30,4 |  |
@@ -286,7 +286,7 @@ Gradle build (Kotlin DSL, multi-module). Build logic under gradle/ and the tooli
 
 ### 26. pydantic/pydantic
 
-Adjustment 1 (earlier run): roots set by hand (production pydantic, tests tests/) and the suite limited to tests/; the baseline stopped at collection because the marker thread_unsafe, which the pytest-run-parallel plugin registers, was unknown. Adjustment 2: the test environment is the one of the CI test job, uv sync --all-packages --group testing-extra --all-extras: the packages of uv.lock are exported and installed as they are (pytest-run-parallel among them), except coverage and pytest-cov (the measuring tool stays the pinned coverage.py), and pydantic-core is built from the tree of the anchor, which has changes after its 2.50.0 release, with the profile that the CI's editable install uses (dev), with Rust stable (1.100.0) installed for the build and removed afterwards. The suite is make test: the project's pytest options (benchmarks disabled) with --parallel-threads 1, over tests/ (pydantic and pydantic_core tests). Without coverage it took 1.3 min in the container: 13056 passed, 484 skipped by the project's own conditions, 37 xfailed, no failure. **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 2 Rodadas de ajuste do ambiente: 2.
+Adjustment 1 (earlier run): roots set by hand (production pydantic, tests tests/) and the suite limited to tests/; the baseline stopped at collection because the marker thread_unsafe, which the pytest-run-parallel plugin registers, was unknown. Adjustment 2: the test environment is the one of the CI test job, uv sync --all-packages --group testing-extra --all-extras: the packages of uv.lock are exported and installed as they are (pytest-run-parallel among them), except coverage and pytest-cov (the measuring tool stays the pinned coverage.py), and pydantic-core is built from the tree of the anchor, which has changes after its 2.50.0 release, with the profile that the CI's editable install uses (dev), with Rust stable (1.100.0) installed for the build and removed afterwards. The suite is make test: the project's pytest options (benchmarks disabled) with --parallel-threads 1, over tests/ (pydantic and pydantic_core tests). Without coverage it took 1.3 min in the container: 13056 passed, 484 skipped by the project's own conditions, 37 xfailed, no failure. Adjustment 3: tests/pydantic_core is a symbolic link to ../pydantic-core/tests, and the executor copies the repository for each run following the links, so the copy holds a plain folder. tests/pydantic_core/test_docstrings.py finds the sources of pydantic-core through Path(__file__).resolve(), which no longer leads there, and fails at collection. It is ignored (--ignore), as the CI itself does in its pydantic-core build jobs: it runs the 67 docstring examples of pydantic_core/core_schema.py, which test pydantic-core, not the production code of pydantic. On a copy with the links followed, the rest of the suite passes: 12989 passed, 37 xfailed. Rodadas de ajuste do ambiente: 3.
 
 ### 27. apache/commons-lang
 
