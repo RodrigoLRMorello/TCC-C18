@@ -64,11 +64,12 @@
     "excluded": []
   },
   "params": {
-    "gradle_options": "-x :buildSrc:test"
+    "gradle_options": "-x :buildSrc:test",
+    "gradle_prefetch_tasks": "testClasses"
   },
-  "notes": "Default configuration of the queue: discovered roots, default exclusions. Rerun with the amended tie rule: the mining passed (51 min). Adjustment 1: the first baseline ran only the tests of buildSrc (the build logic, not the product) and stopped on MultiReleaseJarPluginTests in 1.5 min; -x :buildSrc:test leaves them out (checked with --dry-run: every module test task stays in the plan), and the buildSrc class is dropped from the deselection list. Open: spring-core alone ran 5,340 tests offline with the agent, 7 of them failing on the synthetic members JaCoCo adds (tests that list declared methods); the full suite, with the build's own org.gradle.parallel=true and -Xmx2048m, exhausted the 7.7 GB of memory of the machine and was stopped, so the repository is not rerun yet.",
+  "notes": "Default configuration of the queue: discovered roots, default exclusions. Rerun with the amended tie rule: the mining passed (51 min). Adjustment 1: the first baseline ran only the tests of buildSrc (the build logic, not the product) and stopped on MultiReleaseJarPluginTests in 1.5 min; -x :buildSrc:test leaves them out (checked with --dry-run: every module test task stays in the plan), and the buildSrc class is dropped from the deselection list. Open: spring-core alone ran 5,340 tests offline with the agent, 7 of them failing on the synthetic members JaCoCo adds (tests that list declared methods); the full suite, with the build's own org.gradle.parallel=true and -Xmx2048m, exhausted the 7.7 GB of memory of the machine and was stopped, so the repository is not rerun yet. First run on AWS (2026-11-15, 16 vCPU, 48g): the mining took 42 min and the whole baseline about 5 min. Adjustment 2: :spring-aspects:compileAspectj resolves aspectjtools through a configuration created only when it runs, which tccResolve cannot see, so it failed offline and the driver stopped the run (Section 2.5); the image compiles every test source set (testClasses) with network, as in junit-framework and mockito. Deselect round 2: every other test task ran in that baseline, and 9 tests of 6 classes failed, all of them on reflection that the synthetic members of JaCoCo change (getDeclaredMethods, the order of getDeclaredConstructors, the choice among setters); the JUnit reports were not kept because the driver stopped first, so the classes were taken from the Gradle output and deselected by hand, as deselect.py would, which saves a second mining of 42 min.",
   "slug": "spring-framework",
   "anchor": "62c0f6f59e6be8cd4f20046cceceb5b31f56f63c",
-  "deselect_rounds": 1,
-  "adjust_rounds": 1
+  "deselect_rounds": 2,
+  "adjust_rounds": 2
 }
