@@ -3,7 +3,7 @@
 # distribution (wrapper) and the dependencies of the anchor are fetched once here, through the
 # project's own wrapper, so that every condition runs offline (--offline) with a read-only
 # dependency cache.
-FROM eclipse-temurin@sha256:95e350ad1eb738f943e141640f7e3d797e483359a3b33c3864255bfd1ad71f8a
+FROM eclipse-temurin@sha256:80f67fb3d6f76e2d817d98a4cc2a9cf05f054d4e6adc5e2144bde671d722e63f
 
 RUN (getent group 1000 >/dev/null || groupadd --gid 1000 runner) \
     && (getent passwd 1000 >/dev/null || useradd --uid 1000 --gid 1000 --no-create-home --shell /usr/sbin/nologin runner)
@@ -21,9 +21,14 @@ COPY --chmod=644 tcc.gradle /opt/coverage/tcc.gradle
 RUN apt-get update -qq && apt-get install -y -qq openjdk-21-jdk-headless git >/dev/null && rm -rf /var/lib/apt/lists/*
 
 ADD --keep-git-dir=false https://github.com/junit-team/junit-framework.git#fa76160671d042909c6cad7ff574233fe170594c /tmp/anchor
+# Some dependencies are resolved only when a task runs (the Groovy and Kotlin compilers of a build),
+# never by tccResolve: a profile can name tasks that run here too (testClasses), with network.
+# The source comes without its Git folder, and some of those tasks (the jar manifests of
+# junit-framework) ask Git for the revision: a throwaway repository is made, as in the conditions.
 RUN cd /tmp/anchor \
+    && (git init -q && git add -A && git -c user.email=tcc@local -c user.name=tcc commit -qm anchor >/dev/null 2>&1 || true) \
     && GRADLE_USER_HOME=/opt/gradle-home ./gradlew --no-daemon -Dorg.gradle.unsafe.isolated-projects=false -Dorg.gradle.configuration-cache=false --continue \
-        --init-script /opt/coverage/tcc.gradle tccResolve \
+        --init-script /opt/coverage/tcc.gradle --max-workers=1 -Pkotlin.compiler.execution.strategy=in-process '-Dorg.gradle.jvmargs=-Xmx1536m -XX:MaxMetaspaceSize=1g' tccResolve testClasses \
     && rm -rf /tmp/anchor \
     && chmod -R a+rX /opt/gradle-home
 

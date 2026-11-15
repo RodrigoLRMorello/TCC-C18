@@ -59,12 +59,32 @@ if [ ! -d "$repo/.git" ]; then
     git init -q && git add -A && git -c user.email=tcc@local -c user.name=tcc commit -qm anchor >/dev/null 2>&1 || true
 fi
 status=0
-./gradlew --no-daemon -Dorg.gradle.unsafe.isolated-projects=false -Dorg.gradle.configuration-cache=false --offline --continue --init-script /opt/coverage/tcc.gradle -x :junit-vintage-engine:test -Ddevelocity.internal.testdistribution.enabled=false -Ddevelocity.internal.testdistribution.writeTraceFile=false test \
-    || status=$?
+# The error output of Gradle is kept to read below why each failed task failed, and passed on after.
+gradle_errors=/tmp/gradle-stderr.log
+./gradlew --no-daemon -Dorg.gradle.unsafe.isolated-projects=false -Dorg.gradle.configuration-cache=false --offline --continue --init-script /opt/coverage/tcc.gradle --max-workers=1 -Pkotlin.compiler.execution.strategy=in-process '-Dorg.gradle.jvmargs=-Xmx1536m -XX:MaxMetaspaceSize=1g' -x :documentation:test -x :platform-tooling-support-tests:test -Ddevelocity.internal.testdistribution.enabled=false -Ddevelocity.internal.testdistribution.writeTraceFile=false test \
+    2> "$gradle_errors" || status=$?
+cat "$gradle_errors" >&2
 # Gradle exits with 1 when tests fail; the adapter decides from the JUnit totals, so a failing suite
 # is reported there. Any other code is a real failure of the build.
 if [ "$status" -ne 0 ] && [ "$status" -ne 1 ]; then
     exit "$status"
+fi
+# Gradle also exits with 1 when a task fails for any other reason, and with --continue the other
+# projects still run. A test task that cannot start leaves neither test results nor execution data,
+# so the measurement would silently miss its project: in spring-session, the JaCoCo agent of the
+# project's own plugin could not be resolved offline, and the tests of three modules never ran. Only
+# two causes are accepted: failing tests, and no tests at all when every test class of a project is
+# deselected. Any other failed task (a test task that did not start, a compilation) is a failure.
+awk '/^Execution failed for task / {
+         task = $0
+         if ((getline cause) > 0 && cause !~ /^> (There were failing tests|No tests found for given includes)/) {
+             print task " " cause
+         }
+     }' "$gradle_errors" > /tmp/gradle-failed-tasks.txt
+if [ -s /tmp/gradle-failed-tasks.txt ]; then
+    echo "tasks that failed for a reason other than failing tests:" >&2
+    cat /tmp/gradle-failed-tasks.txt >&2
+    exit 3
 fi
 
 # One JUnit document for the adapter: the report of every test class of every project.
