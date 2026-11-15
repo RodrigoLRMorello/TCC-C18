@@ -160,7 +160,7 @@ Os demais resultados `failed` continuam sem decisão.
 | 23 | apache/commons-compress | java | falhou | 425 / 66 | 87,76 | 90,91 | 3.460 | 9,3 | cross-check: 3: differences: src/main/java/org/apache/commons/compress/archivers/se |
 | 24 | celery/celery | python | concluído | 161 / 84 | 91,53 | 92,90 | 33.011 | 29,4 |  |
 | 25 | junit-team/junit-framework | java | bloqueado | — / — | — | — | — | 16,3 | qualify: FlowError: the baseline of java-general is invalid: <testsuites> has n |
-| 26 | pydantic/pydantic | python | bloqueado | — / — | — | — | 1 | 1,4 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
+| 26 | pydantic/pydantic | python | bloqueado | — / — | — | — | 4 | 0,7 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 27 | apache/commons-lang | java | falhou | 264 / 186 | 76,72 | 76,43 | 36.067 | 9,8 | cross-check: 3: differences: src/main/java/org/apache/commons/lang3/concurrent/Memo |
 | 28 | explosion/spaCy | python | concluído | 519 / 8 | 77,35 | 77,11 | 4.876 | 46,6 |  |
 | 29 | spring-projects/spring-batch | java | concluído | 788 / 222 | 75,80 | 75,24 | 2.761 | 30,4 |  |
@@ -286,7 +286,7 @@ Gradle build (Kotlin DSL, multi-module). Build logic under gradle/ and the tooli
 
 ### 26. pydantic/pydantic
 
-Default configuration of the queue: discovered roots, default exclusions. Roots set by hand and the suite limited to tests/: pydantic-core/tests belongs to the Rust subproject and needs test tools that the image does not install (hypothesis). **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 3
+Adjustment 1 (earlier run): roots set by hand (production pydantic, tests tests/) and the suite limited to tests/; the baseline stopped at collection because the marker thread_unsafe, which the pytest-run-parallel plugin registers, was unknown. Adjustment 2: the test environment is the one of the CI test job, uv sync --all-packages --group testing-extra --all-extras: the packages of uv.lock are exported and installed as they are (pytest-run-parallel among them), except coverage and pytest-cov (the measuring tool stays the pinned coverage.py), and pydantic-core is built from the tree of the anchor, which has changes after its 2.50.0 release, with the profile that the CI's editable install uses (dev), with Rust stable (1.100.0) installed for the build and removed afterwards. The suite is make test: the project's pytest options (benchmarks disabled) with --parallel-threads 1, over tests/ (pydantic and pydantic_core tests). Without coverage it took 1.3 min in the container: 13056 passed, 484 skipped by the project's own conditions, 37 xfailed, no failure. **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 2 Rodadas de ajuste do ambiente: 2.
 
 ### 27. apache/commons-lang
 
