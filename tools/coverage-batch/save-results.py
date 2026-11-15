@@ -58,8 +58,12 @@ def write_rows(path: Path, columns: list[str], rows: list[dict]) -> None:
 
 
 def notes(config: dict, summary: dict) -> str:
-    """The notes of the profile, plus the memory bound of the containers when it is not the default."""
+    """The notes of the profile, plus the machine and the memory bound of the containers when they are
+    not those of the batch machine."""
     text = config.get("notes", "")
+    host = summary.get("host")
+    if host:
+        text = f"{text} Machine: {host}; its times are not comparable with those of the batch machine.".strip()
     memory = summary.get("container_memory")
     if memory and memory != summary.get("container_memory_default"):
         text = f"{text} Container memory bound: {memory} (TCC_CONTAINER_MEMORY).".strip()

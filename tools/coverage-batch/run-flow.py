@@ -27,7 +27,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from batch_common import (
-    CLONES, TEMPORAL_ANALYSIS, WORK, config_path, discover_roots, disk_free_gb, load_config,
+    CLONES, TEMPORAL_ANALYSIS, WORK, WORKSPACE, config_path, discover_roots, disk_free_gb, load_config,
     render_profile, save_config, discover_python_roots,
 )
 
@@ -56,6 +56,18 @@ MIN_FREE_GB = 10
 
 def log(message: str) -> None:
     print(f"[{datetime.now():%H:%M:%S}] {message}", flush=True)
+
+
+def host_description() -> str | None:
+    """The machine of the run when it is not the batch machine: aws/setup-host.sh writes host.txt."""
+    path = WORKSPACE / "host.txt"
+    if not path.exists():
+        return None
+    fields = dict(line.split(": ", 1) for line in path.read_text(encoding="utf-8").splitlines() if ": " in line)
+    vcpus = fields.get("cpu", "?").split(" x ")[0]
+    memory = int(fields.get("memory_kb", "0")) / 1024 / 1024
+    return (f"{fields.get('instance_type', '?')} on AWS, {fields.get('availability_zone', '?')} "
+            f"({vcpus} vCPU, {memory:.0f} GiB)")
 
 
 def git(*arguments: str, cwd: Path | None = None) -> str:
@@ -153,6 +165,7 @@ def main(slug: str) -> int:
         # The memory bound of the containers (TCC_CONTAINER_MEMORY on a larger machine), checked here
         # so that an invalid value stops the run before the clone.
         "container_memory": memory_limit(), "container_memory_default": DEFAULT_MEMORY_LIMIT,
+        "host": host_description(),
     }
     stage = "disk"
     try:
