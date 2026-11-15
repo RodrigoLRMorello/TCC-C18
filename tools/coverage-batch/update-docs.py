@@ -94,7 +94,9 @@ def summary_block() -> str:
     usable = [r for r in repositories if valid(r)]
     n_accepted = sum(1 for r in repositories if accepted(r))
     failed = f"{counts['failed']} com falha"
-    if n_accepted:
+    if n_accepted and n_accepted == counts["failed"]:
+        failed += ", todos aceitos como válidos"
+    elif n_accepted:
         failed += f", {n_accepted} deles aceitos como válidos"
     text = [
         f"- Repositórios processados: **{done} de {len(order)}** "

@@ -22,5 +22,6 @@
   "slug": "thefuck",
   "anchor": "c7e7e1d884d3bb241ea6448f72a989434c2a35ec",
   "adjust_rounds": 2,
-  "deselect_rounds": 1
+  "deselect_rounds": 1,
+  "review": "excluded"
 }

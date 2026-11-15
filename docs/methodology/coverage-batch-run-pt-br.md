@@ -99,10 +99,11 @@ de uma execução para outra. Isso depende da ordem em que as threads ou os proc
 ponto, ou do valor sorteado. Essa diferença não vem do recorte da janela.
 
 Em 13/11/2026, foi decidido considerar **válidos** os resultados do **ansible** e do **guava**,
-em 14/11/2026, pelo mesmo critério, o do **sanic**, e, em 15/11/2026, o do **django** e os de
-sete repositórios Java: **commons-configuration**, **jackson-core**, **commons-compress**,
-**commons-lang**, **commons-math**, **jackson-databind** e **maven**. Nesses onze repositórios, as
-diferenças mudam a cobertura de linhas da janela em no máximo 0,08 ponto percentual.
+em 14/11/2026, pelo mesmo critério, o do **sanic**, e, em 15/11/2026, os do **django** e do
+**sqlalchemy** e os de sete repositórios Java: **commons-configuration**, **jackson-core**,
+**commons-compress**, **commons-lang**, **commons-math**, **jackson-databind** e **maven**. Nesses
+doze repositórios, as diferenças mudam a cobertura de linhas da janela em no máximo 0,08 ponto
+percentual.
 
 Nos sete repositórios Java, as linhas que diferem foram comparadas também com a execução de
 referência (`baseline`), que mede o projeto inteiro, como a `full`. Em cinco deles
@@ -128,6 +129,9 @@ primeiras diferenças.
 | sanic | 6 | `worker/manager.py` (−4 linhas), `worker/process.py` (−2) | −6 de 8.993 (−0,067 pp) | −3 de 2.988 |
 | django | 9 | `db/backends/base/base.py` (+3 linhas), `core/files/storage/filesystem.py` (+2) | +5 de 57.768 (+0,009 pp) | +2 de 17.816 |
 | django | 3 | `core/files/storage/filesystem.py` (+2 linhas) | +2 de 44.485 (+0,004 pp) | 0 de 14.210 |
+| sqlalchemy | 12 | `sql/selectable.py` (−3 linhas), `sql/base.py` (−2), `orm/loading.py`, `orm/mapper.py`, `testing/assertions.py`, `testing/assertsql.py` | −5 de 81.480 (−0,006 pp) | −2 de 24.432 |
+| sqlalchemy | 9 | `sql/base.py` (−2 linhas), `orm/dependency.py` | −2 de 75.833 (−0,003 pp) | 0 de 23.204 |
+| sqlalchemy | 6 | `orm/loading.py`, `orm/identity.py` | −1 de 74.654 (−0,001 pp) | 0 de 23.034 |
 | commons-configuration | 12 | `ModelTransaction` | 0 de 9.833 | +1 de 3.752 |
 | commons-configuration | 6 | `InMemoryNodeModel` (laço de `compareAndSet`), `ModelTransaction` | 0 de 9.529 | +2 de 3.642 |
 | jackson-core | 12 | `WriterBasedJsonGenerator` (−7 linhas), `ByteQuadsCanonicalizer` | −7 de 18.277 (−0,038 pp) | 0 de 10.307 |
@@ -168,6 +172,39 @@ nome surge entre a escolha do nome e a criação (uma corrida entre threads). As
 `base.py` ficam em `close_if_unusable_or_obsolete` e só rodam quando houve um erro na conexão
 desde o último commit, o que depende da ordem em que os testes chegam a cada processo. Nas duas
 janelas, foi a execução restrita que cobriu as linhas a mais.
+
+No sqlalchemy, a janela de 3 meses passou sem diferença, e os arquivos ficam em `lib/sqlalchemy/`.
+A suíte roda em quatro processos (pytest-xdist), como no tox do projeto, e as cinco condições
+rodaram 28.168 testes, sem falhas. As linhas que diferem são de código concorrente, que depende do
+coletor de lixo ou da ordem em que conjuntos de objetos são percorridos:
+
+- `sql/selectable.py`, linhas 947 a 949: em `_setup_collections`, dentro de uma trava
+  (`util.mini_gil`), o retorno de quando outra thread já montou as coleções de colunas (o
+  comentário do código diz "detect another thread that raced ahead").
+- `orm/mapper.py`, linha 4265: em `_configure_registries`, o `return` da segunda verificação,
+  já dentro do mutex, de quando outra thread já configurou os mappers. É o mesmo *double-checked
+  locking* do commons-lang e do maven.
+- `orm/identity.py`, ramo da linha 289, e `orm/loading.py`, linha 1420: o mapa de identidade da
+  sessão guarda os objetos por referências fracas (`_WeakInstanceDict`). O ramo de `safe_discard`
+  é tomado quando a entrada já é de outro objeto na hora da remoção, e a passagem extra de
+  `_populate_partial` só roda quando um objeto que já estava na sessão volta na mesma consulta. Nos
+  dois casos, o resultado depende de o coletor de lixo já ter removido o objeto ou não.
+- `sql/base.py`, linhas 2416 e 2417: em `corresponding_column`, a troca da coluna escolhida
+  quando outra candidata tem uma interseção maior. As candidatas e as interseções são conjuntos de
+  colunas, e a ordem de um conjunto de objetos depende do endereço de cada um na memória. A
+  `baseline` também deixou de cobrir essas duas linhas, como as janelas de 12 e 9 meses.
+- `orm/dependency.py`, ramo da linha 806: em `process_deletes`, o caso em que o objeto não tem
+  mais histórico no atributo quando a unidade de trabalho chega a ele, o que depende da ordem em
+  que ela processa os objetos.
+- `testing/assertions.py` (linha 908) e `testing/assertsql.py` (linha 393): funções de apoio a
+  testes do próprio pacote, que comparam resultados sem ordem fixa (`assert_unordered_result` e
+  `EachOf`). Aqui foi a janela de 12 meses que cobriu as linhas a mais. Em `assertsql.py`, a
+  `baseline` também cobriu a linha 393, que a `full` não cobriu. Em `assertions.py`, as duas
+  concordam na linha 908, mas discordam em outras linhas de `assert_unordered_result` (890, 904 e
+  905).
+
+Além dessas, a `baseline` e a `full` discordam em `orm/clsregistry.py` e `testing/util.py`, fora das
+linhas da tabela. Ou seja, o projeto inteiro medido duas vezes já varia, mesmo sem recorte.
 
 A coluna `status` continua `failed`, porque é o resultado da execução, e a coluna `cross_check`
 continua com as diferenças. O aceite fica na coluna `review` (`accepted`) de
@@ -223,22 +260,33 @@ agora é `completed`.
 
 ### 2.7. Repositórios excluídos da amostra
 
-Em 15/11/2026, foi decidido excluir o **google/closure-compiler** da amostra. O build do projeto é
+Em 15/11/2026, foi decidido excluir dois repositórios da amostra.
+
+O **google/closure-compiler** foi excluído pelo build. O build do projeto é
 Bazel (`MODULE.bazel` e `BUILD.bazel`), e a pasta `maven/` só tem os poms de publicação, sem a
 configuração dos testes. O método cobre os builds Maven e Gradle no Java, e medir o
 closure-compiler exigiria um fluxo novo, com o JaCoCo integrado ao Bazel. A execução de 26/10/2026
 parou na mineração, porque não havia raiz de produção no layout esperado (`src/main/java`).
 
-A linha do repositório continua em `coverage-batch-repositories.csv` como registro, com
-`review = excluded`, e a amostra passa de 44 para 43 repositórios.
+O **nvbn/thefuck** foi excluído por não ter mais atividade recente. O último commit do ramo
+principal é de 25/01/2024, e o critério 3 da triagem pede commits nos últimos seis meses. As
+janelas contam a partir da data da âncora, que é esse último commit. Nos seis meses que terminam
+nele, nenhum commit alterou um arquivo de produção, e as janelas de 6 e 3 meses ficaram vazias.
+A `full` tem 209 arquivos, e as de 12 e 9 meses, 2. O fluxo não aceita um escopo restrito vazio, e
+a execução de 26/10/2026 parou na qualificação (`no-probe-target`), porque a prova restrita não
+tinha nenhum arquivo da janela de 3 meses. O ambiente e a suíte estavam prontos (1.881 testes, com
+22 excluídos por falharem no ambiente isolado), mas o repositório não atende mais à triagem.
+
+As linhas dos dois repositórios continuam em `coverage-batch-repositories.csv` como registro, com
+`review = excluded`, e a amostra passa de 44 para 42 repositórios: 23 Java e 19 Python.
 
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **44 de 44** (25 concluídos, 7 bloqueados, 12 com falha, 11 deles aceitos como válidos).
-- Excluídos da amostra: **1** (closure-compiler; ver Seção 2.7). A amostra fica com **43** repositórios.
-- Resultados válidos: **36** (25 concluídos e 11 aceitos).
-- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 36 resultados válidos: mínimo -7,56, mediana 0,25, máximo 16,40.
+- Repositórios processados: **44 de 44** (25 concluídos, 7 bloqueados, 12 com falha, todos aceitos como válidos).
+- Excluídos da amostra: **2** (thefuck, closure-compiler; ver Seção 2.7). A amostra fica com **42** repositórios.
+- Resultados válidos: **37** (25 concluídos e 12 aceitos).
+- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 37 resultados válidos: mínimo -7,56, mediana 0,09, máximo 16,40.
 <!-- generated:summary:end -->
 
 ## 4. Situação por repositório
@@ -247,7 +295,7 @@ A linha do repositório continua em `coverage-batch-repositories.csv` como regis
 | # | Repositório | Linguagem | Situação | Arquivos (full / 3m) | % linhas (full) | % linhas (3m) | Testes | Tempo (min) | Parada |
 |---:|---|---|---|---:|---:|---:|---:|---:|---|
 | 1 | apache/commons-csv | java | concluído | 12 / 7 | 99,48 | 99,48 | 985 | 4,8 |  |
-| 2 | nvbn/thefuck | python | bloqueado | — / — | — | — | 1.881 | 0,3 | qualify: CoverageError: no-probe-target: no file of the 3-month window is cover |
+| 2 | nvbn/thefuck | python | bloqueado (excluído da amostra) | — / — | — | — | 1.881 | 0,3 | qualify: CoverageError: no-probe-target: no file of the 3-month window is cover |
 | 3 | FasterXML/jackson-dataformat-xml | java | concluído | 61 / 28 | 78,17 | 77,68 | 678 | 2,8 |  |
 | 4 | encode/httpx | python | concluído | 23 / 2 | 99,49 | 100,00 | 1.414 | 2,3 |  |
 | 5 | spring-projects/spring-session | java | concluído | 118 / 14 | 77,48 | 69,91 | 830 | 22,3 |  |
@@ -283,7 +331,7 @@ A linha do repositório continua em `coverage-batch-repositories.csv` como regis
 | 35 | jfree/jfreechart | java | concluído | 666 / 638 | 56,45 | 56,45 | 2.299 | 5,9 |  |
 | 36 | keras-team/keras | python | concluído | 935 / 485 | 10,91 | 9,94 | 10 | 25,7 |  |
 | 37 | apache/maven | java | falhou (aceito) | 1957 / 409 | 60,18 | 65,30 | 2.761 | 78,7 | cross-check: 3: differences: impl/maven-di/src/main/java/org/apache/maven/di/impl/I |
-| 38 | sqlalchemy/sqlalchemy | python | falhou | 258 / 115 | 84,34 | 83,91 | 28.168 | 83,2 | cross-check: 6: differences: lib/sqlalchemy/orm/identity.py: covered_branches is 35 |
+| 38 | sqlalchemy/sqlalchemy | python | falhou (aceito) | 258 / 115 | 84,34 | 83,91 | 28.168 | 83,2 | cross-check: 6: differences: lib/sqlalchemy/orm/identity.py: covered_branches is 35 |
 | 39 | google/closure-compiler | java | bloqueado (excluído da amostra) | — / — | — | — | — | 0,3 | mining: HistoryError: empty-production: no production file matches the project |
 | 40 | pandas-dev/pandas | python | bloqueado | — / — | — | — | — | 7,9 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 41 | spring-projects/spring-security | java | bloqueado | — / — | — | — | — | 20,1 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
@@ -301,7 +349,7 @@ Maven, single module. First run of the generalized tooling: reproduced the numbe
 
 ### 2. nvbn/thefuck
 
-Python, plain package. The tests/functional folder needs Docker inside the container, so it is ignored at collection. Adjustment 1: the code imports distutils, removed in Python 3.12, so the image uses python:3.11. Adjustment 2: pytest 9 rejects marks on fixtures, which the conftest uses, so pytest 8 is installed for this repository. Production roots: thefuck/rules/test.py.py is excluded because coverage.py only discovers never-imported files whose name is a valid identifier, and 'test.py' is not, so the baseline cannot analyse it (a tool limitation, handled as a root definition, not as an adjustment round). 22 tests fail in the isolated environment and are deselected. Blocked: the last commit of the default branch is from 2024-01-25, so the 3-month and 6-month windows are empty (full 209 files, 12m and 9m 2 files); the pilot does not accept an empty restricted scope, and no file of the 3-month window exists for the restricted probe. The repository no longer meets the recent-activity criterion of the screening. **Parada em `qualify`:** CoverageError: no-probe-target: no file of the 3-month window is covered 22 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`). Rodadas de ajuste do ambiente: 2.
+Python, plain package. The tests/functional folder needs Docker inside the container, so it is ignored at collection. Adjustment 1: the code imports distutils, removed in Python 3.12, so the image uses python:3.11. Adjustment 2: pytest 9 rejects marks on fixtures, which the conftest uses, so pytest 8 is installed for this repository. Production roots: thefuck/rules/test.py.py is excluded because coverage.py only discovers never-imported files whose name is a valid identifier, and 'test.py' is not, so the baseline cannot analyse it (a tool limitation, handled as a root definition, not as an adjustment round). 22 tests fail in the isolated environment and are deselected. Blocked: the last commit of the default branch is from 2024-01-25, so the 3-month and 6-month windows are empty (full 209 files, 12m and 9m 2 files); the pilot does not accept an empty restricted scope, and no file of the 3-month window exists for the restricted probe. The repository no longer meets the recent-activity criterion of the screening. **Parada em `qualify`:** CoverageError: no-probe-target: no file of the 3-month window is covered **Excluído da amostra** (ver Seção 2.7). 22 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`). Rodadas de ajuste do ambiente: 2.
 
 ### 3. FasterXML/jackson-dataformat-xml
 
@@ -445,7 +493,7 @@ Default configuration of the queue: discovered roots, default exclusions. Adjust
 
 ### 38. sqlalchemy/sqlalchemy
 
-Adjustment 1: the first run used the default configuration of the queue and was stopped at the 30 min limit of a suite with 57% of the tests run (exit code 137 at 1800 s): it ran the suite in one process, and the discovery had taken test/ for production. Production is lib/sqlalchemy (test/conftest.py puts the lib folder of the copy first on sys.path, so the suite imports the repository copy); the suite is the command of the project's tox environments: pytest -n4 --max-worker-restart=5 --db sqlite -m "not memory_intensive and not mypy", the project's addopts cleared (-v would print every test). coverage.py follows the pytest-xdist workers (patch = _exit, fork, subprocess, parallel data files merged before the report), as in ansible. The project has no lock file: the test dependencies (pytest, pytest-xdist, the asyncio extra with greenlet) are resolved as of the day after the anchor (uv pip install --exclude-newer 2026-10-27), and the Cython extensions are not built (DISABLE_SQLALCHEMY_CEXT=1), since the suite imports the pure-Python modules of the copy. **Parada em `cross-check`:** 6: differences: lib/sqlalchemy/orm/identity.py: covered_branches is 35 and the full result gives 34; lib/sqlalchemy/orm/identity.py: branch_coverage is 0.833333333333 and the full result gives 0.809523809524; lib/sqlalchemy/orm/loading.py: covered_lines is 637 and the full result gives 638; 9: differences: lib/sqlalchemy/orm/dependency.py: covered_branches is 295 and the full result gives 294; lib/sqlalchemy/orm/dependency.py: branch_coverage is 0.899390243902 and the full result gives 0.896341463415; lib/sqlalchemy/sql/base.py: covered_lines is 912 and the full result gives 914; 12: differences: lib/sqlalchemy/orm/loading.py: covered_lines is 637 and the full result gives 638; lib/sqlalchemy/orm/loading.py: missed_lines is 28 and the full result gives 27; lib/sqlalchemy/orm/loading.py: line_coverage is 0.957894736842 and the full result gives 0.959398496241 Rodadas de ajuste do ambiente: 1.
+Adjustment 1: the first run used the default configuration of the queue and was stopped at the 30 min limit of a suite with 57% of the tests run (exit code 137 at 1800 s): it ran the suite in one process, and the discovery had taken test/ for production. Production is lib/sqlalchemy (test/conftest.py puts the lib folder of the copy first on sys.path, so the suite imports the repository copy); the suite is the command of the project's tox environments: pytest -n4 --max-worker-restart=5 --db sqlite -m "not memory_intensive and not mypy", the project's addopts cleared (-v would print every test). coverage.py follows the pytest-xdist workers (patch = _exit, fork, subprocess, parallel data files merged before the report), as in ansible. The project has no lock file: the test dependencies (pytest, pytest-xdist, the asyncio extra with greenlet) are resolved as of the day after the anchor (uv pip install --exclude-newer 2026-10-27), and the Cython extensions are not built (DISABLE_SQLALCHEMY_CEXT=1), since the suite imports the pure-Python modules of the copy. **Parada em `cross-check`:** 6: differences: lib/sqlalchemy/orm/identity.py: covered_branches is 35 and the full result gives 34; lib/sqlalchemy/orm/identity.py: branch_coverage is 0.833333333333 and the full result gives 0.809523809524; lib/sqlalchemy/orm/loading.py: covered_lines is 637 and the full result gives 638; 9: differences: lib/sqlalchemy/orm/dependency.py: covered_branches is 295 and the full result gives 294; lib/sqlalchemy/orm/dependency.py: branch_coverage is 0.899390243902 and the full result gives 0.896341463415; lib/sqlalchemy/sql/base.py: covered_lines is 912 and the full result gives 914; 12: differences: lib/sqlalchemy/orm/loading.py: covered_lines is 637 and the full result gives 638; lib/sqlalchemy/orm/loading.py: missed_lines is 28 and the full result gives 27; lib/sqlalchemy/orm/loading.py: line_coverage is 0.957894736842 and the full result gives 0.959398496241 **Resultado aceito como válido** apesar da verificação cruzada (ver Seção 2.6). Rodadas de ajuste do ambiente: 1.
 
 ### 39. google/closure-compiler
 

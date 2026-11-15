@@ -22,5 +22,6 @@
   "notes": "Adjustment 1: the first run used the default configuration of the queue and was stopped at the 30 min limit of a suite with 57% of the tests run (exit code 137 at 1800 s): it ran the suite in one process, and the discovery had taken test/ for production. Production is lib/sqlalchemy (test/conftest.py puts the lib folder of the copy first on sys.path, so the suite imports the repository copy); the suite is the command of the project's tox environments: pytest -n4 --max-worker-restart=5 --db sqlite -m \"not memory_intensive and not mypy\", the project's addopts cleared (-v would print every test). coverage.py follows the pytest-xdist workers (patch = _exit, fork, subprocess, parallel data files merged before the report), as in ansible. The project has no lock file: the test dependencies (pytest, pytest-xdist, the asyncio extra with greenlet) are resolved as of the day after the anchor (uv pip install --exclude-newer 2026-10-27), and the Cython extensions are not built (DISABLE_SQLALCHEMY_CEXT=1), since the suite imports the pure-Python modules of the copy.",
   "slug": "sqlalchemy",
   "anchor": "7663f5c48a2b2bbad70d3d79a86ae098605bb315",
-  "adjust_rounds": 1
+  "adjust_rounds": 1,
+  "review": "accepted"
 }
