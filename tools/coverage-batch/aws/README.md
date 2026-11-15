@@ -59,6 +59,9 @@ All commands start at the root of the repository on the local machine.
    When the baseline fails on tests that fail in the isolated environment, `deselect.py <slug>`
    adds them to the profile and the flow runs again (at most two rounds), as in the batch.
 
+   If `ssh tcc-aws` times out while the machine runs, the public address of the local machine
+   changed: `sh tools/coverage-batch/aws/allow-ip.sh` opens SSH for the new one only.
+
 5. Bring the commits and the archives back, and push from the local machine:
 
    ```sh
