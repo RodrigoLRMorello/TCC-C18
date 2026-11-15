@@ -81,16 +81,36 @@ foi reconciliado com o inventário. Arquivos da janela que a suíte nunca import
 cobertura zero validada (`report_status = validated-zero` no coverage.py) e arquivos sem código
 executável ficam `not-applicable`, como no contrato do piloto.
 
+Desde 15/11/2026, nos projetos Gradle, uma condição também falha quando alguma tarefa falha por
+outro motivo além de testes reprovados. A única exceção é não haver nenhum teste, quando todas as
+classes de teste de um projeto foram excluídas. O Gradle usa o mesmo código de saída (1) para
+testes reprovados e para qualquer outra tarefa que falhe. Uma tarefa de teste que nem começa não
+deixa resultados nem dados de execução, e a medição perderia aquele projeto sem aviso: foi o que
+aconteceu no spring-session (Seção 2.6). Os logs de todos os resultados Java foram conferidos, e
+só o spring-session foi afetado. No Maven, o código 1 também cobre as duas situações, mas nenhum
+resultado perdeu módulo. As únicas falhas, na guava e no maven, são do último módulo da build, que
+não tem testes, e acontecem depois de todos os testes.
+
 ### 2.6. Resultados aceitos apesar da verificação cruzada
 
-A verificação cruzada exige igualdade exata. Em suítes com código concorrente, porém, a mesma
-suíte pode cobrir algumas linhas a mais ou a menos de uma execução para outra, conforme a ordem
-em que as threads ou os processos chegam a cada ponto. Essa diferença não vem do recorte da janela.
+A verificação cruzada exige igualdade exata. Em suítes com código concorrente, ou que depende do
+relógio ou de números sorteados, porém, a mesma suíte pode cobrir algumas linhas a mais ou a menos
+de uma execução para outra. Isso depende da ordem em que as threads ou os processos chegam a cada
+ponto, ou do valor sorteado. Essa diferença não vem do recorte da janela.
 
 Em 13/11/2026, foi decidido considerar **válidos** os resultados do **ansible** e do **guava**,
-em 14/11/2026, pelo mesmo critério, o do **sanic**, e, em 15/11/2026, o do **django**. Nesses
-quatro repositórios, as diferenças ficam todas em código concorrente e mudam a cobertura da janela
-em no máximo 0,08 ponto percentual.
+em 14/11/2026, pelo mesmo critério, o do **sanic**, e, em 15/11/2026, o do **django** e os de
+sete repositórios Java: **commons-configuration**, **jackson-core**, **commons-compress**,
+**commons-lang**, **commons-math**, **jackson-databind** e **maven**. Nesses onze repositórios, as
+diferenças mudam a cobertura de linhas da janela em no máximo 0,08 ponto percentual.
+
+Nos sete repositórios Java, as linhas que diferem foram comparadas também com a execução de
+referência (`baseline`), que mede o projeto inteiro, como a `full`. Em cinco deles
+(commons-configuration, jackson-core, commons-compress, jackson-databind e maven), a referência e a
+`full` já discordam nessas mesmas linhas, ou seja, a variação aparece mesmo sem recorte. No
+commons-lang e no commons-math, as duas concordam, e a explicação vem do código (abaixo). Em
+todos os sete, as cinco condições rodaram o mesmo número de testes, sem falhas. No commons-math,
+alguns testes só passaram na repetição, porque o projeto repete os testes que falham (abaixo).
 
 A tabela compara cada janela restrita com a `full` recortada nos mesmos arquivos. Foi feita
 arquivo a arquivo em `coverage-batch-files.csv`, porque a coluna `cross_check` guarda só as três
@@ -108,9 +128,31 @@ primeiras diferenças.
 | sanic | 6 | `worker/manager.py` (−4 linhas), `worker/process.py` (−2) | −6 de 8.993 (−0,067 pp) | −3 de 2.988 |
 | django | 9 | `db/backends/base/base.py` (+3 linhas), `core/files/storage/filesystem.py` (+2) | +5 de 57.768 (+0,009 pp) | +2 de 17.816 |
 | django | 3 | `core/files/storage/filesystem.py` (+2 linhas) | +2 de 44.485 (+0,004 pp) | 0 de 14.210 |
+| commons-configuration | 12 | `ModelTransaction` | 0 de 9.833 | +1 de 3.752 |
+| commons-configuration | 6 | `InMemoryNodeModel` (laço de `compareAndSet`), `ModelTransaction` | 0 de 9.529 | +2 de 3.642 |
+| jackson-core | 12 | `WriterBasedJsonGenerator` (−7 linhas), `ByteQuadsCanonicalizer` | −7 de 18.277 (−0,038 pp) | 0 de 10.307 |
+| jackson-core | 9 | `WriterBasedJsonGenerator` | +1 de 18.098 (+0,006 pp) | +1 de 10.273 |
+| jackson-core | 6 | `ByteQuadsCanonicalizer` (+2 linhas) | +2 de 17.889 (+0,011 pp) | +4 de 10.237 |
+| jackson-core | 3 | `WriterBasedJsonGenerator` (−7 linhas), `ByteQuadsCanonicalizer` (−2) | −9 de 16.483 (−0,055 pp) | −4 de 9.509 |
+| commons-compress | 12 | `BlockSort` (+2 linhas), `SevenZFile`, `FileBands` | +4 de 24.896 (+0,016 pp) | +5 de 11.217 |
+| commons-compress | 9 | `SevenZFile` | +1 de 24.253 (+0,004 pp) | +1 de 10.971 |
+| commons-compress | 6 | `SevenZFile`, `FileBands` | +2 de 24.144 (+0,008 pp) | +2 de 10.923 |
+| commons-compress | 3 | `SevenZFile` | +1 de 9.959 (+0,010 pp) | +1 de 4.704 |
+| commons-lang | 12 | `LazyInitializer` | 0 de 17.026 | +1 de 10.492 |
+| commons-lang | 9 | `Memoizer` | 0 de 17.026 | −1 de 10.492 |
+| commons-lang | 3 | `Memoizer` | 0 de 16.582 | −1 de 10.306 |
+| commons-math | 12 | `CMAESOptimizer` | −1 de 15.591 (−0,006 pp) | −1 de 7.338 |
+| jackson-databind | 12 | `MapLikeType`, `ReferenceType`, `PrivateMaxEntriesMap` | 0 de 38.452 | +3 de 21.373 |
+| jackson-databind | 9 | `MapLikeType`, `ReferenceType` | 0 de 37.044 | +2 de 20.793 |
+| jackson-databind | 6 | `MapLikeType`, `ReferenceType` | 0 de 34.815 | +2 de 19.692 |
+| maven | 9 | `InjectorImpl` | 0 de 30.352 | −1 de 14.522 |
+| maven | 6 | `InjectorImpl` | 0 de 29.780 | −1 de 14.308 |
+| maven | 3 | `InjectorImpl` | 0 de 27.033 | −1 de 13.018 |
 
 No ansible, as janelas de 9, 6 e 3 meses passaram sem diferença. Os arquivos do guava ficam em
-`guava/src/com/google/common/`, nos pacotes `util/concurrent`, `cache`, `collect` e `hash`.
+`guava/src/com/google/common/`, nos pacotes `util/concurrent`, `cache`, `collect` e `hash`. Na
+guava, a build termina com falha no último módulo, `guava-gwt`, que fica fora do escopo de
+produção. A falha é uma cópia de arquivos do Ant e acontece depois de todos os testes.
 
 No sanic, a janela de 3 meses passou sem diferença, e os arquivos ficam em `sanic/`. As linhas de
 `worker/manager.py` e `worker/process.py` são as do encerramento dos processos de worker
@@ -131,14 +173,58 @@ A coluna `status` continua `failed`, porque é o resultado da execução, e a co
 continua com as diferenças. O aceite fica na coluna `review` (`accepted`) de
 `coverage-batch-repositories.csv`. Os valores de cada janela são os da execução restrita.
 
-Os demais resultados `failed` continuam sem decisão.
+Nos sete repositórios Java, as janelas que não aparecem na tabela passaram sem diferença. As
+linhas que diferem são estas:
+
+- **commons-configuration:** o ramo de nova tentativa do laço de `compareAndSet` em
+  `InMemoryNodeModel.untrackNode` (linha 985), que só é tomado quando outra thread alterou o
+  modelo no meio da operação. Também um ramo de `ModelTransaction.concatenate` (linha 526), que a
+  `baseline` cobriu e a `full` não.
+- **jackson-core:** `ByteQuadsCanonicalizer` tira a semente da tabela de nomes do relógio
+  (`createRoot` usa `System.currentTimeMillis()`). Por isso, os nomes que colidem e vão para a área
+  de transbordo (linhas 745 a 797) mudam a cada execução, e a `baseline` e a `full` já diferem
+  nessas linhas. Em `WriterBasedJsonGenerator`, as linhas 1991 a 2002 são o caminho de
+  `_prependOrWriteCharacterEscape` em que o escape não cabe no início do buffer de saída. Elas
+  aparecem na `full` e nas janelas de 9 e 6 meses, mas não nas de 12 e 3. Esse padrão não
+  acompanha o tamanho da janela.
+- **commons-compress:** caminhos que dependem do conteúdo lido. São o erro de cabeçalho ausente em
+  `SevenZFile` (linhas 1260 e 1261), o erro de leitura incompleta em `FileBands` (119 e 120) e
+  comparações da ordenação do bzip2 em `BlockSort` (740, 741 e 817). A `baseline` cobriu as linhas
+  de `SevenZFile` e `FileBands` que a `full` não cobriu.
+- **commons-lang:** `LazyInitializer.get` (linha 149) é a segunda verificação de um
+  *double-checked locking*. Ela só dá falso quando outra thread inicializou o objeto entre as duas
+  verificações. `Memoizer.compute` (linha 139) é o `putIfAbsent` que decide qual thread instala a
+  tarefa. Os dois ficam no pacote `concurrent` e dependem de qual thread chega primeiro.
+- **commons-math:** `CMAESOptimizer.repair` (linhas 933 e 934) corrige pontos sorteados fora dos
+  limites. O teste usa um gerador sem semente fixa (`RandomSource.MT_64.create()`). O projeto
+  repete os testes que falham por acaso (`rerunFailingTestsCount` no pom). Os 3.695 testes
+  passaram em todas as condições, mas o número dos que só passaram na repetição variou de 5 a 10.
+- **jackson-databind:** ramos de `equals` em `MapLikeType` (linha 268) e `ReferenceType` (245), e
+  de `drainWriteBuffer` em `PrivateMaxEntriesMap` (441), o mapa concorrente com limite de entradas
+  usado nos caches. A `baseline` cobriu os três ramos que a `full` não cobriu.
+- **maven:** `InjectorImpl` (linha 507) é a segunda verificação de um *double-checked locking* no
+  escopo de singleton, como no commons-lang. A `baseline` tomou um dos ramos e a `full`, os dois.
+  Em todas as condições, a build termina com falha no último módulo, a distribuição
+  (`apache-maven`), que não tem testes. Um script de shell (`test-mvn-path-conversion`) falha no
+  ambiente isolado depois de todos os testes, e a medição não perde nenhum módulo.
+
+O **spring-session não foi aceito**. A revisão mostrou que a medição deixou de fora os testes de
+três módulos de produção: `spring-session-core`, `spring-session-jdbc` e
+`spring-session-data-redis`. As tarefas de teste desses módulos falharam antes de rodar, porque o
+plugin jacoco do próprio projeto pedia o agente `org.jacoco.agent:0.8.14`, que não estava no cache
+offline. Rodaram só 19 testes, da documentação e de um exemplo. A diferença da verificação cruzada
+(8 linhas de `cleanupExpiredSessions` em `RedisIndexedSessionRepository`, +0,275 pp) é a limpeza
+agendada para o início de cada minuto (`0 * * * * *`). Ela só roda quando um contexto de teste
+está aberto nessa hora. Com a suíte incompleta, porém, o resultado não vale. O repositório será
+medido de novo com o modelo Gradle atual, que desliga o jacoco do projeto e baixa todas as
+configurações na construção da imagem, e com a regra nova da Seção 2.5.
 
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **44 de 44** (24 concluídos, 8 bloqueados, 12 com falha, 4 deles aceitos como válidos).
-- Resultados válidos: **28** (24 concluídos e 4 aceitos).
-- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 28 resultados válidos: mínimo -0,97, mediana 0,02, máximo 16,40.
+- Repositórios processados: **44 de 44** (24 concluídos, 8 bloqueados, 12 com falha, 11 deles aceitos como válidos).
+- Resultados válidos: **35** (24 concluídos e 11 aceitos).
+- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 35 resultados válidos: mínimo -0,97, mediana 0,25, máximo 16,40.
 <!-- generated:summary:end -->
 
 ## 4. Situação por repositório
@@ -162,27 +248,27 @@ Os demais resultados `failed` continuam sem decisão.
 | 14 | spotify/luigi | python | concluído | 102 / 3 | 70,88 | 75,96 | 1.847 | 48,9 |  |
 | 15 | mockito/mockito | java | concluído | 497 / 20 | 88,06 | 95,91 | 2.673 | 36,5 |  |
 | 16 | fastapi/fastapi | python | concluído | 52 / 22 | 99,63 | 99,71 | 4.753 | 24,0 |  |
-| 17 | apache/commons-configuration | java | falhou | 267 / 30 | 91,60 | 93,68 | 2.935 | 7,5 | cross-check: 6: differences: src/main/java/org/apache/commons/configuration2/tree/I |
+| 17 | apache/commons-configuration | java | falhou (aceito) | 267 / 30 | 91,60 | 93,68 | 2.935 | 7,5 | cross-check: 6: differences: src/main/java/org/apache/commons/configuration2/tree/I |
 | 18 | sanic-org/sanic | python | falhou (aceito) | 132 / 7 | 87,12 | 90,10 | 1.929 | 26,0 | cross-check: 6: differences: sanic/worker/manager.py: covered_lines is 233 and the  |
-| 19 | FasterXML/jackson-core | java | falhou | 139 / 49 | 85,61 | 86,24 | 2.225 | 13,6 | cross-check: 3: differences: src/main/java/tools/jackson/core/json/WriterBasedJsonG |
+| 19 | FasterXML/jackson-core | java | falhou (aceito) | 139 / 49 | 85,61 | 86,24 | 2.225 | 13,6 | cross-check: 3: differences: src/main/java/tools/jackson/core/json/WriterBasedJsonG |
 | 20 | scrapy/scrapy | python | concluído | 197 / 177 | 81,18 | 81,20 | 6.646 | 82,8 |  |
 | 21 | apache/commons-collections | java | concluído | 367 / 105 | 89,54 | 88,86 | 22.257 | 41,9 |  |
 | 22 | pytest-dev/pytest | python | concluído | 80 / 51 | 94,96 | 95,98 | 4.774 | 60,8 |  |
-| 23 | apache/commons-compress | java | falhou | 425 / 66 | 87,76 | 90,91 | 3.460 | 9,3 | cross-check: 3: differences: src/main/java/org/apache/commons/compress/archivers/se |
+| 23 | apache/commons-compress | java | falhou (aceito) | 425 / 66 | 87,76 | 90,91 | 3.460 | 9,3 | cross-check: 3: differences: src/main/java/org/apache/commons/compress/archivers/se |
 | 24 | celery/celery | python | concluído | 161 / 84 | 91,53 | 92,90 | 33.011 | 29,4 |  |
 | 25 | junit-team/junit-framework | java | bloqueado | — / — | — | — | — | 16,3 | qualify: FlowError: the baseline of java-general is invalid: <testsuites> has n |
 | 26 | pydantic/pydantic | python | concluído | 105 / 44 | 69,31 | 85,71 | 13.509 | 17,8 |  |
-| 27 | apache/commons-lang | java | falhou | 264 / 186 | 76,72 | 76,43 | 36.067 | 9,8 | cross-check: 3: differences: src/main/java/org/apache/commons/lang3/concurrent/Memo |
+| 27 | apache/commons-lang | java | falhou (aceito) | 264 / 186 | 76,72 | 76,43 | 36.067 | 9,8 | cross-check: 3: differences: src/main/java/org/apache/commons/lang3/concurrent/Memo |
 | 28 | explosion/spaCy | python | concluído | 519 / 8 | 77,35 | 77,11 | 4.876 | 46,6 |  |
 | 29 | spring-projects/spring-batch | java | concluído | 788 / 222 | 75,80 | 75,24 | 2.761 | 30,4 |  |
 | 30 | ansible/ansible | python | falhou (aceito) | 588 / 105 | 48,74 | 47,83 | 6.838 | 88,1 | cross-check: 12: differences: lib/ansible/module_utils/basic.py: covered_lines is 8 |
-| 31 | apache/commons-math | java | falhou | 658 / 18 | 90,58 | 93,53 | 3.811 | 33,4 | cross-check: 12: differences: commons-math-legacy/src/main/java/org/apache/commons/ |
+| 31 | apache/commons-math | java | falhou (aceito) | 658 / 18 | 90,58 | 93,53 | 3.811 | 33,4 | cross-check: 12: differences: commons-math-legacy/src/main/java/org/apache/commons/ |
 | 32 | django/django | python | falhou (aceito) | 907 / 188 | 79,23 | 83,65 | 19.953 | 83,4 | cross-check: 3: differences: django/core/files/storage/filesystem.py: covered_lines |
-| 33 | FasterXML/jackson-databind | java | falhou | 577 / 113 | 83,76 | 85,17 | 7.555 | 115,4 | cross-check: 6: differences: src/main/java/tools/jackson/databind/type/MapLikeType. |
+| 33 | FasterXML/jackson-databind | java | falhou (aceito) | 577 / 113 | 83,76 | 85,17 | 7.555 | 115,4 | cross-check: 6: differences: src/main/java/tools/jackson/databind/type/MapLikeType. |
 | 34 | matplotlib/matplotlib | python | concluído | 154 / 61 | 77,83 | 77,78 | 10.261 | 89,7 |  |
 | 35 | jfree/jfreechart | java | concluído | 666 / 638 | 56,45 | 56,45 | 2.299 | 5,9 |  |
 | 36 | keras-team/keras | python | concluído | 935 / 485 | 10,91 | 9,94 | 10 | 25,7 |  |
-| 37 | apache/maven | java | falhou | 1957 / 409 | 60,18 | 65,30 | 2.761 | 78,7 | cross-check: 3: differences: impl/maven-di/src/main/java/org/apache/maven/di/impl/I |
+| 37 | apache/maven | java | falhou (aceito) | 1957 / 409 | 60,18 | 65,30 | 2.761 | 78,7 | cross-check: 3: differences: impl/maven-di/src/main/java/org/apache/maven/di/impl/I |
 | 38 | sqlalchemy/sqlalchemy | python | bloqueado | — / — | — | — | — | 32,0 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 39 | google/closure-compiler | java | bloqueado | — / — | — | — | — | 0,3 | mining: HistoryError: empty-production: no production file matches the project |
 | 40 | pandas-dev/pandas | python | bloqueado | — / — | — | — | — | 7,9 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
@@ -261,7 +347,7 @@ Adjustment 1: explicit roots. The discovery took tests/ (it has an __init__.py) 
 
 ### 17. apache/commons-configuration
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `cross-check`:** 6: differences: src/main/java/org/apache/commons/configuration2/tree/InMemoryNodeModel.java: covered_branches is 108 and the full result gives 107; src/main/java/org/apache/commons/configuration2/tree/InMemoryNodeModel.java: branch_coverage is 0.947368421053 and the full result gives 0.938596491228; src/main/java/org/apache/commons/configuration2/tree/ModelTransaction.java: covered_branches is 55 and the full result gives 54; 12: differences: src/main/java/org/apache/commons/configuration2/tree/ModelTransaction.java: covered_branches is 55 and the full result gives 54; src/main/java/org/apache/commons/configuration2/tree/ModelTransaction.java: branch_coverage is 0.948275862069 and the full result gives 0.931034482759 2 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`).
+Default configuration of the queue: discovered roots, default exclusions. **Parada em `cross-check`:** 6: differences: src/main/java/org/apache/commons/configuration2/tree/InMemoryNodeModel.java: covered_branches is 108 and the full result gives 107; src/main/java/org/apache/commons/configuration2/tree/InMemoryNodeModel.java: branch_coverage is 0.947368421053 and the full result gives 0.938596491228; src/main/java/org/apache/commons/configuration2/tree/ModelTransaction.java: covered_branches is 55 and the full result gives 54; 12: differences: src/main/java/org/apache/commons/configuration2/tree/ModelTransaction.java: covered_branches is 55 and the full result gives 54; src/main/java/org/apache/commons/configuration2/tree/ModelTransaction.java: branch_coverage is 0.948275862069 and the full result gives 0.931034482759 **Resultado aceito como válido** apesar da verificação cruzada (ver Seção 2.6). 2 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`).
 
 ### 18. sanic-org/sanic
 
@@ -269,7 +355,7 @@ Adjustment 1: explicit roots (the discovery took tests/, which has an __init__.p
 
 ### 19. FasterXML/jackson-core
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `cross-check`:** 3: differences: src/main/java/tools/jackson/core/json/WriterBasedJsonGenerator.java: covered_lines is 971 and the full result gives 978; src/main/java/tools/jackson/core/json/WriterBasedJsonGenerator.java: missed_lines is 221 and the full result gives 214; src/main/java/tools/jackson/core/json/WriterBasedJsonGenerator.java: line_coverage is 0.814597315436 and the full result gives 0.820469798658; 6: differences: src/main/java/tools/jackson/core/sym/ByteQuadsCanonicalizer.java: covered_lines is 474 and the full result gives 472; src/main/java/tools/jackson/core/sym/ByteQuadsCanonicalizer.java: missed_lines is 40 and the full result gives 42; src/main/java/tools/jackson/core/sym/ByteQuadsCanonicalizer.java: line_coverage is 0.922178988327 and the full result gives 0.918287937743; 9: differences: src/main/java/tools/jackson/core/json/WriterBasedJsonGenerator.java: covered_lines is 979 and the full result gives 978; src/main/java/tools/jackson/core/json/WriterBasedJsonGenerator.java: missed_lines is 213 and the full result gives 214; src/main/java/tools/jackson/core/json/WriterBasedJsonGenerator.java: line_coverage is 0.821308724832 and the full result gives 0.820469798658; 12: differences: src/main/java/tools/jackson/core/json/WriterBasedJsonGenerator.java: covered_lines is 971 and the full result gives 978; src/main/java/tools/jackson/core/json/WriterBasedJsonGenerator.java: missed_lines is 221 and the full result gives 214; src/main/java/tools/jackson/core/json/WriterBasedJsonGenerator.java: line_coverage is 0.814597315436 and the full result gives 0.820469798658
+Default configuration of the queue: discovered roots, default exclusions. **Parada em `cross-check`:** 3: differences: src/main/java/tools/jackson/core/json/WriterBasedJsonGenerator.java: covered_lines is 971 and the full result gives 978; src/main/java/tools/jackson/core/json/WriterBasedJsonGenerator.java: missed_lines is 221 and the full result gives 214; src/main/java/tools/jackson/core/json/WriterBasedJsonGenerator.java: line_coverage is 0.814597315436 and the full result gives 0.820469798658; 6: differences: src/main/java/tools/jackson/core/sym/ByteQuadsCanonicalizer.java: covered_lines is 474 and the full result gives 472; src/main/java/tools/jackson/core/sym/ByteQuadsCanonicalizer.java: missed_lines is 40 and the full result gives 42; src/main/java/tools/jackson/core/sym/ByteQuadsCanonicalizer.java: line_coverage is 0.922178988327 and the full result gives 0.918287937743; 9: differences: src/main/java/tools/jackson/core/json/WriterBasedJsonGenerator.java: covered_lines is 979 and the full result gives 978; src/main/java/tools/jackson/core/json/WriterBasedJsonGenerator.java: missed_lines is 213 and the full result gives 214; src/main/java/tools/jackson/core/json/WriterBasedJsonGenerator.java: line_coverage is 0.821308724832 and the full result gives 0.820469798658; 12: differences: src/main/java/tools/jackson/core/json/WriterBasedJsonGenerator.java: covered_lines is 971 and the full result gives 978; src/main/java/tools/jackson/core/json/WriterBasedJsonGenerator.java: missed_lines is 221 and the full result gives 214; src/main/java/tools/jackson/core/json/WriterBasedJsonGenerator.java: line_coverage is 0.814597315436 and the full result gives 0.820469798658 **Resultado aceito como válido** apesar da verificação cruzada (ver Seção 2.6).
 
 ### 20. scrapy/scrapy
 
@@ -285,7 +371,7 @@ Adjustments 1 to 3 (earlier run): _pytest/_version.py is generated by setuptools
 
 ### 23. apache/commons-compress
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `cross-check`:** 3: differences: src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java: covered_lines is 939 and the full result gives 938; src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java: missed_lines is 77 and the full result gives 78; src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java: line_coverage is 0.924212598425 and the full result gives 0.923228346457; 6: differences: src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java: covered_lines is 939 and the full result gives 938; src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java: missed_lines is 77 and the full result gives 78; src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java: line_coverage is 0.924212598425 and the full result gives 0.923228346457; 9: differences: src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java: covered_lines is 939 and the full result gives 938; src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java: missed_lines is 77 and the full result gives 78; src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java: line_coverage is 0.924212598425 and the full result gives 0.923228346457; 12: differences: src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java: covered_lines is 939 and the full result gives 938; src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java: missed_lines is 77 and the full result gives 78; src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java: line_coverage is 0.924212598425 and the full result gives 0.923228346457 5 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`).
+Default configuration of the queue: discovered roots, default exclusions. **Parada em `cross-check`:** 3: differences: src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java: covered_lines is 939 and the full result gives 938; src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java: missed_lines is 77 and the full result gives 78; src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java: line_coverage is 0.924212598425 and the full result gives 0.923228346457; 6: differences: src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java: covered_lines is 939 and the full result gives 938; src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java: missed_lines is 77 and the full result gives 78; src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java: line_coverage is 0.924212598425 and the full result gives 0.923228346457; 9: differences: src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java: covered_lines is 939 and the full result gives 938; src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java: missed_lines is 77 and the full result gives 78; src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java: line_coverage is 0.924212598425 and the full result gives 0.923228346457; 12: differences: src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java: covered_lines is 939 and the full result gives 938; src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java: missed_lines is 77 and the full result gives 78; src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java: line_coverage is 0.924212598425 and the full result gives 0.923228346457 **Resultado aceito como válido** apesar da verificação cruzada (ver Seção 2.6). 5 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`).
 
 ### 24. celery/celery
 
@@ -301,7 +387,7 @@ Adjustment 1 (earlier run): roots set by hand (production pydantic, tests tests/
 
 ### 27. apache/commons-lang
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `cross-check`:** 3: differences: src/main/java/org/apache/commons/lang3/concurrent/Memoizer.java: covered_branches is 5 and the full result gives 6; src/main/java/org/apache/commons/lang3/concurrent/Memoizer.java: branch_coverage is 0.833333333333 and the full result gives 1.000000000000; 9: differences: src/main/java/org/apache/commons/lang3/concurrent/Memoizer.java: covered_branches is 5 and the full result gives 6; src/main/java/org/apache/commons/lang3/concurrent/Memoizer.java: branch_coverage is 0.833333333333 and the full result gives 1.000000000000; 12: differences: src/main/java/org/apache/commons/lang3/concurrent/LazyInitializer.java: covered_branches is 6 and the full result gives 5; src/main/java/org/apache/commons/lang3/concurrent/LazyInitializer.java: branch_coverage is 1.000000000000 and the full result gives 0.833333333333 49 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`).
+Default configuration of the queue: discovered roots, default exclusions. **Parada em `cross-check`:** 3: differences: src/main/java/org/apache/commons/lang3/concurrent/Memoizer.java: covered_branches is 5 and the full result gives 6; src/main/java/org/apache/commons/lang3/concurrent/Memoizer.java: branch_coverage is 0.833333333333 and the full result gives 1.000000000000; 9: differences: src/main/java/org/apache/commons/lang3/concurrent/Memoizer.java: covered_branches is 5 and the full result gives 6; src/main/java/org/apache/commons/lang3/concurrent/Memoizer.java: branch_coverage is 0.833333333333 and the full result gives 1.000000000000; 12: differences: src/main/java/org/apache/commons/lang3/concurrent/LazyInitializer.java: covered_branches is 6 and the full result gives 5; src/main/java/org/apache/commons/lang3/concurrent/LazyInitializer.java: branch_coverage is 1.000000000000 and the full result gives 0.833333333333 **Resultado aceito como válido** apesar da verificação cruzada (ver Seção 2.6). 49 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`).
 
 ### 28. explosion/spaCy
 
@@ -317,7 +403,7 @@ Adjustment 1: explicit roots. The automatic discovery took lib/ansible/plugins/t
 
 ### 31. apache/commons-math
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `cross-check`:** 12: differences: commons-math-legacy/src/main/java/org/apache/commons/math4/legacy/optim/nonlinear/scalar/noderiv/CMAESOptimizer.java: covered_lines is 412 and the full result gives 413; commons-math-legacy/src/main/java/org/apache/commons/math4/legacy/optim/nonlinear/scalar/noderiv/CMAESOptimizer.java: missed_lines is 57 and the full result gives 56; commons-math-legacy/src/main/java/org/apache/commons/math4/legacy/optim/nonlinear/scalar/noderiv/CMAESOptimizer.java: line_coverage is 0.878464818763 and the full result gives 0.880597014925
+Default configuration of the queue: discovered roots, default exclusions. **Parada em `cross-check`:** 12: differences: commons-math-legacy/src/main/java/org/apache/commons/math4/legacy/optim/nonlinear/scalar/noderiv/CMAESOptimizer.java: covered_lines is 412 and the full result gives 413; commons-math-legacy/src/main/java/org/apache/commons/math4/legacy/optim/nonlinear/scalar/noderiv/CMAESOptimizer.java: missed_lines is 57 and the full result gives 56; commons-math-legacy/src/main/java/org/apache/commons/math4/legacy/optim/nonlinear/scalar/noderiv/CMAESOptimizer.java: line_coverage is 0.878464818763 and the full result gives 0.880597014925 **Resultado aceito como válido** apesar da verificação cruzada (ver Seção 2.6).
 
 ### 32. django/django
 
@@ -325,7 +411,7 @@ Adjustment 1: the earlier run collected the suite with pytest, which Django does
 
 ### 33. FasterXML/jackson-databind
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `cross-check`:** 6: differences: src/main/java/tools/jackson/databind/type/MapLikeType.java: covered_branches is 26 and the full result gives 25; src/main/java/tools/jackson/databind/type/MapLikeType.java: branch_coverage is 0.650000000000 and the full result gives 0.625000000000; src/main/java/tools/jackson/databind/type/ReferenceType.java: covered_branches is 20 and the full result gives 19; 9: differences: src/main/java/tools/jackson/databind/type/MapLikeType.java: covered_branches is 26 and the full result gives 25; src/main/java/tools/jackson/databind/type/MapLikeType.java: branch_coverage is 0.650000000000 and the full result gives 0.625000000000; src/main/java/tools/jackson/databind/type/ReferenceType.java: covered_branches is 20 and the full result gives 19; 12: differences: src/main/java/tools/jackson/databind/type/MapLikeType.java: covered_branches is 26 and the full result gives 25; src/main/java/tools/jackson/databind/type/MapLikeType.java: branch_coverage is 0.650000000000 and the full result gives 0.625000000000; src/main/java/tools/jackson/databind/type/ReferenceType.java: covered_branches is 20 and the full result gives 19 2 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`).
+Default configuration of the queue: discovered roots, default exclusions. **Parada em `cross-check`:** 6: differences: src/main/java/tools/jackson/databind/type/MapLikeType.java: covered_branches is 26 and the full result gives 25; src/main/java/tools/jackson/databind/type/MapLikeType.java: branch_coverage is 0.650000000000 and the full result gives 0.625000000000; src/main/java/tools/jackson/databind/type/ReferenceType.java: covered_branches is 20 and the full result gives 19; 9: differences: src/main/java/tools/jackson/databind/type/MapLikeType.java: covered_branches is 26 and the full result gives 25; src/main/java/tools/jackson/databind/type/MapLikeType.java: branch_coverage is 0.650000000000 and the full result gives 0.625000000000; src/main/java/tools/jackson/databind/type/ReferenceType.java: covered_branches is 20 and the full result gives 19; 12: differences: src/main/java/tools/jackson/databind/type/MapLikeType.java: covered_branches is 26 and the full result gives 25; src/main/java/tools/jackson/databind/type/MapLikeType.java: branch_coverage is 0.650000000000 and the full result gives 0.625000000000; src/main/java/tools/jackson/databind/type/ReferenceType.java: covered_branches is 20 and the full result gives 19 **Resultado aceito como válido** apesar da verificação cruzada (ver Seção 2.6). 2 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`).
 
 ### 34. matplotlib/matplotlib
 
@@ -341,7 +427,7 @@ Default configuration of the queue: discovered roots, default exclusions. Adjust
 
 ### 37. apache/maven
 
-Default configuration of the queue: discovered roots, default exclusions. Adjustment 2: the module that fails its tests is impl/maven-cli; it is excluded from the reactor with its path (-pl !impl/maven-cli). The module names are not reactor paths. module-info.java files are excluded: they compile to module descriptors, not to measurable classes, and the report does not cover them. **Parada em `cross-check`:** 3: differences: impl/maven-di/src/main/java/org/apache/maven/di/impl/InjectorImpl.java: covered_branches is 120 and the full result gives 121; impl/maven-di/src/main/java/org/apache/maven/di/impl/InjectorImpl.java: branch_coverage is 0.857142857143 and the full result gives 0.864285714286; 6: differences: impl/maven-di/src/main/java/org/apache/maven/di/impl/InjectorImpl.java: covered_branches is 120 and the full result gives 121; impl/maven-di/src/main/java/org/apache/maven/di/impl/InjectorImpl.java: branch_coverage is 0.857142857143 and the full result gives 0.864285714286; 9: differences: impl/maven-di/src/main/java/org/apache/maven/di/impl/InjectorImpl.java: covered_branches is 120 and the full result gives 121; impl/maven-di/src/main/java/org/apache/maven/di/impl/InjectorImpl.java: branch_coverage is 0.857142857143 and the full result gives 0.864285714286 9 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`). Rodadas de ajuste do ambiente: 2.
+Default configuration of the queue: discovered roots, default exclusions. Adjustment 2: the module that fails its tests is impl/maven-cli; it is excluded from the reactor with its path (-pl !impl/maven-cli). The module names are not reactor paths. module-info.java files are excluded: they compile to module descriptors, not to measurable classes, and the report does not cover them. **Parada em `cross-check`:** 3: differences: impl/maven-di/src/main/java/org/apache/maven/di/impl/InjectorImpl.java: covered_branches is 120 and the full result gives 121; impl/maven-di/src/main/java/org/apache/maven/di/impl/InjectorImpl.java: branch_coverage is 0.857142857143 and the full result gives 0.864285714286; 6: differences: impl/maven-di/src/main/java/org/apache/maven/di/impl/InjectorImpl.java: covered_branches is 120 and the full result gives 121; impl/maven-di/src/main/java/org/apache/maven/di/impl/InjectorImpl.java: branch_coverage is 0.857142857143 and the full result gives 0.864285714286; 9: differences: impl/maven-di/src/main/java/org/apache/maven/di/impl/InjectorImpl.java: covered_branches is 120 and the full result gives 121; impl/maven-di/src/main/java/org/apache/maven/di/impl/InjectorImpl.java: branch_coverage is 0.857142857143 and the full result gives 0.864285714286 **Resultado aceito como válido** apesar da verificação cruzada (ver Seção 2.6). 9 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`). Rodadas de ajuste do ambiente: 2.
 
 ### 38. sqlalchemy/sqlalchemy
 

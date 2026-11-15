@@ -26,5 +26,6 @@
   "notes": "Default configuration of the queue: discovered roots, default exclusions.",
   "slug": "commons-configuration",
   "anchor": "b9dfec82d2a8901444cb62f8389f9896147a0dde",
-  "deselect_rounds": 1
+  "deselect_rounds": 1,
+  "review": "accepted"
 }

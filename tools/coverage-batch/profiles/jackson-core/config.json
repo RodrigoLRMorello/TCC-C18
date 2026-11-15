@@ -25,5 +25,6 @@
   "params": {},
   "notes": "Default configuration of the queue: discovered roots, default exclusions.",
   "slug": "jackson-core",
-  "anchor": "3b0a5f500ce062222c7241eb14a08d325e6266cf"
+  "anchor": "3b0a5f500ce062222c7241eb14a08d325e6266cf",
+  "review": "accepted"
 }

@@ -26,5 +26,6 @@
   "notes": "Default configuration of the queue: discovered roots, default exclusions.",
   "slug": "jackson-databind",
   "anchor": "4f153f09eb5b3970384678068ea2d97c3087755a",
-  "deselect_rounds": 1
+  "deselect_rounds": 1,
+  "review": "accepted"
 }

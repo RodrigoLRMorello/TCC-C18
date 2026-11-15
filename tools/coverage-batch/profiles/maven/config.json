@@ -433,5 +433,6 @@
   "slug": "maven",
   "anchor": "02bbaf5320504941968e5f4761f6639cf7e621db",
   "deselect_rounds": 5,
-  "adjust_rounds": 2
+  "adjust_rounds": 2,
+  "review": "accepted"
 }
