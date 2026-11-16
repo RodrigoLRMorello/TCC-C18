@@ -110,6 +110,23 @@ java -XX:-UsePerfData -jar "$jacoco/jacococli.jar" merge "$output"/exec/*.exec \
 
 # The report reads the classes of the production folders, and only the classes of the filter when
 # one is given, so that it respects the scope too. Staged in one folder, with the package layout.
+# Classes the build generates from templates or annotation processors (build/generated*) have no
+# tracked source file, and the pilot maps every class to one, so the baseline leaves them out, as the
+# Maven driver does (the JRE enum of junit-framework, from a jte template). A generated file with
+# the name of a tracked file of a production root is not left out.
+: > /tmp/generated-classes.txt
+find . -path ./.tcc-gradle-home -prune -o -path '*/build/generated*' -name '*.java' -print | LC_ALL=C sort \
+    | while IFS= read -r file; do
+        package=$(sed -n 's/^[[:space:]]*package[[:space:]]*\([A-Za-z0-9_.]*\)[[:space:]]*;.*/\1/p' "$file" | head -n 1)
+        relative="$(printf '%s' "$package" | tr . /)${package:+/}$(basename "$file" .java)"
+        tracked=no
+        for root in junit-jupiter-api/src/main/java junit-jupiter-engine/src/main/java junit-jupiter-migrationsupport/src/main/java junit-jupiter-params/src/main/java junit-jupiter/src/main/java junit-platform-commons/src/main/java junit-platform-configuration-api/src/main/java junit-platform-configuration-processor/src/main/java junit-platform-console/src/main/java junit-platform-engine/src/main/java junit-platform-launcher/src/main/java junit-platform-reporting/src/main/java junit-platform-suite-api/src/main/java junit-platform-suite-engine/src/main/java junit-platform-suite/src/main/java junit-platform-testkit/src/main/java junit-start/src/main/java junit-vintage-engine/src/main/java; do
+            if [ -f "$root/$relative.java" ]; then tracked=yes; fi
+        done
+        if [ "$tracked" = no ]; then printf '%s\n' "$relative" >> /tmp/generated-classes.txt; fi
+    done
+LC_ALL=C sort -u -o /tmp/generated-classes.txt /tmp/generated-classes.txt
+echo "generated classes left out of the report: $(wc -l < /tmp/generated-classes.txt)"
 stage=/tmp/report-classes
 rm -rf "$stage" && mkdir -p "$stage"
 find . -type d -path '*/build/classes/java/main' | LC_ALL=C sort > /tmp/report-dirs.txt
@@ -127,7 +144,10 @@ while IFS= read -r dir; do
              { name=$0; sub(/\.class$/, "", name); gsub(/\//, ".", name); if (name in wanted) print }' \
             "$filter" /tmp/report-rel.txt > /tmp/report-keep.txt
     else
-        cp /tmp/report-rel.txt /tmp/report-keep.txt
+        # A class file is left out when its top-level class (the name before any $) is generated.
+        awk 'FILENAME == ARGV[1] { generated[$0]=1; next }
+             { name=$0; sub(/\.class$/, "", name); sub(/\$.*/, "", name); if (!(name in generated)) print }' \
+            /tmp/generated-classes.txt /tmp/report-rel.txt > /tmp/report-keep.txt
     fi
     if [ -s /tmp/report-keep.txt ]; then
         (cd "$dir" && tar -cf - -T /tmp/report-keep.txt) | tar -xf - -C "$stage"
