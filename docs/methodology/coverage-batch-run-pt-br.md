@@ -373,7 +373,7 @@ As linhas dos dois repositórios continuam em `coverage-batch-repositories.csv` 
 | 40 | pandas-dev/pandas | python | concluído | 296 / 207 | 76,41 | 77,10 | 215.767 | 144,8 |  |
 | 41 | spring-projects/spring-security | java | bloqueado | — / — | — | — | — | 13,4 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
 | 42 | google/guava | java | falhou (aceito) | 611 / 218 | 91,46 | 91,71 | 1.723.117 | 121,5 | cross-check: 3: differences: guava/src/com/google/common/collect/MapMakerInternalMa |
-| 43 | spring-projects/spring-boot | java | bloqueado | — / — | — | — | — | 175,9 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
+| 43 | spring-projects/spring-boot | java | bloqueado | — / — | — | — | — | 164,3 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
 | 44 | spring-projects/spring-framework | java | bloqueado | — / — | — | — | 31.902 | 5,3 | qualify: FlowError: the baseline of java-general is failed-tool: 2 failures and |
 <!-- generated:status:end -->
 
@@ -550,7 +550,7 @@ Adjustment 1: explicit roots. The parent pom sets <sourceDirectory>src</sourceDi
 
 ### 43. spring-projects/spring-boot
 
-Adjustment 1: production roots reduced from 375 to 144. The discovery had taken for production the sample projects that the build plugins use in their tests (src/dockerTest/projects, src/intTest/projects), the smoke-test applications, the internal test-support modules and a build-logic plugin (gradle/plugins); none of them is shipped code. The mining had stopped on an origin tie inside smoke-test under the original tie rule; the amended rule (docs/methodology/emenda-empate-de-origem-pt-br.md) applies now. Machine: m7i.4xlarge on AWS, us-east-2c (16 vCPU, 62 GiB); its times are not comparable with those of the batch machine. Container memory bound: 48g (TCC_CONTAINER_MEMORY). **Parada em `qualify`:** FlowError: the baseline of java-general is failed-tool: the native command ended with 137 Rodadas de ajuste do ambiente: 1.
+Adjustment 1: production roots reduced from 375 to 144. The discovery had taken for production the sample projects that the build plugins use in their tests (src/dockerTest/projects, src/intTest/projects), the smoke-test applications, the internal test-support modules and a build-logic plugin (gradle/plugins); none of them is shipped code. The mining had stopped on an origin tie inside smoke-test under the original tie rule; the amended rule (docs/methodology/emenda-empate-de-origem-pt-br.md) applies now. First run on AWS (2026-11-15, 16 vCPU, 48g): the mining took 2 h 22 min and the image 3 min; the baseline ran only the tests of buildSrc (the build logic, not the product: 23 of its ArchitectureCheckTests failed, Gradle TestKit builds offline) and reached the 30 min limit before any test of the product. Adjustment 2: -x :buildSrc:test leaves them out, as in spring-framework, and the image compiles every test source set (testClasses) with network, so that a compiler resolved only when its task runs (Kotlin, AspectJ) does not stop the offline build, as in spring-framework, junit-framework and mockito. Machine: m7i.4xlarge on AWS, us-east-2c (16 vCPU, 62 GiB); its times are not comparable with those of the batch machine. Container memory bound: 48g (TCC_CONTAINER_MEMORY). **Parada em `qualify`:** FlowError: the baseline of java-general is failed-tool: the native command ended with 1 Rodadas de ajuste do ambiente: 2.
 
 ### 44. spring-projects/spring-framework
 

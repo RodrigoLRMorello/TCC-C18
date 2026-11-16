@@ -37,6 +37,10 @@ if [ ! -d "$GRADLE_USER_HOME/wrapper/dists" ]; then
     cp -r /opt/gradle-home/wrapper/. "$GRADLE_USER_HOME/wrapper/"
 fi
 cd "$repo"
+# Files the image built with network that the offline build cannot make (see the Dockerfile).
+if [ -f /opt/coverage/prebuilt.tar ]; then
+    tar -xf /opt/coverage/prebuilt.tar
+fi
 
 export TCC_JACOCO_AGENT="$jacoco/jacocoagent.jar"
 export TCC_JACOCO_OUT="$output"
@@ -61,7 +65,7 @@ fi
 status=0
 # The error output of Gradle is kept to read below why each failed task failed, and passed on after.
 gradle_errors=/tmp/gradle-stderr.log
-./gradlew --no-daemon -Dorg.gradle.unsafe.isolated-projects=false -Dorg.gradle.configuration-cache=false --offline --continue --init-script /opt/coverage/tcc.gradle  test \
+./gradlew --no-daemon -Dorg.gradle.unsafe.isolated-projects=false -Dorg.gradle.configuration-cache=false --offline --continue --init-script /opt/coverage/tcc.gradle -x :buildSrc:test test \
     2> "$gradle_errors" || status=$?
 cat "$gradle_errors" >&2
 # Gradle exits with 1 when tests fail; the adapter decides from the JUnit totals, so a failing suite
@@ -106,6 +110,23 @@ java -XX:-UsePerfData -jar "$jacoco/jacococli.jar" merge "$output"/exec/*.exec \
 
 # The report reads the classes of the production folders, and only the classes of the filter when
 # one is given, so that it respects the scope too. Staged in one folder, with the package layout.
+# Classes the build generates from templates or annotation processors (build/generated*) have no
+# tracked source file, and the pilot maps every class to one, so the baseline leaves them out, as the
+# Maven driver does (the JRE enum of junit-framework, from a jte template). A generated file with
+# the name of a tracked file of a production root is not left out.
+: > /tmp/generated-classes.txt
+find . -path ./.tcc-gradle-home -prune -o -path '*/build/generated*' -name '*.java' -print | LC_ALL=C sort \
+    | while IFS= read -r file; do
+        package=$(sed -n 's/^[[:space:]]*package[[:space:]]*\([A-Za-z0-9_.]*\)[[:space:]]*;.*/\1/p' "$file" | head -n 1)
+        relative="$(printf '%s' "$package" | tr . /)${package:+/}$(basename "$file" .java)"
+        tracked=no
+        for root in build-plugin/spring-boot-antlib/src/main/java build-plugin/spring-boot-gradle-plugin/src/main/java build-plugin/spring-boot-maven-plugin/src/main/java buildpack/spring-boot-buildpack-platform/src/main/java cli/spring-boot-cli/src/main/java configuration-metadata/spring-boot-configuration-metadata-changelog-generator/src/main/java configuration-metadata/spring-boot-configuration-metadata/src/main/java configuration-metadata/spring-boot-configuration-processor/src/main/java core/spring-boot-autoconfigure-processor/src/main/java core/spring-boot-autoconfigure/src/main/java core/spring-boot-docker-compose/src/main/java core/spring-boot-properties-migrator/src/main/java core/spring-boot-test-autoconfigure/src/main/java core/spring-boot-test/src/main/java core/spring-boot-testcontainers/src/main/java core/spring-boot/src/main/java loader/spring-boot-jarmode-tools/src/main/java loader/spring-boot-loader-tools/src/main/java loader/spring-boot-loader/src/main/java module/spring-boot-activemq/src/main/java module/spring-boot-actuator-autoconfigure/src/main/java module/spring-boot-actuator/src/main/java module/spring-boot-amqp-rabbitmq/src/main/java module/spring-boot-amqp/src/main/java module/spring-boot-artemis/src/main/java module/spring-boot-batch-data-mongodb/src/main/java module/spring-boot-batch-jdbc/src/main/java module/spring-boot-batch/src/main/java module/spring-boot-cache-test/src/main/java module/spring-boot-cache/src/main/java module/spring-boot-cassandra/src/main/java module/spring-boot-cloudfoundry/src/main/java module/spring-boot-couchbase/src/main/java module/spring-boot-data-cassandra-test/src/main/java module/spring-boot-data-cassandra/src/main/java module/spring-boot-data-commons/src/main/java module/spring-boot-data-couchbase-test/src/main/java module/spring-boot-data-couchbase/src/main/java module/spring-boot-data-elasticsearch-test/src/main/java module/spring-boot-data-elasticsearch/src/main/java module/spring-boot-data-jdbc-test/src/main/java module/spring-boot-data-jdbc/src/main/java module/spring-boot-data-jpa-test/src/main/java module/spring-boot-data-jpa/src/main/java module/spring-boot-data-ldap-test/src/main/java module/spring-boot-data-ldap/src/main/java module/spring-boot-data-mongodb-test/src/main/java module/spring-boot-data-mongodb/src/main/java module/spring-boot-data-neo4j-test/src/main/java module/spring-boot-data-neo4j/src/main/java module/spring-boot-data-r2dbc-test/src/main/java module/spring-boot-data-r2dbc/src/main/java module/spring-boot-data-redis-test/src/main/java module/spring-boot-data-redis/src/main/java module/spring-boot-data-rest/src/main/java module/spring-boot-devtools/src/main/java module/spring-boot-elasticsearch/src/main/java module/spring-boot-flyway/src/main/java module/spring-boot-freemarker/src/main/java module/spring-boot-graphql-test/src/main/java module/spring-boot-graphql/src/main/java module/spring-boot-groovy-templates/src/main/java module/spring-boot-grpc-client/src/main/java module/spring-boot-grpc-server/src/main/java module/spring-boot-grpc-test/src/main/java module/spring-boot-gson/src/main/java module/spring-boot-h2console/src/main/java module/spring-boot-hateoas/src/main/java module/spring-boot-hazelcast/src/main/java module/spring-boot-health/src/main/java module/spring-boot-hibernate/src/main/java module/spring-boot-http-client/src/main/java module/spring-boot-http-codec/src/main/java module/spring-boot-http-converter/src/main/java module/spring-boot-jackson/src/main/java module/spring-boot-jackson2/src/main/java module/spring-boot-jdbc-test/src/main/java module/spring-boot-jdbc/src/main/java module/spring-boot-jersey/src/main/java module/spring-boot-jetty/src/main/java module/spring-boot-jms/src/main/java module/spring-boot-jooq-test/src/main/java module/spring-boot-jooq/src/main/java module/spring-boot-jpa-test/src/main/java module/spring-boot-jpa/src/main/java module/spring-boot-jsonb/src/main/java module/spring-boot-kafka/src/main/java module/spring-boot-kotlinx-serialization-json/src/main/java module/spring-boot-ldap/src/main/java module/spring-boot-liquibase/src/main/java module/spring-boot-mail/src/main/java module/spring-boot-micrometer-metrics-test/src/main/java module/spring-boot-micrometer-metrics/src/main/java module/spring-boot-micrometer-observation/src/main/java module/spring-boot-micrometer-tracing-brave/src/main/java module/spring-boot-micrometer-tracing-opentelemetry/src/main/java module/spring-boot-micrometer-tracing-test/src/main/java module/spring-boot-micrometer-tracing/src/main/java module/spring-boot-mongodb/src/main/java module/spring-boot-mustache/src/main/java module/spring-boot-neo4j/src/main/java module/spring-boot-netty/src/main/java module/spring-boot-opentelemetry/src/main/java module/spring-boot-persistence/src/main/java module/spring-boot-pulsar/src/main/java module/spring-boot-quartz/src/main/java module/spring-boot-r2dbc/src/main/java module/spring-boot-rabbitmq/src/main/java module/spring-boot-reactor-netty/src/main/java module/spring-boot-reactor/src/main/java module/spring-boot-restclient-test/src/main/java module/spring-boot-restclient/src/main/java module/spring-boot-resttestclient/src/main/java module/spring-boot-rsocket-test/src/main/java module/spring-boot-rsocket/src/main/java module/spring-boot-security-oauth2-authorization-server/src/main/java module/spring-boot-security-oauth2-client/src/main/java module/spring-boot-security-oauth2-resource-server/src/main/java module/spring-boot-security-saml2/src/main/java module/spring-boot-security-test/src/main/java module/spring-boot-security/src/main/java module/spring-boot-sendgrid/src/main/java module/spring-boot-servlet/src/main/java module/spring-boot-session-data-redis/src/main/java module/spring-boot-session-jdbc/src/main/java module/spring-boot-session/src/main/java module/spring-boot-sql/src/main/java module/spring-boot-thymeleaf/src/main/java module/spring-boot-tomcat/src/main/java module/spring-boot-transaction/src/main/java module/spring-boot-validation/src/main/java module/spring-boot-web-server-test/src/main/java module/spring-boot-web-server/src/main/java module/spring-boot-webclient-test/src/main/java module/spring-boot-webclient/src/main/java module/spring-boot-webflux-test/src/main/java module/spring-boot-webflux/src/main/java module/spring-boot-webmvc-test/src/main/java module/spring-boot-webmvc/src/main/java module/spring-boot-webservices-test/src/main/java module/spring-boot-webservices/src/main/java module/spring-boot-websocket/src/main/java module/spring-boot-webtestclient/src/main/java module/spring-boot-zipkin/src/main/java; do
+            if [ -f "$root/$relative.java" ]; then tracked=yes; fi
+        done
+        if [ "$tracked" = no ]; then printf '%s\n' "$relative" >> /tmp/generated-classes.txt; fi
+    done
+LC_ALL=C sort -u -o /tmp/generated-classes.txt /tmp/generated-classes.txt
+echo "generated classes left out of the report: $(wc -l < /tmp/generated-classes.txt)"
 stage=/tmp/report-classes
 rm -rf "$stage" && mkdir -p "$stage"
 find . -type d -path '*/build/classes/java/main' | LC_ALL=C sort > /tmp/report-dirs.txt
@@ -123,7 +144,10 @@ while IFS= read -r dir; do
              { name=$0; sub(/\.class$/, "", name); gsub(/\//, ".", name); if (name in wanted) print }' \
             "$filter" /tmp/report-rel.txt > /tmp/report-keep.txt
     else
-        cp /tmp/report-rel.txt /tmp/report-keep.txt
+        # A class file is left out when its top-level class (the name before any $) is generated.
+        awk 'FILENAME == ARGV[1] { generated[$0]=1; next }
+             { name=$0; sub(/\.class$/, "", name); sub(/\$.*/, "", name); if (!(name in generated)) print }' \
+            /tmp/generated-classes.txt /tmp/report-rel.txt > /tmp/report-keep.txt
     fi
     if [ -s /tmp/report-keep.txt ]; then
         (cd "$dir" && tar -cf - -T /tmp/report-keep.txt) | tar -xf - -C "$stage"
