@@ -116,10 +116,16 @@ java -XX:-UsePerfData -jar "$jacoco/jacococli.jar" merge "$output"/exec/*.exec \
 # one is given, so that it respects the scope too. Staged in one folder, with the package layout.
 # Classes the build generates from templates or annotation processors (build/generated*) have no
 # tracked source file, and the pilot maps every class to one, so the baseline leaves them out, as the
-# Maven driver does (the JRE enum of junit-framework, from a jte template). A generated file with
-# the name of a tracked file of a production root is not left out.
+# Maven driver does (the JRE enum of junit-framework, from a jte template). The same goes for the
+# tracked sources of other source sets that a build compiles with its main classes, outside the
+# production roots (the copies of the Android JSON library in src/json-shade/java of spring-boot):
+# the scope is the production roots. A file with the name of a tracked file of a production root is
+# not left out.
 : > /tmp/generated-classes.txt
-find . -path ./.tcc-gradle-home -prune -o -path '*/build/generated*' -name '*.java' -print | LC_ALL=C sort \
+find . -path ./.tcc-gradle-home -prune -o -path '*/src/*/java/*' ! -path '*/build/*/src/*' \
+    ! -path '*/src/main/java/*' ! -path '*/src/test/java/*' -name '*.java' -print > /tmp/other-sources.txt
+find . -path ./.tcc-gradle-home -prune -o -path '*/build/generated*' -name '*.java' -print \
+    | cat - /tmp/other-sources.txt | LC_ALL=C sort \
     | while IFS= read -r file; do
         package=$(sed -n 's/^[[:space:]]*package[[:space:]]*\([A-Za-z0-9_.]*\)[[:space:]]*;.*/\1/p' "$file" | head -n 1)
         relative="$(printf '%s' "$package" | tr . /)${package:+/}$(basename "$file" .java)"

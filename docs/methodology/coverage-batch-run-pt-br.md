@@ -100,6 +100,19 @@ linhas). Um arquivo gerado com o nome de um arquivo versionado de uma raiz de pr
 relatório. Os resultados Gradle já salvos não mudam: um relatório com uma classe gerada teria sido
 recusado (`untraceable-class`).
 
+O mesmo vale, desde 16/11/2026, para os fontes versionados de outros conjuntos de fontes que a
+build compila junto com as classes principais, fora das raízes de produção. O spring-boot compila
+em três módulos (`spring-boot-cli`, `spring-boot-configuration-metadata` e
+`spring-boot-configuration-processor`) uma cópia da biblioteca JSON do Android, que fica em
+`src/json-shade/java`, num pacote próprio de cada módulo. A linha de base do spring-boot rodou os
+19.015 testes sem falhas, mas foi recusada porque o relatório tinha essas 18 classes, e os seus
+arquivos não estão nas raízes de produção. Agora o driver Gradle também deixa fora do relatório
+as classes de primeiro nível dos arquivos `.java` em `src/<conjunto>/java` (exceto `main` e
+`test`) que não têm um arquivo de mesmo caminho numa raiz de produção. O escopo da medição
+continua sendo o das raízes de produção. As janelas não mudam, porque vêm da mineração dessas
+raízes. Os resultados Gradle já salvos também não mudam: um relatório com uma dessas classes teria
+sido recusado, como o do spring-boot.
+
 No Gradle, uma classe excluída sai pelo filtro de testes (`excludeTestsMatching`) e, desde
 16/11/2026, também da varredura de arquivos de classe, junto com as suas classes aninhadas. Só com o
 filtro, uma classe da lista que herda classes `@Nested` de uma classe abstrata continuava rodando
