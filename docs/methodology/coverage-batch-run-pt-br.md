@@ -91,6 +91,15 @@ só o spring-session foi afetado. No Maven, o código 1 também cobre as duas si
 resultado perdeu módulo. As únicas falhas, na guava e no maven, são do último módulo da build, que
 não tem testes, e acontecem depois de todos os testes.
 
+Classes que a build gera a partir de modelos ou processadores de anotação não têm arquivo fonte
+versionado, e o piloto associa cada classe a um arquivo do repositório. Por isso, a linha de base
+deixa essas classes fora do relatório JaCoCo. No Maven isso já valia (`target/generated-sources`,
+caso do jackson-dataformat-xml). No Gradle passou a valer em 16/11/2026 (`build/generated*`),
+quando o junit-framework chegou ao relatório com o enum `JRE`, gerado de um modelo jte (57
+linhas). Um arquivo gerado com o nome de um arquivo versionado de uma raiz de produção continua no
+relatório. Os resultados Gradle já salvos não mudam: um relatório com uma classe gerada teria sido
+recusado (`untraceable-class`).
+
 A cópia do repositório que cada condição mede é gerada com `git archive` na âncora. Esse comando
 deixa de fora os caminhos marcados `export-ignore` no `.gitattributes`, que um projeto usa para
 enxugar os seus pacotes de distribuição. O pandas marca assim os seus dados de teste (`*.csv`,
