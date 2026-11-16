@@ -1,6 +1,8 @@
 org.springframework.beans.PropertyDescriptorUtilsPropertyResolutionTests
 org.springframework.beans.factory.support.ConstructorResolverAotTests
 org.springframework.core.BridgeMethodResolverTests
+org.springframework.core.GenericTypeResolverTests
+org.springframework.core.type.AbstractAnnotationMetadataTests
 org.springframework.core.type.AnnotationMetadataTests
 org.springframework.core.type.classreading.DefaultAnnotationMetadataTests
 org.springframework.core.type.classreading.SimpleAnnotationMetadataTests
