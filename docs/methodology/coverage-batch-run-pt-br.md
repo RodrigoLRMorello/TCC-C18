@@ -102,6 +102,14 @@ aplicado. Os `.gitattributes` dos 44 repositórios, na âncora de cada um, foram
 pandas, só o ansible tem `export-ignore`, e apenas em `.github/`, que não tem código nem testes
 medidos. Os resultados já salvos não mudam.
 
+Cada rodada de ajuste roda o fluxo inteiro de novo, inclusive a mineração, que na AWS levou 2 h
+22 min no spring-boot e 42 min no spring-framework. Desde 16/11/2026, o `run-flow.py` guarda as
+cinco janelas mineradas de cada repositório (`~/Repositories/pilot-repos/batch-mining/`) e as
+reaproveita na rodada seguinte da mesma máquina somente quando não muda nada do que elas dependem:
+o SHA da âncora, as raízes, a versão do Git e o código do pacote `temporal_analysis`. Qualquer
+diferença em um desses itens faz o fluxo minerar de novo. Conferido no próprio repositório do TCC: a mineração
+reaproveitada é igual à mineração nova.
+
 ### 2.6. Resultados aceitos apesar da verificação cruzada
 
 A verificação cruzada exige igualdade exata. Em suítes com código concorrente, ou que depende do

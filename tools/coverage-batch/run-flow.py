@@ -17,7 +17,9 @@ Outputs under ~/Repositories/pilot-repos/batch-work/<slug>/:
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
+import pickle
 import shutil
 import subprocess
 import sys
@@ -46,16 +48,54 @@ from temporal_analysis.oci_executor import (  # noqa: E402
 from temporal_analysis.pilot_flow import (  # noqa: E402
     Environment, consolidate_coverage, coverage_dataset_rows, qualify_coverage, run_condition,
 )
-from temporal_analysis.temporal_scopes import Roots, mine_unit  # noqa: E402
+from temporal_analysis.temporal_scopes import Roots, TemporalScopes, mine_unit  # noqa: E402
 
 ADAPTERS = {"maven": jacoco_adapter, "gradle": jacoco_adapter, "python": coverage_py_adapter}
 ORDER = ["full", "12", "9", "6", "3"]
 MANIFEST_NAME = "manifest.locked.json"
 MIN_FREE_GB = 10
+MINING_CACHE = WORKSPACE / "batch-mining"
 
 
 def log(message: str) -> None:
     print(f"[{datetime.now():%H:%M:%S}] {message}", flush=True)
+
+
+def mining_key(repository: GitRepository, *, unit_id: str, anchor_sha: str, language: str, roots: Roots) -> str:
+    """Everything the five windows depend on: the history up to the anchor (fixed by its SHA), the
+    roots, the version of Git and the code of the package that mines."""
+    code = hashlib.sha256()
+    for path in sorted((TEMPORAL_ANALYSIS / "temporal_analysis").rglob("*.py")):
+        code.update(path.relative_to(TEMPORAL_ANALYSIS).as_posix().encode() + b"\0" + path.read_bytes())
+    key = {
+        "unit_id": unit_id, "anchor": anchor_sha, "language": language,
+        "roots": [list(roots.production), list(roots.tests), list(roots.excluded)],
+        "git": repository.version(), "code": code.hexdigest(),
+    }
+    return hashlib.sha256(json.dumps(key, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+def mine_once(repository: GitRepository, slug: str, **arguments) -> TemporalScopes:
+    """mine_unit, kept between the runs of one repository on the same machine. A rerun after an
+    adjustment of the environment would mine the same history again (2 h 22 min for spring-boot on
+    AWS); the windows are reused only when the key is the same, so the result does not change."""
+    key = mining_key(repository, **arguments)
+    cache = MINING_CACHE / f"{slug}.pickle"
+    try:
+        with cache.open("rb") as handle:
+            saved = pickle.load(handle)
+    except (OSError, pickle.UnpicklingError, EOFError, AttributeError, ImportError):
+        saved = None
+    if isinstance(saved, dict) and saved.get("key") == key:
+        log(f"{slug}: the windows come from the mining of an earlier run (same anchor, roots, Git and code)")
+        return saved["scopes"]
+    scopes = mine_unit(repository, **arguments)
+    MINING_CACHE.mkdir(parents=True, exist_ok=True)
+    partial = cache.with_suffix(".partial")
+    with partial.open("wb") as handle:
+        pickle.dump({"key": key, "scopes": scopes}, handle)
+    partial.replace(cache)
+    return scopes
 
 
 def host_description() -> str | None:
@@ -217,8 +257,8 @@ def main(slug: str) -> int:
             excluded=tuple(sorted(config["roots"]["excluded"])),
         )
         unit_id = f"{config['language']}-general"
-        scopes = mine_unit(
-            repository, unit_id=unit_id, anchor_sha=anchor, language=config["language"], roots=roots
+        scopes = mine_once(
+            repository, slug, unit_id=unit_id, anchor_sha=anchor, language=config["language"], roots=roots
         )
         summary["anchor_date_utc"] = scopes.anchor_committer_date.isoformat()
         summary["first_parent_commits"] = scopes.first_parent_commits
