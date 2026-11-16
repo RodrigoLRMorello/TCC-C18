@@ -100,6 +100,15 @@ linhas). Um arquivo gerado com o nome de um arquivo versionado de uma raiz de pr
 relatório. Os resultados Gradle já salvos não mudam: um relatório com uma classe gerada teria sido
 recusado (`untraceable-class`).
 
+No Gradle, uma classe excluída sai pelo filtro de testes (`excludeTestsMatching`) e, desde
+16/11/2026, também da varredura de arquivos de classe, junto com as suas classes aninhadas. Só com o
+filtro, uma classe da lista que herda classes `@Nested` de uma classe abstrata continuava rodando
+essas classes. Foi o caso de `DefaultAnnotationMetadataTests` e `SimpleAnnotationMetadataTests` no
+spring-framework. Isso foi conferido na AWS, com os testes do spring-core na imagem: os únicos
+testes que deixam de rodar são essas 96 execuções aninhadas das duas classes da lista, de um total
+de 5.259 testes. Nos resultados Gradle já salvos, a mudança pode no máximo tirar testes de classes
+que já estavam na lista.
+
 A cópia do repositório que cada condição mede é gerada com `git archive` na âncora. Esse comando
 deixa de fora os caminhos marcados `export-ignore` no `.gitattributes`, que um projeto usa para
 enxugar os seus pacotes de distribuição. O pandas marca assim os seus dados de teste (`*.csv`,
