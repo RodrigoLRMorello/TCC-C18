@@ -37,6 +37,10 @@ if [ ! -d "$GRADLE_USER_HOME/wrapper/dists" ]; then
     cp -r /opt/gradle-home/wrapper/. "$GRADLE_USER_HOME/wrapper/"
 fi
 cd "$repo"
+# Files the image built with network that the offline build cannot make (see the Dockerfile).
+if [ -f /opt/coverage/prebuilt.tar ]; then
+    tar -xf /opt/coverage/prebuilt.tar
+fi
 
 export TCC_JACOCO_AGENT="$jacoco/jacocoagent.jar"
 export TCC_JACOCO_OUT="$output"
@@ -61,7 +65,7 @@ fi
 status=0
 # The error output of Gradle is kept to read below why each failed task failed, and passed on after.
 gradle_errors=/tmp/gradle-stderr.log
-./gradlew --no-daemon -Dorg.gradle.unsafe.isolated-projects=false -Dorg.gradle.configuration-cache=false --offline --continue --init-script /opt/coverage/tcc.gradle  test \
+./gradlew --no-daemon -Dorg.gradle.unsafe.isolated-projects=false -Dorg.gradle.configuration-cache=false --offline --continue --init-script /opt/coverage/tcc.gradle -x :spring-security-javascript:npm_run_assemble test \
     2> "$gradle_errors" || status=$?
 cat "$gradle_errors" >&2
 # Gradle exits with 1 when tests fail; the adapter decides from the JUnit totals, so a failing suite
