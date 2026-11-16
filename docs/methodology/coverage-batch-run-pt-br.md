@@ -302,10 +302,10 @@ As linhas dos dois repositórios continuam em `coverage-batch-repositories.csv` 
 ## 3. Resumo
 
 <!-- generated:summary:start -->
-- Repositórios processados: **44 de 44** (25 concluídos, 7 bloqueados, 12 com falha, todos aceitos como válidos).
+- Repositórios processados: **44 de 44** (26 concluídos, 6 bloqueados, 12 com falha, todos aceitos como válidos).
 - Excluídos da amostra: **2** (thefuck, closure-compiler; ver Seção 2.7). A amostra fica com **42** repositórios.
-- Resultados válidos: **37** (25 concluídos e 12 aceitos).
-- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 37 resultados válidos: mínimo -7,56, mediana 0,09, máximo 16,40.
+- Resultados válidos: **38** (26 concluídos e 12 aceitos).
+- Diferença de cobertura de linhas entre a janela de 3 meses e a `full` (pontos percentuais), nos 38 resultados válidos: mínimo -7,56, mediana 0,25, máximo 16,40.
 <!-- generated:summary:end -->
 
 ## 4. Situação por repositório
@@ -352,7 +352,7 @@ As linhas dos dois repositórios continuam em `coverage-batch-repositories.csv` 
 | 37 | apache/maven | java | falhou (aceito) | 1957 / 409 | 60,18 | 65,30 | 2.761 | 78,7 | cross-check: 3: differences: impl/maven-di/src/main/java/org/apache/maven/di/impl/I |
 | 38 | sqlalchemy/sqlalchemy | python | falhou (aceito) | 258 / 115 | 84,34 | 83,91 | 28.168 | 83,2 | cross-check: 6: differences: lib/sqlalchemy/orm/identity.py: covered_branches is 35 |
 | 39 | google/closure-compiler | java | bloqueado (excluído da amostra) | — / — | — | — | — | 0,3 | mining: HistoryError: empty-production: no production file matches the project |
-| 40 | pandas-dev/pandas | python | bloqueado | — / — | — | — | — | 33,9 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
+| 40 | pandas-dev/pandas | python | concluído | 296 / 207 | 76,41 | 77,10 | 215.767 | 144,8 |  |
 | 41 | spring-projects/spring-security | java | bloqueado | — / — | — | — | — | 13,4 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
 | 42 | google/guava | java | falhou (aceito) | 611 / 218 | 91,46 | 91,71 | 1.723.117 | 121,5 | cross-check: 3: differences: guava/src/com/google/common/collect/MapMakerInternalMa |
 | 43 | spring-projects/spring-boot | java | bloqueado | — / — | — | — | — | 175,9 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
@@ -520,7 +520,7 @@ Default configuration of the queue: discovered roots, default exclusions. Build 
 
 ### 40. pandas-dev/pandas
 
-Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: pandas compiled extensions (pandas._libs.*) exist only in the installed package; kept at install, restored into the run copy before the measured run (same approach as spaCy). Adjustment 2: pandas/_version_meson.py is generated at build time (like the compiled extensions), so it is kept with them at install. Adjustment 3 (a third round, accepted on 2026-11-15 above the limit of two): pytest-xdist and the test extra the project declares ('.[test]': pytest and pytest-xdist) are installed, and every install step now stops the image build when it fails, instead of being ignored. The suite runs as in the CI of pandas: the tests marked single_cpu in one process and the others with pytest-xdist (-n auto), under coverage.py in parallel mode (patch = _exit, fork, subprocess, as in sqlalchemy), and the two JUnit reports are merged; in a single process the suite of more than 200,000 tests would not fit the 30 min limit. The optional dependencies are not installed, so the tests that need them are skipped by the suite itself. Machine: m7i.4xlarge on AWS, us-east-2c (16 vCPU, 62 GiB); its times are not comparable with those of the batch machine. Container memory bound: 48g (TCC_CONTAINER_MEMORY). **Parada em `qualify`:** FlowError: the baseline of python-general is failed-tool: the native command ended with 137 Rodadas de ajuste do ambiente: 3.
+Default configuration of the queue: discovered roots, default exclusions. Adjustment 1: pandas compiled extensions (pandas._libs.*) exist only in the installed package; kept at install, restored into the run copy before the measured run (same approach as spaCy). Adjustment 2: pandas/_version_meson.py is generated at build time (like the compiled extensions), so it is kept with them at install. Adjustment 3 (a third round, accepted on 2026-11-15 above the limit of two): pytest-xdist and the test extra the project declares ('.[test]': pytest and pytest-xdist) are installed, and every install step now stops the image build when it fails, instead of being ignored. The suite runs as in the CI of pandas: the tests marked single_cpu in one process and the others with pytest-xdist (-n auto), under coverage.py in parallel mode (patch = _exit, fork, subprocess, as in sqlalchemy), and the two JUnit reports are merged; in a single process the suite of more than 200,000 tests would not fit the 30 min limit. The optional dependencies are not installed, so the tests that need them are skipped by the suite itself. Adjustment 4 (first run on AWS, 2026-11-15): the 16 workers ran the suite in 5.5 min, but about 4,000 tests failed on the environment and the run was stopped at the 30 min limit while pytest was still writing their report. Two causes: python-dateutil 4.0.0, released on 2026-11-01, after the anchor (about 3,000 time zone errors), so the dependencies are resolved as of the anchor date with uv (--exclude-newer 2026-10-27T00:00:00Z, as in sqlalchemy); and the test data the project marks export-ignore in .gitattributes, which the copy of the flow left out until the flow was fixed (Section 2.5). Machine: m7i.4xlarge on AWS, us-east-2c (16 vCPU, 62 GiB); its times are not comparable with those of the batch machine. Container memory bound: 48g (TCC_CONTAINER_MEMORY). 4017 teste(s) ou classe(s) excluídos por falharem no ambiente isolado (ver `coverage-batch-deselected-tests.csv`). Rodadas de ajuste do ambiente: 4.
 
 ### 41. spring-projects/spring-security
 
