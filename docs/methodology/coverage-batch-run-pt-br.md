@@ -126,6 +126,19 @@ motivo além de testes) apareceu como 1. Desde então, essa falha é ignorada e 
 build é mantido. Nos resultados Gradle já salvos, as condições `completed` terminaram com 0, então o
 `rm` não falhou nelas.
 
+O agente JaCoCo recebe as classes da janela numa única opção (`includes`). O driver Gradle passava
+essa lista ao script de inicialização numa variável de ambiente. O kernel recusa uma string de
+ambiente ou de argumento acima de 128 KiB, e no spring-security, em 16/11/2026, a lista tinha 279
+KB na janela completa e 134 KB na de 3 meses. Todos os comandos do driver falharam com "Argument
+list too long" (código 126) antes de rodar qualquer teste. Desde então, a lista vai num arquivo, e
+o script de inicialização entrega a opção do agente ao JVM de teste por um arquivo de argumentos do
+Java (`@arquivo`, Java 9 ou mais novo), que não tem esse limite. Isso foi conferido num projeto
+Gradle 9.8.1 com uma lista de 295 KB: o JVM de teste subiu com o agente, só a classe da lista foi
+medida, e, sem lista, todas as classes foram medidas. Os resultados Gradle já salvos (mockito e
+spring-session) tinham listas abaixo do limite, pois as suas condições rodaram. O driver Maven
+passa a lista numa única propriedade (`-DargLine`) e não mudou: todos os repositórios Maven já
+foram medidos, e as suas condições rodaram, então as listas ficaram abaixo do limite.
+
 A cópia do repositório que cada condição mede é gerada com `git archive` na âncora. Esse comando
 deixa de fora os caminhos marcados `export-ignore` no `.gitattributes`, que um projeto usa para
 enxugar os seus pacotes de distribuição. O pandas marca assim os seus dados de teste (`*.csv`,

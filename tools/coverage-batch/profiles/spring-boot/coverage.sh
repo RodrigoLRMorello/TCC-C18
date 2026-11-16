@@ -49,11 +49,13 @@ export TCC_JACOCO_OUT="$output"
 export TCC_DESELECTED="$deselected"
 export TCC_TMPDIR="$GRADLE_USER_HOME/tmp"
 mkdir -p "$TCC_TMPDIR"
-export TCC_JACOCO_INCLUDES=""
+# The classes of a window go to the init script as a file: joined into one environment string,
+# they passed the 128 KiB the kernel accepts for one (279 KB in the full window of spring-security),
+# and every command of the driver failed with "Argument list too long".
+export TCC_JACOCO_INCLUDES_FILE=""
 if [ -n "$filter" ]; then
-    TCC_JACOCO_INCLUDES=$(paste -sd: "$filter")
-    export TCC_JACOCO_INCLUDES
-    echo "jacoco agent includes: $TCC_JACOCO_INCLUDES"
+    TCC_JACOCO_INCLUDES_FILE=$filter
+    echo "jacoco agent includes: the $(grep -c . "$filter") classes of the filter"
 else
     echo "jacoco agent includes: (every class)"
 fi
