@@ -2,8 +2,9 @@
 //
 // - JaCoCo: the built-in agent of the Gradle jacoco plugin is switched off for each Test task, and
 //   our agent is added to the forked test JVMs, with one .exec file per task, merged afterwards.
-//   The includes list (the classes of a window) is read from TCC_JACOCO_INCLUDES; when it is empty
-//   the agent measures every class it loads, as in the baseline.
+//   The includes list (the classes of a window, one per line) is read from the file named by
+//   TCC_JACOCO_INCLUDES_FILE; when there is none the agent measures every class it loads, as in the
+//   baseline. The agent option goes to the test JVM through a Java argument file (@file).
 // - Deselection: test classes listed in TCC_DESELECTED are excluded from every Test task, with their
 //   nested classes, so every window runs the same suite (the tests that fail in the isolated
 //   environment).
@@ -43,6 +44,22 @@ gradle.beforeProject { Project project ->
         }
     }
 
+    // A build that runs Maven inside a task (spring-boot generates the help mojo of its Maven plugin
+    // with MavenCli) keeps the Maven repository under user.home: the image build (root) fills
+    // /root/.m2, which the user of the conditions cannot read, and that user's own home cannot be
+    // written. Those JVMs get /opt/maven-home as user.home, as the Maven template does: the image
+    // build fills it with network, and the conditions read it offline.
+    project.tasks.withType(JavaExec).configureEach { JavaExec exec ->
+        exec.doFirst {
+            if (exec.mainClass.getOrNull() == 'org.apache.maven.cli.MavenCli') {
+                exec.systemProperty('user.home', '/opt/maven-home')
+                if (System.getenv('TCC_JACOCO_OUT') != null) {
+                    exec.args('--offline')
+                }
+            }
+        }
+    }
+
     project.tasks.withType(Test).configureEach { Test test ->
         def jacocoExtension = test.extensions.findByName('jacoco')
         if (jacocoExtension != null) {
@@ -51,14 +68,22 @@ gradle.beforeProject { Project project ->
 
         def out = System.getenv('TCC_JACOCO_OUT')
         def agent = System.getenv('TCC_JACOCO_AGENT')
+        def agentArgument = null
         if (out != null && agent != null) {
             def name = (project.path + '_' + test.name).replaceAll('[^A-Za-z0-9_.-]', '_')
             def options = "destfile=${out}/exec/${name}.exec,append=false"
-            def includes = System.getenv('TCC_JACOCO_INCLUDES')
-            if (includes != null && !includes.isEmpty()) {
-                options += ",includes=${includes}"
+            def includesFile = System.getenv('TCC_JACOCO_INCLUDES_FILE')
+            if (includesFile) {
+                options += ",includes=" + new File(includesFile).readLines().findAll { it.trim() }.join(':')
             }
-            test.jvmArgs("-javaagent:${agent}=${options}")
+            // The option of a window can be longer than the 128 KiB the kernel accepts for one
+            // argument (279 KB in the full window of spring-security), so it is written to a Java
+            // argument file, which the launcher of the test JVM expands (Java 9 or later).
+            def argumentFile = new File(System.getenv('TCC_TMPDIR') ?: out, "tcc-agent-${name}.args")
+            argumentFile.parentFile.mkdirs()
+            argumentFile.text = "-javaagent:${agent}=${options}\n"
+            agentArgument = "@" + argumentFile.absolutePath
+            test.jvmArgs(agentArgument)
         }
 
         // The test JVMs load native libraries (JNA, jansi) from java.io.tmpdir, and /tmp in the container
@@ -81,7 +106,7 @@ gradle.beforeProject { Project project ->
                     }
                 }
                 test.jvmArgs = test.jvmArgs.findAll { arg ->
-                    !(arg.toString().contains('jacoco') && !arg.toString().contains(agent))
+                    arg.toString() == agentArgument || !(arg.toString().contains('jacoco') && !arg.toString().contains(agent))
                 }
             }
         }

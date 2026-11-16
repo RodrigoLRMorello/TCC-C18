@@ -28,9 +28,11 @@ fi
 export HOME=/tmp
 # The Gradle user home lives in the copy of the repository: Gradle loads its native libraries from
 # a folder that allows execution (/tmp in the container does not), and the output folder is not
-# used because the artifacts must not hold it. The folder is removed when the driver ends.
+# used because the artifacts must not hold it. The folder is removed when the driver ends; a
+# process of the build still writing there makes rm fail, and under set -e that failure replaced
+# the exit code of the driver (spring-boot ended with 1 instead of 3), so it is ignored.
 export GRADLE_USER_HOME="$repo/.tcc-gradle-home"
-trap 'rm -rf "$GRADLE_USER_HOME"' EXIT
+trap 'rm -rf "$GRADLE_USER_HOME" || true' EXIT
 export GRADLE_RO_DEP_CACHE=/opt/gradle-home/caches
 mkdir -p "$GRADLE_USER_HOME/wrapper" "$output/junit" "$output/exec"
 if [ ! -d "$GRADLE_USER_HOME/wrapper/dists" ]; then
@@ -47,11 +49,13 @@ export TCC_JACOCO_OUT="$output"
 export TCC_DESELECTED="$deselected"
 export TCC_TMPDIR="$GRADLE_USER_HOME/tmp"
 mkdir -p "$TCC_TMPDIR"
-export TCC_JACOCO_INCLUDES=""
+# The classes of a window go to the init script as a file: joined into one environment string,
+# they passed the 128 KiB the kernel accepts for one (279 KB in the full window of spring-security),
+# and every command of the driver failed with "Argument list too long".
+export TCC_JACOCO_INCLUDES_FILE=""
 if [ -n "$filter" ]; then
-    TCC_JACOCO_INCLUDES=$(paste -sd: "$filter")
-    export TCC_JACOCO_INCLUDES
-    echo "jacoco agent includes: $TCC_JACOCO_INCLUDES"
+    TCC_JACOCO_INCLUDES_FILE=$filter
+    echo "jacoco agent includes: the $(grep -c . "$filter") classes of the filter"
 else
     echo "jacoco agent includes: (every class)"
 fi
