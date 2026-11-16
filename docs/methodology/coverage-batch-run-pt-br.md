@@ -109,6 +109,23 @@ testes que deixam de rodar são essas 96 execuções aninhadas das duas classes 
 de 5.259 testes. Nos resultados Gradle já salvos, a mudança pode no máximo tirar testes de classes
 que já estavam na lista.
 
+Algumas builds Gradle rodam o Maven dentro de uma tarefa. O spring-boot gera o help mojo do seu
+plugin Maven com o `MavenCli` 3.6.3, e o Maven guarda o repositório local em `user.home`. Na
+construção da imagem, que roda como root, esse repositório ficava em `/root/.m2`. Nas condições, o
+usuário 1000 não lê `/root/.m2` nem consegue gravar na própria pasta (`/home/ubuntu`). Desde
+16/11/2026, o modelo Gradle dá a essas JVMs o `user.home` `/opt/maven-home`, como o modelo Maven já
+fazia desde a guava. A construção da imagem preenche essa pasta com rede, e as condições a leem
+offline (`--offline`). Isso foi conferido com o Maven 3.6.3: o `helpmojo` roda offline, com a raiz
+somente leitura e o usuário 1000. A mudança só afeta tarefas cuja classe principal é o `MavenCli`, e
+nenhum resultado já salvo tem uma.
+
+O driver Gradle apaga, ao terminar, a pasta do Gradle que fica na cópia do repositório. Quando um
+processo da build ainda gravava nessa pasta, o `rm` falhava e, com `set -e`, o código de saída do
+driver era trocado por 1. No spring-boot, em 16/11/2026, a saída 3 (tarefa que falhou por outro
+motivo além de testes) apareceu como 1. Desde então, essa falha é ignorada e o código de saída da
+build é mantido. Nos resultados Gradle já salvos, as condições `completed` terminaram com 0, então o
+`rm` não falhou nelas.
+
 A cópia do repositório que cada condição mede é gerada com `git archive` na âncora. Esse comando
 deixa de fora os caminhos marcados `export-ignore` no `.gitattributes`, que um projeto usa para
 enxugar os seus pacotes de distribuição. O pandas marca assim os seus dados de teste (`*.csv`,

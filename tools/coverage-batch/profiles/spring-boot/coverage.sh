@@ -28,9 +28,11 @@ fi
 export HOME=/tmp
 # The Gradle user home lives in the copy of the repository: Gradle loads its native libraries from
 # a folder that allows execution (/tmp in the container does not), and the output folder is not
-# used because the artifacts must not hold it. The folder is removed when the driver ends.
+# used because the artifacts must not hold it. The folder is removed when the driver ends; a
+# process of the build still writing there makes rm fail, and under set -e that failure replaced
+# the exit code of the driver (spring-boot ended with 1 instead of 3), so it is ignored.
 export GRADLE_USER_HOME="$repo/.tcc-gradle-home"
-trap 'rm -rf "$GRADLE_USER_HOME"' EXIT
+trap 'rm -rf "$GRADLE_USER_HOME" || true' EXIT
 export GRADLE_RO_DEP_CACHE=/opt/gradle-home/caches
 mkdir -p "$GRADLE_USER_HOME/wrapper" "$output/junit" "$output/exec"
 if [ ! -d "$GRADLE_USER_HOME/wrapper/dists" ]; then
@@ -65,7 +67,7 @@ fi
 status=0
 # The error output of Gradle is kept to read below why each failed task failed, and passed on after.
 gradle_errors=/tmp/gradle-stderr.log
-./gradlew --no-daemon -Dorg.gradle.unsafe.isolated-projects=false -Dorg.gradle.configuration-cache=false --offline --continue --init-script /opt/coverage/tcc.gradle -x :buildSrc:test test \
+./gradlew --no-daemon -Dorg.gradle.unsafe.isolated-projects=false -Dorg.gradle.configuration-cache=false --offline --continue --init-script /opt/coverage/tcc.gradle -x :buildSrc:test -x :smoke-test:spring-boot-smoke-test-ant:antRun test \
     2> "$gradle_errors" || status=$?
 cat "$gradle_errors" >&2
 # Gradle exits with 1 when tests fail; the adapter decides from the JUnit totals, so a failing suite

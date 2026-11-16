@@ -43,6 +43,22 @@ gradle.beforeProject { Project project ->
         }
     }
 
+    // A build that runs Maven inside a task (spring-boot generates the help mojo of its Maven plugin
+    // with MavenCli) keeps the Maven repository under user.home: the image build (root) fills
+    // /root/.m2, which the user of the conditions cannot read, and that user's own home cannot be
+    // written. Those JVMs get /opt/maven-home as user.home, as the Maven template does: the image
+    // build fills it with network, and the conditions read it offline.
+    project.tasks.withType(JavaExec).configureEach { JavaExec exec ->
+        exec.doFirst {
+            if (exec.mainClass.getOrNull() == 'org.apache.maven.cli.MavenCli') {
+                exec.systemProperty('user.home', '/opt/maven-home')
+                if (System.getenv('TCC_JACOCO_OUT') != null) {
+                    exec.args('--offline')
+                }
+            }
+        }
+    }
+
     project.tasks.withType(Test).configureEach { Test test ->
         def jacocoExtension = test.extensions.findByName('jacoco')
         if (jacocoExtension != null) {
