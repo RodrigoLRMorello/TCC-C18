@@ -28,9 +28,11 @@ fi
 export HOME=/tmp
 # The Gradle user home lives in the copy of the repository: Gradle loads its native libraries from
 # a folder that allows execution (/tmp in the container does not), and the output folder is not
-# used because the artifacts must not hold it. The folder is removed when the driver ends.
+# used because the artifacts must not hold it. The folder is removed when the driver ends; a
+# process of the build still writing there makes rm fail, and under set -e that failure replaced
+# the exit code of the driver (spring-boot ended with 1 instead of 3), so it is ignored.
 export GRADLE_USER_HOME="$repo/.tcc-gradle-home"
-trap 'rm -rf "$GRADLE_USER_HOME"' EXIT
+trap 'rm -rf "$GRADLE_USER_HOME" || true' EXIT
 export GRADLE_RO_DEP_CACHE=/opt/gradle-home/caches
 mkdir -p "$GRADLE_USER_HOME/wrapper" "$output/junit" "$output/exec"
 if [ ! -d "$GRADLE_USER_HOME/wrapper/dists" ]; then
@@ -47,11 +49,13 @@ export TCC_JACOCO_OUT="$output"
 export TCC_DESELECTED="$deselected"
 export TCC_TMPDIR="$GRADLE_USER_HOME/tmp"
 mkdir -p "$TCC_TMPDIR"
-export TCC_JACOCO_INCLUDES=""
+# The classes of a window go to the init script as a file: joined into one environment string,
+# they passed the 128 KiB the kernel accepts for one (279 KB in the full window of spring-security),
+# and every command of the driver failed with "Argument list too long".
+export TCC_JACOCO_INCLUDES_FILE=""
 if [ -n "$filter" ]; then
-    TCC_JACOCO_INCLUDES=$(paste -sd: "$filter")
-    export TCC_JACOCO_INCLUDES
-    echo "jacoco agent includes: $TCC_JACOCO_INCLUDES"
+    TCC_JACOCO_INCLUDES_FILE=$filter
+    echo "jacoco agent includes: the $(grep -c . "$filter") classes of the filter"
 else
     echo "jacoco agent includes: (every class)"
 fi
@@ -110,6 +114,23 @@ java -XX:-UsePerfData -jar "$jacoco/jacococli.jar" merge "$output"/exec/*.exec \
 
 # The report reads the classes of the production folders, and only the classes of the filter when
 # one is given, so that it respects the scope too. Staged in one folder, with the package layout.
+# Classes the build generates from templates or annotation processors (build/generated*) have no
+# tracked source file, and the pilot maps every class to one, so the baseline leaves them out, as the
+# Maven driver does (the JRE enum of junit-framework, from a jte template). A generated file with
+# the name of a tracked file of a production root is not left out.
+: > /tmp/generated-classes.txt
+find . -path ./.tcc-gradle-home -prune -o -path '*/build/generated*' -name '*.java' -print | LC_ALL=C sort \
+    | while IFS= read -r file; do
+        package=$(sed -n 's/^[[:space:]]*package[[:space:]]*\([A-Za-z0-9_.]*\)[[:space:]]*;.*/\1/p' "$file" | head -n 1)
+        relative="$(printf '%s' "$package" | tr . /)${package:+/}$(basename "$file" .java)"
+        tracked=no
+        for root in spring-aop/src/main/java spring-aspects/src/main/java spring-beans/src/main/java spring-context-indexer/src/main/java spring-context-support/src/main/java spring-context/src/main/java spring-core-test/src/main/java spring-core/src/main/java spring-expression/src/main/java spring-instrument/src/main/java spring-jdbc/src/main/java spring-jms/src/main/java spring-messaging/src/main/java spring-orm/src/main/java spring-oxm/src/main/java spring-r2dbc/src/main/java spring-test/src/main/java spring-tx/src/main/java spring-web/src/main/java spring-webflux/src/main/java spring-webmvc/src/main/java spring-websocket/src/main/java; do
+            if [ -f "$root/$relative.java" ]; then tracked=yes; fi
+        done
+        if [ "$tracked" = no ]; then printf '%s\n' "$relative" >> /tmp/generated-classes.txt; fi
+    done
+LC_ALL=C sort -u -o /tmp/generated-classes.txt /tmp/generated-classes.txt
+echo "generated classes left out of the report: $(wc -l < /tmp/generated-classes.txt)"
 stage=/tmp/report-classes
 rm -rf "$stage" && mkdir -p "$stage"
 find . -type d -path '*/build/classes/java/main' | LC_ALL=C sort > /tmp/report-dirs.txt
@@ -127,7 +148,10 @@ while IFS= read -r dir; do
              { name=$0; sub(/\.class$/, "", name); gsub(/\//, ".", name); if (name in wanted) print }' \
             "$filter" /tmp/report-rel.txt > /tmp/report-keep.txt
     else
-        cp /tmp/report-rel.txt /tmp/report-keep.txt
+        # A class file is left out when its top-level class (the name before any $) is generated.
+        awk 'FILENAME == ARGV[1] { generated[$0]=1; next }
+             { name=$0; sub(/\.class$/, "", name); sub(/\$.*/, "", name); if (!(name in generated)) print }' \
+            /tmp/generated-classes.txt /tmp/report-rel.txt > /tmp/report-keep.txt
     fi
     if [ -s /tmp/report-keep.txt ]; then
         (cd "$dir" && tar -cf - -T /tmp/report-keep.txt) | tar -xf - -C "$stage"
