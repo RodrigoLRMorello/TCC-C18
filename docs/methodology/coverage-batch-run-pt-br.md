@@ -336,7 +336,7 @@ As linhas dos dois repositórios continuam em `coverage-batch-repositories.csv` 
 | 40 | pandas-dev/pandas | python | bloqueado | — / — | — | — | — | 33,9 | qualify: FlowError: the baseline of python-general is failed-tool: the native c |
 | 41 | spring-projects/spring-security | java | bloqueado | — / — | — | — | — | 11,7 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
 | 42 | google/guava | java | falhou (aceito) | 611 / 218 | 91,46 | 91,71 | 1.723.117 | 121,5 | cross-check: 3: differences: guava/src/com/google/common/collect/MapMakerInternalMa |
-| 43 | spring-projects/spring-boot | java | bloqueado | — / — | — | — | — | 18,6 | mining: HistoryError: ambiguous-provenance: smoke-test/spring-boot-smoke-test- |
+| 43 | spring-projects/spring-boot | java | bloqueado | — / — | — | — | — | 175,9 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
 | 44 | spring-projects/spring-framework | java | bloqueado | — / — | — | — | — | 49,6 | qualify: FlowError: the baseline of java-general is failed-tool: the native com |
 <!-- generated:status:end -->
 
@@ -513,7 +513,7 @@ Adjustment 1: explicit roots. The parent pom sets <sourceDirectory>src</sourceDi
 
 ### 43. spring-projects/spring-boot
 
-Default configuration of the queue: discovered roots, default exclusions. **Parada em `mining`:** HistoryError: ambiguous-provenance: smoke-test/spring-boot-smoke-test-rabbitmq/src/main/java/smoketest/rabbitmq/package-info.java in f48cc3ac10cc58f8fd437b45beeb87f40ae671b3 is as similar to smoke-test/spring-boot-smoke-test-amqp/src/main/java/smoketest/amqp/package-info.java as to core/spring-boot/src/test/java/sampleconfig/package-info.java
+Adjustment 1: production roots reduced from 375 to 144. The discovery had taken for production the sample projects that the build plugins use in their tests (src/dockerTest/projects, src/intTest/projects), the smoke-test applications, the internal test-support modules and a build-logic plugin (gradle/plugins); none of them is shipped code. The mining had stopped on an origin tie inside smoke-test under the original tie rule; the amended rule (docs/methodology/emenda-empate-de-origem-pt-br.md) applies now. Machine: m7i.4xlarge on AWS, us-east-2c (16 vCPU, 62 GiB); its times are not comparable with those of the batch machine. Container memory bound: 48g (TCC_CONTAINER_MEMORY). **Parada em `qualify`:** FlowError: the baseline of java-general is failed-tool: the native command ended with 137 Rodadas de ajuste do ambiente: 1.
 
 ### 44. spring-projects/spring-framework
 
