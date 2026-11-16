@@ -32,7 +32,7 @@ ADD --keep-git-dir=false https://github.com/spring-projects/spring-security.git#
 RUN cd /tmp/anchor \
     && (git init -q && git add -A && git -c user.email=tcc@local -c user.name=tcc commit -qm anchor >/dev/null 2>&1 || true) \
     && GRADLE_USER_HOME=/opt/gradle-home ./gradlew --no-daemon -Dorg.gradle.unsafe.isolated-projects=false -Dorg.gradle.configuration-cache=false --continue \
-        --init-script /opt/coverage/tcc.gradle  tccResolve :spring-security-javascript:npm_run_assemble \
+        --init-script /opt/coverage/tcc.gradle  tccResolve :spring-security-javascript:npm_run_assemble testClasses \
     && if [ -n "javascript/build/dist" ]; then tar -cf /opt/coverage/prebuilt.tar javascript/build/dist; fi \
     && rm -rf /tmp/anchor \
     && chmod -R a+rX /opt/gradle-home

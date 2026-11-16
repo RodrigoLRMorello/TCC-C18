@@ -4198,3 +4198,4 @@ spring-projects/spring-framework,org.springframework.core.type.AbstractAnnotatio
 spring-projects/spring-framework,org.springframework.core.type.AnnotationMetadataTests,"failed in the isolated baseline run (no network, read-only root)"
 spring-projects/spring-framework,org.springframework.core.type.classreading.DefaultAnnotationMetadataTests,"failed in the isolated baseline run (no network, read-only root)"
 spring-projects/spring-framework,org.springframework.core.type.classreading.SimpleAnnotationMetadataTests,"failed in the isolated baseline run (no network, read-only root)"
+spring-projects/spring-security,org.springframework.security.aot.hint.PrePostAuthorizeHintsRegistrarTests,"failed in the isolated baseline run (no network, read-only root)"
