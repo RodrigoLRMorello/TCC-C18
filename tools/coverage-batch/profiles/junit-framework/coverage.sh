@@ -37,6 +37,10 @@ if [ ! -d "$GRADLE_USER_HOME/wrapper/dists" ]; then
     cp -r /opt/gradle-home/wrapper/. "$GRADLE_USER_HOME/wrapper/"
 fi
 cd "$repo"
+# Files the image built with network that the offline build cannot make (see the Dockerfile).
+if [ -f /opt/coverage/prebuilt.tar ]; then
+    tar -xf /opt/coverage/prebuilt.tar
+fi
 
 export TCC_JACOCO_AGENT="$jacoco/jacocoagent.jar"
 export TCC_JACOCO_OUT="$output"

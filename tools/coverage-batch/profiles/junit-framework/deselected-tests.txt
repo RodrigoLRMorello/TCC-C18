@@ -1,0 +1,2 @@
+org.junit.platform.reporting.legacy.xml.LegacyXmlReportGeneratingListenerTests
+org.junit.platform.reporting.open.xml.OpenTestReportGeneratingListenerTests

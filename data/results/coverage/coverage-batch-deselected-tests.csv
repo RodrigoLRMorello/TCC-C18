@@ -171,3 +171,5 @@ spring-projects/spring-session,com.example.SpringSessionSampleBootReactiveMaxSes
 spring-projects/spring-session,com.example.SpringSessionSampleBootReactiveRedisIndexedApplicationTests,"failed in the isolated baseline run (no network, read-only root)"
 spring-projects/spring-session,sample.JdbcJsonAttributeTests,"failed in the isolated baseline run (no network, read-only root)"
 spring-projects/spring-session,sample.JdbcJsonSpecialCharsAttributeTests,"failed in the isolated baseline run (no network, read-only root)"
+junit-team/junit-framework,org.junit.platform.reporting.legacy.xml.LegacyXmlReportGeneratingListenerTests,"failed in the isolated baseline run (no network, read-only root)"
+junit-team/junit-framework,org.junit.platform.reporting.open.xml.OpenTestReportGeneratingListenerTests,"failed in the isolated baseline run (no network, read-only root)"
