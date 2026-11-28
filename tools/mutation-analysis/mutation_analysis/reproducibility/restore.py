@@ -21,7 +21,9 @@ from mutation_analysis.reproducibility.archive import check_archive, verify_pack
 from mutation_analysis.reproducibility.manifest import (
     PackageError, inventory, json_bytes, read_json, read_manifest, tree_sources,
 )
-from mutation_analysis.reproducibility.package import audit_official, inspect_image, metrics_csv, run_command
+from mutation_analysis.reproducibility.package import (
+    audit_official, inspect_image, metrics_csv, run_command, validate_git_links,
+)
 from mutation_analysis.reporting.summary import final_summary
 from mutation_analysis.resources import controller_digest
 
@@ -86,11 +88,10 @@ def restore_package(package: Path, destination: Path) -> Path:
         hooks.mkdir()
         git = ["git", "-c", "core.autocrlf=false", "-c", f"core.hooksPath={hooks}"]
         run_command([*git, "clone", "--no-checkout", str(capture / "repository.bundle"), str(repository)])
-        # Unsupported Git link/submodule modes must not be materialized during restoration.
-        if any(entry.mode not in {"100644", "100755"}
-               for entry in GitRepository(repository).tree_entries(manifest["anchor_sha"])):
-            raise PackageError("Git bundle contains unsupported links or submodules")
+        # Inspect link targets before checkout can materialize them.
+        validate_git_links(GitRepository(repository), manifest["anchor_sha"])
         run_command([*git, "-C", str(repository), "checkout", "--detach", manifest["anchor_sha"]])
+        validate_git_links(GitRepository(repository), manifest["anchor_sha"], checkout=repository)
         project = contained_path(contained_path(restored, layout["output"]), manifest["project_id"])
         project.mkdir(parents=True)
         check_archive(package / "evidence.tar.gz", manifest["archives"]["evidence.tar.gz"], project)

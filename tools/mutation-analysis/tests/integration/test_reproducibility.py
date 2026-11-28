@@ -78,6 +78,30 @@ class ReproducibilityTests(unittest.TestCase):
         receipt = restore_package(package, workspace)
         self.assertEqual(json.loads(receipt.read_text())["state"], "diagnostic-restored")
 
+    def test_diagnostic_roundtrip_preserves_safe_git_symlink(self):
+        parent, workspace, config_path, output, _ = package_fixture(self, complete=False)
+        repository = workspace / "repository"
+        link = repository / "source-link"
+        try:
+            link.symlink_to(".")
+        except OSError as error:
+            self.skipTest(f"symlink creation unavailable: {error}")
+        subprocess.run(["git", "-C", str(repository), "add", "source-link"], check=True)
+        subprocess.run(["git", "-C", str(repository), "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                        "commit", "-m", "Add safe symlink"], check=True, capture_output=True)
+        sha = subprocess.check_output(["git", "-C", str(repository), "rev-parse", "HEAD"], text=True).strip()
+        config = json.loads(config_path.read_text())
+        config["anchor_sha"] = sha
+        config_path.write_bytes(json_bytes(config))
+        self.image_boundary()
+        package = create_package(config_path, output, workspace, parent / "package",
+                                 batch_id="batch-1", attempt_id="attempt-1", kind="diagnostic")
+        workspace.rename(parent / "original")
+        receipt = restore_package(package, workspace)
+        self.assertEqual(json.loads(receipt.read_text())["state"], "diagnostic-restored")
+        self.assertTrue((workspace / "repository/source-link").is_symlink())
+        self.assertEqual((workspace / "repository/source-link").readlink().as_posix(), ".")
+
     def test_official_requires_completed_status_for_every_declared_control(self):
         parent, workspace, config_path, output, _ = package_fixture(self)
         self.image_boundary()

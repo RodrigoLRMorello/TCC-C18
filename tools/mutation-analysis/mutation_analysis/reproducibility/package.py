@@ -75,6 +75,52 @@ def metrics_csv(report: dict[str, object]) -> bytes:
     return output.getvalue().encode("utf-8")
 
 
+def validate_git_links(repository: GitRepository, sha: str, *, checkout: Path | None = None) -> None:
+    """Allow only relative Git symlinks whose complete resolution stays in the tree."""
+    entries = repository.tree_entries(sha)
+    if any(entry.mode not in {"100644", "100755", "120000"} for entry in entries):
+        raise PackageError("Git submodules or unsupported tree modes are not supported")
+    links = {entry.path: entry.object_sha for entry in entries if entry.mode == "120000"}
+    blobs = repository.blob_bytes(tuple(links.values()))
+    targets: dict[str, str] = {}
+    for path, blob in links.items():
+        try:
+            target = blobs[blob].decode("utf-8")
+        except UnicodeDecodeError as error:
+            raise PackageError(f"Git symlink target is not UTF-8: {path}") from error
+        if (not target or target.startswith("/") or "\\" in target or ":" in target
+                or any(ord(character) < 32 or ord(character) == 127 for character in target)):
+            raise PackageError(f"unsafe Git symlink target: {path}")
+        targets[path] = target
+        if checkout is not None:
+            link = checkout.joinpath(*path.split("/"))
+            if not link.is_symlink() or os.readlink(link) != target:
+                raise PackageError(f"checkout symlink differs from Git: {path}")
+    for path, target in targets.items():
+        resolved = path.split("/")[:-1]
+        pending = target.split("/")
+        followed = 0
+        while pending:
+            part = pending.pop(0)
+            if part in {"", "."}:
+                continue
+            if part == "..":
+                if not resolved:
+                    raise PackageError(f"Git symlink escapes repository: {path}")
+                resolved.pop()
+                continue
+            if part.lower() == ".git":
+                raise PackageError(f"Git symlink targets repository metadata: {path}")
+            resolved.append(part)
+            nested = targets.get("/".join(resolved))
+            if nested is not None:
+                followed += 1
+                if followed > len(targets):
+                    raise PackageError(f"cyclic Git symlink: {path}")
+                resolved.pop()
+                pending = nested.split("/") + pending
+
+
 def audit_official(config: ProjectConfig, output: Path) -> tuple[dict[str, object], dict[str, object]]:
     audit = audit_candidate(config, output)
     if audit["reasons"] or not audit.get("collection_complete"):
@@ -152,9 +198,7 @@ def create_package(config_path: Path, output: Path, workspace: Path, destination
     layout = _layout(workspace, config_path, config, output, controls)
     root = contained_path(output, config.project_id)
     validate_checkout(config.repository_path, config.anchor_sha)
-    if any(entry.mode not in {"100644", "100755"}
-           for entry in GitRepository(config.repository_path).tree_entries(config.anchor_sha)):
-        raise PackageError("Git links and submodules are not supported by reproducible packages")
+    validate_git_links(GitRepository(config.repository_path), config.anchor_sha, checkout=config.repository_path)
     verify_git_bytes(config.repository_path, config.repository_path, config.anchor_sha)
     evidence = tree_sources(root)
     if kind == "official" and any(name.endswith(("-wal", "-shm", "-journal")) for name in evidence):
