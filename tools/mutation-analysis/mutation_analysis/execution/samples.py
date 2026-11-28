@@ -63,7 +63,25 @@ def java_next_fallback(
             if record.operator_native == operator and record.source_path not in attempted:
                 counts[record.source_path] = counts.get(record.source_path, 0) + 1
         if not counts:
+            if operator in java_uncovered_operators(enumerated, observed):
+                continue
             raise ValueError(f"technical sample has an unexecuted operator: {operator}")
         source = min(counts, key=lambda path: (-counts[path], path))
         return operator, source
     return None
+
+
+def java_uncovered_operators(
+    enumerated: Sequence[PitMutation], observed: Sequence[PitMutation],
+) -> list[str]:
+    """Identify operators whose every enumerated mutant was observed without coverage."""
+    uncovered = []
+    for operator in sorted({record.operator_native for record in enumerated}):
+        expected = {record.native_mutant_key for record in enumerated if record.operator_native == operator}
+        actual = [record for record in observed if record.operator_native == operator]
+        if (len(actual) == len(expected)
+                and {record.native_mutant_key for record in actual} == expected
+                and all(record.native_status == "NO_COVERAGE" and record.number_of_tests_run == 0
+                        for record in actual)):
+            uncovered.append(operator)
+    return uncovered

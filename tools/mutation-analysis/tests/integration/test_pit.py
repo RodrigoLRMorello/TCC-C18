@@ -42,11 +42,13 @@ class PitTests(unittest.TestCase):
     def test_fallback_uses_deterministic_untried_sources_and_requires_execution(self):
         from mutation_analysis.execution.samples import java_next_fallback
 
-        def record(source, status="NOT_STARTED", tests=0):
+        def record(source, status="NOT_STARTED", tests=0, key=None):
             return SimpleNamespace(operator_native="increment", source_path=source,
+                                   native_mutant_key=key or source,
                                    native_status=status, number_of_tests_run=tests)
 
-        enumerated = [record("first"), record("z"), record("z"), record("a"), record("a")]
+        enumerated = [record("first"), record("z"), record("z", key="z2"),
+                      record("a"), record("a", key="a2")]
         observed = [record("first", "NO_COVERAGE")]
         self.assertEqual(java_next_fallback(enumerated, observed, ["first"]), ("increment", "a"))
         observed.append(record("a", "NO_COVERAGE"))
@@ -55,6 +57,24 @@ class PitTests(unittest.TestCase):
             java_next_fallback(enumerated, observed, ["first", "a", "z"])
         observed.append(record("z", "KILLED", 1))
         self.assertIsNone(java_next_fallback(enumerated, observed, ["first", "a", "z"]))
+
+    def test_uncovered_operator_requires_every_native_mutant_and_no_coverage(self):
+        from mutation_analysis.execution.samples import java_next_fallback, java_uncovered_operators
+
+        def record(key, status, tests=0):
+            return SimpleNamespace(operator_native="increment", source_path="a.java",
+                                   native_mutant_key=key, native_status=status,
+                                   number_of_tests_run=tests)
+
+        enumerated = [record("a", "NOT_STARTED"), record("b", "NOT_STARTED")]
+        observed = [record("a", "NO_COVERAGE"), record("b", "NO_COVERAGE")]
+        self.assertEqual(java_uncovered_operators(enumerated, observed), ["increment"])
+        self.assertIsNone(java_next_fallback(enumerated, observed, ["a.java"]))
+        for invalid in ([observed[0]], [observed[0], record("b", "RUN_ERROR")],
+                        [observed[0], record("other", "NO_COVERAGE")]):
+            self.assertEqual(java_uncovered_operators(enumerated, invalid), [])
+            with self.assertRaisesRegex(ValueError, "unexecuted operator"):
+                java_next_fallback(enumerated, invalid, ["a.java"])
 
     def test_fallback_audit_rejects_changed_source_and_mutant_identity(self):
         from mutation_analysis.execution.qualification_audit import audit_technical, RunBlockedError
@@ -97,6 +117,36 @@ class PitTests(unittest.TestCase):
                 fallback[0].native_mutant_key = "tampered"
                 with self.assertRaisesRegex(RunBlockedError, "mutation identities"):
                     audit_technical(config, self.root, {"image_digest": "image"}, scopes, {}, decision)
+
+    def test_audit_requires_uncovered_operator_record_to_match_evidence(self):
+        from mutation_analysis.execution.qualification_audit import audit_technical, RunBlockedError
+        from mutation_analysis.execution.samples import java_sample
+
+        full = [SimpleNamespace(operator_native=MATH, source_path="a.java", native_mutant_key="a",
+                                native_status="NOT_STARTED", number_of_tests_run=0)]
+        observed = [SimpleNamespace(operator_native=MATH, source_path="a.java", native_mutant_key="a",
+                                    native_status="NO_COVERAGE", number_of_tests_run=0)]
+        selection = java_sample(full)
+        selection["uncovered_operators"] = [MATH]
+        checks = [{"window": window, "stage": stage,
+                   "evidence_directory": f"qualification/native/{window}/{stage}", "target_tests": ["tests"]}
+                  for window, stage in (("full", "enumeration"), ("sample", "mutation"))]
+        decision = {"mutation_argv": ["test"], "workers": 1, "native_checks": checks, "sample": selection}
+        config = SimpleNamespace(language="java", mutation_argv=("test",), workers=1, build_argv=("build",))
+        scopes = {"production_files": [{"source_path": "a.java"}],
+                  "windows": {"full": {"files": [{"source_path": "a.java"}]}}}
+        with patch("mutation_analysis.execution.qualification_audit._receipt", return_value={"argv": ["build"]}), \
+             patch("mutation_analysis.execution.qualification_audit.scope_groups", return_value={"full": "full"}), \
+             patch("mutation_analysis.execution.qualification_audit.selected_classes", return_value=("Class",)), \
+             patch("mutation_analysis.execution.qualification_audit.parse_pit_xml",
+                   side_effect=lambda path, *_args, **_kwargs: full if "/full/" in path.as_posix() else observed), \
+             patch("mutation_analysis.execution.qualification_audit.audit_pit_execution", return_value={"target_tests": ["tests"]}), \
+             patch("mutation_analysis.execution.qualification_audit._read", side_effect=lambda directory, _name: {
+                 "workers": 1, "full_mutation_matrix": False, "dry_run": "/full/" in directory.as_posix() + "/"}):
+            audit_technical(config, self.root, {"image_digest": "image"}, scopes, {}, decision)
+            selection["uncovered_operators"] = []
+            with self.assertRaisesRegex(RunBlockedError, "uncovered operators"):
+                audit_technical(config, self.root, {"image_digest": "image"}, scopes, {}, decision)
 
     def test_maven_exact_filter_fixed_profile_timeouts_xml_and_no_test_reduction(self):
         path = materialize_pit_filter(self.root, "maven", ("a.Foo$Inner", "a.Foo"), dry_run=True)

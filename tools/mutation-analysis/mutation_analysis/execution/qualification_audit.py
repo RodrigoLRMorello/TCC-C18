@@ -27,7 +27,7 @@ from mutation_analysis.adapters.pit.audit import audit_pit_execution
 from mutation_analysis.adapters.pit.parser import parse_pit_xml
 from mutation_analysis.adapters.cosmic_ray.mapping import map_python_sessions
 from mutation_analysis.execution.contracts import scope_groups
-from mutation_analysis.execution.samples import java_next_fallback, java_sample, python_sample
+from mutation_analysis.execution.samples import java_next_fallback, java_sample, java_uncovered_operators, python_sample
 
 
 def audit_technical(
@@ -128,6 +128,7 @@ def audit_technical(
         sample = java_sample(enumerated["full"])
         recorded = dict(decision["sample"])
         recorded.pop("fallbacks", None)
+        recorded_uncovered = recorded.pop("uncovered_operators", [])
         if sample != recorded:
             raise RunBlockedError("PIT technical selection differs from full enumeration")
         if {record.native_mutant_key for record in enumerated["full"] if record.source_path in sample["source_paths"]} != {
@@ -154,5 +155,7 @@ def audit_technical(
                 raise RunBlockedError("PIT sample lacks an executed available operator")
         except ValueError as error:
             raise RunBlockedError(str(error)) from error
+        if recorded_uncovered != java_uncovered_operators(enumerated["full"], observed):
+            raise RunBlockedError("PIT uncovered operators differ from native evidence")
         if len({tuple(check["target_tests"]) for check in checks}) != 1:
             raise RunBlockedError("PIT changed available tests during technical validation")

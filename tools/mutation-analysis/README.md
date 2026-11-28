@@ -40,6 +40,10 @@ Development is optional and separate. Technical qualification does not grant
 scientific acceptance. A linked screening record and complete native evidence
 allow automatic readiness and acceptance without a reviewer or score threshold.
 A mutant timeout remains inconclusive; incomplete collection remains blocked.
+For Java qualification, an operator with no executed mutant is recorded as
+uncovered only when every enumerated opportunity has matching native evidence
+with `NO_COVERAGE`. Such an operator is not treated as tested. Other missing
+or unsuccessful native outcomes remain blocking.
 
 Operator definitions have one source: `mutation_analysis/profiles/pit.json` and
 `cosmic-ray.json`, containing 11 Java and 20 Python operators respectively. The

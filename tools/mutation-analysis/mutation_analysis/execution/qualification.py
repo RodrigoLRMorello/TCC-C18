@@ -32,7 +32,7 @@ from mutation_analysis.adapters.pit.audit import audit_pit_execution
 from mutation_analysis.adapters.pit.execution import execute_pit
 from mutation_analysis.adapters.cosmic_ray.mapping import build_python_mapping
 from mutation_analysis.execution.contracts import FLOW_CONTRACT, scope_groups
-from mutation_analysis.execution.samples import java_next_fallback, java_sample, python_sample
+from mutation_analysis.execution.samples import java_next_fallback, java_sample, java_uncovered_operators, python_sample
 
 
 def _decision(
@@ -156,6 +156,9 @@ def qualify_java(
             observed.extend(fallback_records)
         if fallbacks:
             sample["fallbacks"] = fallbacks
+        uncovered = java_uncovered_operators(full_records, observed)
+        if uncovered:
+            sample["uncovered_operators"] = uncovered
         validate_checkout(config.repository_path, config.anchor_sha)
         state = "complete"
     except (ValueError, OSError, OciExecutionError) as error:
