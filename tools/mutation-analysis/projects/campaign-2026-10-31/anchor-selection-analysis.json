@@ -1,0 +1,335 @@
+{
+  "cutoff_utc": "2026-10-31T19:41:33+00:00",
+  "repositories": [
+    {
+      "anchor_committer_date_utc": "2026-10-31T01:34:42+00:00",
+      "anchor_sha": "db5f31e872f063dc4b5bce3c2ce730950c018546",
+      "branch": "refs/heads/master",
+      "observed_head_sha": "db5f31e872f063dc4b5bce3c2ce730950c018546",
+      "project_id": "closure-compiler",
+      "repository_url": "https://github.com/google/closure-compiler.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-31T12:57:06+00:00",
+      "anchor_sha": "315fd72b289a0c47adef636acb637517399a2dfe",
+      "branch": "refs/heads/master",
+      "observed_head_sha": "7fa065c5b5f78c66322b9f33f5e396b2c2b62c27",
+      "project_id": "commons-codec",
+      "repository_url": "https://github.com/apache/commons-codec.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-31T12:57:15+00:00",
+      "anchor_sha": "5fc937c676f9c3dfe018db7cae9a2d57d33cae4e",
+      "branch": "refs/heads/master",
+      "observed_head_sha": "9e14d468e850e4175187023557b0735ad9bb19ea",
+      "project_id": "commons-collections",
+      "repository_url": "https://github.com/apache/commons-collections.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-31T13:01:08+00:00",
+      "anchor_sha": "b0a40e8b951170e034838cd4e66c515ee29097f0",
+      "branch": "refs/heads/master",
+      "observed_head_sha": "12b02d906b7945bccdcbdd2cf7b4523accd542da",
+      "project_id": "commons-compress",
+      "repository_url": "https://github.com/apache/commons-compress.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-31T13:01:15+00:00",
+      "anchor_sha": "b34eae57d98f48824794f42de504f0a13b19ec9f",
+      "branch": "refs/heads/master",
+      "observed_head_sha": "7918b27424f4f6ba8e1864f5a17d6306295e29d1",
+      "project_id": "commons-csv",
+      "repository_url": "https://github.com/apache/commons-csv.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-24T12:10:10+00:00",
+      "anchor_sha": "57731049da3e415be3d5d34db1ca3b80f3c73810",
+      "branch": "refs/heads/main",
+      "observed_head_sha": "57731049da3e415be3d5d34db1ca3b80f3c73810",
+      "project_id": "gson",
+      "repository_url": "https://github.com/google/gson.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-30T17:59:22+00:00",
+      "anchor_sha": "517798d6c0670e76b7fd5b7473c597fac2aedf1a",
+      "branch": "refs/heads/3.x",
+      "observed_head_sha": "517798d6c0670e76b7fd5b7473c597fac2aedf1a",
+      "project_id": "jackson-core",
+      "repository_url": "https://github.com/FasterXML/jackson-core.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-31T05:57:32+00:00",
+      "anchor_sha": "33550e923d62975fb500a0720c3396f1a1c516f1",
+      "branch": "refs/heads/3.x",
+      "observed_head_sha": "33550e923d62975fb500a0720c3396f1a1c516f1",
+      "project_id": "jackson-databind",
+      "repository_url": "https://github.com/FasterXML/jackson-databind.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-26T22:49:46+00:00",
+      "anchor_sha": "f3b67ae53803aeb1cf25471c02fdd5627b00c2e7",
+      "branch": "refs/heads/3.x",
+      "observed_head_sha": "f3b67ae53803aeb1cf25471c02fdd5627b00c2e7",
+      "project_id": "jackson-dataformat-xml",
+      "repository_url": "https://github.com/FasterXML/jackson-dataformat-xml.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-23T04:14:19+00:00",
+      "anchor_sha": "0c508f17a52d294aa846f4cbca312b2e65e9f94f",
+      "branch": "refs/heads/master",
+      "observed_head_sha": "0c508f17a52d294aa846f4cbca312b2e65e9f94f",
+      "project_id": "jsoup",
+      "repository_url": "https://github.com/jhy/jsoup.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-31T13:01:48+00:00",
+      "anchor_sha": "f58ce896f80f6693c7c1a82bad2b26394c79ebb2",
+      "branch": "refs/heads/master",
+      "observed_head_sha": "b8726053b685e80ea27f10a09fbb53f6022be46e",
+      "project_id": "commons-lang",
+      "repository_url": "https://github.com/apache/commons-lang.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-30T14:29:32+00:00",
+      "anchor_sha": "a511e8c98ff3fe2d4bf1c3e3a9aad2bdef8584a2",
+      "branch": "refs/heads/master",
+      "observed_head_sha": "a511e8c98ff3fe2d4bf1c3e3a9aad2bdef8584a2",
+      "project_id": "commons-math",
+      "repository_url": "https://github.com/apache/commons-math.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-27T23:16:26+00:00",
+      "anchor_sha": "25a1d56d57cd678ab1e4636d184a44e7f001424a",
+      "branch": "refs/heads/main",
+      "observed_head_sha": "25a1d56d57cd678ab1e4636d184a44e7f001424a",
+      "project_id": "mockito",
+      "repository_url": "https://github.com/mockito/mockito.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-30T18:56:36+00:00",
+      "anchor_sha": "025bb4d508b0a649b91f346334d557bc65736665",
+      "branch": "refs/heads/devel",
+      "observed_head_sha": "025bb4d508b0a649b91f346334d557bc65736665",
+      "project_id": "ansible",
+      "repository_url": "https://github.com/ansible/ansible.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-31T11:17:33+00:00",
+      "anchor_sha": "45cb2252c737906f37544f5ba6bee0295fb81468",
+      "branch": "refs/heads/master",
+      "observed_head_sha": "45cb2252c737906f37544f5ba6bee0295fb81468",
+      "project_id": "fastapi",
+      "repository_url": "https://github.com/FastAPI/FastAPI.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-30T22:56:17+00:00",
+      "anchor_sha": "df66bffce85194fff9d188b60cccd46aec2f6d99",
+      "branch": "refs/heads/master",
+      "observed_head_sha": "df66bffce85194fff9d188b60cccd46aec2f6d99",
+      "project_id": "keras",
+      "repository_url": "https://github.com/keras-team/keras.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-07T14:02:53+00:00",
+      "anchor_sha": "f5feb7a4655ad73ef56f0ab04d7903ab43b63e12",
+      "branch": "refs/heads/master",
+      "observed_head_sha": "f5feb7a4655ad73ef56f0ab04d7903ab43b63e12",
+      "project_id": "luigi",
+      "repository_url": "https://github.com/spotify/luigi.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-31T17:35:30+00:00",
+      "anchor_sha": "0a12b8d20862d2238ffda6ccd458dc4add36e9d5",
+      "branch": "refs/heads/main",
+      "observed_head_sha": "0a12b8d20862d2238ffda6ccd458dc4add36e9d5",
+      "project_id": "matplotlib",
+      "repository_url": "https://github.com/matplotlib/matplotlib.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-31T15:37:57+00:00",
+      "anchor_sha": "aac259de677878b6328f6272d5537a3922aa0735",
+      "branch": "refs/heads/main",
+      "observed_head_sha": "aac259de677878b6328f6272d5537a3922aa0735",
+      "project_id": "pandas",
+      "repository_url": "https://github.com/pandas-dev/pandas.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-05-31T19:29:09+00:00",
+      "anchor_sha": "5ffc7b3710838eaf016d2f9612a86a08626915e5",
+      "branch": "refs/heads/main",
+      "observed_head_sha": "5ffc7b3710838eaf016d2f9612a86a08626915e5",
+      "project_id": "sanic",
+      "repository_url": "https://github.com/sanic-org/sanic.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-30T14:10:15+00:00",
+      "anchor_sha": "51c10b14fca6d272587a5c23cf3ae8effdff16cd",
+      "branch": "refs/heads/master",
+      "observed_head_sha": "51c10b14fca6d272587a5c23cf3ae8effdff16cd",
+      "project_id": "scrapy",
+      "repository_url": "https://github.com/scrapy/scrapy.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-27T12:27:17+00:00",
+      "anchor_sha": "7ff14d4da84817f84c32b980882178ddacc066a1",
+      "branch": "refs/heads/master",
+      "observed_head_sha": "7ff14d4da84817f84c32b980882178ddacc066a1",
+      "project_id": "spacy",
+      "repository_url": "https://github.com/explosion/spaCy.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-26T21:18:33+00:00",
+      "anchor_sha": "57deb98e96e13c5887ddde237c266fa4872ae46d",
+      "branch": "refs/heads/master",
+      "observed_head_sha": "57deb98e96e13c5887ddde237c266fa4872ae46d",
+      "project_id": "tornado",
+      "repository_url": "https://github.com/tornadoweb/tornado.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-31T15:52:15+00:00",
+      "anchor_sha": "7cd44b3506796c329f450e053673b74bed9db108",
+      "branch": "refs/heads/master",
+      "observed_head_sha": "7cd44b3506796c329f450e053673b74bed9db108",
+      "project_id": "guava",
+      "repository_url": "https://github.com/google/guava.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-31T10:12:22+00:00",
+      "anchor_sha": "2f48289aa01bdfa42bd45ccbda5e0e9ff0738bd8",
+      "branch": "refs/heads/main",
+      "observed_head_sha": "2f48289aa01bdfa42bd45ccbda5e0e9ff0738bd8",
+      "project_id": "junit5",
+      "repository_url": "https://github.com/junit-team/junit5.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-31T15:25:03+00:00",
+      "anchor_sha": "ed4e0f896bc01279196a2c370fbfd15c7b201eed",
+      "branch": "refs/heads/main",
+      "observed_head_sha": "ed4e0f896bc01279196a2c370fbfd15c7b201eed",
+      "project_id": "spring-framework",
+      "repository_url": "https://github.com/spring-projects/spring-framework.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-30T16:38:19+00:00",
+      "anchor_sha": "bcd4641c9b36fb377712fe26c3f1d3472db41e1e",
+      "branch": "refs/heads/main",
+      "observed_head_sha": "bcd4641c9b36fb377712fe26c3f1d3472db41e1e",
+      "project_id": "spring-boot",
+      "repository_url": "https://github.com/spring-projects/spring-boot.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-31T15:18:22+00:00",
+      "anchor_sha": "349d0d0b0a2657d41be5ec5cfa4846850af97962",
+      "branch": "refs/heads/master",
+      "observed_head_sha": "349d0d0b0a2657d41be5ec5cfa4846850af97962",
+      "project_id": "maven",
+      "repository_url": "https://github.com/apache/maven.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-31T13:02:12+00:00",
+      "anchor_sha": "5486450b1c004dd4ac8a390e4a59614f58657906",
+      "branch": "refs/heads/master",
+      "observed_head_sha": "960159844c5f684e4567e93ef398bef58c8a3df5",
+      "project_id": "commons-text",
+      "repository_url": "https://github.com/apache/commons-text.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-30T14:37:59+00:00",
+      "anchor_sha": "2adaad1ab68312fa46efb07ff072b15b720e2444",
+      "branch": "refs/heads/main",
+      "observed_head_sha": "2adaad1ab68312fa46efb07ff072b15b720e2444",
+      "project_id": "werkzeug",
+      "repository_url": "https://github.com/pallets/werkzeug.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-30T10:38:55+00:00",
+      "anchor_sha": "0212785e34eb635b3359e4eccc757de95bf39036",
+      "branch": "refs/heads/main",
+      "observed_head_sha": "0212785e34eb635b3359e4eccc757de95bf39036",
+      "project_id": "pytest",
+      "repository_url": "https://github.com/pytest-dev/pytest.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-02-23T10:40:42+00:00",
+      "anchor_sha": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+      "branch": "refs/heads/master",
+      "observed_head_sha": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+      "project_id": "httpx",
+      "repository_url": "https://github.com/encode/httpx.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-30T17:14:05+00:00",
+      "anchor_sha": "00a093fcbcd5ff9382da161f802d4c9c89b58d22",
+      "branch": "refs/heads/main",
+      "observed_head_sha": "00a093fcbcd5ff9382da161f802d4c9c89b58d22",
+      "project_id": "spring-security",
+      "repository_url": "https://github.com/spring-projects/spring-security.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-28T12:07:18+00:00",
+      "anchor_sha": "cc3b9f54852ee5261074076ecf3b47e7a106b1bd",
+      "branch": "refs/heads/main",
+      "observed_head_sha": "cc3b9f54852ee5261074076ecf3b47e7a106b1bd",
+      "project_id": "spring-batch",
+      "repository_url": "https://github.com/spring-projects/spring-batch.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-30T17:01:01+00:00",
+      "anchor_sha": "4687324c7852b38112aad21b27f0cc8f18fb9f2c",
+      "branch": "refs/heads/main",
+      "observed_head_sha": "4687324c7852b38112aad21b27f0cc8f18fb9f2c",
+      "project_id": "spring-session",
+      "repository_url": "https://github.com/spring-projects/spring-session.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-31T13:01:11+00:00",
+      "anchor_sha": "fb8a60062f535e937440241ec8cee0283f6a4e9c",
+      "branch": "refs/heads/master",
+      "observed_head_sha": "f5ab68aeb5044ded0ea067c1ec31383700d551b8",
+      "project_id": "commons-configuration",
+      "repository_url": "https://github.com/apache/commons-configuration.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-30T11:25:17+00:00",
+      "anchor_sha": "3df45d98441758728d301f077a89d030dd80ed92",
+      "branch": "refs/heads/master",
+      "observed_head_sha": "3df45d98441758728d301f077a89d030dd80ed92",
+      "project_id": "aiohttp",
+      "repository_url": "https://github.com/aio-libs/aiohttp.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-31T02:48:02+00:00",
+      "anchor_sha": "a05e16a7230fe33d3f43f4a3aaed103cebb42efc",
+      "branch": "refs/heads/main",
+      "observed_head_sha": "a05e16a7230fe33d3f43f4a3aaed103cebb42efc",
+      "project_id": "django",
+      "repository_url": "https://github.com/django/django.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-31T17:45:13+00:00",
+      "anchor_sha": "ef3fed291863c7f5e6c73c0301d4c5e48b022e99",
+      "branch": "refs/heads/main",
+      "observed_head_sha": "ef3fed291863c7f5e6c73c0301d4c5e48b022e99",
+      "project_id": "celery",
+      "repository_url": "https://github.com/celery/celery.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-30T20:51:20+00:00",
+      "anchor_sha": "c6494316e0b42b724433cd0d14491f3c229ba14f",
+      "branch": "refs/heads/main",
+      "observed_head_sha": "c6494316e0b42b724433cd0d14491f3c229ba14f",
+      "project_id": "sqlalchemy",
+      "repository_url": "https://github.com/sqlalchemy/sqlalchemy.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-31T18:21:43+00:00",
+      "anchor_sha": "2b2baae1ab7775841ddd12d7b3d23a065f1be4c1",
+      "branch": "refs/heads/main",
+      "observed_head_sha": "2b2baae1ab7775841ddd12d7b3d23a065f1be4c1",
+      "project_id": "pydantic",
+      "repository_url": "https://github.com/pydantic/pydantic.git"
+    }
+  ],
+  "schema_version": 1,
+  "selected_at_utc": "2026-10-31T20:45:05.320795+00:00"
+}

@@ -1,0 +1,105 @@
+{
+  "automatic_decision": {
+    "anchor_sha": "2b2baae1ab7775841ddd12d7b3d23a065f1be4c1",
+    "controller_sha256": "b0d0a0e5241ef2b7b48dc0388e47ceaecc301e4d433a9b0338c8253586b64a56",
+    "decision": "accepted",
+    "evidence": {
+      "decisions/collection.json": "ebd0bc4ade1c45bdea895a7d2e395fd50f1d8fd3ab667c4005ba5e53bbff31a2",
+      "report.json": "ce4469e7a5141606c4b177f286ada029c07ae9aa10a8a57dbccd9b4a1f16affa",
+      "runs/3/official/rep-1/input.json": "a7fde7c33ec1d8bcbeb35ade74fdf8d6f474a50e708a54d937e8066526f9a798",
+      "runs/3/official/rep-1/mutants.jsonl": "94a576b3b866e4c51df8a4153c8008e6f6c5e18a9b9427bdf4100c43067e04d2",
+      "runs/3/official/rep-1/result.json": "8a880239ea85a8331df53eb9e2ed0944c1493784c72b8e2b6f85b8b4100639d6",
+      "runs/6/official/rep-1/input.json": "584ea1b29de5a573984e2e6f157b8a929d51f1751d0e8d715e16aa5050188f82",
+      "runs/6/official/rep-1/mutants.jsonl": "2d7a8368453f609d2e72ff07e2a931734a14e828ae41ef0afac6029e8446772d",
+      "runs/6/official/rep-1/result.json": "d6793342f8634904a674b0eb4cc304c95dce2b7ba0141f1c81aa4a85d105d900",
+      "runs/9/official/rep-1/input.json": "90b2c489b3f105b6826654eef40cd14c38138f450486bce2f3583d6c0af6073a",
+      "runs/9/official/rep-1/mutants.jsonl": "04ab63ab0a651279e1d93dcd4fd45c5e7ca6ce8885c3571677b7487bf03e2661",
+      "runs/9/official/rep-1/result.json": "4016031d0c898d413cead4eea0af26170e38909b3f7b1ee40de3de0dd3e1bbcd",
+      "runs/full/official/rep-1/input.json": "8901b92d6eb9d14ff84f9a3ae5e3779a26d2d34d886efb1f90968de26d65d13e",
+      "runs/full/official/rep-1/mutants.jsonl": "ec7d56a327e229f55b8a20ec11ce3ec2b30e7e63b933b249577929934fd8e7a5",
+      "runs/full/official/rep-1/result.json": "db579bd2de51c11077c1b281606ff044032424a6b9e62bdeda6fa9f98d7d9da0"
+    },
+    "phase": "acceptance",
+    "project_id": "pydantic",
+    "reasons": [],
+    "repetition_count": 1,
+    "schema_version": 1,
+    "warnings": [
+      {
+        "count": 2,
+        "kind": "timeout",
+        "window": "full"
+      },
+      {
+        "count": 2,
+        "kind": "timeout",
+        "window": "3"
+      },
+      {
+        "count": 2,
+        "kind": "timeout",
+        "window": "6"
+      },
+      {
+        "count": 2,
+        "kind": "timeout",
+        "window": "9"
+      }
+    ]
+  },
+  "kind": "official",
+  "limitations": [
+    "Integrity and native audit do not grant scientific acceptance.",
+    "A new execution requires a fresh output and authorization."
+  ],
+  "native_audit": {
+    "collection_complete": true,
+    "collection_decision": {
+      "anchor_sha": "2b2baae1ab7775841ddd12d7b3d23a065f1be4c1",
+      "controller_sha256": "b0d0a0e5241ef2b7b48dc0388e47ceaecc301e4d433a9b0338c8253586b64a56",
+      "decision": "ready-for-collection",
+      "evidence": {
+        "baseline/receipt.json": "f45e3cbcbe7ae932abf0555be9bf2c52a227d820f30f9f81e7afd673f076c0be",
+        "baseline/verification/receipt.json": "40c05cecd4e60879283e8b992fd6ce2a72edc349bc4439ff50e60dab50ebfc92",
+        "image-build/receipt.json": "f15c090c9ab3058ce847b2f405000233dfefdf4df0ff3cddfc64059007cce832",
+        "project.lock.json": "ae347e3149fab45341e8386a6ed1cb3a1e389cddea1de9dcd54ccf11ade4d876",
+        "qualification/decision.json": "ed0b24df3873bdfcfa2229ee54f9528e5844db4f92537b8eb329c28edad57da3",
+        "qualification/profile.json": "41c0827b3540760d6e2fb7f720ca8700772ef968a160bae85f076844c934f378",
+        "scopes.json": "2778877c9889fafd5ed2895b6e57d2a2b9465c2a35b02486aa39b9c299b1e949"
+      },
+      "phase": "collection",
+      "project_id": "pydantic",
+      "reasons": [],
+      "repetition_count": 1,
+      "schema_version": 1,
+      "screening_record": "https://github.com/pydantic/pydantic",
+      "screening_rows_sha256": "87541fff57505535c5f019f7bee33836694bae8e2b388d20de5fadfb95f1eabc",
+      "screening_sha256": "3376888dc59bd4aa372f291db8eafdb8ac45b2981be445154a4ea65363dce6fb"
+    },
+    "collection_ready": true,
+    "collection_started": true,
+    "development_complete": false,
+    "development_paths": [],
+    "flow_contract": "mutation-flow",
+    "native_checks_complete": true,
+    "official_paths": [
+      "runs/full/official/rep-1/input.json",
+      "runs/full/official/rep-1/result.json",
+      "runs/full/official/rep-1/mutants.jsonl",
+      "runs/3/official/rep-1/input.json",
+      "runs/3/official/rep-1/result.json",
+      "runs/3/official/rep-1/mutants.jsonl",
+      "runs/6/official/rep-1/input.json",
+      "runs/6/official/rep-1/result.json",
+      "runs/6/official/rep-1/mutants.jsonl",
+      "runs/9/official/rep-1/input.json",
+      "runs/9/official/rep-1/result.json",
+      "runs/9/official/rep-1/mutants.jsonl"
+    ],
+    "profile_qualified": true,
+    "reasons": []
+  },
+  "repetition_count": 1,
+  "schema_version": 3,
+  "scientific_acceptance": "accepted"
+}

@@ -1,7 +1,0 @@
-{
-  "instance_id": "i-043c1dfb74ce635b1",
-  "state": "stopped",
-  "other_instance_state_at_observation": "running",
-  "evidence_verified_before_stop": true,
-  "image_and_workspace_retained_on_ebs": true
-}

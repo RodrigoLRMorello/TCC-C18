@@ -22,11 +22,12 @@ Generated files retain their existing contents. Regenerate them only through the
 ## Experiment packages
 
 `experiments/mutation/` is the separate collection for compact, immutable
-mutation research packages. Its local importer verifies packages and generates
-the catalog. See the [collection guide](experiments/mutation/README.md).
+mutation research packages, organized by project, batch and attempt. Its local
+importer verifies packages and generates the catalog. See the
+[collection guide](experiments/mutation/README.md).
 
 `experiments/mutation-transfers/` stores separate S3 receipts.
-`experiments/mutation-validation/` stores compact operational and restoration
-proofs; these records are not additional scientific observations. Fixture
-packages and historical local harnesses are excluded from the published corpus.
+The [mutation validation index](experiments/mutation-validation/README.md)
+links to each project's latest documented run, essential receipts, and the
+location of archived evidence. Scientific results live in the mutation collection.
 

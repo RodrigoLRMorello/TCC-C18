@@ -31,6 +31,9 @@ mutation-analysis restore --package PACKAGE --destination ORIGINAL-WORKSPACE
 mutation-analysis import-package --package PACKAGE --destination data/experiments/mutation
 ```
 
+A importação organiza a coleção local em `<projeto>/<lote>/<tentativa>/` e
+registra o caminho em `data/experiments/mutation/catalog.csv`.
+
 A restauração requer plataforma compatível e o caminho absoluto original livre.
 Reconstrói fontes e imagem e audita com o controlador preservado, sem reexecutar
 mutantes. Confere relatórios, métricas, aceite e inventário inalterado. Uma nova

@@ -1,0 +1,7 @@
+FROM keras-diagnostic-numpy-20261119-f
+USER root
+RUN python -m pip install --no-cache-dir cosmic-ray==8.7.0 && python -m pip check
+COPY run-keras-workspace /usr/local/bin/run-keras-workspace
+RUN chmod 755 /usr/local/bin/run-keras-workspace
+USER 1000:1000
+WORKDIR /workspace/repo

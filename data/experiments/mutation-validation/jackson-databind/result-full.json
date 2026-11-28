@@ -1,0 +1,20 @@
+{
+  "anchor_sha": "33550e923d62975fb500a0720c3396f1a1c516f1",
+  "auxiliary_durations_seconds": null,
+  "counts": null,
+  "duration_seconds": null,
+  "equivalent_mutants": null,
+  "input_path": "runs/full/official/rep-1/input.json",
+  "mode": "official",
+  "mutants_path": "runs/full/official/rep-1/mutants.jsonl",
+  "native_evidence_directory": "runs/full/official/rep-1/native",
+  "official_comparable": false,
+  "project_id": "jackson-databind",
+  "raw_score": null,
+  "reason": "PIT command failed or incomplete; evidence: /home/ubuntu/jackson-databind-opens-qualification-2026-11-14-a/output/jackson-databind/runs/full/official/rep-1/native/pit/execution/receipt.json",
+  "repetition": 1,
+  "state": "incomplete",
+  "status_limitations": [],
+  "tool_version": "1.24.0",
+  "window": "full"
+}

@@ -30,8 +30,8 @@ class PackageLfsTests(unittest.TestCase):
             git("config", "core.autocrlf", "true")
             git("lfs", "install", "--local")
             shutil.copyfile(REPOSITORY_ROOT / ".gitattributes", repository / ".gitattributes")
-            package = "data/experiments/mutation/batch-1/project/attempt-1"
-            receipt = "data/experiments/mutation-transfers/batch-1/project/attempt-1/s3.json"
+            package = "data/experiments/mutation/project/batch-1/attempt-1"
+            receipt = "data/experiments/mutation-transfers/project/batch-1/attempt-1/s3.json"
             files = {f"{package}/evidence.tar.gz": b"\x1f\x8bsynthetic native bytes\n",
                      f"{package}/reproduction.tar.gz": b"\x1f\x8bsynthetic image bytes\r\n",
                      f"{package}/manifest.json": b'{"manifest": "LF bytes"}\n',

@@ -1,0 +1,141 @@
+{
+  "automatic_decision": {
+    "anchor_sha": "a511e8c98ff3fe2d4bf1c3e3a9aad2bdef8584a2",
+    "controller_sha256": "213fecf41d3ca2f36d64dc53dfa04efad782c218ec7188b3fd5421d9aa1a411b",
+    "decision": "accepted",
+    "evidence": {
+      "decisions/collection.json": "8ff15ea5f2d6c4fa0b05db805ae9e41e026604ac67be7cefbb2bee64f9ae0ff4",
+      "report.json": "872291cc9fe03ae5ef62744b339e34207fc5844be59175fe8e76ca7439703b3f",
+      "runs/12/official/rep-1/input.json": "9a1b6b41bf7bea62b1e3d73c6c172c7a9e1b5e1f9f6a532f00ac153cd764ba33",
+      "runs/12/official/rep-1/mutants.jsonl": "48e9d0861ad28ccb7f42f5c9151b006a7d7830dc3c962fab4548bf92bc69658b",
+      "runs/12/official/rep-1/result.json": "39b6184fe8a4a31de95c2f93d4163eaa74e6b849d171e610aca87b34f6400ba3",
+      "runs/3/official/rep-1/input.json": "86a0b8fbaa22b9acf58d434ca227e16200ba3c6478c64c7dac23ca7443a752f2",
+      "runs/3/official/rep-1/mutants.jsonl": "559a851d01997ad6ede5a3f40bd3b1ebd986cd530e3d3a491c542147eef02342",
+      "runs/3/official/rep-1/result.json": "a011c1ba6b9dd1f2725539e9fbe4496226d3e208881483ac00ac75854fe91574",
+      "runs/6/official/rep-1/input.json": "5cd3081f6561fa37c4e28a58c33d16c868737e14555e5adb7bdd1e9756cdbba7",
+      "runs/6/official/rep-1/mutants.jsonl": "70cd2203f14a089a140e28e18a3eb151ce32c21bde0e0c7e910466b7e120eadb",
+      "runs/6/official/rep-1/result.json": "d03d89bf0fc78a7811af67126c4a73344efc60fbf89d1ac6802e6f47582d049d",
+      "runs/9/official/rep-1/input.json": "2fb9a44779cda6f2b6ca636576304ade53ba002a517534118b0f89fdab013547",
+      "runs/9/official/rep-1/mutants.jsonl": "dcba46367b20587cf531323c10415607e4eca1170debf071dab95c5ffd1dea1f",
+      "runs/9/official/rep-1/result.json": "d03564f0c762b29632acaa11c930ef82676adfc1b6d8999c4baf0ebf64eb6e9c",
+      "runs/full/official/rep-1/input.json": "22cfa38628ccdf189ded4832a241d39758ae14ad723513d0b9cd06f38203da17",
+      "runs/full/official/rep-1/mutants.jsonl": "118620dbac4d628c170126f6709da35cb8414a6c6a882b9c0c4fe963a0e346e0",
+      "runs/full/official/rep-1/result.json": "a4062f4416a12a1295cc4e381f6a3ce71ff942a6633d745acd92c6d2a3b0f1d2"
+    },
+    "phase": "acceptance",
+    "project_id": "commons-math",
+    "reasons": [],
+    "repetition_count": 1,
+    "schema_version": 1,
+    "warnings": [
+      {
+        "count": 42,
+        "kind": "timeout",
+        "window": "full"
+      },
+      {
+        "count": 161,
+        "kind": "uncovered",
+        "window": "full"
+      },
+      {
+        "count": 31,
+        "kind": "timeout",
+        "window": "3"
+      },
+      {
+        "count": 53,
+        "kind": "uncovered",
+        "window": "3"
+      },
+      {
+        "count": 31,
+        "kind": "timeout",
+        "window": "6"
+      },
+      {
+        "count": 89,
+        "kind": "uncovered",
+        "window": "6"
+      },
+      {
+        "count": 31,
+        "kind": "timeout",
+        "window": "9"
+      },
+      {
+        "count": 100,
+        "kind": "uncovered",
+        "window": "9"
+      },
+      {
+        "count": 31,
+        "kind": "timeout",
+        "window": "12"
+      },
+      {
+        "count": 106,
+        "kind": "uncovered",
+        "window": "12"
+      }
+    ]
+  },
+  "kind": "official",
+  "limitations": [
+    "Integrity and native audit do not grant scientific acceptance.",
+    "A new execution requires a fresh output and authorization."
+  ],
+  "native_audit": {
+    "collection_complete": true,
+    "collection_decision": {
+      "anchor_sha": "a511e8c98ff3fe2d4bf1c3e3a9aad2bdef8584a2",
+      "controller_sha256": "213fecf41d3ca2f36d64dc53dfa04efad782c218ec7188b3fd5421d9aa1a411b",
+      "decision": "ready-for-collection",
+      "evidence": {
+        "baseline/receipt.json": "95479ef1d7b177dba4df95c1dfe82fbc28aaf0308d5bb934b64a54fff00287dd",
+        "baseline/verification/receipt.json": "d6ee5706e4eeb1d4fbdc19031d5810f5a78d6911f73d478d4cf555f9d670f0d8",
+        "image-build/receipt.json": "2a09b1a5353e5013a7f8e02ece1f78edffc1c330c4e35cb352a8ee9120f5ba71",
+        "project.lock.json": "f08d6d4082c88b8bd3f27d1485a50f594851c3c02be6b5b72232a11bf8468f1f",
+        "qualification/decision.json": "45d8cdfda984de7292adb46125724b511083bc027c2a245d9b0794b0ae8f5963",
+        "qualification/profile.json": "c252a3cbfa879a5d97ab144431c06dd7afdbc244407e601797e72d04225cacc3",
+        "scopes.json": "a56ff111bb0cba76c6b63dbe6120cadee8ce5dd6f60ff99c1b3fa67f47aa3094"
+      },
+      "phase": "collection",
+      "project_id": "commons-math",
+      "reasons": [],
+      "repetition_count": 1,
+      "schema_version": 1,
+      "screening_record": "https://github.com/apache/commons-math",
+      "screening_rows_sha256": "d0257edf0a6c36b6261652bcc8436908d35fd5029663834fd8fa4fe84d7fbc09",
+      "screening_sha256": "3376888dc59bd4aa372f291db8eafdb8ac45b2981be445154a4ea65363dce6fb"
+    },
+    "collection_ready": true,
+    "collection_started": true,
+    "development_complete": false,
+    "development_paths": [],
+    "flow_contract": "mutation-flow",
+    "native_checks_complete": true,
+    "official_paths": [
+      "runs/full/official/rep-1/input.json",
+      "runs/full/official/rep-1/result.json",
+      "runs/full/official/rep-1/mutants.jsonl",
+      "runs/3/official/rep-1/input.json",
+      "runs/3/official/rep-1/result.json",
+      "runs/3/official/rep-1/mutants.jsonl",
+      "runs/6/official/rep-1/input.json",
+      "runs/6/official/rep-1/result.json",
+      "runs/6/official/rep-1/mutants.jsonl",
+      "runs/9/official/rep-1/input.json",
+      "runs/9/official/rep-1/result.json",
+      "runs/9/official/rep-1/mutants.jsonl",
+      "runs/12/official/rep-1/input.json",
+      "runs/12/official/rep-1/result.json",
+      "runs/12/official/rep-1/mutants.jsonl"
+    ],
+    "profile_qualified": true,
+    "reasons": []
+  },
+  "repetition_count": 1,
+  "schema_version": 3,
+  "scientific_acceptance": "accepted"
+}

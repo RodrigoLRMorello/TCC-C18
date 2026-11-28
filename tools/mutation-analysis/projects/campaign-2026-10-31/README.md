@@ -5,7 +5,7 @@ do Commons Text com o agente de 60s é histórica e não qualifica o controlador
 atual; uma nova preparação e qualificação são necessárias. O quadro abaixo é
 uma fotografia anterior à reversão do timeout Java.
 
-Estado anterior: consultar a [conciliação de 02/11](../../../../data/experiments/mutation-validation/state-reconciliation-2026-11-02/README.md)
+Estado anterior: consultar a [conciliação de 02/11](../../../../data/experiments/mutation-validation/README.md#arquivo-historico) (`state-reconciliation-2026-11-02/README.md`)
 e [environment-status.csv](environment-status.csv). A inspeção e as tentativas
 descritas abaixo permanecem como histórico. Jinja concluiu a coleta nova com
 60s; FastAPI concluiu a qualificação antiga com 600s e aguarda a nova verificação.
@@ -72,20 +72,20 @@ proposta inicial, não uma previsão de balanceamento de tempo.
 
 As seis receitas têm fontes compactadas com SHA-256, configuração na âncora e
 dependências de construção definidas. Os arquivos grandes de fonte usam Git LFS.
-A [validação local dos primeiros ambientes](../../../../data/experiments/mutation-validation/first-environments-2026-10-31/README.md)
+A [validação local dos primeiros ambientes](../../../../data/experiments/mutation-validation/README.md#arquivo-historico) (`first-environments-2026-10-31/README.md`)
 registra três projetos qualificados e três bloqueios na tentativa encerrada,
 com todos os arquivos recuperados. Commons Codec e FastAPI têm
-[correções e nova verificação](../../../../data/experiments/mutation-validation/preparation-compatibility-2026-10-31/README.md).
+[correções e nova verificação](../../../../data/experiments/mutation-validation/README.md#arquivo-historico) (`preparation-compatibility-2026-10-31/README.md`).
 Esses
 resultados de preparação não são a coleta oficial da pesquisa. Para Commons
 Text, foi autorizada a [exclusão de um único teste de estresse](../commons-text/README.md),
 sem aumentar a memória das VMs. A receita aplica o patch antes do Maven na
 baseline e no PIT; a prontidão exige baseline e qualificação completas.
-O [registro dessa verificação](../../../../data/experiments/mutation-validation/commons-text-memory-test-2026-11-01/README.md)
+O [registro dessa verificação](../../../../data/experiments/mutation-validation/README.md#arquivo-historico) (`commons-text-memory-test-2026-11-01/README.md`)
 confirma a correção do erro de memória e identifica outro bloqueio: a baseline
 isolada tem 18 erros em testes de DNS/HTTPS. O projeto ainda não está pronto
 para coleta naquela tentativa; a qualificação não foi iniciada.
-Na [adaptação offline seguinte](../../../../data/experiments/mutation-validation/commons-text-offline-2026-11-01/README.md),
+Na [adaptação offline seguinte](../../../../data/experiments/mutation-validation/README.md#arquivo-historico) (`commons-text-offline-2026-11-01/README.md`),
 foram omitidos os dois testes externos e configurada a resolução do hostname
 local para preservar os outros 16 testes. A baseline offline passou com 1.989
 testes registrados, zero falhas/erros e seis omissões. A qualificação permanece
@@ -97,7 +97,7 @@ início. Medir build, baseline e qualificação nesses projetos antes de extrapo
 o custo da coleta completa. As contagens de testes da triagem são estáticas,
 anteriores à seleção atual, e não estimam quantidade de mutantes ou duração.
 
-Os [requisitos adicionais dos dois projetos maiores](../../../../data/experiments/mutation-validation/large-environment-preparation-2026-10-31/README.md)
+Os [requisitos adicionais dos dois projetos maiores](../../../../data/experiments/mutation-validation/README.md#arquivo-historico) (`large-environment-preparation-2026-10-31/README.md`)
 foram inspecionados e preservados: Gradle multimódulo/JDK 25 para Spring e
 compilação nativa/Pixi/serviços de teste para pandas. Suas receitas executáveis,
 baselines e qualificações continuam pendentes.
@@ -124,6 +124,6 @@ O endereço junit-team/junit5 redireciona para junit-team/junit-framework, com o
 mesmo ID GitHub 29102367. A identificação original foi preservada e o destino
 canônico ficou registrado na inspeção.
 
-A [evidência compactada e sua reprodução](../../../../data/experiments/mutation-validation/campaign-preparation-2026-10-31/README.md)
+A [evidência compactada e sua reprodução](../../../../data/experiments/mutation-validation/README.md#arquivo-historico) (`campaign-preparation-2026-10-31/README.md`)
 permitem conferir os arquivos inspecionados. Esta preparação não altera os
 resultados dos pilotos, a monografia ou as decisões científicas já arquivadas.

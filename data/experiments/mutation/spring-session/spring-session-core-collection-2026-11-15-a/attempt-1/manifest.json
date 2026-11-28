@@ -1,0 +1,3390 @@
+{
+  "anchor_sha": "4687324c7852b38112aad21b27f0cc8f18fb9f2c",
+  "archives": {
+    "evidence.tar.gz": [
+      {
+        "mode": 420,
+        "path": "aws-vm.json",
+        "sha256": "76ab409615e375ff2518ca8b11fa805f15b04208e6a9e582f47848ab483c2d91",
+        "size": 697,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "baseline",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "baseline/receipt.json",
+        "sha256": "0dd9d10939320de25eff64614a4cf3b59a2c1192ac009410f0aada98cc1bd653",
+        "size": 9326,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "baseline/stderr.log",
+        "sha256": "66d5ab403020a83b107eb9b7b2687f800e3cac27814bf39db37b68db144e6b60",
+        "size": 1006,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "baseline/stdout.log",
+        "sha256": "9cd581e36b80b0a2e0fc52d4abf75ca7e48434a7dcfabd6d5005b05fc7f6c4bd",
+        "size": 1644,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "baseline/verification",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "baseline/verification/receipt.json",
+        "sha256": "46b4f55b2bb5480fdd791467ca6cae871ca15fd08b5161c48d2d0e4d8777bd18",
+        "size": 9629,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "baseline/verification/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "baseline/verification/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "decisions",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "decisions/acceptance.json",
+        "sha256": "1cd6f40c561113f4f679e1d97c0e85b138a2b60341f59d76c09e1f356f2c7c2f",
+        "size": 2175,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "decisions/collection.json",
+        "sha256": "d8f17c2fcd366b99e0c9fccd29f83fb687515d0197c6933accd7804959e7d1ec",
+        "size": 1288,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "image-build",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "image-build/image-id.txt",
+        "sha256": "71403d9f00babd08727b4f9a67b12136770714c50fee78eddc67de832990f39a",
+        "size": 71,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "image-build/receipt.json",
+        "sha256": "c0b33678d35a3e19cad80f3dece4efbcc69d5f264c3f4da764cb29a27fcce280",
+        "size": 767,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "image-build/stderr.log",
+        "sha256": "db540d39a3ba430a45a25de54742929106c8fa9c7344789f33d95c0f87cf7518",
+        "size": 1968,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "image-build/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "project.lock.json",
+        "sha256": "99d0933c9fb9fecb2ba0252604c545cbcc293d97befd0a3f6e806c8580757d2e",
+        "size": 2335,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/decision.json",
+        "sha256": "f79dc55f4d8da2a7c7da279edcf0b0f068f6aeb6b95128b3b03eb3d0f90dc228",
+        "size": 76407,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/12",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/12/enumeration",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/12/enumeration/execution",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/12/enumeration/execution/native",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/12/enumeration/execution/native/output",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/12/enumeration/execution/native/output/raw",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/12/enumeration/execution/native/output/raw/effective-options-_spring-session-core.json",
+        "sha256": "6dcb2207138af686fe6026da35c5d45dc278baf3a6603da29b9471038f711698",
+        "size": 5504,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/12/enumeration/execution/native/output/raw/mutations.xml",
+        "sha256": "de41d1006d6d6d0e6d26a688b877a5eaef56710415ae6e9c313f94e1d13e3929",
+        "size": 418022,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/12/enumeration/execution/receipt.json",
+        "sha256": "8bfd5ca0dedfa9ac8d41ed9a86cde6c3ec2e5f7d4a8e16400a9c3152c8abe5e7",
+        "size": 9640,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/12/enumeration/execution/stderr.log",
+        "sha256": "9ff6609ae94b8c10dc48d729ab735c89a7a3c3664ef9d579901765bff7540988",
+        "size": 232419,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/12/enumeration/execution/stdout.log",
+        "sha256": "d92c0fd61d6b9516115c1e3565d06d9737f7b0cf7b66fc1064a4c1ef74cc386c",
+        "size": 6440,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/12/enumeration/execution/verification",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/12/enumeration/execution/verification/receipt.json",
+        "sha256": "fff34596837b17fc968c06ffca7cd473749451a29a6d89866514b3f6da0e06d3",
+        "size": 9629,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/12/enumeration/execution/verification/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/12/enumeration/execution/verification/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/12/enumeration/filter",
+        "sha256": "47550539637c56bcb1f9506747903d7a21b976f18acee126d51346bc6a249d9b",
+        "size": 7250,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/12/enumeration/request.json",
+        "sha256": "090749d1ae0bffe957843f71bf6ac2b9d65f6029bda01217c33ae0f250162cb3",
+        "size": 5223,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/3",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/3/enumeration",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/3/enumeration/execution",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/3/enumeration/execution/native",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/3/enumeration/execution/native/output",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/3/enumeration/execution/native/output/raw",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/3/enumeration/execution/native/output/raw/effective-options-_spring-session-core.json",
+        "sha256": "82b67c6b43919f04afca1abfb098e544036efc340dd55bdbf83dde0d67a0ffb3",
+        "size": 2001,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/3/enumeration/execution/native/output/raw/mutations.xml",
+        "sha256": "0ab0110a38947a88cbdda687a8ffe5ee40a3e27781a16f570cbf83c14f13c9d4",
+        "size": 114904,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/3/enumeration/execution/receipt.json",
+        "sha256": "c7eedf17a57ef06336815b1487365f82e2e32827afed5a2aef1857024de698ee",
+        "size": 9639,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/3/enumeration/execution/stderr.log",
+        "sha256": "346240dd6d04f8e8ef9917500b2d9ffbfe819cf804731e329eb6a63c8907ffde",
+        "size": 227676,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/3/enumeration/execution/stdout.log",
+        "sha256": "c9b13592b3e39c67778de3821d3b51cec5cf3b0966830dbbabf07dd76bc97b2c",
+        "size": 6434,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/3/enumeration/execution/verification",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/3/enumeration/execution/verification/receipt.json",
+        "sha256": "bc6b9dfa9ff273c133a3328e69ccad6e11390b277b877da93860cdd9ba3889e1",
+        "size": 9629,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/3/enumeration/execution/verification/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/3/enumeration/execution/verification/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/3/enumeration/filter",
+        "sha256": "14cd0200a64223e3295ee837dc6b8e70ca2017873bc60181d5a9175c1b8783d8",
+        "size": 4099,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/3/enumeration/request.json",
+        "sha256": "526810bcf33399a28a5f5c95a5f1d11f74294aae86c42f55b2d20b38d2fb88b8",
+        "size": 1896,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/9",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/9/enumeration",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/9/enumeration/execution",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/9/enumeration/execution/native",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/9/enumeration/execution/native/output",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/9/enumeration/execution/native/output/raw",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/9/enumeration/execution/native/output/raw/effective-options-_spring-session-core.json",
+        "sha256": "6b973c72ec03925d60c1a0c9ef7d1a219cdf5029b98fd7fe1632c1e1d2e846d8",
+        "size": 2280,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/9/enumeration/execution/native/output/raw/mutations.xml",
+        "sha256": "05b05d2bb7a5fba21643aa0d26180ead2c187557fe7725224c5eb45a561fdb3c",
+        "size": 243434,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/9/enumeration/execution/receipt.json",
+        "sha256": "1cc5529631a753157681fa4f9184c57bf33520170a7ef4d77360de399f195205",
+        "size": 9641,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/9/enumeration/execution/stderr.log",
+        "sha256": "21c841feb2aa38afe081fa21c8b35702b5a6940d89d1b8adc5681c47396b0b42",
+        "size": 228129,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/9/enumeration/execution/stdout.log",
+        "sha256": "948aa68ab5971480b8ecf3625f060cbbaa4a2ad7384440fbb9869444f721cf98",
+        "size": 6440,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/9/enumeration/execution/verification",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/9/enumeration/execution/verification/receipt.json",
+        "sha256": "ccc04267b50a1802d48bae70480fe8538e9807cc6af29d2ea9867dc8d99d816d",
+        "size": 9629,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/9/enumeration/execution/verification/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/9/enumeration/execution/verification/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/9/enumeration/filter",
+        "sha256": "fd1d9acd710dd5c0a11095cb7a0e4768a1e281739983c33b4cc856c64ebecfa4",
+        "size": 4354,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/9/enumeration/request.json",
+        "sha256": "3947de9b13b042125037100b7c0f3189a80ae8170d7ac7f6bd2012862aee6e46",
+        "size": 2163,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/spring-session-core",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/DelegatingIndexResolver.class",
+        "sha256": "6991ba7cc63b108745446f6882fa17464c38805ec286b1e1f8949c40e0c13c8e",
+        "size": 2409,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/FindByIndexNameSessionRepository.class",
+        "sha256": "af9f1c79c0f8229a9da70ce545760dd40cbe221cbdd89bbe2c67028b4fff752a",
+        "size": 1398,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/FlushMode.class",
+        "sha256": "6a34fe8edd953da728c32562fc2760c6a4cd715e7b4a73aa5eb8b8a87a616d55",
+        "size": 1178,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/IndexResolver.class",
+        "sha256": "14050de26eae3d0b4e2ff1f04411fced75b6ef9af75306f02dcc7d73a4adbe9e",
+        "size": 412,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/MapSession.class",
+        "sha256": "e767a945125da639380ab9d153c41a7f7ac742d3238865c85c074e85cde701af",
+        "size": 5757,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/MapSessionRepository.class",
+        "sha256": "5c3217f7617589e5ea4a6866362d4d9f21fbc4e579a1de5a0bec4578558ab2c4",
+        "size": 3824,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/PrincipalNameIndexResolver.class",
+        "sha256": "f4ef36f63163fde38ddc3c236774b52c0342698397fe55cc675a50a2b66b39c3",
+        "size": 2183,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/ReactiveFindByIndexNameSessionRepository.class",
+        "sha256": "d6e58a98d423e41729943942d8c88210a715122b841fbaf18dc5282e25905135",
+        "size": 1176,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/ReactiveMapSessionRepository.class",
+        "sha256": "24f297bcc51142ced89e0d061ab436ff7385055120b48ec549246430eb8ddf67",
+        "size": 7269,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/ReactiveSessionRepository.class",
+        "sha256": "f8840cf0456acee0f0cedb7ec54fb76d29874f2d6ed8e45f31e79a4a497d87e1",
+        "size": 798,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/SaveMode.class",
+        "sha256": "7d1c765eb944737bae4fde085b8953b4bc5e7b63e14dfa70bf4f75d3174b2ad1",
+        "size": 1240,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/Session.class",
+        "sha256": "ca557c3db4a086d13c9c7678f7e526dbabdc8a14dd6f354b22a9347551dd864f",
+        "size": 2297,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/SessionIdGenerator.class",
+        "sha256": "7e0533e99972c79c3472b7f8a6d2f835f91765b73695f95bce2cb5902bd64e18",
+        "size": 187,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/SessionRepository.class",
+        "sha256": "0a9e835ea786c104a8381b56aaada50829bec8396f71dd2376f53f5f6b008593",
+        "size": 692,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/SingleIndexResolver.class",
+        "sha256": "c74561f77d5095df0930ae24e25a64daf1f33499fa96295f8602d978652d5fa8",
+        "size": 1818,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/UuidSessionIdGenerator.class",
+        "sha256": "634ad9a000ab1e9ee11e158116cfd98bea007cb04c318ec25729511d7ae5e5d6",
+        "size": 794,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/aot",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/aot/hint",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/aot/hint/CommonSessionRuntimeHints.class",
+        "sha256": "52ccfc082fca448dd0d7619bd3485fd83b793f37bb2efbaa7b67fa05f3c17a69",
+        "size": 3641,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/aot/hint/CommonSessionSecurityRuntimeHints.class",
+        "sha256": "a3f922424de1783760455d0579748559dd365d2be3f8d4474c2b6ffc49511919",
+        "size": 8041,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/aot/hint/package-info.class",
+        "sha256": "796a2c70ea6cc4cc22d70cb8ed185c8930480d6a595aab8a08e9833603f38632",
+        "size": 222,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/aot/hint/server",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/aot/hint/server/WebSessionSecurityRuntimeHints.class",
+        "sha256": "f9b78dbc1489cb196dfe09c9dcd159b5d626a558b03e3442eb1b71da99f197e5",
+        "size": 1564,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/aot/hint/server/package-info.class",
+        "sha256": "b96b56f94907bc50e741c69eccea4448daf893f4a8c875dcf67750f86fd14b98",
+        "size": 229,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/aot/hint/servlet",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/aot/hint/servlet/HttpSessionSecurityRuntimeHints.class",
+        "sha256": "ea4ce0a28df5c29cdc902e8fa59ce3050279432df4ca9dbddaf3b80201010bd7",
+        "size": 3356,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/aot/hint/servlet/package-info.class",
+        "sha256": "a1900596769b8684cce6df9239b7c229532e5d6c937161c3c38881d53eb79384",
+        "size": 230,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/config",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/config/ReactiveSessionRepositoryCustomizer.class",
+        "sha256": "2226574de0a04a8ec490fe221f69807c5f32397f2f920936ffe92c85ac82c76c",
+        "size": 509,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/config/SessionRepositoryCustomizer.class",
+        "sha256": "2e2d865570a866d2f0c0e3875296522f54c9e203eb38d81520799dbda12e7e54",
+        "size": 477,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/config/annotation",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/config/annotation/web",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/config/annotation/web/http",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/config/annotation/web/http/EnableSpringHttpSession.class",
+        "sha256": "95a91158a833d56c6b37e978072631954e25c221a527d415666c2eab9c257f70",
+        "size": 644,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/config/annotation/web/http/SpringHttpSessionConfiguration.class",
+        "sha256": "9ae54c19f58004dbafb12b24f24158383cdb84131ebdb972de0aa3188d081a24",
+        "size": 7124,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/config/annotation/web/http/package-info.class",
+        "sha256": "237d54535d216fc039763dd4b3123470bfdbefe1c0713e8cbb8968be4fc916c6",
+        "size": 240,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/config/annotation/web/server",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/config/annotation/web/server/EnableSpringWebSession.class",
+        "sha256": "2617a3f41956c7f603e1540fa69e51b6527ea8b150120f362b99b6db06874b81",
+        "size": 645,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/config/annotation/web/server/SpringWebSessionConfiguration.class",
+        "sha256": "45885d8b3a00e61b87c74d992b8cd6765e77ce895711f9619f3b7588cc8f572e",
+        "size": 2388,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/config/annotation/web/server/package-info.class",
+        "sha256": "9e84d1527303f62d3783771ed8611d75bfcc11d1658151df1e3da9d73d4516c4",
+        "size": 242,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/config/package-info.class",
+        "sha256": "d2f37e6aac9c13dc7a2b08d0c49f63c77b3c9484582387254c4ab12d1827037e",
+        "size": 220,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/events",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/events/AbstractSessionEvent.class",
+        "sha256": "0716191508c682022d17d54e58ae84e79508f92fa1fb7612213b511e0686f6ff",
+        "size": 1037,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/events/SessionCreatedEvent.class",
+        "sha256": "b6028a4724634b869ec50982bbf08049a27523e1d8225678d2dfafbed4660fde",
+        "size": 586,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/events/SessionDeletedEvent.class",
+        "sha256": "9efc9ef0f5ac6c83baae08feeaeeb62a00509b8ff46330e85d7cdcf0aefbe042",
+        "size": 587,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/events/SessionDestroyedEvent.class",
+        "sha256": "73e140c995cbdac7653108e9309a98028542a6139745be3c59ae521d65fd8495",
+        "size": 592,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/events/SessionExpiredEvent.class",
+        "sha256": "42f37eeaa9bc2ae2edb65c8f75e7a290578a3c2712337f09d5ee70f8704cc62f",
+        "size": 587,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/events/package-info.class",
+        "sha256": "0e96a562f5746e908d3bfd073e0eba9132cea38bc2b1c4094b5a50d9333c482b",
+        "size": 220,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/package-info.class",
+        "sha256": "350f50b7c0041420185f5cce879f06617eae65ca2768585c1d7c43aced0be3f5",
+        "size": 213,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/security",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/security/SpringSessionBackedReactiveSessionRegistry$1.class",
+        "sha256": "c1e2709e1712cf5aabf80468eec18996480409fa7c5010dcf4c107b04a68a1b4",
+        "size": 1343,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/security/SpringSessionBackedReactiveSessionRegistry$SpringSessionBackedReactiveSessionInformation.class",
+        "sha256": "9f36e0edbf7f9554bfab41af6f98291e0329d8a55f28f5a0c93f4b218ace20cf",
+        "size": 3811,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/security/SpringSessionBackedReactiveSessionRegistry.class",
+        "sha256": "976d9f5ab46ebfe0a07a513754e9aad15fe97716e2b6df0285cab1937de9f55f",
+        "size": 6403,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/security/SpringSessionBackedSessionInformation.class",
+        "sha256": "f8e75220e4bd80f488a56f23bd3f4b854c206f3b15a6f54d72db6cae7a04e022",
+        "size": 4338,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/security/SpringSessionBackedSessionRegistry$SessionAuthentication.class",
+        "sha256": "ca559bfde84ecab670a8bcd3af1d20f3fe2e50c7fe8eda37313f70ed8a1cf769",
+        "size": 1089,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/security/SpringSessionBackedSessionRegistry.class",
+        "sha256": "2c2163f9cb01b460a4ac2ff2d51d6fb44eab40bb47f5c19a117ec7579975b333",
+        "size": 4646,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/security/package-info.class",
+        "sha256": "24d6aa423a9716a376bf4966ee19891d3adf47dd19fb04cec5751e88b4211f7d",
+        "size": 222,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/security/web",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/security/web/authentication",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/security/web/authentication/SpringSessionRememberMeServices.class",
+        "sha256": "37c7643abc377400bd7ec43f6c1fce15acd9b436d378e211df1c73ee291e1648",
+        "size": 5046,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/security/web/authentication/package-info.class",
+        "sha256": "c7aedde317778a092b169a61f7d453f9838733228385d45692cfb021e843d8f8",
+        "size": 241,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/context",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/context/AbstractHttpSessionApplicationInitializer.class",
+        "sha256": "3fd64faf7ad486e7343bd1ede7b103b7cf0cb1465c639f8619a7075476da569b",
+        "size": 6381,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/context/package-info.class",
+        "sha256": "ffb313bfdfd743a21d823ff367268c833e19d01cd9a562a8c8aa081944f126e4",
+        "size": 225,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/http",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/http/CompositeHttpSessionIdResolver.class",
+        "sha256": "bd7e5df5f00d6e099d5b3eb3af4ac335f62ef506f72d6aefd5c215559dda1588",
+        "size": 3048,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/http/CookieHttpSessionIdResolver.class",
+        "sha256": "84b80f7a7b3e6d7593f3221814b07a09010410bd1d93a61c1422cc3486f487fc",
+        "size": 2743,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/http/CookieSerializer$CookieValue.class",
+        "sha256": "1cf3e89e9cd164f84d2b19c3a0b07adc163c6bff3d5da5221235686b25a7779e",
+        "size": 1715,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/http/CookieSerializer.class",
+        "sha256": "5914da3f0465f517764c523bb23c0a7014e2c106da7a6ec07cbaa043fe6f798d",
+        "size": 646,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/http/DefaultCookieSerializer.class",
+        "sha256": "0e62be22a8ab0ce47f5bb8d65c1fd352ebcd63c9a32f3c649d1d1c4f9b937a7b",
+        "size": 12060,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/http/HeaderHttpSessionIdResolver.class",
+        "sha256": "e5f2417ddc46bee54ba6998ea10700071f657588f8b5f58acfba905c88912b2b",
+        "size": 2375,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/http/HttpSessionAdapter.class",
+        "sha256": "58852307cae7a85a1ef9baa001ac739a7bc9ed1dd6c5d6a828bdc1438044cfbe",
+        "size": 5196,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/http/HttpSessionIdResolver.class",
+        "sha256": "5c4e791b3c249ea1d570b4dcb530fac7830295815c284d978ddcd192de9071f9",
+        "size": 692,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/http/OnCommittedResponseWrapper$SaveContextPrintWriter.class",
+        "sha256": "a8a6f906dddab02dcf21e21a04898c7edaede2fa306b788cf00da18f12a4dcfc",
+        "size": 7562,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/http/OnCommittedResponseWrapper$SaveContextServletOutputStream.class",
+        "sha256": "f1c1601873e20b9cb6843e74e4b9475eade8315d7e22bf514fcb231f7c6ab99d",
+        "size": 5091,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/http/OnCommittedResponseWrapper.class",
+        "sha256": "13bfc93c8108f0fe8e060a358ec428f244d15792f0b817cb58d92ae8d5e78105",
+        "size": 5816,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/http/OncePerRequestFilter.class",
+        "sha256": "60d2e57778473e54360b6c203146c0fa512e0252033f5dd5672d9d0863caab8e",
+        "size": 3150,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/http/SessionEventHttpSessionListenerAdapter.class",
+        "sha256": "ca967a796e023a4cf758bee4fe59b78c106007c64ab177954c4b80d25d294189",
+        "size": 3438,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/http/SessionRepositoryFilter$SessionRepositoryRequestWrapper$HttpSessionWrapper.class",
+        "sha256": "416d6891762479ab364d5c72f372bb8cd0577a448482b5b6b9375963a2c691de",
+        "size": 2342,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/http/SessionRepositoryFilter$SessionRepositoryRequestWrapper$SessionCommittingRequestDispatcher.class",
+        "sha256": "10ae0af45f441c35a4d297da258e452fa01fbdb5f57e9f02519a5275739ea5f7",
+        "size": 2083,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/http/SessionRepositoryFilter$SessionRepositoryRequestWrapper.class",
+        "sha256": "2b00d06f82b2a34badad2677dd937843e3593f0515f7d890479e150dd6211c19",
+        "size": 9787,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/http/SessionRepositoryFilter$SessionRepositoryResponseWrapper.class",
+        "sha256": "1304f8135e1fac94e30f176bacb5a67af06094f4eb48e65ac26bcf151458823c",
+        "size": 2158,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/http/SessionRepositoryFilter.class",
+        "sha256": "705bd8e9fd25ec24c63c71349890ab4786c53884260d3170bd1bfb8e2a4aa0f2",
+        "size": 5880,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/http/package-info.class",
+        "sha256": "9ac0204782c8dd7de08a7ca9f8d0968a6f9fb129395f627380ad524fbe0daaeb",
+        "size": 222,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/server",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/server/session",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/server/session/SpringSessionWebSessionStore$SpringSessionMap$SessionValues$1.class",
+        "sha256": "881e88a78fb34e7ca24e44a24f98a68f34a9176e8ff8ae6fbf536642ee5813f2",
+        "size": 2051,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/server/session/SpringSessionWebSessionStore$SpringSessionMap$SessionValues.class",
+        "sha256": "6ff59e8be2fd3ffcc8b3484d0bd014c841d23b2105d23cc613150a21c2dc94e4",
+        "size": 1916,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/server/session/SpringSessionWebSessionStore$SpringSessionMap.class",
+        "sha256": "1901fa9287dbc03f5459d3d1ea737664c6d1039c281402c109fdeb8f5ee7f284",
+        "size": 5706,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/server/session/SpringSessionWebSessionStore$SpringSessionWebSession.class",
+        "sha256": "f1af59e5a79ba1d9cfab1d03620513e4c22f03a95296d07a7d0c1a309a0e6bc1",
+        "size": 5652,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/server/session/SpringSessionWebSessionStore$State.class",
+        "sha256": "dd4631fbddeab835f6a04b71155e1fa128e0cd43bdfd190d89a7c45cceca8c3c",
+        "size": 1640,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/server/session/SpringSessionWebSessionStore.class",
+        "sha256": "a25ea20da47c65742d1f545125bb506c521ddfd350aef1ef97e7e48b7d27ce49",
+        "size": 6302,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/server/session/package-info.class",
+        "sha256": "4c379ad9c557fff2e01d2d96c4e794d73b47da4a98639c50cc9d33a03c42413d",
+        "size": 232,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/socket",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/socket/config",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/socket/config/annotation",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/socket/config/annotation/AbstractSessionWebSocketMessageBrokerConfigurer$SessionStompEndpointRegistry.class",
+        "sha256": "4f8119a15ed14c8cde538ca497d5f89ff7bf14361d9ec04861ed8ec1a6112ae0",
+        "size": 2985,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/socket/config/annotation/AbstractSessionWebSocketMessageBrokerConfigurer.class",
+        "sha256": "4516bf0a036dad4de869bdad435b85f8014acf396d88e9ae4483670045e0afb2",
+        "size": 4512,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/socket/config/annotation/package-info.class",
+        "sha256": "28f1aca713fde3305f2dd14aabd91e2a6fb70da8f1ebea2362b22bdc333d402b",
+        "size": 242,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/socket/events",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/socket/events/SessionConnectEvent.class",
+        "sha256": "3a2f8f4ffcf13d09e0293fcddd8eda37567b4d26603ab702d8b82a5939453b13",
+        "size": 817,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/socket/events/package-info.class",
+        "sha256": "45d0491645937a43c27181321f99feacd029e04091bb9c51ccaa23ab2eab50f6",
+        "size": 231,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/socket/handler",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/socket/handler/WebSocketConnectHandlerDecoratorFactory$SessionWebSocketHandler.class",
+        "sha256": "3e3645b3cf643d4833317d91660129a8ac7efb93d6162d82d600aaadebcec590",
+        "size": 2786,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/socket/handler/WebSocketConnectHandlerDecoratorFactory.class",
+        "sha256": "3d2169a85c9ef0863788e2f980a62f310cdc90f48a09c0b96ffd6c817d31511e",
+        "size": 1715,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/socket/handler/WebSocketRegistryListener.class",
+        "sha256": "a42f6a1addc523b9b8c2ed9c2bd1ec333c821169bfeefbba8c1b9388d540633e",
+        "size": 6782,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/socket/handler/package-info.class",
+        "sha256": "a3a04c817e3dffaa1ba138bd656e79d992dd4ad19c94fd41f67066bd73731de9",
+        "size": 232,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/socket/server",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/socket/server/SessionRepositoryMessageInterceptor.class",
+        "sha256": "e4c1ee82e394740c29288911b31505ec6899899d295ce1062a0438cba59bc2ed",
+        "size": 6530,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/native/workspace/spring-session-core/build/classes/java/main/org/springframework/session/web/socket/server/package-info.class",
+        "sha256": "affb3162369614626eb1be9d66bdf3c7f9c42638f3be1bb60d20a3e2e0093e8e",
+        "size": 231,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/receipt.json",
+        "sha256": "4716f3b5e2ac915badbacabd567df06047066374e1665b74e4229abc7ae9d1b5",
+        "size": 21915,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/stderr.log",
+        "sha256": "192811cb901b819f447bf54629495be54c9e63469121a43679350752d86be422",
+        "size": 876,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/stdout.log",
+        "sha256": "d0d6a24cabedddc5790a910b16450164cb02d4514d1c27eeed437b8b0a43405a",
+        "size": 1611,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/build/verification",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/verification/receipt.json",
+        "sha256": "c22027d7431c70d31e2a3bc8301555a986ba9f9ffc1bc2e24a15ab60e0e8e832",
+        "size": 9629,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/verification/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/build/verification/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/full",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/full/enumeration",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/full/enumeration/execution",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/full/enumeration/execution/native",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/full/enumeration/execution/native/output",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/full/enumeration/execution/native/output/raw",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/full/enumeration/execution/native/output/raw/effective-options-_spring-session-core.json",
+        "sha256": "95bd57c9f70261fe69d994067bd7a308c70926b6bd0a86bab5dff394a4816826",
+        "size": 7881,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/full/enumeration/execution/native/output/raw/mutations.xml",
+        "sha256": "39d778a67c6296ace2d3195c2f60d1cede7272cb0ce4afb77a36c17d8e81580f",
+        "size": 493289,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/full/enumeration/execution/receipt.json",
+        "sha256": "39a6a68c6817d2bd3bfbaff202b8e32394078b3d95e034d3d7d365e76e205d12",
+        "size": 9641,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/full/enumeration/execution/stderr.log",
+        "sha256": "8b11c06a715311908d63d2d559930da331b978fab07b72e3e1b9e326a2f46a41",
+        "size": 235640,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/full/enumeration/execution/stdout.log",
+        "sha256": "29c3ee52c00eca1c037b83749e12c8538bfa68b1a70bdee10691e501d70eabf1",
+        "size": 6440,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/full/enumeration/execution/verification",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/full/enumeration/execution/verification/receipt.json",
+        "sha256": "7f71cd5fb1cd6bd84d3520ebed87c352e1a29494a19d49c979c0a1f31d9427f4",
+        "size": 9629,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/full/enumeration/execution/verification/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/full/enumeration/execution/verification/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/full/enumeration/filter",
+        "sha256": "593ff116fd5302b4a3ad693d2efbb2e3a5858b3dbe0c91bda27a37f80be5cccc",
+        "size": 9387,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/full/enumeration/request.json",
+        "sha256": "d3cb90568d3653fd8a25f8a57e41ab6befb3679b331ef27e8556467afe7db62d",
+        "size": 7480,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/java-mapping.json",
+        "sha256": "6e66c28fb637eb82e46b09e5d3e610929db8a9976bd68f43f5ec50831b7c1a3b",
+        "size": 15233,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/sample",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/sample/mutation",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/sample/mutation/execution",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/sample/mutation/execution/native",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/sample/mutation/execution/native/output",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/sample/mutation/execution/native/output/raw",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/sample/mutation/execution/native/output/raw/effective-options-_spring-session-core.json",
+        "sha256": "886628e713eddf32e9f7b44fc764ba72a105833376bacf28f6ccb0e9591e372a",
+        "size": 1042,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/sample/mutation/execution/native/output/raw/mutations.xml",
+        "sha256": "7483771f8d485e27bc75d5c63b9026c8f8f5acee3fe27ce205f2d0f570ebdeb4",
+        "size": 97899,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/sample/mutation/execution/receipt.json",
+        "sha256": "9b0b75f2e2c7cfbfaaae2b23be245c5007a3ad7d5cd65a22b7c914fb358da678",
+        "size": 9641,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/sample/mutation/execution/stderr.log",
+        "sha256": "7b1cd5e2ce4830a2c1d509f347cb0a7d2644e57a1b11a5a0c0ce45f7b2359b63",
+        "size": 285188,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/sample/mutation/execution/stdout.log",
+        "sha256": "e71618ef726f5c17d63fb0d5676af170c753b7bcf74a4573a8dbdbb1877244a5",
+        "size": 1727516,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "qualification/native/sample/mutation/execution/verification",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/sample/mutation/execution/verification/receipt.json",
+        "sha256": "e293f787ad845d6c21dffb7ee38f3eedaa9f3ddcb9f7c9614e521d33622a6c27",
+        "size": 9629,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/sample/mutation/execution/verification/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/sample/mutation/execution/verification/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/sample/mutation/filter",
+        "sha256": "29faa535987d7867981b7f56849345420d7d87ccf06aaeeb15f76b638e2b68fe",
+        "size": 3118,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/native/sample/mutation/request.json",
+        "sha256": "0ed6c0f895b1c3fa68522caaf952a685d70d54777c2837204778225da3a7f5de",
+        "size": 978,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "qualification/profile.json",
+        "sha256": "c252a3cbfa879a5d97ab144431c06dd7afdbc244407e601797e72d04225cacc3",
+        "size": 323,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "report.json",
+        "sha256": "bc4dff3468ad8b29c335716ed36220c85dde0089a8c8fda5873c39e0ac991e5f",
+        "size": 967054,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "report.md",
+        "sha256": "834f35931b1c5a6ae85bb0396948bad0d007b71e98b2f3c94a98319826a565b8",
+        "size": 5339,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "runs",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/12",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/12/official",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/12/official/rep-1",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "runs/12/official/rep-1/input.json",
+        "sha256": "867d652d7c16ceed0c3f35f592071fa8e0424439cdfb444e7c9af6e2f8c730bb",
+        "size": 8060,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/12/official/rep-1/mutants.jsonl",
+        "sha256": "79cd47ad5b7ab7adf0831f692732dc200f14292b4debde5b9f04b84a2e206aa4",
+        "size": 545061,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "runs/12/official/rep-1/native",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/12/official/rep-1/native/pit",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/12/official/rep-1/native/pit/execution",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/12/official/rep-1/native/pit/execution/native",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/12/official/rep-1/native/pit/execution/native/output",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/12/official/rep-1/native/pit/execution/native/output/raw",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "runs/12/official/rep-1/native/pit/execution/native/output/raw/effective-options-_spring-session-core.json",
+        "sha256": "6dcb2207138af686fe6026da35c5d45dc278baf3a6603da29b9471038f711698",
+        "size": 5504,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/12/official/rep-1/native/pit/execution/native/output/raw/mutations.xml",
+        "sha256": "9aaecabdf0dfaeb3afe998a075f2571924fa9ca3523ca39c11d3253acaa4bfb8",
+        "size": 526780,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/12/official/rep-1/native/pit/execution/receipt.json",
+        "sha256": "85bf9919950f036d60e28ee128fd578f1762d3f926842a113c25cceb2374fda2",
+        "size": 9640,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/12/official/rep-1/native/pit/execution/stderr.log",
+        "sha256": "0ec6d7b8bc5ef6a5848cdf0b30e157685c4ae27b1eb08694eccaf0733a7737fa",
+        "size": 522469,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/12/official/rep-1/native/pit/execution/stdout.log",
+        "sha256": "c8d68a5fc4c6382ffb68704738147229ae591d791fc8cd041579e7c13b8a2059",
+        "size": 4276800,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "runs/12/official/rep-1/native/pit/execution/verification",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "runs/12/official/rep-1/native/pit/execution/verification/receipt.json",
+        "sha256": "be87f05a0459fe9f122057816936b253bca8d1fd798afa33459f05244b2c67f9",
+        "size": 9629,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/12/official/rep-1/native/pit/execution/verification/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/12/official/rep-1/native/pit/execution/verification/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/12/official/rep-1/native/pit/filter",
+        "sha256": "6ffca08d92fdf914c98b696f29a26fd6d20b2ace589bb6789f1b66964f2003ff",
+        "size": 7148,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/12/official/rep-1/native/pit/request.json",
+        "sha256": "70fcd0bde1c70783a8a033f4b5a7fb7bb610f6b3799c92c33e5806003cf58de3",
+        "size": 5224,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/12/official/rep-1/result.json",
+        "sha256": "9bc0d92d4b8a5941e11e106427c952dc2906845da7a0acadfcb8e15338d16507",
+        "size": 916,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/12/official/rep-1/timing.json",
+        "sha256": "9b35272a26fa49d1a0f0473f22b48e0d0c9a7fae7d52cc4584c9c9f3814329d4",
+        "size": 126,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "runs/3",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/3/official",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/3/official/rep-1",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "runs/3/official/rep-1/input.json",
+        "sha256": "20eaf50142c242ac880a4910580588110da1b3346e0999caf0f4bc4b5824d489",
+        "size": 4451,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/3/official/rep-1/mutants.jsonl",
+        "sha256": "c50737863c52fa3baf59eec6bfd25606779d746543dd7746bf5c08a50245504e",
+        "size": 151764,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "runs/3/official/rep-1/native",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/3/official/rep-1/native/pit",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/3/official/rep-1/native/pit/execution",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/3/official/rep-1/native/pit/execution/native",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/3/official/rep-1/native/pit/execution/native/output",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/3/official/rep-1/native/pit/execution/native/output/raw",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "runs/3/official/rep-1/native/pit/execution/native/output/raw/effective-options-_spring-session-core.json",
+        "sha256": "82b67c6b43919f04afca1abfb098e544036efc340dd55bdbf83dde0d67a0ffb3",
+        "size": 2001,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/3/official/rep-1/native/pit/execution/native/output/raw/mutations.xml",
+        "sha256": "b3cbb63d2dd224bca65fc7ef312c61007d703f08c103ef170379666b08b6b7dc",
+        "size": 148307,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/3/official/rep-1/native/pit/execution/receipt.json",
+        "sha256": "1e8493f29384117d1e77e745b002a063b3b0bc1b637e591a8726ac56141b2f5d",
+        "size": 9641,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/3/official/rep-1/native/pit/execution/stderr.log",
+        "sha256": "2c57a7fea882653c728bbd70a72e2495c952e267bd8539f353d311cd5fc73edb",
+        "size": 318596,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/3/official/rep-1/native/pit/execution/stdout.log",
+        "sha256": "b471b9cadba33091fc5dc8261816e03a10ca12dcedb045c26da4b2dcd758e6a9",
+        "size": 2450183,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "runs/3/official/rep-1/native/pit/execution/verification",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "runs/3/official/rep-1/native/pit/execution/verification/receipt.json",
+        "sha256": "e61670d3410f54b3e3c9659adbf7ef52742833211518a8c90a646b7f77540b2f",
+        "size": 9629,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/3/official/rep-1/native/pit/execution/verification/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/3/official/rep-1/native/pit/execution/verification/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/3/official/rep-1/native/pit/filter",
+        "sha256": "0bef7e31667ae9fb084fabadb6a3410a309d4769a4de788883fcb5feaf77c583",
+        "size": 3997,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/3/official/rep-1/native/pit/request.json",
+        "sha256": "cad769d0475e0531b2e47dfbc75b3a197ff27f90966264663abf4b8dbdf5b671",
+        "size": 1897,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/3/official/rep-1/result.json",
+        "sha256": "e47b429d0ab52fbbed092a859b1de041fe73b464ba9b92886916ad61befaf258",
+        "size": 907,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/3/official/rep-1/timing.json",
+        "sha256": "c30fee805af54a5b08975175b072d409b39b5bd5776182222a0d69f162d10aa1",
+        "size": 124,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "runs/6",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/6/official",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "runs/6/official/reference.json",
+        "sha256": "8ea983a182d11bfc99e388bf4cbde6a548a8108bcc8b9f0d6f0356013a0578b9",
+        "size": 1035,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "runs/9",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/9/official",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/9/official/rep-1",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "runs/9/official/rep-1/input.json",
+        "sha256": "5e9dafcd6ae85f1223fcc0c87a7da1f02ac1fdf157aa1659278c06bbc3ee88ab",
+        "size": 4561,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/9/official/rep-1/mutants.jsonl",
+        "sha256": "f6cf326ce3c124fac6f91b6b636f65df98c69b57407961e7aca518217d5d23c7",
+        "size": 318414,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "runs/9/official/rep-1/native",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/9/official/rep-1/native/pit",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/9/official/rep-1/native/pit/execution",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/9/official/rep-1/native/pit/execution/native",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/9/official/rep-1/native/pit/execution/native/output",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/9/official/rep-1/native/pit/execution/native/output/raw",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "runs/9/official/rep-1/native/pit/execution/native/output/raw/effective-options-_spring-session-core.json",
+        "sha256": "6b973c72ec03925d60c1a0c9ef7d1a219cdf5029b98fd7fe1632c1e1d2e846d8",
+        "size": 2280,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/9/official/rep-1/native/pit/execution/native/output/raw/mutations.xml",
+        "sha256": "6c881e3cc51e3eb432418f2bc9f2c845acc41cbef2ebdd1ca226b954f4c05628",
+        "size": 308130,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/9/official/rep-1/native/pit/execution/receipt.json",
+        "sha256": "4b9f5d6e60ba41698f833ab48558f90d7ac4579c14d78401e7a5417b83852a98",
+        "size": 9642,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/9/official/rep-1/native/pit/execution/stderr.log",
+        "sha256": "dba310b7cf9c9e8ba15d61ec3209c13009f931a18767db67922895a27ea6450e",
+        "size": 407423,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/9/official/rep-1/native/pit/execution/stdout.log",
+        "sha256": "6b6a3ad75277df9d829b0ca6215b44c7b8735728fc658d495231c48ee1ce6d30",
+        "size": 3202298,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "runs/9/official/rep-1/native/pit/execution/verification",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "runs/9/official/rep-1/native/pit/execution/verification/receipt.json",
+        "sha256": "f261c3e9acb564e66a7ed5ba438aa4787f4a59ae49648a3374feec5cee542797",
+        "size": 9628,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/9/official/rep-1/native/pit/execution/verification/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/9/official/rep-1/native/pit/execution/verification/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/9/official/rep-1/native/pit/filter",
+        "sha256": "8c788443d5d7965c8cb647683714d2b89998814fb774186043e9e2d9f5fa8478",
+        "size": 4252,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/9/official/rep-1/native/pit/request.json",
+        "sha256": "1a6370eb26afef2ce9038f5c77559b1773bf5a68ced2da2641b6f68ca25c6506",
+        "size": 2164,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/9/official/rep-1/result.json",
+        "sha256": "45906960d6d678098aa3d760cf71bb570d0d19ae1d65a16576cfa8a6a01b4a29",
+        "size": 910,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/9/official/rep-1/timing.json",
+        "sha256": "cb1b4c398d21407103147dd392d65e10799f1656bc1a0655cbb0f2e18949b145",
+        "size": 125,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "runs/full",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/full/official",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/full/official/rep-1",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "runs/full/official/rep-1/input.json",
+        "sha256": "cb3fe66387dff2ff83a2b5143ffb31b2ab0c1a8d5847fbb70ab7f46c7abf7250",
+        "size": 11152,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/full/official/rep-1/mutants.jsonl",
+        "sha256": "5b81b47cd42df815cdf3d278a0fd5a7f27b0f8d8824afafaa9d006f3468a5e28",
+        "size": 645208,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "runs/full/official/rep-1/native",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/full/official/rep-1/native/pit",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/full/official/rep-1/native/pit/execution",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/full/official/rep-1/native/pit/execution/native",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/full/official/rep-1/native/pit/execution/native/output",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 493,
+        "path": "runs/full/official/rep-1/native/pit/execution/native/output/raw",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "runs/full/official/rep-1/native/pit/execution/native/output/raw/effective-options-_spring-session-core.json",
+        "sha256": "95bd57c9f70261fe69d994067bd7a308c70926b6bd0a86bab5dff394a4816826",
+        "size": 7881,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/full/official/rep-1/native/pit/execution/native/output/raw/mutations.xml",
+        "sha256": "d08f48d96ba4cb411e88de2130eb097b3c83bd894e20d77c300a6a2b9b51b330",
+        "size": 622376,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/full/official/rep-1/native/pit/execution/receipt.json",
+        "sha256": "45ff89df5089aae97e9c12a66c7de81305949acf3576c8a65cf951115d539b56",
+        "size": 9640,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/full/official/rep-1/native/pit/execution/stderr.log",
+        "sha256": "9b493e3db1263284b9fc1d84541d1992936a6cad8d3a89fe5283afd653d6e1ad",
+        "size": 579056,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/full/official/rep-1/native/pit/execution/stdout.log",
+        "sha256": "c5e297087bf9606934dc6699d238b3deb9ca25ee55a2b3ae99143a23013da669",
+        "size": 4773441,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "runs/full/official/rep-1/native/pit/execution/verification",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "runs/full/official/rep-1/native/pit/execution/verification/receipt.json",
+        "sha256": "62b30364ae48016af83e60f6888f30a7cc3f38e57cb92bb6578fffd69a36b39f",
+        "size": 9629,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/full/official/rep-1/native/pit/execution/verification/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/full/official/rep-1/native/pit/execution/verification/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/full/official/rep-1/native/pit/filter",
+        "sha256": "b609708fa695a8fe7aad8cbdc160007bd2287103bd55e06967243a043f51b175",
+        "size": 9285,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/full/official/rep-1/native/pit/request.json",
+        "sha256": "d7534c7b6c4f79abeb2703f49bb15e6500f2dbcafbfa27f4a35f7a20c9694e1a",
+        "size": 7481,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/full/official/rep-1/result.json",
+        "sha256": "f384262244c323e6071634d15b79be70223ba4dda7c6359c3a9cb7f0f6fe1f7c",
+        "size": 924,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "runs/full/official/rep-1/timing.json",
+        "sha256": "630d9e274b72c62691aba43e3e666ece91a1b7a41eadc474614631e738823334",
+        "size": 126,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "scopes.json",
+        "sha256": "8476558742b1321ad76d0c57b19c32b5382c5ca4e305aff27c7cbfc056cdb8da",
+        "size": 62348,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "summary.json",
+        "sha256": "609fbc8950e0ed4a7a27b92847a9c4d7bc937da732461cbdf254f87aed39add4",
+        "size": 4573,
+        "type": "file"
+      }
+    ],
+    "reproduction.tar.gz": [
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/__init__.py",
+        "sha256": "c195c2d8ab60303dbf1df6e47639908b6b4ce97f68d82110f9b5d26bb7a2ace6",
+        "size": 81,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/__main__.py",
+        "sha256": "efddf35c936c8159ed638d1b52b35ac330ca4a107f82e70dc48ce29415902574",
+        "size": 150,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/acceptance/__init__.py",
+        "sha256": "f18807cc16e7c4ed02cad7792b4557ff5c1da0970a4ec5d556e9f497ae2f48cc",
+        "size": 36,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/acceptance/candidate.py",
+        "sha256": "8b09278069c23556ec9cc938c59367dc7e0d98280a10bb4f7806d693efcecfab",
+        "size": 7446,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/acceptance/conditions.py",
+        "sha256": "db160c1864b5997abe59f75440a1c448ebe0cd765f5f86822b4f436fbeb5da67",
+        "size": 9734,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/acceptance/corpus.py",
+        "sha256": "51b495d2392b9606c58e2a89eb308f38097d73fcff15f6379e46ab6ac4623894",
+        "size": 5331,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/acceptance/decisions.py",
+        "sha256": "6e012ae1e6a5d2761fc3fdd13a0b436786207713f70695afc6cb57aa86e92de4",
+        "size": 7974,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/acceptance/models.py",
+        "sha256": "19f84bd56089ab41beb692fde733600e1ce3b97dcfcb996f3b8387a4555b01c6",
+        "size": 188,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/adapters/__init__.py",
+        "sha256": "56263707182565af090d39e3db8c2ad82f414e47a1581b8dd2dd5aed225784ce",
+        "size": 34,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/adapters/cosmic_ray/__init__.py",
+        "sha256": "bac65d0debaa2ae9ad29a87761f2c0051806b85e01b03bc008dc46460f4f409c",
+        "size": 36,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/adapters/cosmic_ray/audit.py",
+        "sha256": "7073ef4cdf431d9a0ca27b85ce6196b07b72135099bcd123de424b4485206173",
+        "size": 9442,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/adapters/cosmic_ray/capabilities.py",
+        "sha256": "602b6df766f2645a37b813402c0deeedf774befcbedcd8d54d95c12d43d2ce9b",
+        "size": 4771,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/adapters/cosmic_ray/configuration.py",
+        "sha256": "23570ad0efa38d165d7fbd267fdac54f7ab7876b646e230901dce97d630cfe1f",
+        "size": 5147,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/adapters/cosmic_ray/execution.py",
+        "sha256": "9c80eca39affe53b7d618f0e9ddd3e31b72cce515e045785083075a67e9d7273",
+        "size": 10514,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/adapters/cosmic_ray/mapping.py",
+        "sha256": "f50a07b46b457159ebaa970ca537d8d67b1fd624ebdb80ca3a6f0e1b61048105",
+        "size": 2899,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/adapters/cosmic_ray/models.py",
+        "sha256": "07bca6860f1c3d4f047befb402b7a8d5470a821b6b572dab61c3c362d30d7100",
+        "size": 455,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/adapters/cosmic_ray/timeout_observer.py",
+        "sha256": "9684cfa16e6fb20e466d45f2fac866d256d4b7e54b0256360f8e32a4718a98d9",
+        "size": 8816,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/adapters/pit/__init__.py",
+        "sha256": "02a024bf8f3e449044e5fbca6807a1cb745635b70fc7ee346a052216e5ba2bc9",
+        "size": 29,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/adapters/pit/audit.py",
+        "sha256": "6c6c37ad19cd4d2cd1f704bdf879c46b061dc6768e16db6c63b716efef4864e8",
+        "size": 16743,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/adapters/pit/execution.py",
+        "sha256": "4b8b22a4269a640caea323b82540609be70b38608568764c168728afbaa871ec",
+        "size": 2678,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/adapters/pit/filters.py",
+        "sha256": "bbdc16ba62439a72fbee070f5caf6ae353d8d2155a7690cc3a97c4e93e8e5d2f",
+        "size": 6555,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/adapters/pit/mapping.py",
+        "sha256": "20377031d1719160d0cc9410e16f5f2be1713f0cbce133a1edad4b4f8fe4b8d0",
+        "size": 12833,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/adapters/pit/models.py",
+        "sha256": "0ce362d75fa704698ea2641d59a22330e738a3c713af63aa9428dd9fd9ead492",
+        "size": 1297,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/adapters/pit/parser.py",
+        "sha256": "5d1ea775ce51e1edcdf8adad817e235aa51e14fd99d6c3a4ac67b26f7521e5bb",
+        "size": 4580,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/artifacts.py",
+        "sha256": "2a3fa46bb4796879e3cb3997719b5882af4cc961f31a55ba57eef7392c4b0f27",
+        "size": 281,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/aws_vm.py",
+        "sha256": "b956afd97c149a85bfb5f95db5a623dc15ecab877456581b575d13a61255bf86",
+        "size": 450,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/baseline.py",
+        "sha256": "17e2c25f4b7b8598a094bdc617c8353935ba700727bafedb4cea2864b8ab71c9",
+        "size": 252,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/cli.py",
+        "sha256": "b00a93675758b3c58f69cc12f953ca8738c9a55b1d3f94c1910658a0c2305174",
+        "size": 9428,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/config.py",
+        "sha256": "e1ee0c150613e3d0dbf4d2cc1f8dabee37485c789521cdfd3134052c9166b16d",
+        "size": 409,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/configuration/__init__.py",
+        "sha256": "ea00f164b4877ccca8d0e9776e8224a617a4d853faff19aa7a5ceb8f34a48d58",
+        "size": 39,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/configuration/config.py",
+        "sha256": "9264037d8f4833690d0b55ec0dc1bbb189abea16f69c33caeb95d85bb0c05795",
+        "size": 10717,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/configuration/profiles.py",
+        "sha256": "ce66e0cd9676fb43af35f3a07e755156d4aa61d6bdd88487b7e0c524ba88bfad",
+        "size": 4850,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/corpus.py",
+        "sha256": "818eadd6f3c41cec000e5699b6e55d24b4d03ec3e54c48079defc79102b52f91",
+        "size": 546,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/cosmic_ray.py",
+        "sha256": "0c6769ac1647dd3bc0f6d135c1cc539bc9e37ca29864a7466425543c7ba41f98",
+        "size": 807,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/cosmic_timeout.py",
+        "sha256": "9083b3fb3eec3b0d8c06a98e0cb86ba29b6156ac2396d36caff414309516f084",
+        "size": 270,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/evidence/__init__.py",
+        "sha256": "e847e39af8781f060eb9e0efe65b742e8640c42fed4bcf26949d87e46ec6b12e",
+        "size": 34,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/evidence/artifacts.py",
+        "sha256": "2bb8b1bf618adb0d2bd6952951a30478b6b4706906dd553cc6f477aeab669c59",
+        "size": 3365,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/evidence/paths.py",
+        "sha256": "b5ecb3a1796ecc65c525d2df873aab3e958a0c294b61a25d32be773438e0dd4e",
+        "size": 2159,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/evidence/run_receipts.py",
+        "sha256": "80318cc2af44ff0de9d2dc0d29534bffe64104691dded97199883791cddcd7e3",
+        "size": 2015,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/execution/__init__.py",
+        "sha256": "735f24a7d2b517dec26771fbd6e9f2e3a64998ef5130152eb04740af31439463",
+        "size": 35,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/execution/baseline.py",
+        "sha256": "3bbc73f33e0809a72d1e71c619614916fd4c289aa4c2509a2d819c29138ec7e6",
+        "size": 9343,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/execution/conditions.py",
+        "sha256": "b1e2ce6d0eec98f017aae6aa1772c40fac7dcba3cda3846ed0aa36ea12fd7308",
+        "size": 4762,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/execution/contracts.py",
+        "sha256": "73a13235dac989ea509e16334d5ba603831fe6a4958b5700638461e626f486d0",
+        "size": 1709,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/execution/models.py",
+        "sha256": "b9de9def4237ef947961e360ddb1369f537da1845d5f843d94332e78e0705ced",
+        "size": 450,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/execution/oci_executor.py",
+        "sha256": "9e1173fa8af6363d619d9d3318c9f1e7469a5a2e2c249b8e1a1e5043dd5dbe9b",
+        "size": 18475,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/execution/prerequisites.py",
+        "sha256": "83c720a5c518a5f77918f93d782aa444b69938fd9d3d7328e0ebc50cb12796d3",
+        "size": 5292,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/execution/qualification.py",
+        "sha256": "3d7224080154eb02f920cd74ec7c791aaa2123ecffd904f435b4187648ebe994",
+        "size": 9732,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/execution/qualification_audit.py",
+        "sha256": "c753a0377955d2af60db5abed18b6af66991108bf3ea0e037537d2e7879a55f6",
+        "size": 10536,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/execution/qualification_entrypoints.py",
+        "sha256": "6232194aeb4d9e87a416651080e97988359194262c0efb1b95cc298a82fd3042",
+        "size": 2197,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/execution/runner.py",
+        "sha256": "82f8efd8892cd3f21d4ec0d6a8167ed5deedb8f38cc1cc4076e606f02427c951",
+        "size": 5364,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/execution/samples.py",
+        "sha256": "179cad07bc5536eac56d20dcf3a1f407450d5840744fc5acf14d6dd5e198b299",
+        "size": 4617,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/execution/workspace.py",
+        "sha256": "539e3adc8d2c01cc45df55b092276a57ca777be3967745263d1d395286abb7d8",
+        "size": 2694,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/history/__init__.py",
+        "sha256": "fc886dace32bfc41699a4086977fa90a719bc7b8ec85e947058dcb6c7160816c",
+        "size": 33,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/history/git.py",
+        "sha256": "36edfb827a2c26092cf67b7e84efa8b9df31b20e565b8e7be436c676cf54f9d4",
+        "size": 16595,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/history/models.py",
+        "sha256": "4da3a4b67e11752f83090630ae6ec9c90a47077bcc3dc21b2abae978f54196bd",
+        "size": 2878,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/history/scopes.py",
+        "sha256": "9e558830027b9b7b3b195bc03413bc4cbfbbea6e3dbd283970b866959d5f1d01",
+        "size": 13640,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/history_scopes.py",
+        "sha256": "75f449cb520a095fcd825f382ce7defa235dee7393db2f2cdcdee43281b92560",
+        "size": 1130,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/infrastructure/__init__.py",
+        "sha256": "810664e2a3c85bee5c8cbb9647024116aa99a299ad1ad748d2b179c7b9eca9ef",
+        "size": 40,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/infrastructure/aws_s3.py",
+        "sha256": "35fbcf14c2c1a60178d0a0e58807bb4ac3a7941e93ec47c469afe8838af72652",
+        "size": 7056,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/infrastructure/batch/__init__.py",
+        "sha256": "ded20c4f76dc122ee43968861e323ee355191fbac68be5e6894d2172cb21fb20",
+        "size": 81,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/infrastructure/batch/anchors.py",
+        "sha256": "ca9dcd09ea2aa48fe4474cead0024a31106daec1260cffede74ad2302df9ca58",
+        "size": 7427,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/infrastructure/batch/bootstrap-batch.sh",
+        "sha256": "29122f574498eabbf95f81982e36c21918f8db8ddfde28468465ff44c7dc8dc2",
+        "size": 1353,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/infrastructure/batch/bootstrap-vm.sh",
+        "sha256": "3492f71a4f0588650f4f1ef21ff9765aa8fcb748e441c34fc5c8f672a9ad0cf9",
+        "size": 1423,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/infrastructure/batch/cli.py",
+        "sha256": "5d4928c64782e716a451c656b019343c3bba4863cc739f44fa7165a27bd0c95b",
+        "size": 5611,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/infrastructure/batch/common.py",
+        "sha256": "c1aebb8510f6a439402b67393791258041abf8e0d783cd5708c01365564e898d",
+        "size": 3642,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/infrastructure/batch/dispatch.py",
+        "sha256": "142cee7cbd8f53f2ec48229972ad482463b1a2dd376d1ee5f7fed7d1fdb0bf8b",
+        "size": 5485,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/infrastructure/batch/ec2.py",
+        "sha256": "02ae7406258296bf934986384f8c1ab3b4a29fecdf72b875bf4772f270e16240",
+        "size": 9494,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/infrastructure/batch/monitor.py",
+        "sha256": "587244ad1c97d48db44055968331c2cd7a1ffcd8fae70bbd4b950fe50249f411",
+        "size": 4784,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/infrastructure/batch/plan.py",
+        "sha256": "e207b182130b1f388bdb88d129e1908887bb052c9e42be0f8852a73ae4e47981",
+        "size": 11669,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/infrastructure/batch/progress.py",
+        "sha256": "1b7915659c4f518a0ced627537f77f9b64da36bf447574cdf97ff100c747eea6",
+        "size": 4430,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/infrastructure/batch/worker.py",
+        "sha256": "acb18ad477a9f07f98edba33feeb181064f337bfe51daaeefc9cab6529475358",
+        "size": 14039,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/infrastructure/environment.py",
+        "sha256": "524054020572b7f6acf4b1a97f4c37a81a7f7201398a474b1b643f384c3aae33",
+        "size": 3659,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/infrastructure/launcher.py",
+        "sha256": "9da87dfa98d2326f69342f2ba1bf2de62fdc17c7077b17f77398585a157b32c7",
+        "size": 7572,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/infrastructure/package_transport.py",
+        "sha256": "4119c7ece53acbe9bba4f3ef7bf12550428a3d59667a4bbf5d08a40f93fb35df",
+        "size": 7142,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/java_mapping.py",
+        "sha256": "a63062f9ff6f878581e68d5ea9add00cda654aca83379f60aaa15e0be1c96821",
+        "size": 323,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/oci_executor.py",
+        "sha256": "491bbbecf32df034b6baed4c16e3318903c48a4f989bee2a5fa381159df83390",
+        "size": 268,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/paths.py",
+        "sha256": "3ec55f0ed25b4432de77ab0274b2f4fc1f4af80990c2788741a06c6b844ad091",
+        "size": 193,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/pit.py",
+        "sha256": "15f11755ffcb76c58175e63e41643fe96cfa7d16b23a35792d39cb1e02dc45b9",
+        "size": 692,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/profiles.py",
+        "sha256": "689713d35ebbd908baff04cad88551c8b7f98aecf5166a716f81d4db010481ef",
+        "size": 223,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/profiles/cosmic-ray.json",
+        "sha256": "f8c7f655a9e28303ed4d8354a05ec08f5b42cacb140b0f6d3b4ea7a99acac5fc",
+        "size": 2413,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/profiles/pit.json",
+        "sha256": "155d4e7eac2f61c8eef04a8881a4b4b59e4a2a4c20fb05598da44df1db72f605",
+        "size": 2478,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/python_mapping.py",
+        "sha256": "fb3b44aa553e31997cf89e4d8e849d6fdf7672fc6d69b067fe4613a53da1f379",
+        "size": 209,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/qualification.py",
+        "sha256": "d3a1c11bedd8355472341078422e6fdd009c2ffc7e43a3d0361d08b3d40f68e5",
+        "size": 527,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/report.py",
+        "sha256": "515829219c25a6091496cdbb568e2f79f6a533c9320962377677871198d53e37",
+        "size": 681,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/reporting/__init__.py",
+        "sha256": "250f7789ce22313d815988c278c2288ac3ad962996cfdec3dd44e1effc762ac0",
+        "size": 35,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/reporting/comparison.py",
+        "sha256": "0fee2d549bcc298d091136ce9f1556248a9a77f39161d23e1df42c7707c5992d",
+        "size": 3409,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/reporting/conditions.py",
+        "sha256": "5b53b432e8a41bf0f0ab03e6292f24f4cc806f01f7b3e705fd0383d6e7fc63ae",
+        "size": 8649,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/reporting/document.py",
+        "sha256": "8daedfa9aae8bd110b61246c79bf353a1a3030afa51b0657833052c9a84b3dcd",
+        "size": 4294,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/reporting/models.py",
+        "sha256": "708e3663a734b5d7087cc45dbb6a7b8f13bc2192b9fb4a2eac3eb1b45faa1a4b",
+        "size": 166,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/reporting/reading.py",
+        "sha256": "19131f12b6927181913a57c1d5ee43b1cb57075c27d1e479ae3cac20391c350f",
+        "size": 1177,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/reporting/rendering.py",
+        "sha256": "f110ab92cc3352e54d6f56d42be79ff47d9608feb1591036de4b65c73a3b8c0e",
+        "size": 3100,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/reporting/report.py",
+        "sha256": "8d04bf815cb9fddd8f2c9c1ad0ecdf027e05bb45334c71ce3d3e65f240f33d2b",
+        "size": 1677,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/reporting/summary.py",
+        "sha256": "0c418c880e67a298be2e3b12754e64c3510c15e5fa0c95dfebd481b62c830a4b",
+        "size": 2347,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/reproducibility/__init__.py",
+        "sha256": "94ea64fbc2450c3d9e0cdc0e3466c736f3c2a8b252c521a087a9995c6a05aeec",
+        "size": 77,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/reproducibility/archive.py",
+        "sha256": "32e0c939f231422a5ca512eb563d1820ce971c91982006d1c0fb3dcca15dafba",
+        "size": 4953,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/reproducibility/catalog.py",
+        "sha256": "e5e1791b9ea636bb318270baaf875fe581ca32e8cf5d1a98cedb97127251e3bb",
+        "size": 4455,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/reproducibility/manifest.py",
+        "sha256": "658b01e8785b3e1a49abca21b92403e9a4bc83e76ff593ad9481d1218e24f17e",
+        "size": 11886,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/reproducibility/package.py",
+        "sha256": "8dbe790d1f90abc9f1d1a606600b619c62027db519e42578427cca74650262a6",
+        "size": 16256,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/reproducibility/restore.py",
+        "sha256": "db463a9543c7cdb78200936e5b0ad243b7353033b5e2d1885fcfe3d97c669b4c",
+        "size": 9130,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/resources.py",
+        "sha256": "2b6233c6acfa223d100a78b8965ce9820a99cef4124b543c4fa059495facdf03",
+        "size": 2120,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/results/__init__.py",
+        "sha256": "53ef732376e2d07c21b782cf5f7269ba0087ce7a98143652e22c5f288138d091",
+        "size": 528,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/results/models.py",
+        "sha256": "515bb5c5a1f5270f09bdc1b2c3419b3ff0d5c1bb498d7186dedb9deeea2aacdc",
+        "size": 693,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/results/normalization.py",
+        "sha256": "211b97c96890ee68bc24270f64866fab163b97fae723de1a017fd9bbcc5934ac",
+        "size": 3892,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/results/records.py",
+        "sha256": "915e65bf9d9cf0e8b6582e6518136335fc972889bf100824dd4d6c98674f96bf",
+        "size": 3722,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/results/statistics.py",
+        "sha256": "03d3f99db51ad0905cb5f18a4f5e2bcf735ba2604b1f2c330c57361782af000f",
+        "size": 1045,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "controller/mutation_analysis/runner.py",
+        "sha256": "85dcd35f7d3159bcfa1c7fc5b2f9b823fb8d7aeeabfafbe7b85de464bd6dfac7",
+        "size": 579,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "images/tool.tar",
+        "sha256": "355f233e1997179b743966a1c7a7ce382e7f78af89c579ba0c67660616b2b397",
+        "size": 707607552,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "repository.bundle",
+        "sha256": "480b0cf87054edf0d7c36c02d5179f0435145b1b6d1500df193421a3237a4bb8",
+        "size": 24180187,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "workspace/build-context",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/build-context/Dockerfile",
+        "sha256": "ec0b3ecc74da3c8fdc77b9da6fb2a1d863d07b6a79f2fd689c40e291e92cb398",
+        "size": 430,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/build-context/core-formal-init.gradle",
+        "sha256": "0f333783f1eee436ee60871ae32f4bd0e1b369d6c307b77d7781a3e8158ee399",
+        "size": 721,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "workspace/build-context/run-spring-core",
+        "sha256": "8e53ef5dcd944968b95002c9853f2aea9dcdf90df9cbdc522d510a0c6487ecf1",
+        "size": 303,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "workspace/collect-control",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/collect-control/collection-decision.json",
+        "sha256": "d8f17c2fcd366b99e0c9fccd29f83fb687515d0197c6933accd7804959e7d1ec",
+        "size": 1288,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/collect-control/configuration.json",
+        "sha256": "9e5b9913e331162f7a4db8cba5a97d462b666ac40893c4c6fbfe14a85345d6af",
+        "size": 1195,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/collect-control/environment.json",
+        "sha256": "f798440666319dcc5030f4dc2cf3a95f66389854eccb555232aac2cf7e65cad8",
+        "size": 697,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/collect-control/report.log",
+        "sha256": "3aae1ebd0de9fb711159e4acaf54199fef1e0f93dffb70058c0da264bec9951f",
+        "size": 295,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/collect-control/result.json",
+        "sha256": "f4697eba0be46623c6b4d6eb3c4f781461c9c1d685875234425568b2e7efbb0a",
+        "size": 2060,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/collect-control/run.log",
+        "sha256": "43c4dc74d3d3fa8c67fa3a380aaa6f5573a935aea950b7ed8b6cd2d95abadcdc",
+        "size": 167,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/collect-control/status.json",
+        "sha256": "224b42b9cd65b73eb3b1d0a30c6c58318ac562f4206804285eda88cfc34b27f1",
+        "size": 2060,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/config.json",
+        "sha256": "9e5b9913e331162f7a4db8cba5a97d462b666ac40893c4c6fbfe14a85345d6af",
+        "size": 1195,
+        "type": "file"
+      },
+      {
+        "mode": 493,
+        "path": "workspace/prepare-control",
+        "sha256": null,
+        "size": 0,
+        "type": "directory"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/prepare-control/baseline.log",
+        "sha256": "a73ff041e2f4fc9b51c1a20de1d358b2f35b73279b886fc606cf88a677c562f4",
+        "size": 154,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/prepare-control/configuration.json",
+        "sha256": "9e5b9913e331162f7a4db8cba5a97d462b666ac40893c4c6fbfe14a85345d6af",
+        "size": 1195,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/prepare-control/environment.json",
+        "sha256": "76ab409615e375ff2518ca8b11fa805f15b04208e6a9e582f47848ab483c2d91",
+        "size": 697,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/prepare-control/qualify.log",
+        "sha256": "fd2f9727876a4d3b1386e3fa7b7f98820d859241263c8e581670f928466094c4",
+        "size": 209,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/prepare-control/result.json",
+        "sha256": "ad3f03ee3edeb91c92c827afe059f0098872afda47cd57d2da1d247a0146b87c",
+        "size": 2885,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/prepare-control/scopes.log",
+        "sha256": "45b7f4e9e81eafcfbb3a78567de4fd3a56510be126f88687633e03a3c7aee89b",
+        "size": 116,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/prepare-control/status.json",
+        "sha256": "1aa2994702f497f0b4b2bcef3b6a0f1c3b3fb1720cf7f6978171b0ab5397de76",
+        "size": 2885,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/prepare-control/validate.log",
+        "sha256": "b3f3787af09fd81786098bbb01d24ab9ea700b6be4ba94a1b2f474e6dbf59275",
+        "size": 70,
+        "type": "file"
+      },
+      {
+        "mode": 420,
+        "path": "workspace/screening.csv",
+        "sha256": "3376888dc59bd4aa372f291db8eafdb8ac45b2981be445154a4ea65363dce6fb",
+        "size": 770994,
+        "type": "file"
+      }
+    ]
+  },
+  "attempt_id": "attempt-1",
+  "batch_id": "spring-session-core-collection-2026-11-15-a",
+  "controller_sha256": "213fecf41d3ca2f36d64dc53dfa04efad782c218ec7188b3fd5421d9aa1a411b",
+  "environment": {
+    "git": "git version 2.43.0",
+    "image": {
+      "architecture": "amd64",
+      "id": "sha256:bab12e1710befb6fe91c81dbc4072d2f8f187a5221d46c0055d3bd7dac197ea0",
+      "os": "linux"
+    },
+    "image_capture_error": null,
+    "machine": "x86_64",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "system": "Linux"
+  },
+  "files": [
+    {
+      "mode": 420,
+      "path": "README.md",
+      "sha256": "8613c54b691692a479ea06d91b3c34c2b85ec15f5f5117f391fc9c52adc03808",
+      "size": 1905,
+      "type": "file"
+    },
+    {
+      "mode": 420,
+      "path": "decision.json",
+      "sha256": "1a33794b252a8f60334571f1a424ec4c28b144477a120fa3f34b6725b4e98f06",
+      "size": 4834,
+      "type": "file"
+    },
+    {
+      "mode": 420,
+      "path": "evidence.tar.gz",
+      "sha256": "c882927b4a8b0a7498eca731638381d5dd605cacbea34132b69c069902680ced",
+      "size": 1106202,
+      "type": "file"
+    },
+    {
+      "mode": 420,
+      "path": "metrics.csv",
+      "sha256": "0d028bff932f65d44452a7d7fe799aacb0398f1ffd699758fe59b9e15b3ccec5",
+      "size": 374,
+      "type": "file"
+    },
+    {
+      "mode": 420,
+      "path": "reproduction.tar.gz",
+      "sha256": "7a22df5579ff570d153057623a020d6be3d533a0f2cfe77f70704fa50dee4b6a",
+      "size": 727941380,
+      "type": "file"
+    },
+    {
+      "mode": 420,
+      "path": "summary.json",
+      "sha256": "609fbc8950e0ed4a7a27b92847a9c4d7bc937da732461cbdf254f87aed39add4",
+      "size": 4573,
+      "type": "file"
+    }
+  ],
+  "kind": "official",
+  "language": "java",
+  "project_id": "spring-session",
+  "schema_version": 3,
+  "workspace": {
+    "build_context": "build-context",
+    "config": "config.json",
+    "controls": [
+      "prepare-control",
+      "collect-control"
+    ],
+    "dockerfile": "build-context/Dockerfile",
+    "output": "output",
+    "platform": "posix",
+    "repository": "repository",
+    "root": "/home/ubuntu/spring-session-core-qualification-2026-11-15-d",
+    "screening_reference": "screening.csv"
+  }
+}

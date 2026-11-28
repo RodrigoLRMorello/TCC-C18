@@ -1,5 +1,0 @@
-{
-  "reason": "The invoked infrastructure.launcher module has no module entry point; clone/checkout completed but prepare controls were absent. The wrapper exit zero did not prove preparation.",
-  "scientific_execution": false,
-  "state": "launcher-not-executed"
-}

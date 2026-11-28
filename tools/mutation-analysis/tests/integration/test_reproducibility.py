@@ -209,6 +209,8 @@ class ReproducibilityTests(unittest.TestCase):
         parent, _, _, _, _, package, _ = self.package(complete=False)
         catalog = parent / "repository-data"
         imported = import_package(package, catalog)
+        project = json.loads((package / "manifest.json").read_bytes())["project_id"]
+        self.assertEqual(imported, catalog / project / "batch-1/attempt-1")
         first = (catalog / "catalog.csv").read_bytes()
         self.assertEqual(import_package(package, catalog), imported)
         self.assertEqual((catalog / "catalog.csv").read_bytes(), first)
@@ -225,6 +227,8 @@ class ReproducibilityTests(unittest.TestCase):
         import_package(alternate, catalog)
         rows = list(csv.DictReader(io.StringIO((catalog / "catalog.csv").read_text())))
         self.assertEqual([row["attempt_id"] for row in rows], ["attempt-0", "attempt-1"])
+        self.assertEqual([row["package_path"] for row in rows],
+                         [f"{project}/batch-1/attempt-0", f"{project}/batch-1/attempt-1"])
 
     def test_corruption_extra_files_missing_files_and_malformed_manifest_block(self):
         parent, _, _, _, _, package, _ = self.package(complete=False)

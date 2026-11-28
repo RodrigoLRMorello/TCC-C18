@@ -57,10 +57,10 @@ controller image and run `python -B /opt/mutation/check-test-adaptations.py`.
 The checks cover exact method-only changes, idempotency and refusal of divergent
 or partially adapted sources.
 
-The [memory-only attempt](../../../../data/experiments/mutation-validation/commons-text-memory-test-2026-11-01/README.md)
-preserves the original network failure. The [offline preparation record](../../../../data/experiments/mutation-validation/commons-text-offline-2026-11-01/README.md)
+The [memory-only attempt](../../../../data/experiments/mutation-validation/README.md#arquivo-historico) (`commons-text-memory-test-2026-11-01/README.md`)
+preserves the original network failure. The [offline preparation record](../../../../data/experiments/mutation-validation/README.md#arquivo-historico) (`commons-text-offline-2026-11-01/README.md`)
 confirms a successful baseline: 1,989 tests, zero failures/errors and six skips.
-The [Unicode-reader follow-up](../../../../data/experiments/mutation-validation/commons-text-unicode-2026-11-02/README.md)
+The [Unicode-reader follow-up](../../../../data/experiments/mutation-validation/README.md#arquivo-historico) (`commons-text-unicode-2026-11-02/README.md`)
 preserves the restricted correction and a fresh successful local qualification
 with the total 60-second mutant budget. Its baseline recorded 1,989 tests,
 zero failures/errors and six skips. The five native enumerations and PIT sample

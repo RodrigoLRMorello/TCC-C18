@@ -1,0 +1,22 @@
+{
+  "anchor_sha": "33550e923d62975fb500a0720c3396f1a1c516f1",
+  "controller_sha256": "b0d0a0e5241ef2b7b48dc0388e47ceaecc301e4d433a9b0338c8253586b64a56",
+  "decision": "ready-for-collection",
+  "evidence": {
+    "baseline/receipt.json": "76b70e6bd8249c4801dd2b7bfa42c942afe6260ec86401953201579e73ee3bbc",
+    "baseline/verification/receipt.json": "446050bfb04a9900efe159826ba5d1d9466be62bc458f5afdb438c19c9c63c28",
+    "image-build/receipt.json": "313897966ae13546d5700ee2b06f91d398108c439207a445e95c8c48932d5a5e",
+    "project.lock.json": "9e47c84a17a98868d005128750ca7124d1a5c13d339d1f3957fb44d782eb5595",
+    "qualification/decision.json": "2af13e327464407fa4d1bba9cecdcbfbb9dde42f28ed802091568502fee80b4b",
+    "qualification/profile.json": "c252a3cbfa879a5d97ab144431c06dd7afdbc244407e601797e72d04225cacc3",
+    "scopes.json": "c5ed7b94448017dc2f8b08481a36d2ca4802e03f17e2e4705b7c8e957b0a4cfa"
+  },
+  "phase": "collection",
+  "project_id": "jackson-databind",
+  "reasons": [],
+  "repetition_count": 1,
+  "schema_version": 1,
+  "screening_record": "https://github.com/FasterXML/jackson-databind",
+  "screening_rows_sha256": "258c6ab36024b6b9d932a883edbd1de91ece17e1705d03fe0cf26a08e1dcd13a",
+  "screening_sha256": "3376888dc59bd4aa372f291db8eafdb8ac45b2981be445154a4ea65363dce6fb"
+}

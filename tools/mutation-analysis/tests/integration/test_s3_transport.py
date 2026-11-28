@@ -45,9 +45,13 @@ class S3TransportTests(unittest.TestCase):
                 imported = import_s3_package(uri, self.parent / "collection")
                 self.assertEqual(inventory(tree_sources(imported)), before)
                 self.assertEqual(inventory(tree_sources(package)), before)
-                self.assertEqual(verify_package(imported)["schema_version"], 3)
+                manifest = verify_package(imported)
+                self.assertEqual(manifest["schema_version"], 3)
                 self.assertEqual(json.loads((imported / "decision.json").read_text())["scientific_acceptance"], "accepted")
-                receipt = self.parent / "collection-transfers/batch-1" / imported.parent.name / "attempt-1/s3.json"
+                project = manifest["project_id"]
+                self.assertEqual(uri, f"s3://research-bucket/mutation/batch-1/{project}/attempt-1/transfer.json")
+                self.assertEqual(imported, self.parent / "collection" / project / "batch-1/attempt-1")
+                receipt = self.parent / "collection-transfers" / project / "batch-1/attempt-1/s3.json"
                 self.assertEqual(receipt.read_bytes(), self.receipt.read_bytes())
                 self.assertNotIn("responsible", receipt.read_text())
 

@@ -14,6 +14,11 @@ from mutation_analysis.reproducibility.archive import verify_package
 from mutation_analysis.reproducibility.manifest import PackageError, file_digest, read_manifest
 
 
+def local_package_path(identity: dict[str, object]) -> str:
+    """Return the project-first path shared by imported packages and local receipts."""
+    return "/".join(identity[key] for key in ("project_id", "batch_id", "attempt_id"))
+
+
 def _catalog_bytes(root: Path, imported: Path) -> bytes:
     output = io.StringIO(newline="")
     fields = ("batch_id", "project_id", "attempt_id", "kind", "language", "anchor_sha",
@@ -38,9 +43,9 @@ def _catalog_bytes(root: Path, imported: Path) -> bytes:
         package = path.parent
         contained_path(root, path.relative_to(root).as_posix())
         manifest = read_manifest(package)
-        relative = "/".join(manifest[key] for key in ("batch_id", "project_id", "attempt_id"))
+        relative = local_package_path(manifest)
         if package.relative_to(root).as_posix() != relative:
-            raise PackageError("catalog path differs from package identity")
+            raise PackageError(f"catalog path differs from package identity; expected {relative}")
         digest = file_digest(path)
         if relative in previous:
             if digest != previous[relative]:
@@ -61,7 +66,7 @@ def import_package(package: Path, destination: Path) -> Path:
     """Import verified local bytes. Identical imports are idempotent; conflicts fail."""
     manifest = verify_package(package)
     destination = destination.absolute()
-    relative = "/".join(manifest[key] for key in ("batch_id", "project_id", "attempt_id"))
+    relative = local_package_path(manifest)
     target = contained_path(destination, relative)
     if destination.exists():
         _catalog_bytes(destination, target)

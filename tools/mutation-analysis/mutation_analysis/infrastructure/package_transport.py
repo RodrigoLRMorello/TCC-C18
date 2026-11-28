@@ -11,7 +11,7 @@ from mutation_analysis.evidence.artifacts import write_immutable_bytes
 from mutation_analysis.evidence.paths import contained_path
 from mutation_analysis.infrastructure.aws_s3 import AwsS3, S3Error, split_uri
 from mutation_analysis.reproducibility.archive import verify_package
-from mutation_analysis.reproducibility.catalog import import_package
+from mutation_analysis.reproducibility.catalog import import_package, local_package_path
 from mutation_analysis.reproducibility.manifest import (
     file_digest, identifier, json_bytes, read_manifest,
 )
@@ -118,7 +118,7 @@ def import_s3_package(source: str, destination: Path,
     document = _load_receipt(client, source)
     destination = destination.absolute()
     receipts = destination.with_name(destination.name + "-transfers")
-    receipt = contained_path(receipts, f"{_identity(document)}/s3.json")
+    receipt = contained_path(receipts, f"{local_package_path(document)}/s3.json")
     content = json_bytes(document)
     _check_local_receipt(receipt, content)
     destination.parent.mkdir(parents=True, exist_ok=True)

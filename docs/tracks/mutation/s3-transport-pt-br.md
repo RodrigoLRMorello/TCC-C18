@@ -18,8 +18,10 @@ requer permissão de exclusão de objetos.
 O envio verifica o pacote local, publica os arquivos, relê os objetos e confere
 SHA-256 antes de criar o recibo remoto. Uma identidade de lote/projeto/tentativa
 não pode receber outro conteúdo. Falhas preservam o pacote para reenvio; não
-reexecutam mutantes. A importação verifica staging, reutiliza o importador local
-e mantém o recibo em mutation-transfers, fora do pacote fechado.
+reexecutam mutantes. A importação verifica os arquivos temporários e grava
+o pacote em `mutation/<projeto>/<lote>/<tentativa>/` e o recibo em
+`mutation-transfers/<projeto>/<lote>/<tentativa>/s3.json`. As chaves S3
+mantêm a ordem lote, projeto e tentativa.
 
 Os arquivos evidence.tar.gz, reproduction.tar.gz e source.tar.gz dos contextos
 de construção usam Git LFS. Documentos pequenos continuam em Git comum, com

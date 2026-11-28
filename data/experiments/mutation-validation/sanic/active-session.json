@@ -1,0 +1,20 @@
+{
+  "created_at_utc": "2026-11-20T21:16:17.324835+00:00",
+  "source": "/tmp/mutation-run-0qxvpj5j/output/raw/session.sqlite",
+  "work_items": 215,
+  "work_results": 129,
+  "statuses": [
+    [
+      "NORMAL",
+      "KILLED",
+      99
+    ],
+    [
+      "NORMAL",
+      "SURVIVED",
+      30
+    ]
+  ],
+  "sha256": "13221a9b9aff3068ffaa81e5cafd07c2312f81f4fc89f9f4424a595792971c93",
+  "integrity": "ok"
+}

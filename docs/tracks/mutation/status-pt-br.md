@@ -1,7 +1,7 @@
 # Estado da trilha de mutação
 
-Conciliação de 02/11/2026. A [recuperação dos primeiros pacotes](../../../data/experiments/mutation-validation/campaign-recovery-2026-11-02/README.md) atualiza os estados de importação e restauração abaixo. O [quadro dos 44 projetos](../../../tools/mutation-analysis/projects/campaign-2026-10-31/environment-status.csv)
-é a projeção operacional atual. O [registro da conciliação](../../../data/experiments/mutation-validation/state-reconciliation-2026-11-02/README.md)
+Conciliação de 02/11/2026. A [recuperação dos primeiros pacotes](../../../data/experiments/mutation-validation/README.md#arquivo-historico) (`campaign-recovery-2026-11-02/README.md`) atualiza os estados de importação e restauração abaixo. O [quadro dos 44 projetos](../../../tools/mutation-analysis/projects/campaign-2026-10-31/environment-status.csv)
+retrata o estado naquela data. O [registro da conciliação](../../../data/experiments/mutation-validation/README.md#arquivo-historico) (`state-reconciliation-2026-11-02/README.md`)
 preserva consultas AWS, resultados recuperados, regras de classificação e a
 fotografia anterior. Os registros de tentativas antigas continuam imutáveis.
 
@@ -14,7 +14,7 @@ Java voltou ao timeout nativo do PIT por teste (fator 1,25 e constante de
 Baseline, construção e limite da etapa nativa têm limites próprios. Perfis,
 suítes, âncoras e configurações permanecem congelados por coleta.
 
-A [validação do timeout](../../../data/experiments/mutation-validation/mutant-timeout-60s-2026-11-02/README.md)
+A [validação do timeout](../../../data/experiments/mutation-validation/README.md#arquivo-historico) (`mutant-timeout-60s-2026-11-02/README.md`)
 preservou 298 testes gerais aprovados, 17 opcionais omitidos, qualificações nativas
 Maven/Gradle e a prova histórica do prazo compartilhado entre testes PIT; esse
 agente não é mais usado nas novas tentativas Java. Mudanças de controlador ou
@@ -40,7 +40,7 @@ da inspeção ou receita não comprova prontidão.
 | Commons Text | Baseline e qualificação locais novas concluídas com 60s; decisão `ready-for-collection`. | Preparar e qualificar novamente na VM com o timeout nativo do PIT antes da coleta. |
 | Outros 37 | Sem receita executável validada; pendências específicas detalhadas no quadro. | Preparar por grupo de ambiente antes de inserir em lotes. |
 
-O [lote atual](../../../data/experiments/mutation-validation/python-60s-launch-2026-11-02/README.md)
+O [lote atual](../../../data/experiments/mutation-validation/README.md#arquivo-historico) (`python-60s-launch-2026-11-02/README.md`)
 é `mutation-python-60s-2026-11-02`. O lote anterior,
 `mutation-campaign-ready-2026-11-01-a`, terminou com quatro tentativas arquivadas:
 Commons CSV/Codec aceitos, Jinja/Werkzeug com pacotes diagnósticos. Os novos
@@ -51,7 +51,7 @@ A evidência recuperada do FastAPI contém 4.732 testes aprovados, 20 omitidos e
 um xfailed; sete verificações nativas executaram 18 mutantes, com 17 mortos e
 um timeout. A ausência do contêiner depois do término não era prova de falha.
 Essa qualificação de 600s permanece histórica e não valida a configuração de 60s.
-A [nova preparação na VM](../../../data/experiments/mutation-validation/fastapi-60s-vm-2026-11-02/README.md)
+A [nova preparação na VM](../../../data/experiments/mutation-validation/README.md#arquivo-historico) (`fastapi-60s-vm-2026-11-02/README.md`)
 usa `fastapi-60s-2026-11-02-b` e não inicia coleta oficial.
 
 ## Commons Text
@@ -59,10 +59,10 @@ usa `fastapi-60s-2026-11-02-b` e não inicia coleta oficial.
 As três adaptações autorizadas permanecem: um teste de estresse de memória e
 dois métodos dependentes de DNS/HTTPS externos. Os 16 testes de hostname local
 continuam habilitados. O controlador mantém `--network none` e Maven offline.
-A [baseline anterior](../../../data/experiments/mutation-validation/commons-text-offline-2026-11-01/README.md)
+A [baseline anterior](../../../data/experiments/mutation-validation/README.md#arquivo-historico) (`commons-text-offline-2026-11-01/README.md`)
 registrou 1.989 testes, 1.983 aprovados, zero falhas/erros e seis omissões.
 
-A [correção restrita](../../../data/experiments/mutation-validation/commons-text-unicode-2026-11-02/README.md)
+A [correção restrita](../../../data/experiments/mutation-validation/README.md#arquivo-historico) (`commons-text-unicode-2026-11-02/README.md`)
 permite escapes de controle seguros somente em comentários/literais. Escapes
 ASCII imprimíveis, CR/LF e escapes em tokens de código continuam bloqueados.
 Não foi alterado o código de produção ou ampliada a exclusão de testes.
@@ -75,13 +75,13 @@ as cinco enumerações nativas e a amostra PIT passaram. A decisão automática 
 ## Pendências de ambiente e sequência
 
 1. Qualificar o Werkzeug novamente com timeout configurado de 30 segundos e
-   avaliar o [diagnóstico de memória](../../../data/experiments/mutation-validation/campaign-recovery-2026-11-02/werkzeug-diagnosis.md)
+   avaliar o [diagnóstico de memória](../../../data/experiments/mutation-validation/README.md#arquivo-historico) (`campaign-recovery-2026-11-02/werkzeug-diagnosis.md`)
    e os inconclusivos antes de uma nova coleta. A preparação do FastAPI com 240
    segundos terminou; confirmar insumos antes da coleta. Timeouts permanecem inconclusivos.
 2. Preparar Commons Text na VM e os demais Maven de módulo único e Python de
    construção padrão, mantendo os bloqueios individuais.
 3. Preparar também Spring Framework e pandas para medir os casos maiores.
-   [Requisitos inspecionados](../../../data/experiments/mutation-validation/large-environment-preparation-2026-10-31/README.md):
+   [Requisitos inspecionados](../../../data/experiments/mutation-validation/README.md#arquivo-historico) (`large-environment-preparation-2026-10-31/README.md`):
    Spring tem 27 módulos Gradle e JDK 25 na CI; pandas exige compilação nativa e
    integração das extensões, imports e serviços da suíte. Nenhum tem baseline
    ou qualificação concluída.
@@ -94,7 +94,7 @@ as cinco enumerações nativas e a amostra PIT passaram. A decisão automática 
 
 As âncoras antigas de Chart, Jinja, HTTPX e thefuck não excluem esses projetos:
 o critério de atividade foi satisfeito na seleção e não é reaplicado à âncora.
-A [validação técnica do fluxo](../../../data/experiments/mutation-validation/flow-validation/README.md)
-e o [encerramento do piloto](../../../data/experiments/mutation-validation/pilot-2026-10-31/README.md)
+A [validação técnica do fluxo](../../../data/experiments/mutation-validation/tool-validation/README.md)
+e o [encerramento do piloto](../../../data/experiments/mutation-validation/README.md#arquivo-historico) (`pilot-2026-10-31/README.md`)
 continuam preservados, separados das novas coletas. O custo AWS efetivamente
 cobrado não foi apurado nesta conciliação.
