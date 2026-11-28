@@ -4,9 +4,7 @@ This directory contains the human-maintained documentation for the research proj
 
 ## Contents
 
-- [`tracks/mutation/status-pt-br.md`](tracks/mutation/status-pt-br.md): current mutation implementation and remaining validation steps.
-- [`tracks/mutation/protocol-pt-br.md`](tracks/mutation/protocol-pt-br.md): independent Java/PIT and Python/Cosmic Ray research protocol.
-- [`tracks/mutation/architecture-pt-br.md`](tracks/mutation/architecture-pt-br.md): mutation implementation and package responsibilities.
+- [Mutation experiments](tracks/mutation/README.md) covers the protocol, execution guides, campaign tracker, results, and reproduction.
 
 - [`research/full-specification.md`](research/full-specification.md): complete academic specification and research scope.
 - [`methodology/repository-selection.md`](methodology/repository-selection.md): repository selection methodology and current progress.
