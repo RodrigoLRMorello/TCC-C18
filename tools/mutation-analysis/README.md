@@ -132,4 +132,4 @@ Guides: [protocol](../../docs/tracks/mutation/protocol-pt-br.md),
 [decisions](../../docs/tracks/mutation/automatic-decisions-pt-br.md),
 [reproduction](../../docs/tracks/mutation/reproducibility-pt-br.md),
 [two workers](../../docs/tracks/mutation/two-vm-coordination-pt-br.md),
-[status](../../docs/tracks/mutation/status-pt-br.md).
+[campaign tracker](../../docs/tracks/mutation/controle-projetos-pt-br.md).

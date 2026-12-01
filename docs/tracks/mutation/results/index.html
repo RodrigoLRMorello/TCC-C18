@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Resultados parciais do TCC-C18 sobre janelas temporais no teste de mutação em Java e Python.">
+  <title>Análise de resultados da trilha de mutação</title>
+  <link rel="stylesheet" href="presentation.css">
+</head>
+<body class="report-layout">
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <aside class="report-sidebar">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C18</span> Trilha de mutação</a>
+    <nav class="report-routes" aria-label="Páginas do relatório">
+      <a href="index.html" aria-current="page">Visão geral</a>
+      <a href="tables-pt-br.html">Tabelas completas</a>
+      <a href="matched-scores-pt-br.html">Escore dos mesmos mutantes</a>
+    </nav>
+  </aside>
+  <div class="report-page">
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <nav aria-label="Seções da apresentação">
+        <a href="#metodo">Método</a>
+        <a href="#resultados">Resultados</a>
+        <a href="#escore">Escore</a>
+        <a href="#conclusoes">Conclusões</a>
+        <a href="#dados">Dados detalhados</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section id="inicio" class="hero" aria-labelledby="titulo">
+      <div class="shell hero-grid">
+        <div>
+          <p class="eyebrow"><time datetime="2026-11-29">29 de novembro de 2026</time> · Resultados parciais</p>
+          <h1 id="titulo">Análise de resultados da trilha de mutação</h1>
+          <p class="lead">Restringir o teste de mutação a arquivos modificados recentemente pode reduzir o tempo. O ganho varia por projeto e precisa ser lido junto com os mutantes que a janela deixa de fora.</p>
+          <div class="hero-actions">
+            <a class="button" href="#tempo-retencao">Ver tempo e retenção <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="../results-pt-br.md">Consultar o relatório</a>
+          </div>
+        </div>
+        <figure class="hero-figure" aria-labelledby="hero-figure-title">
+          <figcaption id="hero-figure-title">Janela de 3 meses</figcaption>
+          <p>Economia mediana de tempo</p>
+          <div class="hero-bar">
+            <div><span>Java</span><strong>16,4%</strong></div>
+            <meter min="0" max="20" value="16.4" aria-label="Java, economia mediana de 16,4 por cento">16,4%</meter>
+          </div>
+          <div class="hero-bar python-bar">
+            <div><span>Python</span><strong>6,6%</strong></div>
+            <meter min="0" max="20" value="6.6" aria-label="Python, economia mediana de 6,6 por cento">6,6%</meter>
+          </div>
+          <div class="hero-scale" aria-hidden="true"><span>0%</span><span>10%</span><span>20%</span></div>
+          <p class="hero-note">Retenção mediana dos mortos de <strong>74,2% em Java</strong> e <strong>94,1% em Python</strong>.</p>
+        </figure>
+      </div>
+    </section>
+
+    <div class="shell">
+      <dl class="facts" aria-label="Amostra analisada">
+        <div><dt>Projetos com resultados</dt><dd>16 <span>de 41</span></dd></div>
+        <div><dt>Java · PIT 1.24.0</dt><dd>10 <span>de 23</span></dd></div>
+        <div><dt>Python · Cosmic Ray 8.7.0</dt><dd>6 <span>de 18</span></dd></div>
+        <div><dt>Execuções distintas</dt><dd>69 <span>com as integrais</span></dd></div>
+      </dl>
+
+      <section id="metodo" class="section" aria-labelledby="metodo-titulo">
+        <h2 id="metodo-titulo">Como foi feita a comparação</h2>
+        <p class="section-intro">Um mutante é uma pequena alteração artificial no código. Se um teste detecta a alteração, o mutante é classificado como morto. Quando os testes executados passam, ele é classificado como sobrevivente.</p>
+        <div class="cards three">
+          <article><h3>Integral e janelas</h3><p>A integral (<code>full</code>) considera todos os arquivos de produção elegíveis na configuração do projeto. As janelas de 3, 6, 9 e 12 meses consideram os arquivos modificados nesses períodos. A versão do código e a configuração dos testes são mantidas dentro de cada projeto.</p></article>
+          <article><h3>Economia e retenção</h3><p>Economia é a redução percentual do tempo em relação à integral do mesmo projeto. Retenção indica quantos mutantes mortos ou sobreviventes na integral também foram gerados na janela.</p></article>
+          <article><h3>Escore e mediana</h3><p>O escore é a parcela de mortos entre mortos, sobreviventes e sem cobertura da execução. Para resumir cada métrica por linguagem, ordenamos os valores por projeto e usamos o valor central, ou a média dos dois centrais.</p></article>
+        </div>
+        <p class="note">Janelas com a mesma seleção de arquivos reutilizam a medição. As 80 condições nominais correspondem a 69 execuções distintas. As tabelas por janela contam cada projeto uma vez.</p>
+      </section>
+
+      <section id="resultados" class="section" aria-labelledby="resultados-titulo">
+        <h2 id="resultados-titulo">Resultados por linguagem</h2>
+        <p class="section-intro">Cada percentual da tabela resume uma comparação com a integral do próprio projeto. Valores negativos na economia indicam aumento de tempo. A variação do escore é expressa em pontos percentuais (p.p.).</p>
+        <div class="language-grid">
+          <article class="language-card java-card">
+            <header><h3>Java</h3><p>PIT · 10 projetos</p></header>
+            <div class="table-scroll" tabindex="0" aria-label="Tabela de resultados Java">
+              <table>
+                <caption>Medianas e projetos com economia em Java</caption>
+                <thead><tr><th scope="col">Janela</th><th scope="col">Mais rápidos</th><th scope="col">Economia</th><th scope="col">Menos mutantes</th><th scope="col">Ret. mortos</th><th scope="col">Ret. sobreviv.</th><th scope="col">Δ escore</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">3 meses</th><td>10/10</td><td>16,4%</td><td>26,8%</td><td>74,2%</td><td>77,0%</td><td>+0,83</td></tr>
+                  <tr class="highlight"><th scope="row">6 meses</th><td>7/10</td><td>10,4%</td><td>6,1%</td><td>94,0%</td><td>96,1%</td><td>+0,70</td></tr>
+                  <tr><th scope="row">9 meses</th><td>7/10</td><td>3,9%</td><td>4,6%</td><td>95,4%</td><td>98,1%</td><td>+0,29</td></tr>
+                  <tr><th scope="row">12 meses</th><td>6/10</td><td>2,3%</td><td>2,7%</td><td>97,5%</td><td>98,4%</td><td>+0,14</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="language-note"><strong>6 meses</strong> é um ponto de partida para equilibrar custo e retenção. Com 9 meses, as medianas de retenção dos mortos e sobreviventes superam 95%, com economia mediana de 3,9%.</p>
+          </article>
+          <article class="language-card python-card">
+            <header><h3>Python</h3><p>Cosmic Ray · 6 projetos</p></header>
+            <div class="table-scroll" tabindex="0" aria-label="Tabela de resultados Python">
+              <table>
+                <caption>Medianas e projetos com economia em Python</caption>
+                <thead><tr><th scope="col">Janela</th><th scope="col">Mais rápidos</th><th scope="col">Economia</th><th scope="col">Menos mutantes</th><th scope="col">Ret. mortos</th><th scope="col">Ret. sobreviv.</th><th scope="col">Δ escore</th></tr></thead>
+                <tbody>
+                  <tr class="highlight"><th scope="row">3 meses</th><td>5/6</td><td>6,6%</td><td>5,4%</td><td>94,1%</td><td>95,7%</td><td>−0,03</td></tr>
+                  <tr><th scope="row">6 meses</th><td>4/6</td><td>1,9%</td><td>2,5%</td><td>97,2%</td><td>98,5%</td><td>−0,05</td></tr>
+                  <tr><th scope="row">9 meses</th><td>3/6</td><td>0,8%</td><td>0,3%</td><td>99,7%</td><td>99,7%</td><td>+0,03</td></tr>
+                  <tr><th scope="row">12 meses</th><td>3/6</td><td>0,8%</td><td>0,3%</td><td>99,8%</td><td>99,7%</td><td>+0,03</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="language-note"><strong>3 meses</strong> tiveram a maior economia mediana, de 6,6%, ou 5,8% sem HTTPX. Com 6 meses, tanto a retenção mediana dos mortos quanto a dos sobreviventes superam 95%, com economia mediana de 1,9%.</p>
+          </article>
+        </div>
+        <article class="callout">
+          <h3>Celery · módulo Worker</h3>
+          <p>Em 3 meses, a janela economizou <strong>7,3%</strong> do tempo e reteve <strong>90,4%</strong> dos mortos e <strong>92,8%</strong> dos sobreviventes. Em 9 meses, economizou <strong>2,0%</strong> e reteve <strong>97,4%</strong> e <strong>98,6%</strong>, respectivamente. A janela de 12 meses usa a mesma medição de 9 meses. Na configuração aceita, todas as condições excluem <code>celery/worker/loops.py</code> da mutação e <code>test_Pidbox_green::test_loop</code> da suíte.</p>
+          <a href="tables-pt-br.html#celery">Ver as métricas por janela do Celery</a>
+        </article>
+        <details>
+          <summary>Distribuição das medianas e resultados por projeto</summary>
+          <div class="details-content">
+            <div class="figure-grid">
+              <figure class="chart"><a href="java-medians.png"><img src="java-medians.png" alt="Valores por projeto e medianas das seis métricas em Java" loading="lazy" width="2160" height="1170"></a><figcaption>Java · Cada círculo é um projeto e o losango marca a mediana.</figcaption></figure>
+              <figure class="chart"><a href="python-medians.png"><img src="python-medians.png" alt="Valores por projeto e medianas das seis métricas em Python, com e sem HTTPX" loading="lazy" width="2160" height="1170"></a><figcaption>Python · O losango vazado mostra a mediana sem HTTPX.</figcaption></figure>
+              <figure class="chart"><a href="java-windows.png"><img src="java-windows.png" alt="Economia de tempo e menor retenção de mutantes por projeto e janela em Java" loading="lazy"></a><figcaption>Java · A menor retenção resume o menor valor entre mortos e sobreviventes.</figcaption></figure>
+              <figure class="chart"><a href="python-windows.png"><img src="python-windows.png" alt="Economia de tempo e menor retenção de mutantes por projeto e janela em Python" loading="lazy"></a><figcaption>Python · Uma célula com asterisco usa uma medição compartilhada.</figcaption></figure>
+            </div>
+            <p><a href="tables-pt-br.html">Consultar as tabelas dos 16 projetos</a> ou <a href="../results-pt-br.md#java--pit">ler os comentários por projeto no relatório</a>.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="tempo-retencao" class="section" aria-labelledby="tempo-titulo">
+        <h2 id="tempo-titulo">Quanto da integral a janela preserva?</h2>
+        <p class="section-intro">À direita da linha de zero há economia de tempo. Acima da linha pontilhada há mais de 95% de retenção, um patamar ilustrativo. Mortos e sobreviventes aparecem em painéis separados.</p>
+        <figure class="chart feature-chart">
+          <a href="time-and-retention.png"><img src="time-and-retention.png" alt="Dispersões de economia de tempo versus retenção de mortos e sobreviventes em Java e Python" loading="lazy" width="1980" height="1440"></a>
+          <figcaption><strong>Figura 6 · Economia de tempo e retenção.</strong> Cada ponto corresponde a uma execução distinta de janela. A legenda indica a primeira janela que usa a medição.</figcaption>
+        </figure>
+        <div class="cards two">
+          <article><h3>jsoup · 9 meses</h3><p><strong>7,1%</strong> de economia, cerca de 24 minutos, com <strong>97,2%</strong> dos mortos e <strong>98,1%</strong> dos sobreviventes da integral.</p></article>
+          <article><h3>Pydantic · 3 meses</h3><p><strong>4,5%</strong> de economia, cerca de 1 h 53 min, com <strong>97,8%</strong> dos mortos e <strong>98,7%</strong> dos sobreviventes da integral.</p></article>
+        </div>
+        <details>
+          <summary>Redução de arquivos, mutantes e tempo</summary>
+          <div class="details-content">
+            <p>Em 3 meses, a redução mediana de arquivos e mutantes foi de 63,6% e 26,8% em Java, e 33,5% e 5,4% em Python. A associação entre redução de mutantes e economia de tempo foi mais consistente em Java. Em Python, a correlação de Spearman em 3 meses caiu de 0,83 para 0,70 ao retirar o HTTPX.</p>
+            <figure class="chart"><a href="mutants-and-time.png"><img src="mutants-and-time.png" alt="Dispersão da redução de mutantes e da economia de tempo em Java e Python" loading="lazy"></a><figcaption><strong>Figura 5 · Mutantes e tempo.</strong> A contagem de mutantes ajuda a explicar a carga, mas o custo observado é medido em tempo.</figcaption></figure>
+          </div>
+        </details>
+      </section>
+
+      <section id="escore" class="section" aria-labelledby="escore-titulo">
+        <h2 id="escore-titulo">Por que o escore muda?</h2>
+        <p class="section-intro">Quando a janela muda, muda também o conjunto de mutantes avaliado. Para interpretar uma alta de escore, é preciso saber quantos dos mutantes da integral permaneceram na janela.</p>
+        <figure class="chart feature-chart">
+          <a href="score-heatmap.png"><img src="score-heatmap.png" alt="Mapa de calor com a diferença de escore em pontos percentuais por projeto e janela, em Java e Python" loading="lazy" width="1980" height="1080"></a>
+          <figcaption><strong>Figura 8 · Diferença de escore por projeto e janela.</strong> Azul indica aumento, vermelho indica queda e o asterisco indica medição compartilhada. Cada linguagem tem sua própria escala de cores.</figcaption>
+        </figure>
+        <div class="cards two">
+          <article><h3>Java · 3 meses</h3><p>O escore subiu em 7 de 10 projetos. A mediana foi de <strong>+0,83 p.p.</strong>, com variação de <strong>−8,37 a +8,46 p.p.</strong> entre projetos.</p></article>
+          <article><h3>Python · 3 meses</h3><p>A mediana foi de <strong>−0,03 p.p.</strong>. O maior aumento, de <strong>+30,50 p.p.</strong>, ocorreu no HTTPX. A maior queda, de <strong>−0,84 p.p.</strong>, ocorreu no Celery.</p></article>
+        </div>
+        <figure class="chart feature-chart">
+          <a href="score-by-window.png"><img src="score-by-window.png" alt="Distribuição da variação do escore e da proporção de mutantes excluídos por linguagem e janela" loading="lazy" width="1980" height="1260"></a>
+          <figcaption><strong>Figura 7 · Variação do escore e resultados excluídos.</strong> O painel da direita mostra a parcela de mutantes fora do cálculo por timeout, erro ou classificação inválida. No Tornado, cerca de 18% tiveram timeout em todas as condições.</figcaption>
+        </figure>
+        <article class="callout">
+          <h3>Os mesmos mutantes, observados duas vezes</h3>
+          <p>Em <strong>46 das 53 comparações</strong>, a seleção dos mutantes provocou uma mudança maior no escore do que usar os resultados dos mesmos mutantes na janela. No Celery, com 6 meses, o escore caiu <strong>1,30 p.p.</strong>. A seleção explica 0,79 p.p. da queda e dois mutantes mortos na integral que sobreviveram na janela explicam 0,51 p.p.</p>
+          <a href="matched-scores-pt-br.html">Ver a tabela resumida, os cálculos e o gráfico em cascata</a>
+        </article>
+        <details>
+          <summary>Outras representações do escore</summary>
+          <div class="details-content figure-grid">
+            <figure class="chart"><a href="score-lines.png"><img src="score-lines.png" alt="Linhas da variação de escore para cada projeto" loading="lazy"></a><figcaption>Figura 9 · Mudança de escore conforme a janela aumenta.</figcaption></figure>
+            <figure class="chart"><a href="score-paired.png"><img src="score-paired.png" alt="Escore absoluto na integral e em três meses por projeto" loading="lazy"></a><figcaption>Figura 10 · Escore absoluto na integral e em 3 meses.</figcaption></figure>
+          </div>
+        </details>
+      </section>
+
+      <section id="conclusoes" class="section" aria-labelledby="conclusoes-titulo">
+        <h2 id="conclusoes-titulo">Escolha da janela</h2>
+        <p class="section-intro">A escolha depende da economia que vale a pena e da fração da integral que se deseja preservar. Com pelo menos 95% de retenção dos mortos e dos sobreviventes e 5% de economia, apenas <strong>jsoup</strong> e <strong>Werkzeug</strong> atenderam aos três requisitos.</p>
+        <div class="choice-grid">
+          <div class="cards">
+            <article><h3>Uma janela por linguagem</h3><p>Investigar 6 meses em Java como compromisso inicial, ou 9 meses quando a prioridade é a retenção. Em Python, 3 meses concentram a economia mediana e 6 meses oferecem retenção mediana maior.</p></article>
+            <article><h3>Uma janela por projeto</h3><p>Definir os limites de economia e retenção antes da escolha. Entre as janelas que atendam aos limites, selecionar a mais rápida. Usar a integral se nenhuma janela atingir os limites.</p></article>
+          </div>
+          <div class="table-scroll choice-table" tabindex="0" aria-label="Tabela de retenção e economia">
+            <table>
+              <caption>Projetos com ao menos 5% de economia</caption>
+              <thead><tr><th scope="col">Retenção em ambos os grupos</th><th scope="col">Java</th><th scope="col">Python</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">80%</th><td>4/10</td><td>3/6</td></tr>
+                <tr><th scope="row">90%</th><td>3/10</td><td>2/6</td></tr>
+                <tr class="highlight"><th scope="row">95%</th><td>1/10</td><td>1/6</td></tr>
+                <tr><th scope="row">99%</th><td>0/10</td><td>1/6</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <article class="callout conclusion">
+          <h3>Conclusão para a monografia</h3>
+          <p>Na amostra concluída, aplicar janelas temporais pode economizar tempo. O compromisso depende do projeto e do conjunto de mutantes excluído. Para sustentar a escolha da janela, é preciso ler a economia em conjunto com a retenção e interpretar a variação do escore à luz dos mutantes que entraram no cálculo.</p>
+        </article>
+      </section>
+
+      <section id="limitacoes" class="section" aria-labelledby="limitacoes-titulo">
+        <h2 id="limitacoes-titulo">Limitações da análise</h2>
+        <div class="cards two">
+          <article><h3>Amostra parcial</h3><p>25 projetos ficaram fora deste recorte. Houve falhas de integração, falta de memória, limites de execução e cancelamentos por custo. Projetos Python com grande volume de mutantes aparecem pouco na amostra.</p></article>
+          <article><h3>Uma medição por conjunto de arquivos</h3><p>Economias pequenas podem variar entre execuções. O protocolo registra uma observação por conjunto distinto de arquivos e a estabilidade dos tempos e das classificações permanece desconhecida.</p></article>
+          <article><h3>Ferramentas e configurações</h3><p>PIT e Cosmic Ray diferem em operadores, seleção de testes e limites de tempo. Diferenças entre linguagens também refletem as ferramentas, os projetos e as configurações das coletas.</p></article>
+          <article><h3>O alcance do escore</h3><p>Mutantes equivalentes não foram identificados individualmente. O escore mede a detecção das alterações introduzidas no experimento. A retenção mede a presença dos mutantes de referência na janela.</p></article>
+        </div>
+        <p class="note">A fundamentação dos métodos e as referências da análise estão no <a href="../results-pt-br.md">relatório completo</a> e no <a href="../protocol-pt-br.md">protocolo do experimento</a>.</p>
+      </section>
+
+      <section id="dados" class="section" aria-labelledby="dados-titulo">
+        <h2 id="dados-titulo">Dados detalhados</h2>
+        <div class="cards two">
+          <article><h3><a href="tables-pt-br.html">Tabelas completas</a></h3><p>Medianas, correlações, limiares de escolha e resultados das quatro janelas e da integral para cada um dos 16 projetos.</p></article>
+          <article><h3><a href="matched-scores-pt-br.html">Escore dos mesmos mutantes</a></h3><p>Compare o efeito da seleção de mutantes e o das mudanças de classificação nas 53 execuções distintas de janela.</p></article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <p>TCC-C18 · Avaliação temporal de repositórios de software</p>
+      <a href="#inicio">Voltar ao início ↑</a>
+    </div>
+  </footer>
+  </div>
+</body>
+</html>

@@ -66,7 +66,7 @@ Dos 21 projetos com coletas aceitas, 18 mantêm pacotes locais importados; os pa
 | spring-batch | Java | Concluído | Importado | Core: coleta aceita e pacote verificado importado; restauração não realizada. |
 | spring-session | Java | Concluído | Importado | Coleta aceita e pacote verificado importado; links seguros validados em teste sintético. Restauração real não realizada. |
 | commons-configuration | Java | Concluído | Importado | Coleta aceita nas cinco condições; pacote local importado, sem restauração nesta recuperação. |
-| aiohttp | Python | Concluído | Importado | Web + WebSocket: cinco condições concluídas e aceitas; pacote local verificado e importado. Integral: 823 mutantes, 65 timeouts; analisar limitações. [Registro](../../../data/experiments/mutation-validation/aiohttp-web-server-2026-11-27/README.md). |
+| aiohttp | Python | Concluído | Importado | Web + WebSocket: cinco condições concluídas e aceitas; pacote local verificado e importado. Integral: 823 mutantes, 65 timeouts; analisar limitações. [Registro](../../../data/experiments/mutation-validation/aiohttp/README.md). |
 | django | Python | Decisão de ambiente pendente | Pendente | Escolha do runtime adiada; permanece no corpus. |
 | celery | Python | Concluído | Importado | Worker: coleta aceita e pacote verificado importado em `celery/celery-worker-no-loops-no-pidbox-test-20261128-a/attempt-1`; restauração não realizada. A mutação exclui `celery/worker/loops.py` e a suíte exclui `test_Pidbox_green::test_loop`. As janelas de 9 e 12 meses compartilham a medição. |
 | sqlalchemy | Python | Aguardando preparação | Pendente | Receita executável, baseline e qualificação pendentes. |
@@ -74,7 +74,7 @@ Dos 21 projetos com coletas aceitas, 18 mantêm pacotes locais importados; os pa
 
 As coletas do Celery Worker e aiohttp Web + WebSocket foram concluídas, aceitas e importadas localmente.
 
-Os registros de [Celery Worker](../../../data/experiments/mutation-validation/celery-worker-2026-11-27/README.md), [aiohttp Web + WebSocket](../../../data/experiments/mutation-validation/aiohttp-web-server-2026-11-27/README.md) e [pytest](../../../data/experiments/mutation-validation/pytest-core-study-2026-11-29/README.md) apontam para os pacotes oficiais.
+Os registros de [Celery Worker](../../../data/experiments/mutation-validation/celery/README.md), [aiohttp Web + WebSocket](../../../data/experiments/mutation-validation/aiohttp/README.md) e [pytest](../../../data/experiments/mutation-validation/pytest/README.md) apontam para os pacotes oficiais.
 
 Análise de escopos dos módulos em 27/11: `celery/worker` possui 433 mutantes na integral e 397/415/424/424 nas janelas de 3/6/9/12 meses; as duas últimas são iguais. A combinação `celery/worker` + `celery/contrib` possui 550 na integral e 425/443/468/485 nas janelas, mas sua justificativa e suíte conjunta precisam ser avaliadas. A combinação dos arquivos `aiohttp/web_*.py` e do diretório `aiohttp/_websocket` possui 823 na integral e 749/769/787/790 nas janelas. As contagens foram calculadas sobre a enumeração preservada, não constituem nova qualificação; testes, custo e ausência de OOM continuam pendentes.
 

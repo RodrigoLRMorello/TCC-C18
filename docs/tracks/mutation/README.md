@@ -22,6 +22,8 @@
 
 ## Consultar resultados ou reproduzir uma coleta
 
+- [Análise dos resultados parciais](results-pt-br.md) compara economia de tempo, escore e retenção de mutantes por linguagem, projeto e janela.
+- [Apresentação visual dos resultados](results/index.html) resume os dados e as conclusões para discussão com o grupo.
 - [Coleção de resultados](../../../data/experiments/mutation/README.md) explica a estrutura dos pacotes. O [catálogo](../../../data/experiments/mutation/catalog.csv) localiza cada tentativa importada e seu pacote.
 - [Guia de reprodução e restauração](reproducibility-pt-br.md) explica como verificar e restaurar um pacote.
 - [Registros de validação](../../../data/experiments/mutation-validation/README.md) reúnem os registros por projeto e indicam onde recuperar evidências de falhas ou cancelamentos.
