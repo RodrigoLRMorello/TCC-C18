@@ -1,0 +1,45 @@
+project_id,screening_name,repository_url,screening_record,language,screening_source,screening_frameworks,screening_test_cases,config_path
+jfreechart,Chart,https://github.com/jfree/jfreechart.git,https://github.com/jfree/jfreechart,java,Defects4J,junit,2299,../jfreechart.json
+closure-compiler,Closure,https://github.com/google/closure-compiler.git,https://github.com/google/closure-compiler,java,Defects4J,junit,19404,../closure-compiler.json
+commons-codec,Codec,https://github.com/apache/commons-codec.git,https://github.com/apache/commons-codec,java,Defects4J,junit,911,../commons-codec.json
+commons-collections,Collections,https://github.com/apache/commons-collections.git,https://github.com/apache/commons-collections,java,Defects4J,junit,1942,../commons-collections.json
+commons-compress,Compress,https://github.com/apache/commons-compress.git,https://github.com/apache/commons-compress,java,Defects4J,junit,1763,../commons-compress.json
+commons-csv,Csv,https://github.com/apache/commons-csv.git,https://github.com/apache/commons-csv,java,Defects4J,junit,500,../commons-csv.json
+gson,Gson,https://github.com/google/gson.git,https://github.com/google/gson,java,Defects4J,junit,1510,../gson.json
+jackson-core,JacksonCore,https://github.com/FasterXML/jackson-core.git,https://github.com/FasterXML/jackson-core,java,Defects4J,junit,1271,../jackson-core.json
+jackson-databind,JacksonDatabind,https://github.com/FasterXML/jackson-databind.git,https://github.com/FasterXML/jackson-databind,java,Defects4J,junit,5664,../jackson-databind.json
+jackson-dataformat-xml,JacksonXml,https://github.com/FasterXML/jackson-dataformat-xml.git,https://github.com/FasterXML/jackson-dataformat-xml,java,Defects4J,junit,583,../jackson-dataformat-xml.json
+jsoup,Jsoup,https://github.com/jhy/jsoup.git,https://github.com/jhy/jsoup,java,Defects4J,junit,528,../jsoup.json
+commons-lang,Lang,https://github.com/apache/commons-lang.git,https://github.com/apache/commons-lang,java,Defects4J,junit,4932,../commons-lang.json
+commons-math,Math,https://github.com/apache/commons-math.git,https://github.com/apache/commons-math,java,Defects4J,junit,2863,../commons-math.json
+mockito,Mockito,https://github.com/mockito/mockito.git,https://github.com/mockito/mockito,java,Defects4J,junit,2645,../mockito.json
+ansible,ansible,https://github.com/ansible/ansible.git,https://github.com/ansible/ansible,python,BugsInPy,"pytest, unittest",2259,../ansible.json
+fastapi,fastapi,https://github.com/FastAPI/FastAPI.git,https://github.com/FastAPI/FastAPI,python,BugsInPy,"pytest, unittest",2174,../fastapi.json
+keras,keras,https://github.com/keras-team/keras.git,https://github.com/keras-team/keras,python,BugsInPy,"pytest, unittest",5087,../keras.json
+luigi,luigi,https://github.com/spotify/luigi.git,https://github.com/spotify/luigi,python,BugsInPy,"pytest, unittest",1564,../luigi.json
+matplotlib,matplotlib,https://github.com/matplotlib/matplotlib.git,https://github.com/matplotlib/matplotlib,python,BugsInPy,"pytest, unittest",3191,../matplotlib.json
+pandas,pandas,https://github.com/pandas-dev/pandas.git,https://github.com/pandas-dev/pandas,python,BugsInPy,"pytest, unittest",19447,../pandas.json
+sanic,sanic,https://github.com/sanic-org/sanic.git,https://github.com/sanic-org/sanic,python,BugsInPy,"pytest, unittest",1249,../sanic.json
+scrapy,scrapy,https://github.com/scrapy/scrapy.git,https://github.com/scrapy/scrapy,python,BugsInPy,"pytest, unittest",2029,../scrapy.json
+spacy,spacy,https://github.com/explosion/spaCy.git,https://github.com/explosion/spaCy,python,BugsInPy,"pytest, unittest",1839,../spacy.json
+thefuck,thefuck,https://github.com/nvbn/thefuck.git,https://github.com/nvbn/thefuck,python,BugsInPy,pytest,641,../thefuck.json
+tornado,tornado,https://github.com/tornadoweb/tornado.git,https://github.com/tornadoweb/tornado,python,BugsInPy,unittest,1027,../tornado.json
+guava,guava,https://github.com/google/guava.git,https://github.com/google/guava,java,GitHub,junit,1150,../guava.json
+junit5,junit5,https://github.com/junit-team/junit5.git,https://github.com/junit-team/junit5,java,GitHub,junit,4906,../junit5.json
+spring-framework,spring-framework,https://github.com/spring-projects/spring-framework.git,https://github.com/spring-projects/spring-framework,java,GitHub,"junit, testng",22382,../spring-framework.json
+spring-boot,spring-boot,https://github.com/spring-projects/spring-boot.git,https://github.com/spring-projects/spring-boot,java,GitHub,"junit, testng",16843,../spring-boot.json
+maven,maven,https://github.com/apache/maven.git,https://github.com/apache/maven,java,GitHub,junit,3184,../maven.json
+commons-text,commons-text,https://github.com/apache/commons-text.git,https://github.com/apache/commons-text,java,GitHub,junit,1257,../commons-text.json
+jinja,jinja,https://github.com/pallets/jinja.git,https://github.com/pallets/jinja,python,GitHub,pytest,681,../jinja.json
+werkzeug,werkzeug,https://github.com/pallets/werkzeug.git,https://github.com/pallets/werkzeug,python,GitHub,"pytest, unittest",580,../werkzeug.json
+pytest,pytest,https://github.com/pytest-dev/pytest.git,https://github.com/pytest-dev/pytest,python,GitHub,"pytest, unittest",3832,../pytest.json
+httpx,httpx,https://github.com/encode/httpx.git,https://github.com/encode/httpx,python,GitHub,pytest,539,../httpx.json
+spring-security,spring-security,https://github.com/spring-projects/spring-security.git,https://github.com/spring-projects/spring-security,java,GitHub,junit,12424,../spring-security.json
+spring-batch,spring-batch,https://github.com/spring-projects/spring-batch.git,https://github.com/spring-projects/spring-batch,java,GitHub,junit,2615,../spring-batch.json
+spring-session,spring-session,https://github.com/spring-projects/spring-session.git,https://github.com/spring-projects/spring-session,java,GitHub,junit,933,../spring-session.json
+commons-configuration,commons-configuration,https://github.com/apache/commons-configuration.git,https://github.com/apache/commons-configuration,java,GitHub,junit,2670,../commons-configuration.json
+aiohttp,aiohttp,https://github.com/aio-libs/aiohttp.git,https://github.com/aio-libs/aiohttp,python,GitHub,"pytest, unittest",3197,../aiohttp.json
+django,django,https://github.com/django/django.git,https://github.com/django/django,python,GitHub,unittest,17921,../django.json
+celery,celery,https://github.com/celery/celery.git,https://github.com/celery/celery,python,GitHub,"pytest, unittest",3280,../celery.json
+sqlalchemy,sqlalchemy,https://github.com/sqlalchemy/sqlalchemy.git,https://github.com/sqlalchemy/sqlalchemy,python,GitHub,"pytest, unittest",12686,../sqlalchemy.json
+pydantic,pydantic,https://github.com/pydantic/pydantic.git,https://github.com/pydantic/pydantic,python,GitHub,"pytest, unittest",4267,../pydantic.json

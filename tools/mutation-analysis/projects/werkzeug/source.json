@@ -1,0 +1,8 @@
+{
+  "repository_url": "https://github.com/pallets/werkzeug.git",
+  "anchor_sha": "2adaad1ab68312fa46efb07ff072b15b720e2444",
+  "archive_url": "https://codeload.github.com/pallets/werkzeug/tar.gz/2adaad1ab68312fa46efb07ff072b15b720e2444",
+  "archive_sha256": "3c1417f6ffce5708b04f84b1b192e6134f471bfdb1e5559050efe1fce40579a3",
+  "archive_bytes": 899681,
+  "archive_prefix": "werkzeug-2adaad1ab68312fa46efb07ff072b15b720e2444"
+}

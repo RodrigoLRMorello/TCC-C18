@@ -1,0 +1,269 @@
+"""Optimization invariants at synthetic OCI boundaries; no candidate is qualified."""
+
+from __future__ import annotations
+
+from support.paths import COMPONENT, FIXTURES, REPOSITORY_ROOT
+
+from support.optimized_flow import write_database, database_records, SyntheticCosmicExecutor, SyntheticPitExecutor
+
+import copy
+import hashlib
+import json
+import os
+import shlex
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import threading
+import unittest
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
+from dataclasses import replace
+from pathlib import Path
+from unittest.mock import patch
+from xml.etree import ElementTree
+
+from mutation_analysis.baseline import normalized_config, prepare_baseline
+from mutation_analysis.config import ProjectConfig
+from mutation_analysis.corpus import audit_candidate
+from mutation_analysis.cosmic_ray import (
+    CosmicRayBlockedError, audit_cosmic_sqlite, execute_cosmic_sessions, qualify_cosmic_ray, read_cosmic_dump,
+)
+from mutation_analysis.history_scopes import _GitRepository, build_temporal_scopes, scopes_document
+from mutation_analysis.oci_executor import DockerOciExecutor, NativeExecution
+from mutation_analysis.qualification import FLOW_CONTRACT
+from mutation_analysis.pit import qualify_pit
+from mutation_analysis.report import ReportBlockedError, build_report, generate_report
+from mutation_analysis.runner import RunBlockedError, require_run_prerequisites, run_project
+from support.cosmic_ray import dump_record
+from support.cosmic_timeout import write_events
+from support.oci_executor import DIGEST, FakeDocker
+from support.python_mapping import python_fixture
+from support.runner import write_json
+from support.java_mapping import JavaBuildFixture, class_bytes
+from support.pit import MATH, NEGATE, BOUNDARY, mutation_xml
+
+
+
+
+
+
+
+
+
+
+class OptimizedJavaTests(unittest.TestCase):
+    def test_java_dry_run_covers_distinct_filters_and_sample_keeps_suite_and_threads(self):
+        JavaBuildFixture.setUp(self)
+        config = replace(self.config, workers=2)
+        config.dockerfile.write_text("FROM scratch\n", encoding="utf-8")
+        executor = DockerOciExecutor()
+        with patch.object(executor, "_run", side_effect=FakeDocker().run):
+            prepare_baseline(config, self.output, executor=executor)
+        root = self.output / config.project_id
+        write_json(root / "scopes.json", scopes_document(config.project_id, build_temporal_scopes(
+            config.repository_path, config.anchor_sha, config.production_roots, (), "java")))
+        native = SyntheticPitExecutor(config)
+        decision = json.loads(qualify_pit(config, self.output, executor=native).read_text())
+        self.assertEqual(len(decision["native_checks"]), 2)
+        self.assertEqual(decision["sample"]["source_paths"], ["src/main/java/a/Foo.java"])
+        self.assertEqual(decision["sample"]["absent_operators"], [])
+        self.assertFalse(decision["profile"]["qualified"])
+        self.assertFalse(any("full/mutation" in path.as_posix() for path in native.calls))
+        require_run_prerequisites(config, self.output, "development")
+        run_project(config, self.output, "development", executor=native)
+        report = build_report(config, self.output, "development")
+        self.assertEqual(report["independent_conditions"], ["full"])
+        self.assertEqual(report["conditions"][1]["canonical_window"], "full")
+        request = json.loads((root / "runs/full/development/rep-1/native/pit/request.json").read_text())
+        self.assertEqual(request["workers"], 2)
+        self.assertFalse(request["full_mutation_matrix"])
+        self.assertEqual(self.git.run("status", "--porcelain"), "")
+
+
+class OptimizedFlowTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.git, self.config = python_fixture(self.root)
+        self.output = self.root / "output"
+        self.project = self.output / self.config.project_id
+
+    def technical(self):
+        executor = DockerOciExecutor()
+        with patch.object(executor, "_run", side_effect=FakeDocker().run):
+            prepare_baseline(self.config, self.output, executor=executor)
+        write_json(self.project / "scopes.json", scopes_document(self.config.project_id, build_temporal_scopes(
+            self.config.repository_path, self.config.anchor_sha, self.config.production_roots, (), "python")))
+        native = SyntheticCosmicExecutor(self.config)
+        decision = qualify_cosmic_ray(self.config, self.output, executor=native)
+        return native, json.loads(decision.read_text(encoding="utf-8"))
+
+    def collectable(self):
+        reference = self.root / "screening.csv"
+        reference.write_text("url\nhttps://example.invalid/fixture\n", encoding="utf-8")
+        self.config = replace(self.config, screening_reference=reference,
+                              screening_record="https://example.invalid/fixture")
+        return self.technical()
+
+    def test_short_validation_enumerates_all_but_tests_one_per_available_operator(self):
+        native, decision = self.technical()
+        self.assertEqual(sum(decision["sample"]["enumerated_counts"].values()), 6 * len(self.config.profile.operators))
+        self.assertEqual(len(native.tested), len(self.config.profile.operators))
+        self.assertEqual(len(decision["native_checks"]), 1)
+        directory = self.project / decision["native_checks"][0]["native_evidence_directory"]
+        with self.assertRaises(CosmicRayBlockedError):
+            read_cosmic_dump(directory / "final-dump/stdout.log", "production/selected.py", completed=True)
+        require_run_prerequisites(self.config, self.output, "development")
+        with self.assertRaises(RunBlockedError):
+            require_run_prerequisites(self.config, self.output, "official")
+        self.assertFalse(decision["profile"]["qualified"])
+        self.assertEqual(self.git.run("status", "--porcelain"), "")
+
+    def test_final_summary_identifies_shared_measurements_without_duplicated_totals(self):
+        native, _ = self.collectable()
+        run_project(self.config, self.output, "official", executor=native)
+        generate_report(self.config, self.output, "official")
+        summary_path = self.project / "summary.json"
+        summary = json.loads(summary_path.read_text())
+        independent = [item for item in summary["windows"] if not item["shared_measurement"]]
+        self.assertEqual(len(independent), 2)
+        self.assertEqual(sum(item["repetition_count"] for item in independent), 2)
+        self.assertNotIn("execution", summary)
+        alias = summary["windows"][2]
+        self.assertTrue(alias["shared_measurement"])
+        self.assertEqual(alias["canonical_window"], "3")
+        self.assertEqual(alias["duration_seconds"], summary["windows"][1]["duration_seconds"])
+        original = summary_path.read_bytes()
+        reference = self.project / "runs/6/official/reference.json"
+        data = json.loads(reference.read_text())
+        write_json(reference, {**data, "canonical_window": "full"})
+        with self.assertRaises(ReportBlockedError):
+            generate_report(self.config, self.output, "official")
+        self.assertEqual(summary_path.read_bytes(), original)
+
+    def test_sample_tamper_and_stale_workers_block_before_collection(self):
+        _, decision = self.technical()
+        changed = copy.deepcopy(decision)
+        changed["sample"]["selected"].pop()
+        write_json(self.project / "qualification/decision.json", changed)
+        with self.assertRaises(RunBlockedError):
+            require_run_prerequisites(self.config, self.output, "development")
+        write_json(self.project / "qualification/decision.json", decision)
+        with self.assertRaises(ValueError):
+            require_run_prerequisites(replace(self.config, workers=2), self.output, "development")
+
+    def test_collection_acceptance_needs_complete_native_runs_and_shared_aliases_are_explicit(self):
+        native, _ = self.collectable()
+        audit = audit_candidate(self.config, self.output)
+        self.assertTrue(audit["collection_ready"])
+        self.assertFalse(audit["profile_qualified"])
+        self.assertFalse(audit["development_complete"])
+        native.tested.clear()
+        run_project(self.config, self.output, "official", executor=native)
+        self.assertEqual(len(native.tested), 9 * len(self.config.profile.operators))  # One execution of (6 + 3) opportunities per ID.
+        self.assertEqual(len(list(self.project.glob("runs/*/official/rep-*"))), 2)
+        report = build_report(self.config, self.output, "official")
+        self.assertEqual(report["independent_conditions"], ["3", "full"])
+        alias = report["conditions"][2]
+        self.assertTrue(alias["shared_measurement"])
+        self.assertEqual(alias["canonical_window"], "3")
+        self.assertEqual(alias["timing"], report["conditions"][1]["timing"])
+        audit = audit_candidate(self.config, self.output)
+        self.assertEqual(audit["reasons"], [])
+        self.assertTrue(audit["collection_complete"])
+        self.assertTrue(audit["profile_qualified"])
+        self.assertFalse(audit["development_complete"])
+        reference = self.project / "runs/6/official/reference.json"
+        data = json.loads(reference.read_text())
+        write_json(reference, {**data, "canonical_window": "full"})
+        with self.assertRaises(ReportBlockedError):
+            build_report(self.config, self.output, "official")
+        write_json(reference, data)
+        database = self.project / "runs/full/official/rep-1/native/cosmic/session-0001/final-dump/native/output/raw/session.sqlite"
+        with closing(sqlite3.connect(database)) as connection:
+            connection.execute("DELETE FROM work_results WHERE job_id='job-0-0'")
+            connection.commit()
+        self.assertFalse(audit_candidate(self.config, self.output)["profile_qualified"])
+
+    def test_native_timing_roundoff_is_accepted_but_larger_or_invalid_differences_block(self):
+        native, _ = self.collectable()
+        run_project(self.config, self.output, "official", executor=native)
+        prefix = self.project / "runs/full/official/rep-1"
+        for filename, field in (("timing.json", "native_sum_seconds"),
+                                ("result.json", "native_sum")):
+            path = prefix / filename
+            original = json.loads(path.read_text())
+            target = original if filename == "timing.json" else original["auxiliary_durations_seconds"]
+            expected = target[field]
+            for value, accepted in ((expected + 4.547473508864641e-13, True),
+                                    (expected + 5e-7, True),
+                                    (expected + 2e-6, False), (None, False),
+                                    (True, False), (float("nan"), False), (-1, False)):
+                with self.subTest(filename=filename, value=value):
+                    changed = copy.deepcopy(original)
+                    destination = changed if filename == "timing.json" else changed["auxiliary_durations_seconds"]
+                    destination[field] = value
+                    write_json(path, changed)
+                    audit = audit_candidate(self.config, self.output)
+                    self.assertEqual(audit["collection_complete"], accepted)
+                    self.assertEqual(audit["profile_qualified"], accepted)
+                    write_json(path, original)
+
+    def test_parallel_sessions_overlap_and_use_disjoint_native_directories(self):
+        self.config = replace(self.config, workers=2)
+        barrier = threading.Barrier(2)
+        calls = []
+        def execute(config, digest, session, directory, **kwargs):
+            calls.append(directory)
+            barrier.wait(timeout=5)
+            return {"source_path": session.source_path}
+        with patch("mutation_analysis.adapters.cosmic_ray.execution.execute_cosmic_session", side_effect=execute):
+            result = execute_cosmic_sessions(self.config, DIGEST,
+                ("production/selected.py", "production/support.py"),
+                ("production/selected.py", "production/support.py"), self.root / "native")
+        self.assertEqual(len(set(calls)), 2)
+        self.assertEqual([item["source_path"] for item in result], ["production/selected.py", "production/support.py"])
+
+    def test_parallel_failure_stops_scheduling_remaining_files(self):
+        config = replace(self.config, workers=2)
+        paths = tuple(f"production/file-{index}.py" for index in range(10))
+        barrier = threading.Barrier(2)
+        calls = []
+        def execute(config, digest, session, directory, **kwargs):
+            calls.append(session.source_path)
+            barrier.wait(timeout=5)
+            raise CosmicRayBlockedError("native execution failed")
+        with patch("mutation_analysis.adapters.cosmic_ray.execution.execute_cosmic_session", side_effect=execute), \
+                self.assertRaises(CosmicRayBlockedError):
+            execute_cosmic_sessions(config, DIGEST, paths, paths, self.root / "native")
+        self.assertEqual(len(calls), 2)
+
+    def test_unittest_failfast_stops_after_first_failure_but_baseline_runs_later_tests(self):
+        script = self.root / "test_failure.py"
+        script.write_text("import unittest\nclass Tests(unittest.TestCase):\n"
+                          " def test_a_failure(self): self.fail('expected')\n"
+                          " def test_b_later(self): print('LATER_TEST_EXECUTED')\n", encoding="utf-8")
+        argv = (sys.executable, "-m", "unittest", "test_failure", "-v")
+        config = replace(self.config, baseline_argv=argv)
+        baseline = subprocess.run(config.baseline_argv, cwd=self.root, capture_output=True, text=True, timeout=10)
+        mutant = subprocess.run(config.mutation_argv, cwd=self.root, capture_output=True, text=True, timeout=10)
+        self.assertEqual(baseline.returncode, 1)
+        self.assertEqual(mutant.returncode, 1)
+        self.assertIn("LATER_TEST_EXECUTED", baseline.stdout)
+        self.assertNotIn("LATER_TEST_EXECUTED", mutant.stdout)
+        self.assertIn("Ran 1 test", mutant.stderr)
+        pytest = replace(config, baseline_argv=("python", "-m", "pytest", "-q", "--", "tests"))
+        self.assertEqual(pytest.mutation_argv, ("python", "-m", "pytest", "-q", "-x", "--", "tests"))
+
+    def test_git_batch_keeps_binary_blob_boundaries_and_deduplicates_objects(self):
+        git = _GitRepository(self.git.repository)
+        entries = git.tree_entries(self.config.anchor_sha)
+        identities = [entry.object_sha for entry in entries]
+        with patch.object(git, "_run", wraps=git._run) as run:
+            blobs = git.blob_bytes(identities + identities)
+        self.assertEqual(run.call_count, 1)
+        for entry in entries:
+            self.assertEqual(blobs[entry.object_sha], git.file_bytes(self.config.anchor_sha, entry.path))

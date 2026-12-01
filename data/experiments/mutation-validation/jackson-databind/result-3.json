@@ -1,0 +1,35 @@
+{
+  "anchor_sha": "33550e923d62975fb500a0720c3396f1a1c516f1",
+  "auxiliary_durations_seconds": {
+    "catalog": 0.0,
+    "dump": 0.0,
+    "native_audit": 5.498963809,
+    "native_sum": 3371.09220365,
+    "normalization": 0.70084549,
+    "wall": 3385.842045267
+  },
+  "counts": {
+    "error": 5,
+    "generated": 12543,
+    "invalid": 0,
+    "killed": 9721,
+    "survived": 1231,
+    "timeout": 7,
+    "uncovered": 1579
+  },
+  "duration_seconds": 3385.842045267,
+  "equivalent_mutants": null,
+  "input_path": "runs/3/official/rep-1/input.json",
+  "mode": "official",
+  "mutants_path": "runs/3/official/rep-1/mutants.jsonl",
+  "native_evidence_directory": "runs/3/official/rep-1/native",
+  "official_comparable": true,
+  "project_id": "jackson-databind",
+  "raw_score": 0.7757561248104701,
+  "reason": null,
+  "repetition": 1,
+  "state": "complete",
+  "status_limitations": [],
+  "tool_version": "1.24.0",
+  "window": "3"
+}

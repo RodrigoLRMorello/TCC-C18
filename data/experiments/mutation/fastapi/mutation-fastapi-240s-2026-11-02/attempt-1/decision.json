@@ -1,0 +1,90 @@
+{
+  "automatic_decision": {
+    "anchor_sha": "45cb2252c737906f37544f5ba6bee0295fb81468",
+    "controller_sha256": "8c2c7720dbf709136a81f8e5445159cfc923afe9793d069b075e46c6886f37e5",
+    "decision": "accepted",
+    "evidence": {
+      "decisions/collection.json": "4520e8ebc5be98f23c889c7245f3655caa3ece10f9fd0b491f9b846e3a4f653e",
+      "report.json": "f625f6cdea6049c4c7975267937c47baf72da70ea4d57cc2bf6c5b7ee46f6fc6",
+      "runs/12/official/rep-1/input.json": "85e8e5dce3f19ee080f192913545792de0de5f14b8808d94b6f3999999f176c9",
+      "runs/12/official/rep-1/mutants.jsonl": "c06bfb740a067fe73b56992b56b9054b4f176cf396b9462b2e77b4ec205b6dde",
+      "runs/12/official/rep-1/result.json": "e2389c28d9157dadcd715252367e6d4a3bbb417553b4ab146d8fe9404f3557d6",
+      "runs/3/official/rep-1/input.json": "57c285174694e4d78c920c80bf8ff6f6d64dde8d57dec8c6e2706b14ecb6b035",
+      "runs/3/official/rep-1/mutants.jsonl": "ad9f0048bd869ec68e7d25bfdbc84fd962dd2a1a15de24408d7422decb6e2deb",
+      "runs/3/official/rep-1/result.json": "3294f4ceae2a15707527c315322e2a8101fb435f974378edca8b67fbe7594f26",
+      "runs/6/official/rep-1/input.json": "51f2c1c02526657a7d9e93fe8d8e9e4b37f13311831cba4d35ceaec10c4b22eb",
+      "runs/6/official/rep-1/mutants.jsonl": "87991cf6da057dec4657ea39f43d4ac9c8e3f39e355d3be98b0ca4b708e6203d",
+      "runs/6/official/rep-1/result.json": "6749ffe2e69b40450c3057353dfa5d6a797095fb3d3e606645a015927105b970",
+      "runs/9/official/rep-1/input.json": "5a9b3918b7bb314cc5e1bc8230190818b6f4889151a8d59c4e30a10b4f0999a8",
+      "runs/9/official/rep-1/mutants.jsonl": "eaf070e434a59331c3926672d9f86749912b5f6fdb783204c4efb23d1515230e",
+      "runs/9/official/rep-1/result.json": "41e771748acb7033174d34a14395299a1aecc7e4bc9d382098abe2b357ef7587",
+      "runs/full/official/rep-1/input.json": "67fae83b74d0c4dc9ebec8f5881cf76c85a2c28c766e4d48ca7aa49a5525d203",
+      "runs/full/official/rep-1/mutants.jsonl": "7d715bbdab6104f7db54a74f9e610e44062267e29cb50220235546e19e39e44b",
+      "runs/full/official/rep-1/result.json": "38bbeb7fab7f1b1b03330a0ae4b4eede598099bc4f3e867a04dfd7b82e3778af"
+    },
+    "phase": "acceptance",
+    "project_id": "fastapi",
+    "reasons": [],
+    "repetition_count": 1,
+    "schema_version": 1,
+    "warnings": []
+  },
+  "kind": "official",
+  "limitations": [
+    "Integrity and native audit do not grant scientific acceptance.",
+    "A new execution requires a fresh output and authorization."
+  ],
+  "native_audit": {
+    "collection_complete": true,
+    "collection_decision": {
+      "anchor_sha": "45cb2252c737906f37544f5ba6bee0295fb81468",
+      "controller_sha256": "8c2c7720dbf709136a81f8e5445159cfc923afe9793d069b075e46c6886f37e5",
+      "decision": "ready-for-collection",
+      "evidence": {
+        "baseline/receipt.json": "b6f0fdf2b8960ffc4a9f6bf2168242a201ed1f55b099976c4200f5659c0db1a9",
+        "baseline/verification/receipt.json": "141f8d1aed6a7b4fd3ccfa87b7c8e24e9dd351d71a1e4253a382fa828e71d4da",
+        "image-build/receipt.json": "69e7840675381c413d1db024d9523b6ca1d02577c039fa26f42f46f56a286b65",
+        "project.lock.json": "9c240afdedf2ca60e7263ee67afb51a2c9c25f9527c370605af6aba156684b60",
+        "qualification/decision.json": "5b1abd123ec260c67a126906776ee12312beba57f163e6fb8386f29eeb85a53a",
+        "qualification/profile.json": "41c0827b3540760d6e2fb7f720ca8700772ef968a160bae85f076844c934f378",
+        "scopes.json": "8ddfaae12b508bcae0f560a437e448458ffe100a2575de45088681650319524d"
+      },
+      "phase": "collection",
+      "project_id": "fastapi",
+      "reasons": [],
+      "repetition_count": 1,
+      "schema_version": 1,
+      "screening_record": "https://github.com/FastAPI/FastAPI",
+      "screening_rows_sha256": "b2b85ccee39b36e911dfcdf59bf781d5185de7224b2c69ae267582353ea48dd1",
+      "screening_sha256": "3376888dc59bd4aa372f291db8eafdb8ac45b2981be445154a4ea65363dce6fb"
+    },
+    "collection_ready": true,
+    "collection_started": true,
+    "development_complete": false,
+    "development_paths": [],
+    "flow_contract": "mutation-flow",
+    "native_checks_complete": true,
+    "official_paths": [
+      "runs/full/official/rep-1/input.json",
+      "runs/full/official/rep-1/result.json",
+      "runs/full/official/rep-1/mutants.jsonl",
+      "runs/3/official/rep-1/input.json",
+      "runs/3/official/rep-1/result.json",
+      "runs/3/official/rep-1/mutants.jsonl",
+      "runs/6/official/rep-1/input.json",
+      "runs/6/official/rep-1/result.json",
+      "runs/6/official/rep-1/mutants.jsonl",
+      "runs/9/official/rep-1/input.json",
+      "runs/9/official/rep-1/result.json",
+      "runs/9/official/rep-1/mutants.jsonl",
+      "runs/12/official/rep-1/input.json",
+      "runs/12/official/rep-1/result.json",
+      "runs/12/official/rep-1/mutants.jsonl"
+    ],
+    "profile_qualified": true,
+    "reasons": []
+  },
+  "repetition_count": 1,
+  "schema_version": 3,
+  "scientific_acceptance": "accepted"
+}

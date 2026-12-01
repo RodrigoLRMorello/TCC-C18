@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "batch_id": "mutation-campaign-first-batch-2026-10-31",
+  "region": "us-east-2",
+  "destination": "s3://tcc-c18-mutation-150444860789-us-east-2/mutation",
+  "control_destination": "s3://tcc-c18-mutation-150444860789-us-east-2/mutation-control",
+  "minimum_free_gib": 5,
+  "workers": [
+    {
+      "id": "worker-1",
+      "instance_id": "i-00000000000000001",
+      "ssh_key": "operator-key.pem"
+    },
+    {
+      "id": "worker-2",
+      "instance_id": "i-00000000000000002",
+      "ssh_key": "operator-key.pem"
+    }
+  ],
+  "tasks": [
+    {
+      "project_id": "commons-csv",
+      "attempt_id": "attempt-1",
+      "config": "../commons-csv.json",
+      "repository_url": "https://github.com/apache/commons-csv.git"
+    },
+    {
+      "project_id": "jinja",
+      "attempt_id": "attempt-1",
+      "config": "../jinja.json",
+      "repository_url": "https://github.com/pallets/jinja.git"
+    },
+    {
+      "project_id": "commons-codec",
+      "attempt_id": "attempt-1",
+      "config": "../commons-codec.json",
+      "repository_url": "https://github.com/apache/commons-codec.git"
+    },
+    {
+      "project_id": "werkzeug",
+      "attempt_id": "attempt-1",
+      "config": "../werkzeug.json",
+      "repository_url": "https://github.com/pallets/werkzeug.git"
+    },
+    {
+      "project_id": "commons-text",
+      "attempt_id": "attempt-1",
+      "config": "../commons-text.json",
+      "repository_url": "https://github.com/apache/commons-text.git"
+    },
+    {
+      "project_id": "fastapi",
+      "attempt_id": "attempt-1",
+      "config": "../fastapi.json",
+      "repository_url": "https://github.com/FastAPI/FastAPI.git"
+    }
+  ]
+}

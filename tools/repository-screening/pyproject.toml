@@ -11,7 +11,6 @@ requires-python = ">=3.10"
 [project.scripts]
 validate-repositories = "repository_validation.validate_repositories:main"
 validate-repository-tests = "repository_validation.validate_repository_tests:main"
-generate-dashboard-data = "repository_validation.generate_dashboard_data:main"
 
 [tool.setuptools]
 packages = ["repository_validation"]

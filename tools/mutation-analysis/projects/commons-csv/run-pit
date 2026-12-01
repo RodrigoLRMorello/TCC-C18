@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+cp /opt/mutation/pit-pom.xml .mutation-pom.xml
+exec mvn -f .mutation-pom.xml "$@"

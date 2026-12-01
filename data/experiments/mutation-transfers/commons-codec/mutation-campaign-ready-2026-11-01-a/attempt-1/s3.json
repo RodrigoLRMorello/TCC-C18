@@ -1,0 +1,12 @@
+{
+  "attempt_id": "attempt-1",
+  "batch_id": "mutation-campaign-ready-2026-11-01-a",
+  "file_count": 7,
+  "manifest_sha256": "b10cb3563dfebb12fdf1d08c20a82f2e40e483fd13ac47589c070b3bbf830c65",
+  "package_bytes": 350451447,
+  "package_uri": "s3://tcc-c18-mutation-150444860789-us-east-2/mutation/mutation-campaign-ready-2026-11-01-a/commons-codec/attempt-1/packages/b10cb3563dfebb12fdf1d08c20a82f2e40e483fd13ac47589c070b3bbf830c65",
+  "project_id": "commons-codec",
+  "schema_version": 1,
+  "state": "verified",
+  "verification": "sha256-readback"
+}

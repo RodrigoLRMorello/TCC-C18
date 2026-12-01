@@ -1,6 +1,6 @@
 # Research Data
 
-This directory separates pipeline inputs from generated screening results.
+This directory separates screening inputs and results from immutable experiment packages.
 
 ## Input
 
@@ -18,4 +18,16 @@ Both input files are intentionally preserved because benchmark entries may diffe
 - `processed/repository-test-validation-results.csv`: metadata enriched with test framework and test-suite evidence.
 
 Generated files retain their existing contents. Regenerate them only through the commands documented in [`../tools/repository-screening/README.md`](../tools/repository-screening/README.md).
+
+## Experiment packages
+
+`experiments/mutation/` is the separate collection for compact, immutable
+mutation research packages, organized by project, batch and attempt. Its local
+importer verifies packages and generates the catalog. See the
+[collection guide](experiments/mutation/README.md).
+
+`experiments/mutation-transfers/` stores separate S3 receipts.
+The [mutation validation index](experiments/mutation-validation/README.md)
+links to each project's latest documented run, essential receipts, and the
+location of archived evidence. Scientific results live in the mutation collection.
 

@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "batch_id": "mutation-campaign-2026-10-31",
+  "region": "us-east-2",
+  "destination": "s3://tcc-c18-mutation-150444860789-us-east-2/mutation",
+  "control_destination": "s3://tcc-c18-mutation-150444860789-us-east-2/mutation-control",
+  "minimum_free_gib": 5,
+  "workers": [
+    {
+      "id": "worker-1",
+      "instance_id": "i-00000000000000001",
+      "ssh_key": "operator-key.pem"
+    },
+    {
+      "id": "worker-2",
+      "instance_id": "i-00000000000000002",
+      "ssh_key": "operator-key.pem"
+    }
+  ],
+  "tasks": [
+    {
+      "project_id": "jfreechart",
+      "attempt_id": "attempt-1",
+      "config": "../jfreechart.json",
+      "repository_url": "https://github.com/jfree/jfreechart.git"
+    },
+    {
+      "project_id": "closure-compiler",
+      "attempt_id": "attempt-1",
+      "config": "../closure-compiler.json",
+      "repository_url": "https://github.com/google/closure-compiler.git"
+    },
+    {
+      "project_id": "commons-codec",
+      "attempt_id": "attempt-1",
+      "config": "../commons-codec.json",
+      "repository_url": "https://github.com/apache/commons-codec.git"
+    },
+    {
+      "project_id": "commons-collections",
+      "attempt_id": "attempt-1",
+      "config": "../commons-collections.json",
+      "repository_url": "https://github.com/apache/commons-collections.git"
+    },
+    {
+      "project_id": "commons-compress",
+      "attempt_id": "attempt-1",
+      "config": "../commons-compress.json",
+      "repository_url": "https://github.com/apache/commons-compress.git"
+    },
+    {
+      "project_id": "commons-csv",
+      "attempt_id": "attempt-1",
+      "config": "../commons-csv.json",
+      "repository_url": "https://github.com/apache/commons-csv.git"
+    },
+    {
+      "project_id": "gson",
+      "attempt_id": "attempt-1",
+      "config": "../gson.json",
+      "repository_url": "https://github.com/google/gson.git"
+    },
+    {
+      "project_id": "jackson-core",
+      "attempt_id": "attempt-1",
+      "config": "../jackson-core.json",
+      "repository_url": "https://github.com/FasterXML/jackson-core.git"
+    },
+    {
+      "project_id": "jackson-databind",
+      "attempt_id": "attempt-1",
+      "config": "../jackson-databind.json",
+      "repository_url": "https://github.com/FasterXML/jackson-databind.git"
+    },
+    {
+      "project_id": "jackson-dataformat-xml",
+      "attempt_id": "attempt-1",
+      "config": "../jackson-dataformat-xml.json",
+      "repository_url": "https://github.com/FasterXML/jackson-dataformat-xml.git"
+    },
+    {
+      "project_id": "jsoup",
+      "attempt_id": "attempt-1",
+      "config": "../jsoup.json",
+      "repository_url": "https://github.com/jhy/jsoup.git"
+    },
+    {
+      "project_id": "commons-lang",
+      "attempt_id": "attempt-1",
+      "config": "../commons-lang.json",
+      "repository_url": "https://github.com/apache/commons-lang.git"
+    },
+    {
+      "project_id": "commons-math",
+      "attempt_id": "attempt-1",
+      "config": "../commons-math.json",
+      "repository_url": "https://github.com/apache/commons-math.git"
+    },
+    {
+      "project_id": "mockito",
+      "attempt_id": "attempt-1",
+      "config": "../mockito.json",
+      "repository_url": "https://github.com/mockito/mockito.git"
+    },
+    {
+      "project_id": "ansible",
+      "attempt_id": "attempt-1",
+      "config": "../ansible.json",
+      "repository_url": "https://github.com/ansible/ansible.git"
+    },
+    {
+      "project_id": "fastapi",
+      "attempt_id": "attempt-1",
+      "config": "../fastapi.json",
+      "repository_url": "https://github.com/FastAPI/FastAPI.git"
+    },
+    {
+      "project_id": "keras",
+      "attempt_id": "attempt-1",
+      "config": "../keras.json",
+      "repository_url": "https://github.com/keras-team/keras.git"
+    },
+    {
+      "project_id": "luigi",
+      "attempt_id": "attempt-1",
+      "config": "../luigi.json",
+      "repository_url": "https://github.com/spotify/luigi.git"
+    },
+    {
+      "project_id": "matplotlib",
+      "attempt_id": "attempt-1",
+      "config": "../matplotlib.json",
+      "repository_url": "https://github.com/matplotlib/matplotlib.git"
+    },
+    {
+      "project_id": "pandas",
+      "attempt_id": "attempt-1",
+      "config": "../pandas.json",
+      "repository_url": "https://github.com/pandas-dev/pandas.git"
+    },
+    {
+      "project_id": "sanic",
+      "attempt_id": "attempt-1",
+      "config": "../sanic.json",
+      "repository_url": "https://github.com/sanic-org/sanic.git"
+    },
+    {
+      "project_id": "scrapy",
+      "attempt_id": "attempt-1",
+      "config": "../scrapy.json",
+      "repository_url": "https://github.com/scrapy/scrapy.git"
+    },
+    {
+      "project_id": "spacy",
+      "attempt_id": "attempt-1",
+      "config": "../spacy.json",
+      "repository_url": "https://github.com/explosion/spaCy.git"
+    },
+    {
+      "project_id": "thefuck",
+      "attempt_id": "attempt-1",
+      "config": "../thefuck.json",
+      "repository_url": "https://github.com/nvbn/thefuck.git"
+    },
+    {
+      "project_id": "tornado",
+      "attempt_id": "attempt-1",
+      "config": "../tornado.json",
+      "repository_url": "https://github.com/tornadoweb/tornado.git"
+    },
+    {
+      "project_id": "guava",
+      "attempt_id": "attempt-1",
+      "config": "../guava.json",
+      "repository_url": "https://github.com/google/guava.git"
+    },
+    {
+      "project_id": "junit5",
+      "attempt_id": "attempt-1",
+      "config": "../junit5.json",
+      "repository_url": "https://github.com/junit-team/junit5.git"
+    },
+    {
+      "project_id": "spring-framework",
+      "attempt_id": "attempt-1",
+      "config": "../spring-framework.json",
+      "repository_url": "https://github.com/spring-projects/spring-framework.git"
+    },
+    {
+      "project_id": "spring-boot",
+      "attempt_id": "attempt-1",
+      "config": "../spring-boot.json",
+      "repository_url": "https://github.com/spring-projects/spring-boot.git"
+    },
+    {
+      "project_id": "maven",
+      "attempt_id": "attempt-1",
+      "config": "../maven.json",
+      "repository_url": "https://github.com/apache/maven.git"
+    },
+    {
+      "project_id": "commons-text",
+      "attempt_id": "attempt-1",
+      "config": "../commons-text.json",
+      "repository_url": "https://github.com/apache/commons-text.git"
+    },
+    {
+      "project_id": "jinja",
+      "attempt_id": "attempt-1",
+      "config": "../jinja.json",
+      "repository_url": "https://github.com/pallets/jinja.git"
+    },
+    {
+      "project_id": "werkzeug",
+      "attempt_id": "attempt-1",
+      "config": "../werkzeug.json",
+      "repository_url": "https://github.com/pallets/werkzeug.git"
+    },
+    {
+      "project_id": "pytest",
+      "attempt_id": "attempt-1",
+      "config": "../pytest.json",
+      "repository_url": "https://github.com/pytest-dev/pytest.git"
+    },
+    {
+      "project_id": "httpx",
+      "attempt_id": "attempt-1",
+      "config": "../httpx.json",
+      "repository_url": "https://github.com/encode/httpx.git"
+    },
+    {
+      "project_id": "spring-security",
+      "attempt_id": "attempt-1",
+      "config": "../spring-security.json",
+      "repository_url": "https://github.com/spring-projects/spring-security.git"
+    },
+    {
+      "project_id": "spring-batch",
+      "attempt_id": "attempt-1",
+      "config": "../spring-batch.json",
+      "repository_url": "https://github.com/spring-projects/spring-batch.git"
+    },
+    {
+      "project_id": "spring-session",
+      "attempt_id": "attempt-1",
+      "config": "../spring-session.json",
+      "repository_url": "https://github.com/spring-projects/spring-session.git"
+    },
+    {
+      "project_id": "commons-configuration",
+      "attempt_id": "attempt-1",
+      "config": "../commons-configuration.json",
+      "repository_url": "https://github.com/apache/commons-configuration.git"
+    },
+    {
+      "project_id": "aiohttp",
+      "attempt_id": "attempt-1",
+      "config": "../aiohttp.json",
+      "repository_url": "https://github.com/aio-libs/aiohttp.git"
+    },
+    {
+      "project_id": "django",
+      "attempt_id": "attempt-1",
+      "config": "../django.json",
+      "repository_url": "https://github.com/django/django.git"
+    },
+    {
+      "project_id": "celery",
+      "attempt_id": "attempt-1",
+      "config": "../celery.json",
+      "repository_url": "https://github.com/celery/celery.git"
+    },
+    {
+      "project_id": "sqlalchemy",
+      "attempt_id": "attempt-1",
+      "config": "../sqlalchemy.json",
+      "repository_url": "https://github.com/sqlalchemy/sqlalchemy.git"
+    },
+    {
+      "project_id": "pydantic",
+      "attempt_id": "attempt-1",
+      "config": "../pydantic.json",
+      "repository_url": "https://github.com/pydantic/pydantic.git"
+    }
+  ]
+}

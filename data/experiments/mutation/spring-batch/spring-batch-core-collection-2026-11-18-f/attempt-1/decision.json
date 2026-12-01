@@ -1,0 +1,166 @@
+{
+  "automatic_decision": {
+    "anchor_sha": "cc3b9f54852ee5261074076ecf3b47e7a106b1bd",
+    "controller_sha256": "a47ada5117473ced0b2ad66fbb2cd4d9e2ee419b2e983607b186b7d6cfff2134",
+    "decision": "accepted",
+    "evidence": {
+      "decisions/collection.json": "355be520f94d561db762e4c6abf3f3e35d1830cc30c02feac9f54fc70184fcc7",
+      "report.json": "866e1edea81b6914e5ba28dfc4b7e7a01595f12205db6149f53ea67eaf8a8a18",
+      "runs/12/official/rep-1/input.json": "8a457fa47fa54790e115c0dc9d63fd9a32cedfa6b23d694f55f95b9cc9612f6b",
+      "runs/12/official/rep-1/mutants.jsonl": "06ae0b4b59df3fddefa25842e669017ea4439e41d2941a2f3bd4a355b3d5ae1a",
+      "runs/12/official/rep-1/result.json": "8a9d8df9fe1ef74ccdecf105f6a12537d266d3b3fd741d021edce9eb92a66429",
+      "runs/3/official/rep-1/input.json": "2317622e5980dd48a4c6e99d31663d704d3ef98e3bd0a30f751a3c1d27dac589",
+      "runs/3/official/rep-1/mutants.jsonl": "cfa130359f800108556231e263386a27e3c61f897263899b32808f2184a3b58c",
+      "runs/3/official/rep-1/result.json": "4deb6be9f5b94f2dbe556e7012c55a17fce04a6f8b58c0ccb180ad94be8c07d7",
+      "runs/6/official/rep-1/input.json": "6071353c765e1f93badf4b700cf923c6e329add1200bdbc058106986bd5b02d7",
+      "runs/6/official/rep-1/mutants.jsonl": "2e20c836200347c470283396413264fa5a8026d8332b667f8736ce1b9cf9668d",
+      "runs/6/official/rep-1/result.json": "15b056acdb75b0f9c99b9ae87849f275dff5fcc591cd0a61d2ad0ddca1b1bb37",
+      "runs/9/official/rep-1/input.json": "b9b19b60bd40b2b53ce3c221ec8427b49490359690c31ac51cf16ebf29783fa3",
+      "runs/9/official/rep-1/mutants.jsonl": "493586c0ea46b718d82ba9ec1cc644f25430e1f96a5b8baaa61da3a42dddc38d",
+      "runs/9/official/rep-1/result.json": "103d5a9bbb3d83fc7840047cd9b484e87a79885a4ff43f3c0f6b784656db141c",
+      "runs/full/official/rep-1/input.json": "9df42136c2845242614ccfd22e34abf038734a1aafc72f3d69014a4042242c45",
+      "runs/full/official/rep-1/mutants.jsonl": "01a54ad66843b39c4125b24609d4275babb6a7f3282cf6926278e53b23028f16",
+      "runs/full/official/rep-1/result.json": "f60904c7839240147e01114075136ed07ffd63a41c88f1447b98b2f2856eb270"
+    },
+    "phase": "acceptance",
+    "project_id": "spring-batch",
+    "reasons": [],
+    "repetition_count": 1,
+    "schema_version": 1,
+    "warnings": [
+      {
+        "count": 67,
+        "kind": "timeout",
+        "window": "full"
+      },
+      {
+        "count": 1,
+        "kind": "error",
+        "window": "full"
+      },
+      {
+        "count": 1557,
+        "kind": "uncovered",
+        "window": "full"
+      },
+      {
+        "count": 34,
+        "kind": "timeout",
+        "window": "3"
+      },
+      {
+        "count": 1,
+        "kind": "error",
+        "window": "3"
+      },
+      {
+        "count": 954,
+        "kind": "uncovered",
+        "window": "3"
+      },
+      {
+        "count": 33,
+        "kind": "timeout",
+        "window": "6"
+      },
+      {
+        "count": 1,
+        "kind": "error",
+        "window": "6"
+      },
+      {
+        "count": 962,
+        "kind": "uncovered",
+        "window": "6"
+      },
+      {
+        "count": 32,
+        "kind": "timeout",
+        "window": "9"
+      },
+      {
+        "count": 2,
+        "kind": "error",
+        "window": "9"
+      },
+      {
+        "count": 1036,
+        "kind": "uncovered",
+        "window": "9"
+      },
+      {
+        "count": 42,
+        "kind": "timeout",
+        "window": "12"
+      },
+      {
+        "count": 1,
+        "kind": "error",
+        "window": "12"
+      },
+      {
+        "count": 1133,
+        "kind": "uncovered",
+        "window": "12"
+      }
+    ]
+  },
+  "kind": "official",
+  "limitations": [
+    "Integrity and native audit do not grant scientific acceptance.",
+    "A new execution requires a fresh output and authorization."
+  ],
+  "native_audit": {
+    "collection_complete": true,
+    "collection_decision": {
+      "anchor_sha": "cc3b9f54852ee5261074076ecf3b47e7a106b1bd",
+      "controller_sha256": "a47ada5117473ced0b2ad66fbb2cd4d9e2ee419b2e983607b186b7d6cfff2134",
+      "decision": "ready-for-collection",
+      "evidence": {
+        "baseline/receipt.json": "217935edffea40c19b3d317a80219e2f3835e18b8e29480b83eb7914ee23ff17",
+        "baseline/verification/receipt.json": "921a7a32ad25ea380b4315eaf5662c602e3b712205c5657e9c95d7ce6c734b68",
+        "image-build/receipt.json": "9a2688624b10169105cbc123082692ae13291e73798048d0e65e979046f256b2",
+        "project.lock.json": "45f35aaf03503e175d44b1cb978a67f91f606d11beb3fb17fdaa0b6f1c216306",
+        "qualification/decision.json": "ffcd96b94e50216fa971064da4c0deffa3f7b1c8a7cb8f17ec48a7d3e3f07728",
+        "qualification/profile.json": "c252a3cbfa879a5d97ab144431c06dd7afdbc244407e601797e72d04225cacc3",
+        "scopes.json": "f33cc0c91621e2487a0100bd5d81752fc23929a0bc7899bc9fc1b525b16bbaa5"
+      },
+      "phase": "collection",
+      "project_id": "spring-batch",
+      "reasons": [],
+      "repetition_count": 1,
+      "schema_version": 1,
+      "screening_record": "https://github.com/spring-projects/spring-batch",
+      "screening_rows_sha256": "d3045f2efac8d0fee30b06f85354577a11c83e2dbe451f6fb14e93d177e53df0",
+      "screening_sha256": "3376888dc59bd4aa372f291db8eafdb8ac45b2981be445154a4ea65363dce6fb"
+    },
+    "collection_ready": true,
+    "collection_started": true,
+    "development_complete": false,
+    "development_paths": [],
+    "flow_contract": "mutation-flow",
+    "native_checks_complete": true,
+    "official_paths": [
+      "runs/full/official/rep-1/input.json",
+      "runs/full/official/rep-1/result.json",
+      "runs/full/official/rep-1/mutants.jsonl",
+      "runs/3/official/rep-1/input.json",
+      "runs/3/official/rep-1/result.json",
+      "runs/3/official/rep-1/mutants.jsonl",
+      "runs/6/official/rep-1/input.json",
+      "runs/6/official/rep-1/result.json",
+      "runs/6/official/rep-1/mutants.jsonl",
+      "runs/9/official/rep-1/input.json",
+      "runs/9/official/rep-1/result.json",
+      "runs/9/official/rep-1/mutants.jsonl",
+      "runs/12/official/rep-1/input.json",
+      "runs/12/official/rep-1/result.json",
+      "runs/12/official/rep-1/mutants.jsonl"
+    ],
+    "profile_qualified": true,
+    "reasons": []
+  },
+  "repetition_count": 1,
+  "schema_version": 3,
+  "scientific_acceptance": "accepted"
+}

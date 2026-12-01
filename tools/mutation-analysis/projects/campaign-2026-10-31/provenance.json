@@ -1,0 +1,9 @@
+{
+  "screening_file": "data/processed/repository-test-validation-results.csv",
+  "screening_sha256": "3376888dc59bd4aa372f291db8eafdb8ac45b2981be445154a4ea65363dce6fb",
+  "cutoff_utc": "2026-10-31T19:41:33+00:00",
+  "approved_count": 44,
+  "java": 24,
+  "python": 20,
+  "project_id_rule": "lowercase repository basename, underscores replaced with hyphens; unique in this corpus"
+}

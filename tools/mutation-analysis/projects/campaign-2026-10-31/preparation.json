@@ -1,0 +1,1222 @@
+{
+  "cutoff_utc": "2026-10-31T19:41:33+00:00",
+  "project_count": 44,
+  "scope": "Static preparation from commit-pinned metadata; not runtime qualification",
+  "groups": {
+    "maven-single-module": 12,
+    "bazel-adaptation-needed": 1,
+    "maven-multimodule": 5,
+    "gradle": 6,
+    "python-standard-build": 14,
+    "python-native-build": 6
+  },
+  "states": {
+    "recipe-to-prepare": 41,
+    "adapter-work-needed": 1,
+    "pilot-recipe-needs-anchor-update": 1,
+    "pilot-recipe-at-selected-anchor": 1
+  },
+  "interpretation": [
+    "Compiler source/target properties are bytecode hints, not a verified build-JDK requirement.",
+    "Gradle module and suite coverage must be confirmed; no module is silently omitted.",
+    "Python dependency groups and install extras differ; native compilation may be optional.",
+    "Bazel is not supported by the current Java adapter; no project was excluded or converted.",
+    "Screening test counts are historical static counts, not counts at the selected anchor or runtime forecasts."
+  ],
+  "projects": [
+    {
+      "project_id": "jfreechart",
+      "preparation_group": "maven-single-module",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "modules": [],
+        "conditional_modules": [],
+        "java_property_hints": {}
+      },
+      "notes": [],
+      "inspection_paths": [
+        "pom.xml",
+        ".github/workflows/maven.yml"
+      ]
+    },
+    {
+      "project_id": "closure-compiler",
+      "preparation_group": "bazel-adaptation-needed",
+      "preparation_state": "adapter-work-needed",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {},
+      "notes": [],
+      "inspection_paths": [
+        "BUILD.bazel",
+        "MODULE.bazel",
+        ".github/workflows/run_tests.yaml",
+        ".github/workflows/release.yaml"
+      ]
+    },
+    {
+      "project_id": "commons-codec",
+      "preparation_group": "maven-single-module",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "modules": [],
+        "conditional_modules": [],
+        "java_property_hints": {
+          "maven.compiler.source": "1.8",
+          "maven.compiler.target": "1.8"
+        }
+      },
+      "notes": [],
+      "inspection_paths": [
+        "pom.xml",
+        ".github/workflows/maven.yml",
+        ".github/workflows/codeql-analysis.yml"
+      ]
+    },
+    {
+      "project_id": "commons-collections",
+      "preparation_group": "maven-single-module",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "modules": [],
+        "conditional_modules": [],
+        "java_property_hints": {
+          "maven.compiler.source": "1.8",
+          "maven.compiler.target": "1.8"
+        }
+      },
+      "notes": [],
+      "inspection_paths": [
+        "pom.xml",
+        ".github/workflows/maven.yml",
+        ".github/workflows/codeql-analysis.yml"
+      ]
+    },
+    {
+      "project_id": "commons-compress",
+      "preparation_group": "maven-single-module",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "modules": [],
+        "conditional_modules": [],
+        "java_property_hints": {
+          "maven.compiler.source": "1.8",
+          "maven.compiler.target": "1.8"
+        }
+      },
+      "notes": [],
+      "inspection_paths": [
+        "pom.xml",
+        ".github/workflows/maven.yml",
+        ".github/workflows/codeql-analysis.yml"
+      ]
+    },
+    {
+      "project_id": "commons-csv",
+      "preparation_group": "maven-single-module",
+      "preparation_state": "pilot-recipe-needs-anchor-update",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "modules": [],
+        "conditional_modules": [],
+        "java_property_hints": {
+          "maven.compiler.source": "1.8",
+          "maven.compiler.target": "1.8"
+        }
+      },
+      "notes": [],
+      "inspection_paths": [
+        "pom.xml",
+        ".github/workflows/maven.yml",
+        ".github/workflows/codeql-analysis.yml"
+      ]
+    },
+    {
+      "project_id": "gson",
+      "preparation_group": "maven-multimodule",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "modules": [
+          "gson",
+          "test-jpms",
+          "test-graal-native-image",
+          "test-shrinker",
+          "extras",
+          "metrics",
+          "proto"
+        ],
+        "conditional_modules": [],
+        "java_property_hints": {
+          "maven.compiler.release": "8",
+          "maven.compiler.testRelease": "11"
+        }
+      },
+      "notes": [],
+      "inspection_paths": [
+        "pom.xml",
+        ".github/workflows/build.yml",
+        ".github/workflows/cifuzz.yml"
+      ]
+    },
+    {
+      "project_id": "jackson-core",
+      "preparation_group": "maven-single-module",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "modules": [],
+        "conditional_modules": [],
+        "java_property_hints": {
+          "javac.src.version": "17",
+          "javac.target.version": "17"
+        }
+      },
+      "notes": [],
+      "inspection_paths": [
+        "pom.xml",
+        ".github/workflows/cifuzz.yml",
+        ".github/workflows/trigger_dep_builds_v2.yml"
+      ]
+    },
+    {
+      "project_id": "jackson-databind",
+      "preparation_group": "maven-single-module",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "modules": [],
+        "conditional_modules": [],
+        "java_property_hints": {
+          "javac.src.version": "17",
+          "javac.target.version": "17"
+        }
+      },
+      "notes": [],
+      "inspection_paths": [
+        "pom.xml",
+        ".github/workflows/cifuzz.yml",
+        ".github/workflows/dep_build_v2.yml"
+      ]
+    },
+    {
+      "project_id": "jackson-dataformat-xml",
+      "preparation_group": "maven-single-module",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "modules": [],
+        "conditional_modules": [],
+        "java_property_hints": {}
+      },
+      "notes": [],
+      "inspection_paths": [
+        "pom.xml",
+        ".github/workflows/dep_build_v2.yml",
+        ".github/workflows/dep_build_v3.yml"
+      ]
+    },
+    {
+      "project_id": "jsoup",
+      "preparation_group": "maven-single-module",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "modules": [],
+        "conditional_modules": [],
+        "java_property_hints": {}
+      },
+      "notes": [],
+      "inspection_paths": [
+        "pom.xml",
+        ".github/workflows/build.yml",
+        ".github/workflows/cifuzz.yml"
+      ]
+    },
+    {
+      "project_id": "commons-lang",
+      "preparation_group": "maven-single-module",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "modules": [],
+        "conditional_modules": [],
+        "java_property_hints": {
+          "maven.compiler.source": "1.8",
+          "maven.compiler.target": "1.8"
+        }
+      },
+      "notes": [],
+      "inspection_paths": [
+        "pom.xml",
+        ".github/workflows/maven.yml",
+        ".github/workflows/codeql-analysis.yml"
+      ]
+    },
+    {
+      "project_id": "commons-math",
+      "preparation_group": "maven-multimodule",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "modules": [
+          "commons-math-core",
+          "commons-math-neuralnet",
+          "commons-math-transform",
+          "commons-math-legacy-exception",
+          "commons-math-legacy-core",
+          "commons-math-legacy",
+          "commons-math-docs",
+          "commons-math-examples"
+        ],
+        "conditional_modules": [
+          "dist-archive"
+        ],
+        "java_property_hints": {
+          "maven.compiler.source": "1.8",
+          "maven.compiler.target": "1.8"
+        }
+      },
+      "notes": [],
+      "inspection_paths": [
+        "pom.xml",
+        ".github/workflows/maven_legacy.yml",
+        ".github/workflows/maven.yml"
+      ]
+    },
+    {
+      "project_id": "mockito",
+      "preparation_group": "gradle",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "include_hints": [
+          "include(\"mockito-core\")",
+          "include(\"mockito-bom\")",
+          "include(",
+          "include(",
+          "include(\"mockito-extensions:mockito-android\")",
+          "include(\"mockito-integration-tests:android-tests\")"
+        ]
+      },
+      "notes": [],
+      "inspection_paths": [
+        "build.gradle.kts",
+        "gradle.properties",
+        "settings.gradle.kts",
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "project_id": "ansible",
+      "preparation_group": "python-standard-build",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "requires_python": ">=3.13",
+        "build_backend": "setuptools.build_meta",
+        "build_requirements": [
+          "setuptools >= 77.0.3, <= 80.3.1"
+        ],
+        "optional_test_groups": [],
+        "test_dependency_groups": [],
+        "pytest_options": {}
+      },
+      "notes": [
+        "CI is under .azure-pipelines; inspect ansible-test unit setup and Python >=3.13."
+      ],
+      "inspection_paths": [
+        "pyproject.toml"
+      ]
+    },
+    {
+      "project_id": "fastapi",
+      "preparation_group": "python-standard-build",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "requires_python": ">=3.10",
+        "build_backend": "pdm.backend",
+        "build_requirements": [
+          "pdm-backend"
+        ],
+        "optional_test_groups": [],
+        "test_dependency_groups": [
+          "dev",
+          "docs-tests",
+          "tests"
+        ],
+        "pytest_options": {}
+      },
+      "notes": [],
+      "inspection_paths": [
+        ".python-version",
+        "pyproject.toml",
+        ".github/workflows/test.yml",
+        ".github/workflows/test-redistribute.yml"
+      ]
+    },
+    {
+      "project_id": "keras",
+      "preparation_group": "python-standard-build",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "requires_python": ">=3.11",
+        "build_backend": "setuptools.build_meta",
+        "build_requirements": [
+          "setuptools >=61.0"
+        ],
+        "optional_test_groups": [],
+        "test_dependency_groups": [],
+        "pytest_options": {
+          "addopts": "-vv"
+        }
+      },
+      "notes": [
+        "Confirm the ML backend and complete project test environment before building an image."
+      ],
+      "inspection_paths": [
+        "pyproject.toml",
+        ".github/workflows/cpu_tests.yml",
+        ".github/workflows/gpu_tests.yml"
+      ]
+    },
+    {
+      "project_id": "luigi",
+      "preparation_group": "python-standard-build",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "requires_python": ">=3.10, <3.15",
+        "build_backend": "hatchling.build",
+        "build_requirements": [
+          "hatchling",
+          "hatch-fancy-pypi-readme"
+        ],
+        "optional_test_groups": [],
+        "test_dependency_groups": [
+          "test_cdh",
+          "test_dropbox",
+          "test_gcloud",
+          "test_hdp",
+          "test_postgres",
+          "test_unixsocket",
+          "dev"
+        ],
+        "pytest_options": {}
+      },
+      "notes": [],
+      "inspection_paths": [
+        "pyproject.toml",
+        "tox.ini",
+        ".github/workflows/pythonbuild.yml",
+        ".github/workflows/codeql.yml"
+      ]
+    },
+    {
+      "project_id": "matplotlib",
+      "preparation_group": "python-native-build",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "requires_python": ">=3.12",
+        "build_backend": "mesonpy",
+        "build_requirements": [
+          "meson-python>=0.18.0",
+          "pybind11>=3",
+          "setuptools_scm>=7,<10"
+        ],
+        "optional_test_groups": [],
+        "test_dependency_groups": [
+          "dev",
+          "test",
+          "test-extra"
+        ],
+        "pytest_options": {
+          "testpaths": [
+            "lib"
+          ],
+          "addopts": [
+            "--import-mode=importlib"
+          ]
+        }
+      },
+      "notes": [],
+      "inspection_paths": [
+        "meson.build",
+        "pyproject.toml",
+        "tox.ini",
+        ".github/workflows/tests.yml",
+        ".github/workflows/cibuildwheel.yml"
+      ]
+    },
+    {
+      "project_id": "pandas",
+      "preparation_group": "python-native-build",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "requires_python": ">=3.11",
+        "build_backend": "mesonpy",
+        "build_requirements": [
+          "meson-python>=0.19.0,<1",
+          "meson>=1.2.3,<2",
+          "Cython>3.1.0,<4",
+          "numpy>=2.0.0,!=2.5.0",
+          "versioneer"
+        ],
+        "optional_test_groups": [
+          "test"
+        ],
+        "test_dependency_groups": [],
+        "pytest_options": {
+          "addopts": "--strict-markers --strict-config --capture=no --durations=30",
+          "testpaths": "pandas"
+        }
+      },
+      "notes": [],
+      "inspection_paths": [
+        "meson.build",
+        "pyproject.toml",
+        ".github/workflows/docbuild-and-upload.yml",
+        ".github/workflows/unit-tests.yml"
+      ]
+    },
+    {
+      "project_id": "sanic",
+      "preparation_group": "python-standard-build",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "requires_python": "",
+        "build_backend": "setuptools.build_meta",
+        "build_requirements": [
+          "setuptools",
+          "wheel"
+        ],
+        "optional_test_groups": [],
+        "test_dependency_groups": [],
+        "pytest_options": {}
+      },
+      "notes": [],
+      "inspection_paths": [
+        "pyproject.toml",
+        "setup.py",
+        "tox.ini",
+        ".github/workflows/tests.yml",
+        ".github/workflows/codeql-analysis.yml"
+      ]
+    },
+    {
+      "project_id": "scrapy",
+      "preparation_group": "python-standard-build",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "requires_python": ">=3.11",
+        "build_backend": "hatchling.build",
+        "build_requirements": [
+          "hatchling>=1.27.0"
+        ],
+        "optional_test_groups": [],
+        "test_dependency_groups": [],
+        "pytest_options": {
+          "addopts": [
+            "--reactor=asyncio"
+          ]
+        }
+      },
+      "notes": [],
+      "inspection_paths": [
+        "pyproject.toml",
+        "tox.ini",
+        ".github/workflows/ci.yml",
+        ".github/workflows/tests-vcs-deps.yml"
+      ]
+    },
+    {
+      "project_id": "spacy",
+      "preparation_group": "python-native-build",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "requires_python": ">=3.10,<3.16",
+        "build_backend": "setuptools.build_meta",
+        "build_requirements": [
+          "setuptools",
+          "cython>=3.0,<4.0",
+          "cymem>=2.0.2,<2.1.0",
+          "preshed>=3.0.2,<3.1.0,!=3.0.14",
+          "murmurhash>=0.28.0,<1.1.0",
+          "thinc>=8.3.12,!=9.*,<10.1.0",
+          "numpy>=2.0.0,<3.0.0"
+        ],
+        "optional_test_groups": [],
+        "test_dependency_groups": [],
+        "pytest_options": {}
+      },
+      "notes": [],
+      "inspection_paths": [
+        "pyproject.toml",
+        "setup.cfg",
+        "setup.py",
+        ".github/workflows/tests.yml",
+        ".github/workflows/cibuildwheel.yml"
+      ]
+    },
+    {
+      "project_id": "thefuck",
+      "preparation_group": "python-standard-build",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "requires_python": ">=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*, !=3.4.*",
+        "build_backend": "",
+        "build_requirements": [],
+        "optional_test_groups": [],
+        "test_dependency_groups": [],
+        "pytest_options": {}
+      },
+      "notes": [],
+      "inspection_paths": [
+        "setup.cfg",
+        "setup.py",
+        "tox.ini",
+        ".github/workflows/test.yml"
+      ]
+    },
+    {
+      "project_id": "tornado",
+      "preparation_group": "python-native-build",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "requires_python": ">= 3.11",
+        "build_backend": "setuptools.build_meta",
+        "build_requirements": [
+          "setuptools"
+        ],
+        "optional_test_groups": [],
+        "test_dependency_groups": [],
+        "pytest_options": {}
+      },
+      "notes": [],
+      "inspection_paths": [
+        "pyproject.toml",
+        "setup.cfg",
+        "setup.py",
+        "tox.ini",
+        ".github/workflows/build.yml",
+        ".github/workflows/test.yml"
+      ]
+    },
+    {
+      "project_id": "guava",
+      "preparation_group": "maven-multimodule",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "modules": [
+          "guava",
+          "guava-bom",
+          "guava-gwt",
+          "guava-testlib",
+          "guava-tests"
+        ],
+        "conditional_modules": [],
+        "java_property_hints": {}
+      },
+      "notes": [],
+      "inspection_paths": [
+        "pom.xml",
+        ".github/workflows/ci.yml",
+        ".github/workflows/scorecard.yml"
+      ]
+    },
+    {
+      "project_id": "junit5",
+      "preparation_group": "gradle",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "include_hints": [
+          "include(name)"
+        ]
+      },
+      "notes": [],
+      "inspection_paths": [
+        "build.gradle.kts",
+        "gradle.properties",
+        "settings.gradle.kts",
+        ".github/workflows/ci.yml",
+        ".github/workflows/_build.yml"
+      ],
+      "canonical_repository": "https://github.com/junit-team/junit-framework.git",
+      "github_repository_id": "29102367"
+    },
+    {
+      "project_id": "spring-framework",
+      "preparation_group": "gradle",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "include_hints": [
+          "include \"spring-aop\"",
+          "include \"spring-aspects\"",
+          "include \"spring-beans\"",
+          "include \"spring-context\"",
+          "include \"spring-context-indexer\"",
+          "include \"spring-context-support\"",
+          "include \"spring-core\"",
+          "include \"spring-core-test\"",
+          "include \"spring-expression\"",
+          "include \"spring-instrument\"",
+          "include \"spring-jdbc\"",
+          "include \"spring-jms\"",
+          "include \"spring-messaging\"",
+          "include \"spring-orm\"",
+          "include \"spring-oxm\"",
+          "include \"spring-r2dbc\"",
+          "include \"spring-test\"",
+          "include \"spring-tx\"",
+          "include \"spring-web\"",
+          "include \"spring-webflux\""
+        ]
+      },
+      "notes": [],
+      "inspection_paths": [
+        "build.gradle",
+        "gradle.properties",
+        "settings.gradle",
+        ".github/workflows/ci.yml",
+        ".github/workflows/build-and-deploy-snapshot.yml"
+      ]
+    },
+    {
+      "project_id": "spring-boot",
+      "preparation_group": "gradle",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "include_hints": [
+          "include \"platform:spring-boot-dependencies\"",
+          "include \"platform:spring-boot-internal-dependencies\"",
+          "include \"test-support:spring-boot-test-support\"",
+          "include \"test-support:spring-boot-docker-test-support\"",
+          "include \"test-support:spring-boot-gradle-test-support\"",
+          "include \"configuration-metadata:spring-boot-configuration-metadata\"",
+          "include \"configuration-metadata:spring-boot-configuration-metadata-changelog-generator\"",
+          "include \"configuration-metadata:spring-boot-configuration-processor\"",
+          "include \"core:spring-boot\"",
+          "include \"core:spring-boot-autoconfigure\"",
+          "include \"core:spring-boot-autoconfigure-processor\"",
+          "include \"core:spring-boot-docker-compose\"",
+          "include \"core:spring-boot-properties-migrator\"",
+          "include \"core:spring-boot-test\"",
+          "include \"core:spring-boot-test-autoconfigure\"",
+          "include \"core:spring-boot-testcontainers\"",
+          "include \"module:spring-boot-activemq\"",
+          "include \"module:spring-boot-actuator\"",
+          "include \"module:spring-boot-actuator-autoconfigure\"",
+          "include \"module:spring-boot-amqp\""
+        ]
+      },
+      "notes": [],
+      "inspection_paths": [
+        "build.gradle",
+        "gradle.properties",
+        "settings.gradle",
+        ".github/workflows/ci.yml",
+        ".github/workflows/build-and-deploy-snapshot.yml"
+      ]
+    },
+    {
+      "project_id": "maven",
+      "preparation_group": "maven-multimodule",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "modules": [
+          "api",
+          "impl",
+          "compat",
+          "apache-maven"
+        ],
+        "conditional_modules": [
+          "its"
+        ],
+        "java_property_hints": {
+          "maven.compiler.proc": "full"
+        }
+      },
+      "notes": [],
+      "inspection_paths": [
+        "pom.xml",
+        ".github/workflows/maven.yml",
+        ".github/workflows/pr-automation.yml"
+      ]
+    },
+    {
+      "project_id": "commons-text",
+      "preparation_group": "maven-single-module",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "modules": [],
+        "conditional_modules": [],
+        "java_property_hints": {
+          "maven.compiler.source": "1.8",
+          "maven.compiler.target": "1.8"
+        }
+      },
+      "notes": [],
+      "inspection_paths": [
+        "pom.xml",
+        ".github/workflows/maven.yml",
+        ".github/workflows/codeql-analysis.yml"
+      ]
+    },
+    {
+      "project_id": "jinja",
+      "preparation_group": "python-standard-build",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "requires_python": ">=3.10",
+        "build_backend": "flit_core.buildapi",
+        "build_requirements": [
+          "flit_core<4"
+        ],
+        "optional_test_groups": [],
+        "test_dependency_groups": [
+          "dev",
+          "tests"
+        ],
+        "pytest_options": {
+          "testpaths": [
+            "tests"
+          ]
+        }
+      },
+      "notes": [],
+      "inspection_paths": [
+        "pyproject.toml",
+        ".github/workflows/tests.yaml",
+        ".github/workflows/lock.yaml"
+      ]
+    },
+    {
+      "project_id": "werkzeug",
+      "preparation_group": "python-standard-build",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "requires_python": ">=3.11",
+        "build_backend": "flit_core.buildapi",
+        "build_requirements": [
+          "flit_core>=3.11,<5"
+        ],
+        "optional_test_groups": [],
+        "test_dependency_groups": [
+          "dev",
+          "tests"
+        ],
+        "pytest_options": {
+          "testpaths": [
+            "tests"
+          ]
+        }
+      },
+      "notes": [],
+      "inspection_paths": [
+        "pyproject.toml",
+        ".github/workflows/tests.yaml",
+        ".github/workflows/lock.yaml"
+      ]
+    },
+    {
+      "project_id": "pytest",
+      "preparation_group": "python-standard-build",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "requires_python": ">=3.10",
+        "build_backend": "setuptools.build_meta",
+        "build_requirements": [
+          "setuptools>=77",
+          "setuptools-scm[toml]>=10.1"
+        ],
+        "optional_test_groups": [
+          "dev"
+        ],
+        "test_dependency_groups": [
+          "dev"
+        ],
+        "pytest_options": {}
+      },
+      "notes": [],
+      "inspection_paths": [
+        "pyproject.toml",
+        "tox.ini",
+        ".github/workflows/test.yml",
+        ".github/workflows/deploy.yml"
+      ]
+    },
+    {
+      "project_id": "httpx",
+      "preparation_group": "python-standard-build",
+      "preparation_state": "pilot-recipe-at-selected-anchor",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "requires_python": ">=3.9",
+        "build_backend": "hatchling.build",
+        "build_requirements": [
+          "hatchling",
+          "hatch-fancy-pypi-readme"
+        ],
+        "optional_test_groups": [],
+        "test_dependency_groups": [],
+        "pytest_options": {
+          "addopts": "-rxXs"
+        }
+      },
+      "notes": [],
+      "inspection_paths": [
+        "pyproject.toml",
+        ".github/workflows/test-suite.yml",
+        ".github/workflows/publish.yml"
+      ]
+    },
+    {
+      "project_id": "spring-security",
+      "preparation_group": "gradle",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "include_hints": [
+          "include '**/*.gradle', '**/*.gradle.kts'",
+          "include(projectPath)"
+        ]
+      },
+      "notes": [],
+      "inspection_paths": [
+        "build.gradle",
+        "gradle.properties",
+        "settings.gradle",
+        ".github/workflows/clean_build_artifacts.yml",
+        ".github/workflows/pr-build-workflow.yml"
+      ]
+    },
+    {
+      "project_id": "spring-batch",
+      "preparation_group": "maven-multimodule",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "modules": [
+          "spring-batch-infrastructure",
+          "spring-batch-core",
+          "spring-batch-test",
+          "spring-batch-integration",
+          "spring-batch-samples",
+          "spring-batch-docs",
+          "spring-batch-bom"
+        ],
+        "conditional_modules": [],
+        "java_property_hints": {
+          "java.version": "17"
+        }
+      },
+      "notes": [],
+      "inspection_paths": [
+        "pom.xml",
+        ".github/workflows/extension-build.yml",
+        ".github/workflows/continuous-integration.yml"
+      ]
+    },
+    {
+      "project_id": "spring-session",
+      "preparation_group": "gradle",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "include_hints": [
+          "include 'spring-session-dependencies'",
+          "include 'spring-session-bom'",
+          "include 'spring-session-core'",
+          "include 'spring-session-data-redis'",
+          "include 'spring-session-docs'",
+          "include 'spring-session-jdbc'",
+          "include dir.name"
+        ]
+      },
+      "notes": [],
+      "inspection_paths": [
+        "build.gradle",
+        "gradle.properties",
+        "settings.gradle",
+        ".github/workflows/ci.yml",
+        ".github/workflows/pull-request-build.yml"
+      ]
+    },
+    {
+      "project_id": "commons-configuration",
+      "preparation_group": "maven-single-module",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "modules": [],
+        "conditional_modules": [],
+        "java_property_hints": {
+          "maven.compiler.source": "1.8",
+          "maven.compiler.target": "1.8"
+        }
+      },
+      "notes": [],
+      "inspection_paths": [
+        "pom.xml",
+        ".github/workflows/maven.yml",
+        ".github/workflows/codeql-analysis.yml"
+      ]
+    },
+    {
+      "project_id": "aiohttp",
+      "preparation_group": "python-native-build",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "requires_python": ">= 3.11",
+        "build_backend": "setuptools.build_meta",
+        "build_requirements": [
+          "pkgconfig",
+          "setuptools >= 77.0"
+        ],
+        "optional_test_groups": [],
+        "test_dependency_groups": [],
+        "pytest_options": {}
+      },
+      "notes": [],
+      "inspection_paths": [
+        "pyproject.toml",
+        "pytest.ini",
+        "setup.cfg",
+        "setup.py",
+        ".github/workflows/ci-cd.yml",
+        ".github/workflows/reusable-cibuildwheel.yml"
+      ]
+    },
+    {
+      "project_id": "django",
+      "preparation_group": "python-standard-build",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "requires_python": ">= 3.12",
+        "build_backend": "setuptools.build_meta",
+        "build_requirements": [
+          "setuptools>=83"
+        ],
+        "optional_test_groups": [],
+        "test_dependency_groups": [],
+        "pytest_options": {}
+      },
+      "notes": [
+        "Confirm tests/runtests.py and the default database setup; Python >=3.12."
+      ],
+      "inspection_paths": [
+        "pyproject.toml",
+        "tox.ini",
+        ".github/workflows/tests.yml",
+        ".github/workflows/schedule_tests.yml"
+      ]
+    },
+    {
+      "project_id": "celery",
+      "preparation_group": "python-standard-build",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "requires_python": ">=3.10",
+        "build_backend": "",
+        "build_requirements": [],
+        "optional_test_groups": [],
+        "test_dependency_groups": [],
+        "pytest_options": {
+          "addopts": "--strict-markers",
+          "testpaths": "t/unit/"
+        }
+      },
+      "notes": [],
+      "inspection_paths": [
+        "pyproject.toml",
+        "setup.cfg",
+        "setup.py",
+        "tox.ini",
+        ".github/workflows/integration-tests.yml",
+        ".github/workflows/smoke-tests-dev.yml"
+      ]
+    },
+    {
+      "project_id": "sqlalchemy",
+      "preparation_group": "python-native-build",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "requires_python": ">=3.11",
+        "build_backend": "setuptools.build_meta",
+        "build_requirements": [
+          "setuptools>=77.0.3",
+          "cython>=3.3; platform_python_implementation == 'CPython'"
+        ],
+        "optional_test_groups": [],
+        "test_dependency_groups": [
+          "tests",
+          "tests-greenlet",
+          "tests-sqlite",
+          "tests-sqlite-asyncio",
+          "tests-sqlite-file",
+          "tests-sqlite-file-asyncio",
+          "tests-postgresql",
+          "tests-postgresql-asyncio",
+          "tests-mysql",
+          "tests-mysql-asyncio",
+          "tests-oracle-asyncio",
+          "tests-oracle",
+          "tests-mssql",
+          "tests-mssql-asyncio"
+        ],
+        "pytest_options": {
+          "addopts": "--tb native -v -r sfxX --maxfail=250 -p warnings -p logging --strict-markers"
+        }
+      },
+      "notes": [],
+      "inspection_paths": [
+        "noxfile.py",
+        "pyproject.toml",
+        "setup.cfg",
+        "setup.py",
+        "tox.ini",
+        ".github/workflows/run-test.yaml",
+        ".github/workflows/create-wheels.yaml"
+      ]
+    },
+    {
+      "project_id": "pydantic",
+      "preparation_group": "python-standard-build",
+      "preparation_state": "recipe-to-prepare",
+      "baseline_state": "not-run",
+      "qualification_state": "not-run",
+      "execution_ready": false,
+      "build_details": {
+        "requires_python": ">=3.10",
+        "build_backend": "hatchling.build",
+        "build_requirements": [
+          "hatchling",
+          "hatch-fancy-pypi-readme>=22.5.0"
+        ],
+        "optional_test_groups": [],
+        "test_dependency_groups": [
+          "dev",
+          "testing-extra"
+        ],
+        "pytest_options": {}
+      },
+      "notes": [],
+      "inspection_paths": [
+        "pyproject.toml",
+        ".github/workflows/ci.yml",
+        ".github/workflows/codspeed.yml"
+      ]
+    }
+  ]
+}

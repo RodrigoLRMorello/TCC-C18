@@ -1,0 +1,166 @@
+{
+  "automatic_decision": {
+    "anchor_sha": "315fd72b289a0c47adef636acb637517399a2dfe",
+    "controller_sha256": "10c5978a00d09d176228dd7818ffa9555d2f3a275621db0a62e84f4e4312f2c7",
+    "decision": "accepted",
+    "evidence": {
+      "decisions/collection.json": "a420b248020d6abf22aa7ca379f3edc09693cf3a3a8d8213569fe7de78c179bb",
+      "report.json": "02073857295d1a24e5b540ab2e23ac6ecc8d08489d1a538cd4aa3c22da3c02e7",
+      "runs/12/official/rep-1/input.json": "0949d8bd1edbe8ed5e39fe6f4477810573fc8b9f86ee703951d4ec442df718e5",
+      "runs/12/official/rep-1/mutants.jsonl": "59a06f98f823b6923917b4bdba4bf9a5a14b959eb202965683eeefb98b250710",
+      "runs/12/official/rep-1/result.json": "507bede4cf6d70dbbbcf2f244dfeb1630f8fbbffa7a406c6875ddf663a9bd37a",
+      "runs/3/official/rep-1/input.json": "d80f8c6ab349a1430c9343fcbefae4f139b475b9c8a7b8442729f3842ed80c51",
+      "runs/3/official/rep-1/mutants.jsonl": "243d9adf6fc6336c96430d12c98d2d97625103ebe93a167d2a94832d2225eb19",
+      "runs/3/official/rep-1/result.json": "d7bf290f444a6a15cc8d6eeff9e3027dd1ceb7bf079aeca4e8051a0b1ae53d0c",
+      "runs/6/official/rep-1/input.json": "5b074112b177a6e6f4501710011add2385d582c612e42a1422f1e4229e59884d",
+      "runs/6/official/rep-1/mutants.jsonl": "d453a24d7be724b59bf20eaaac6db3313580b9d7a4706111ae1bd9539bdd45c0",
+      "runs/6/official/rep-1/result.json": "b2f69d422df7846580c7ffc20058fe3c1db54b9929c5d8fe740a1aa9b274838f",
+      "runs/9/official/rep-1/input.json": "22ba43f3667d35b85c16b3e17cb84c0851dd3cc5c2e252ffc738351ce9054ed0",
+      "runs/9/official/rep-1/mutants.jsonl": "041b335054abbd5e0249cb339f5cb5036593aaa28261babce8ebfe5e1889c5d1",
+      "runs/9/official/rep-1/result.json": "ce531f94f087e82fb4375848f4c20c3242267b8a794fe39a74d7d9e0a32a82a0",
+      "runs/full/official/rep-1/input.json": "5cd31d641cc458dbed65f34ed916fd6c85b54b636db5142c7b012a0a964cb684",
+      "runs/full/official/rep-1/mutants.jsonl": "d6eda1de410d201c66d976a1df93ff4cc6c1b317429f42f9ffe86648d52e45f4",
+      "runs/full/official/rep-1/result.json": "e876e034b852ba3455d7628e3c7e6631470de603fa26512049236a101e017f9f"
+    },
+    "phase": "acceptance",
+    "project_id": "commons-codec",
+    "reasons": [],
+    "repetition_count": 1,
+    "schema_version": 1,
+    "warnings": [
+      {
+        "count": 39,
+        "kind": "timeout",
+        "window": "full"
+      },
+      {
+        "count": 1,
+        "kind": "error",
+        "window": "full"
+      },
+      {
+        "count": 153,
+        "kind": "uncovered",
+        "window": "full"
+      },
+      {
+        "count": 35,
+        "kind": "timeout",
+        "window": "3"
+      },
+      {
+        "count": 1,
+        "kind": "error",
+        "window": "3"
+      },
+      {
+        "count": 93,
+        "kind": "uncovered",
+        "window": "3"
+      },
+      {
+        "count": 38,
+        "kind": "timeout",
+        "window": "6"
+      },
+      {
+        "count": 1,
+        "kind": "error",
+        "window": "6"
+      },
+      {
+        "count": 106,
+        "kind": "uncovered",
+        "window": "6"
+      },
+      {
+        "count": 37,
+        "kind": "timeout",
+        "window": "9"
+      },
+      {
+        "count": 1,
+        "kind": "error",
+        "window": "9"
+      },
+      {
+        "count": 106,
+        "kind": "uncovered",
+        "window": "9"
+      },
+      {
+        "count": 37,
+        "kind": "timeout",
+        "window": "12"
+      },
+      {
+        "count": 1,
+        "kind": "error",
+        "window": "12"
+      },
+      {
+        "count": 106,
+        "kind": "uncovered",
+        "window": "12"
+      }
+    ]
+  },
+  "kind": "official",
+  "limitations": [
+    "Integrity and native audit do not grant scientific acceptance.",
+    "A new execution requires a fresh output and authorization."
+  ],
+  "native_audit": {
+    "collection_complete": true,
+    "collection_decision": {
+      "anchor_sha": "315fd72b289a0c47adef636acb637517399a2dfe",
+      "controller_sha256": "10c5978a00d09d176228dd7818ffa9555d2f3a275621db0a62e84f4e4312f2c7",
+      "decision": "ready-for-collection",
+      "evidence": {
+        "baseline/receipt.json": "038cc5f2bc23601ca860c810d9768308563fc5cf74b8a8a0ac8d6653c68a22e0",
+        "baseline/verification/receipt.json": "b93e0b7cd799a337943a59083453ccea01b336a76d321b844ece2efb40f1106e",
+        "image-build/receipt.json": "55fcfbab0f0af44efe63db3471e2eee95450db4265dd6bf934b66ca3e1911059",
+        "project.lock.json": "3821a6667303dc68ac0a543e5426ba9431f0a5439903a010bbe8354cb7952982",
+        "qualification/decision.json": "dd85c6a1cf8b0d82545f216a0c34927c25ade4c862b6c5083a85e6f0866342f5",
+        "qualification/profile.json": "c252a3cbfa879a5d97ab144431c06dd7afdbc244407e601797e72d04225cacc3",
+        "scopes.json": "3da109ef51940e7c55d09567202bf4a28247b598066ba09c5f78cf367103aa0f"
+      },
+      "phase": "collection",
+      "project_id": "commons-codec",
+      "reasons": [],
+      "repetition_count": 1,
+      "schema_version": 1,
+      "screening_record": "https://github.com/apache/commons-codec",
+      "screening_rows_sha256": "6e3f80af2b2db2b10f8916959ff33cc6158b0d0aab75eab3d0fcdffca555a532",
+      "screening_sha256": "3376888dc59bd4aa372f291db8eafdb8ac45b2981be445154a4ea65363dce6fb"
+    },
+    "collection_ready": true,
+    "collection_started": true,
+    "development_complete": false,
+    "development_paths": [],
+    "flow_contract": "mutation-flow",
+    "native_checks_complete": true,
+    "official_paths": [
+      "runs/full/official/rep-1/input.json",
+      "runs/full/official/rep-1/result.json",
+      "runs/full/official/rep-1/mutants.jsonl",
+      "runs/3/official/rep-1/input.json",
+      "runs/3/official/rep-1/result.json",
+      "runs/3/official/rep-1/mutants.jsonl",
+      "runs/6/official/rep-1/input.json",
+      "runs/6/official/rep-1/result.json",
+      "runs/6/official/rep-1/mutants.jsonl",
+      "runs/9/official/rep-1/input.json",
+      "runs/9/official/rep-1/result.json",
+      "runs/9/official/rep-1/mutants.jsonl",
+      "runs/12/official/rep-1/input.json",
+      "runs/12/official/rep-1/result.json",
+      "runs/12/official/rep-1/mutants.jsonl"
+    ],
+    "profile_qualified": true,
+    "reasons": []
+  },
+  "repetition_count": 1,
+  "schema_version": 3,
+  "scientific_acceptance": "accepted"
+}

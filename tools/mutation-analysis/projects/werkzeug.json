@@ -1,0 +1,26 @@
+{
+  "project_id": "werkzeug",
+  "language": "python",
+  "repository_path": "repository",
+  "anchor_sha": "2adaad1ab68312fa46efb07ff072b15b720e2444",
+  "production_roots": [
+    "src/werkzeug"
+  ],
+  "excluded_paths": [],
+  "dockerfile": "werkzeug/Dockerfile",
+  "build_context": "werkzeug",
+  "container_user": "1000:1000",
+  "baseline_argv": [
+    "python",
+    "-m",
+    "pytest",
+    "-v",
+    "--tb=short"
+  ],
+  "baseline_timeout_seconds": 1800,
+  "mutation_timeout_seconds": 172800,
+  "mutant_timeout_seconds": 30,
+  "workers": 1,
+  "screening_reference": "../../../data/processed/repository-test-validation-results.csv",
+  "screening_record": "https://github.com/pallets/werkzeug"
+}

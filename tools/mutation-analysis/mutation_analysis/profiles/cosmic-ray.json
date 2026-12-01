@@ -1,0 +1,126 @@
+{
+  "tool": "cosmic-ray",
+  "version": "8.7.0",
+  "operators": [
+    {
+      "id": "core/ReplaceComparisonOperator_Lt_LtE",
+      "families": [
+        "relational"
+      ]
+    },
+    {
+      "id": "core/ReplaceComparisonOperator_LtE_Lt",
+      "families": [
+        "relational"
+      ]
+    },
+    {
+      "id": "core/ReplaceComparisonOperator_Gt_GtE",
+      "families": [
+        "relational"
+      ]
+    },
+    {
+      "id": "core/ReplaceComparisonOperator_GtE_Gt",
+      "families": [
+        "relational"
+      ]
+    },
+    {
+      "id": "core/ReplaceComparisonOperator_Eq_NotEq",
+      "families": [
+        "relational"
+      ]
+    },
+    {
+      "id": "core/ReplaceComparisonOperator_NotEq_Eq",
+      "families": [
+        "relational"
+      ]
+    },
+    {
+      "id": "core/ReplaceAndWithOr",
+      "families": [
+        "logical"
+      ]
+    },
+    {
+      "id": "core/ReplaceOrWithAnd",
+      "families": [
+        "logical"
+      ]
+    },
+    {
+      "id": "core/ReplaceBinaryOperator_Add_Sub",
+      "families": [
+        "arithmetic"
+      ]
+    },
+    {
+      "id": "core/ReplaceBinaryOperator_Sub_Add",
+      "families": [
+        "arithmetic"
+      ]
+    },
+    {
+      "id": "core/ReplaceComparisonOperator_Lt_GtE",
+      "families": [
+        "relational"
+      ]
+    },
+    {
+      "id": "core/ReplaceComparisonOperator_LtE_Gt",
+      "families": [
+        "relational"
+      ]
+    },
+    {
+      "id": "core/ReplaceComparisonOperator_Gt_LtE",
+      "families": [
+        "relational"
+      ]
+    },
+    {
+      "id": "core/ReplaceComparisonOperator_GtE_Lt",
+      "families": [
+        "relational"
+      ]
+    },
+    {
+      "id": "core/ReplaceBinaryOperator_Mul_Div",
+      "families": [
+        "arithmetic"
+      ]
+    },
+    {
+      "id": "core/ReplaceBinaryOperator_Div_Mul",
+      "families": [
+        "arithmetic"
+      ]
+    },
+    {
+      "id": "core/ReplaceTrueWithFalse",
+      "families": [
+        "constants"
+      ]
+    },
+    {
+      "id": "core/ReplaceFalseWithTrue",
+      "families": [
+        "constants"
+      ]
+    },
+    {
+      "id": "core/ReplaceUnaryOperator_Delete_USub",
+      "families": [
+        "unary"
+      ]
+    },
+    {
+      "id": "core/ReplaceUnaryOperator_Delete_Not",
+      "families": [
+        "unary"
+      ]
+    }
+  ]
+}

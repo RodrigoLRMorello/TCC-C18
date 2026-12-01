@@ -1,0 +1,73 @@
+{
+  "state": "passed",
+  "date": "2026-10-31",
+  "scope": "technical fixtures only",
+  "controller_sha256": "65969658c688782f00b24689728440ee4c6d0a544197d2b095a88ebd6e0c6e31",
+  "controller_image": "tcc-mutation-validation-controller:20261024-buildx",
+  "controller_image_id": "sha256:2cd8bf08430aba79ff0caee60002f34f7e814a330535b0ba4cca79c0a9b67277",
+  "standard": {
+    "discovered": 295,
+    "passed": 278,
+    "skipped": 17,
+    "failures": 0,
+    "errors": 0,
+    "skip_reason": "16 native cases run by the separate gate; Git LFS run on Windows"
+  },
+  "native": {
+    "executed": 16,
+    "passed": 16,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0
+  },
+  "git_lfs": {
+    "platform": "Windows",
+    "passed": 1,
+    "scope": "local isolated Git clean/smudge; no remote publication"
+  },
+  "restoration": {
+    "java": {
+      "state": "verified",
+      "native_evidence_unchanged": true
+    },
+    "python": {
+      "state": "verified",
+      "native_evidence_unchanged": true
+    }
+  },
+  "static": {
+    "state": "passed",
+    "parsed_python_files": 165,
+    "retired_directories_absent": 12,
+    "preserved_inputs_present": 10,
+    "checked_markdown_links": 42,
+    "missing_links": []
+  },
+  "limits": [
+    "No fresh HTTPX or Commons CSV scientific collection",
+    "No AWS operations or remote LFS publication",
+    "Monograph revision explicitly deferred"
+  ],
+  "files": {
+    "source-manifest.json": {
+      "sha256": "e5ad6ff9d604f86fc8ed05ed878f8340e42e29c642426e0b60f03edc974f394d",
+      "size": 27684
+    },
+    "evidence.tar.gz": {
+      "sha256": "ec15256932e891c99ccdae38f2d660f90cbb5459591e517cabac811e844ef7ba",
+      "size": 37609
+    }
+  },
+  "final_review": {
+    "state": "passed",
+    "python_files_match_frozen_source": 165,
+    "markdown_links_valid": 48,
+    "retired_directories_absent": 12,
+    "original_inputs_unchanged": 10,
+    "package_hashes_and_restorations_verified": true,
+    "diff_check": "passed",
+    "staged_files": 0,
+    "obsolete_flow_references_found": 0,
+    "monograph": "excluded at user request"
+  }
+}

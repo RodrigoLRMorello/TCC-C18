@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+/opt/mutation/prepare-tests
+# Offline commands run with Docker's network disabled. The image build still
+# needs the system resolver to download dependencies from Maven Central.
+for argument in "$@"; do
+    case "$argument" in
+        --offline|-o)
+            printf '127.0.0.1 localhost %s\n::1 ip6-localhost\n' "$(cat /proc/sys/kernel/hostname)" > /tmp/commons-text-hosts
+            export JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:+$JAVA_TOOL_OPTIONS }-Djdk.net.hosts.file=/tmp/commons-text-hosts"
+            break
+            ;;
+    esac
+done
+exec mvn "$@"

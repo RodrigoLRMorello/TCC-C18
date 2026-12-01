@@ -3,7 +3,6 @@ from __future__ import annotations
 import sys
 from repository_validation.candidate_csv_files import read_candidates, write_results
 from repository_validation.command_line_arguments import parse_args
-from repository_validation.dashboard_data import update_dashboard_snapshot
 from repository_validation.models import Thresholds
 from repository_validation.validation_result_rows import build_output_row
 
@@ -30,14 +29,6 @@ def main() -> int:
 
     write_results(args.output, rows)
     print(f"Results saved to: {args.output}")
-    try:
-        update_dashboard_snapshot(
-            candidates_path=args.input,
-            metadata_path=args.output,
-        )
-        print("Dashboard snapshot updated.")
-    except Exception as exc:  # noqa: BLE001
-        print(f"Warning: dashboard snapshot was not updated: {exc}", file=sys.stderr)
     return 0
 
 

@@ -1,0 +1,45 @@
+project_id,screening_name,language,anchor_sha,branch,anchor_committer_date_utc,screening_test_cases,preparation_group,requires_python,preparation_state,baseline_state,qualification_state,execution_ready
+jfreechart,Chart,java,98d9c90b6e0a1e553a506497daaf64a5704a4413,refs/heads/master,2025-06-07T16:20:09+00:00,2299,maven-single-module,,recipe-to-prepare,not-run,not-run,False
+closure-compiler,Closure,java,db5f31e872f063dc4b5bce3c2ce730950c018546,refs/heads/master,2026-10-31T01:34:42+00:00,19404,bazel-adaptation-needed,,adapter-work-needed,not-run,not-run,False
+commons-codec,Codec,java,315fd72b289a0c47adef636acb637517399a2dfe,refs/heads/master,2026-10-31T12:57:06+00:00,911,maven-single-module,,recipe-to-prepare,not-run,not-run,False
+commons-collections,Collections,java,5fc937c676f9c3dfe018db7cae9a2d57d33cae4e,refs/heads/master,2026-10-31T12:57:15+00:00,1942,maven-single-module,,recipe-to-prepare,not-run,not-run,False
+commons-compress,Compress,java,b0a40e8b951170e034838cd4e66c515ee29097f0,refs/heads/master,2026-10-31T13:01:08+00:00,1763,maven-single-module,,recipe-to-prepare,not-run,not-run,False
+commons-csv,Csv,java,b34eae57d98f48824794f42de504f0a13b19ec9f,refs/heads/master,2026-10-31T13:01:15+00:00,500,maven-single-module,,pilot-recipe-needs-anchor-update,not-run,not-run,False
+gson,Gson,java,57731049da3e415be3d5d34db1ca3b80f3c73810,refs/heads/main,2026-10-24T12:10:10+00:00,1510,maven-multimodule,,recipe-to-prepare,not-run,not-run,False
+jackson-core,JacksonCore,java,517798d6c0670e76b7fd5b7473c597fac2aedf1a,refs/heads/3.x,2026-10-30T17:59:22+00:00,1271,maven-single-module,,recipe-to-prepare,not-run,not-run,False
+jackson-databind,JacksonDatabind,java,33550e923d62975fb500a0720c3396f1a1c516f1,refs/heads/3.x,2026-10-31T05:57:32+00:00,5664,maven-single-module,,recipe-to-prepare,not-run,not-run,False
+jackson-dataformat-xml,JacksonXml,java,f3b67ae53803aeb1cf25471c02fdd5627b00c2e7,refs/heads/3.x,2026-10-26T22:49:46+00:00,583,maven-single-module,,recipe-to-prepare,not-run,not-run,False
+jsoup,Jsoup,java,0c508f17a52d294aa846f4cbca312b2e65e9f94f,refs/heads/master,2026-10-23T04:14:19+00:00,528,maven-single-module,,recipe-to-prepare,not-run,not-run,False
+commons-lang,Lang,java,f58ce896f80f6693c7c1a82bad2b26394c79ebb2,refs/heads/master,2026-10-31T13:01:48+00:00,4932,maven-single-module,,recipe-to-prepare,not-run,not-run,False
+commons-math,Math,java,a511e8c98ff3fe2d4bf1c3e3a9aad2bdef8584a2,refs/heads/master,2026-10-30T14:29:32+00:00,2863,maven-multimodule,,recipe-to-prepare,not-run,not-run,False
+mockito,Mockito,java,25a1d56d57cd678ab1e4636d184a44e7f001424a,refs/heads/main,2026-10-27T23:16:26+00:00,2645,gradle,,recipe-to-prepare,not-run,not-run,False
+ansible,ansible,python,025bb4d508b0a649b91f346334d557bc65736665,refs/heads/devel,2026-10-30T18:56:36+00:00,2259,python-standard-build,>=3.13,recipe-to-prepare,not-run,not-run,False
+fastapi,fastapi,python,45cb2252c737906f37544f5ba6bee0295fb81468,refs/heads/master,2026-10-31T11:17:33+00:00,2174,python-standard-build,>=3.10,recipe-to-prepare,not-run,not-run,False
+keras,keras,python,df66bffce85194fff9d188b60cccd46aec2f6d99,refs/heads/master,2026-10-30T22:56:17+00:00,5087,python-standard-build,>=3.11,recipe-to-prepare,not-run,not-run,False
+luigi,luigi,python,f5feb7a4655ad73ef56f0ab04d7903ab43b63e12,refs/heads/master,2026-10-07T14:02:53+00:00,1564,python-standard-build,">=3.10, <3.15",recipe-to-prepare,not-run,not-run,False
+matplotlib,matplotlib,python,0a12b8d20862d2238ffda6ccd458dc4add36e9d5,refs/heads/main,2026-10-31T17:35:30+00:00,3191,python-native-build,>=3.12,recipe-to-prepare,not-run,not-run,False
+pandas,pandas,python,aac259de677878b6328f6272d5537a3922aa0735,refs/heads/main,2026-10-31T15:37:57+00:00,19447,python-native-build,>=3.11,recipe-to-prepare,not-run,not-run,False
+sanic,sanic,python,5ffc7b3710838eaf016d2f9612a86a08626915e5,refs/heads/main,2026-05-31T19:29:09+00:00,1249,python-standard-build,,recipe-to-prepare,not-run,not-run,False
+scrapy,scrapy,python,51c10b14fca6d272587a5c23cf3ae8effdff16cd,refs/heads/master,2026-10-30T14:10:15+00:00,2029,python-standard-build,>=3.11,recipe-to-prepare,not-run,not-run,False
+spacy,spacy,python,7ff14d4da84817f84c32b980882178ddacc066a1,refs/heads/master,2026-10-27T12:27:17+00:00,1839,python-native-build,">=3.10,<3.16",recipe-to-prepare,not-run,not-run,False
+thefuck,thefuck,python,c7e7e1d884d3bb241ea6448f72a989434c2a35ec,refs/heads/master,2024-01-25T19:52:35+00:00,641,python-standard-build,">=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*, !=3.4.*",recipe-to-prepare,not-run,not-run,False
+tornado,tornado,python,57deb98e96e13c5887ddde237c266fa4872ae46d,refs/heads/master,2026-10-26T21:18:33+00:00,1027,python-native-build,>= 3.11,recipe-to-prepare,not-run,not-run,False
+guava,guava,java,7cd44b3506796c329f450e053673b74bed9db108,refs/heads/master,2026-10-31T15:52:15+00:00,1150,maven-multimodule,,recipe-to-prepare,not-run,not-run,False
+junit5,junit5,java,2f48289aa01bdfa42bd45ccbda5e0e9ff0738bd8,refs/heads/main,2026-10-31T10:12:22+00:00,4906,gradle,,recipe-to-prepare,not-run,not-run,False
+spring-framework,spring-framework,java,ed4e0f896bc01279196a2c370fbfd15c7b201eed,refs/heads/main,2026-10-31T15:25:03+00:00,22382,gradle,,recipe-to-prepare,not-run,not-run,False
+spring-boot,spring-boot,java,bcd4641c9b36fb377712fe26c3f1d3472db41e1e,refs/heads/main,2026-10-30T16:38:19+00:00,16843,gradle,,recipe-to-prepare,not-run,not-run,False
+maven,maven,java,349d0d0b0a2657d41be5ec5cfa4846850af97962,refs/heads/master,2026-10-31T15:18:22+00:00,3184,maven-multimodule,,recipe-to-prepare,not-run,not-run,False
+commons-text,commons-text,java,5486450b1c004dd4ac8a390e4a59614f58657906,refs/heads/master,2026-10-31T13:02:12+00:00,1257,maven-single-module,,recipe-to-prepare,not-run,not-run,False
+jinja,jinja,python,5ef70112a1ff19c05324ff889dd30405b1002044,refs/heads/main,2025-06-14T20:34:58+00:00,681,python-standard-build,>=3.10,recipe-to-prepare,not-run,not-run,False
+werkzeug,werkzeug,python,2adaad1ab68312fa46efb07ff072b15b720e2444,refs/heads/main,2026-10-30T14:37:59+00:00,580,python-standard-build,>=3.11,recipe-to-prepare,not-run,not-run,False
+pytest,pytest,python,0212785e34eb635b3359e4eccc757de95bf39036,refs/heads/main,2026-10-30T10:38:55+00:00,3832,python-standard-build,>=3.10,recipe-to-prepare,not-run,not-run,False
+httpx,httpx,python,b5addb64f0161ff6bfe94c124ef76f6a1fba5254,refs/heads/master,2026-02-23T10:40:42+00:00,539,python-standard-build,>=3.9,pilot-recipe-at-selected-anchor,not-run,not-run,False
+spring-security,spring-security,java,00a093fcbcd5ff9382da161f802d4c9c89b58d22,refs/heads/main,2026-10-30T17:14:05+00:00,12424,gradle,,recipe-to-prepare,not-run,not-run,False
+spring-batch,spring-batch,java,cc3b9f54852ee5261074076ecf3b47e7a106b1bd,refs/heads/main,2026-10-28T12:07:18+00:00,2615,maven-multimodule,,recipe-to-prepare,not-run,not-run,False
+spring-session,spring-session,java,4687324c7852b38112aad21b27f0cc8f18fb9f2c,refs/heads/main,2026-10-30T17:01:01+00:00,933,gradle,,recipe-to-prepare,not-run,not-run,False
+commons-configuration,commons-configuration,java,fb8a60062f535e937440241ec8cee0283f6a4e9c,refs/heads/master,2026-10-31T13:01:11+00:00,2670,maven-single-module,,recipe-to-prepare,not-run,not-run,False
+aiohttp,aiohttp,python,3df45d98441758728d301f077a89d030dd80ed92,refs/heads/master,2026-10-30T11:25:17+00:00,3197,python-native-build,>= 3.11,recipe-to-prepare,not-run,not-run,False
+django,django,python,a05e16a7230fe33d3f43f4a3aaed103cebb42efc,refs/heads/main,2026-10-31T02:48:02+00:00,17921,python-standard-build,>= 3.12,recipe-to-prepare,not-run,not-run,False
+celery,celery,python,ef3fed291863c7f5e6c73c0301d4c5e48b022e99,refs/heads/main,2026-10-31T17:45:13+00:00,3280,python-standard-build,>=3.10,recipe-to-prepare,not-run,not-run,False
+sqlalchemy,sqlalchemy,python,c6494316e0b42b724433cd0d14491f3c229ba14f,refs/heads/main,2026-10-30T20:51:20+00:00,12686,python-native-build,>=3.11,recipe-to-prepare,not-run,not-run,False
+pydantic,pydantic,python,2b2baae1ab7775841ddd12d7b3d23a065f1be4c1,refs/heads/main,2026-10-31T18:21:43+00:00,4267,python-standard-build,>=3.10,recipe-to-prepare,not-run,not-run,False

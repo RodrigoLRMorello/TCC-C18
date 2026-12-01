@@ -1,0 +1,23 @@
+{
+  "cutoff_utc": "2026-10-31T19:41:33+00:00",
+  "repositories": [
+    {
+      "anchor_committer_date_utc": "2026-02-23T10:40:42+00:00",
+      "anchor_sha": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+      "branch": "refs/heads/master",
+      "observed_head_sha": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+      "project_id": "httpx",
+      "repository_url": "https://github.com/encode/httpx.git"
+    },
+    {
+      "anchor_committer_date_utc": "2026-10-31T13:01:15+00:00",
+      "anchor_sha": "b34eae57d98f48824794f42de504f0a13b19ec9f",
+      "branch": "refs/heads/master",
+      "observed_head_sha": "b34eae57d98f48824794f42de504f0a13b19ec9f",
+      "project_id": "commons-csv",
+      "repository_url": "https://github.com/apache/commons-csv.git"
+    }
+  ],
+  "schema_version": 1,
+  "selected_at_utc": "2026-10-31T19:44:25.059745+00:00"
+}

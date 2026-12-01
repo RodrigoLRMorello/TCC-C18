@@ -1,5 +1,12 @@
 __pycache__/
 *.py[cod]
+*.egg-info/
+.venv/
+/qualification-artifacts/
+# Historical local harnesses; published reproduction inputs live in research packages.
+/qualification-harnesses/
+/data/experiments/.mutation-batch-import.lock
+/tools/mutation-analysis/aws/**/batch.local.json
 .agents/*
 !.agents/skills/
 .agents/skills/*
@@ -7,4 +14,3 @@ __pycache__/
 !.agents/skills/update-project-website/**
 !.agents/skills/project-coding-standards/
 !.agents/skills/project-coding-standards/**
-.obsidian

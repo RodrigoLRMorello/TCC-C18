@@ -1,0 +1,29 @@
+{
+  "cutoff_utc": "2026-10-31T19:41:33+00:00",
+  "six_calendar_months_before_cutoff": "2026-04-30T19:41:33+00:00",
+  "older_default_branch_anchors": [
+    {
+      "project_id": "jfreechart",
+      "screening_name": "Chart",
+      "anchor_committer_date_utc": "2025-06-07T16:20:09+00:00"
+    },
+    {
+      "project_id": "thefuck",
+      "screening_name": "thefuck",
+      "anchor_committer_date_utc": "2024-01-25T19:52:35+00:00"
+    },
+    {
+      "project_id": "jinja",
+      "screening_name": "jinja",
+      "anchor_committer_date_utc": "2025-06-14T20:34:58+00:00"
+    },
+    {
+      "project_id": "httpx",
+      "screening_name": "httpx",
+      "anchor_committer_date_utc": "2026-02-23T10:40:42+00:00"
+    }
+  ],
+  "source_screening_changed": false,
+  "repositories_excluded": [],
+  "interpretation": "The recent-activity criterion was satisfied when the repositories were selected. It is not reapplied at anchor selection. All 44 approved projects, including these four, remain in the campaign; original age columns are historical screening observations."
+}

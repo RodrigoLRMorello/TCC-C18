@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+
+export HOME=/tmp KERAS_HOME=/tmp/keras-home KERAS_BACKEND=numpy
+export PYTHONPATH=/workspace/repo PYTHONDONTWRITEBYTECODE=1
+cd /workspace/repo
+python -c 'from pathlib import Path; import keras; path = Path(keras.__file__).resolve(); assert path.is_relative_to(Path("/workspace/repo/keras")), path; print("Keras imported from:", path)'
+
+run_tests() {
+    python -m pytest -o cache_dir=/tmp/pytest-cache -x --durations=20 "$@"
+}
+
+run_tests keras -n 2 --dist loadfile --ignore keras/src/applications --ignore keras/src/wrappers
+run_tests keras/src/applications
+run_tests keras/src/wrappers
+run_tests keras -m no_pytest_xdist

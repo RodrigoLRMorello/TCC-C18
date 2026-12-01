@@ -1,0 +1,18 @@
+{
+  "state": "running",
+  "stage": "run",
+  "phase": "collect",
+  "pid": 126103,
+  "started_at_utc": "2026-11-20T15:56:36.536350+00:00",
+  "stages": [],
+  "config": "/home/ubuntu/sanic-64g-480s-20261120-a/config.json",
+  "output": "/home/ubuntu/sanic-64g-480s-20261120-a/output",
+  "flow_contract": "mutation-flow",
+  "official_collection": true,
+  "candidate_acceptance": "not-evaluated; run corpus separately",
+  "image_digest": "sha256:2dc55be1ddc46539506110e4a69555d46af802a07bc2187ea1509b3a9811f8b4",
+  "project_id": "sanic",
+  "anchor_sha": "5ffc7b3710838eaf016d2f9612a86a08626915e5",
+  "workers": 1,
+  "config_sha256": "2c8f1b4fc42f9437663e957a78deb4c881e3e9c79cd20842048f5f5c0e95345a"
+}

@@ -1,0 +1,18 @@
+{
+  "state": "running",
+  "stage": "run",
+  "phase": "collect",
+  "pid": 117864,
+  "started_at_utc": "2026-11-14T23:01:09.166394+00:00",
+  "stages": [],
+  "config": "/home/ubuntu/luigi-core-ci-pid-qualification-2026-11-14-a/config.json",
+  "output": "/home/ubuntu/luigi-core-ci-pid-qualification-2026-11-14-a/output",
+  "flow_contract": "mutation-flow",
+  "official_collection": true,
+  "candidate_acceptance": "not-evaluated; run corpus separately",
+  "image_digest": "sha256:30ca984077a3d0da2b985a82707f63f24070c62125ac24845148b79904db3ca1",
+  "project_id": "luigi",
+  "anchor_sha": "f5feb7a4655ad73ef56f0ab04d7903ab43b63e12",
+  "workers": 1,
+  "config_sha256": "d875b24ac60d8cbd81999e81855ea16c991137ffc313052358919aaa11362af3"
+}

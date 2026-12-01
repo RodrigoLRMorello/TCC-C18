@@ -1,0 +1,48 @@
+"""Compatibility imports; implementation lives in responsibility packages."""
+
+from mutation_analysis.history.git import (
+    GitRepository as _GitRepository,
+    _decode_git_path,
+    _history_records,
+    _parse_git_timestamp,
+    _raw_changes,
+    _raw_entry,
+    _split_nul,
+    _validate_checkout,
+    validate_checkout,
+)
+from mutation_analysis.history.models import (
+    AmbiguousLineageError,
+    HistoryScopesError,
+    ProductionFile,
+    ScopeEvidence,
+    ScopeInvariantError,
+    ShallowRepositoryError,
+    TemporalScopes,
+    WINDOWS,
+    _DIFF_OPTIONS,
+    _DiffEntry,
+    _EMPTY_TREE_SHA,
+    _GIT_TIMEOUT_SECONDS,
+    _HISTORY_HEADER,
+    _HistoryCommit,
+    _REGULAR_FILE_MODES,
+    _TreeEntry,
+    _WINDOW_MONTHS,
+    _require_window,
+)
+from mutation_analysis.history.scopes import (
+    _inventory_production_files,
+    _is_excluded,
+    _is_in_any_root,
+    _last_day_of_month,
+    _physical_line_count,
+    _scope_evidence,
+    _trace_lineages,
+    _validate_scope_sets,
+    _validated_paths,
+    build_temporal_scopes,
+    inventory_production_files,
+    scopes_document,
+    subtract_calendar_months,
+)
