@@ -5,7 +5,7 @@
 
 > This is the primary documentation in English. Para a versão deste documento em Português, acesse o [README.pt-BR.md](README.pt-BR.md).
 
-The [project website](project-site/index.html) presents the study and its results. The [documentation index](docs/README.md) covers the research methodology, experiment protocols, and operational guides. The [data guide](data/README.md) explains where to find experimental results and evidence. The [screening dashboard guide](dashboard/README.md) explains how to browse the candidate dataset.
+The [project website](project-site/index.html) presents the study and its results. The [documentation index](docs/README.md) covers the research methodology, experiment protocols, and operational guides. The [data guide](data/README.md) explains where to find experimental results and evidence.
 
 This repository contains the ongoing development, automated pipelines, and predictive models for our Graduation Project (TCC) in Computer Engineering at the Escola Politécnica of the University of São Paulo (USP).
 

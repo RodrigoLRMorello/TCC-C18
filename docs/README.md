@@ -9,7 +9,6 @@ The [project website](../project-site/index.html) presents the study and its res
 - [Academic specification](research/full-specification.md)
 - [Repository selection methodology](methodology/repository-selection.md)
 - [Repository screening pipeline](pipelines/repository-screening.md)
-- [Screening dashboard guide](../dashboard/README.md)
 
 ## Mutation experiments
 

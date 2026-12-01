@@ -19,11 +19,9 @@ python tools/repository-screening/commands/validate-repositories.py `
 
 python tools/repository-screening/commands/validate-repository-tests.py `
   data/intermediate/repository-validation-results.csv
-
-python tools/repository-screening/commands/generate-dashboard-data.py
 ```
 
-The default outputs are written to `data/intermediate/`, `data/processed/`, and `dashboard/data/` respectively. Use `--help` to inspect thresholds, batching, resume behavior, and optional paths.
+The default outputs are written to `data/intermediate/` and `data/processed/`, respectively. Use `--help` to inspect thresholds, batching, resume behavior, and optional paths.
 
 ## Internal structure
 

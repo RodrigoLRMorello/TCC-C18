@@ -5,7 +5,7 @@
 
 > Esta é a documentação em Português. For the primary English version of this file, check out [README.md](README.md).
 
-O [site do projeto](project-site/index.html) apresenta o estudo e seus resultados. O [índice da documentação](docs/README.md) reúne a metodologia da pesquisa, os protocolos dos experimentos e os guias operacionais. O [guia de dados](data/README.md) indica onde encontrar resultados e evidências. O [guia do dashboard de triagem](dashboard/README.md) explica como consultar o conjunto de repositórios candidatos.
+O [site do projeto](project-site/index.html) apresenta o estudo e seus resultados. O [índice da documentação](docs/README.md) reúne a metodologia da pesquisa, os protocolos dos experimentos e os guias operacionais. O [guia de dados](data/README.md) indica onde encontrar resultados e evidências.
 
 Este repositório armazena o desenvolvimento, scripts de automação e modelos preditivos desenvolvidos para o nosso Trabalho de Conclusão de Curso (TCC) em Engenharia de Computação na Escola Politécnica da Universidade de São Paulo (USP).
 
