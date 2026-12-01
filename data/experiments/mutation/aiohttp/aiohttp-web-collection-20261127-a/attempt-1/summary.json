@@ -1,0 +1,179 @@
+{
+  "acceptance": {
+    "state": "accepted"
+  },
+  "anchor_sha": "3df45d98441758728d301f077a89d030dd80ed92",
+  "language": "python",
+  "project_id": "aiohttp",
+  "schema_version": 3,
+  "tool": {
+    "name": "cosmic-ray",
+    "version": "8.7.0"
+  },
+  "windows": [
+    {
+      "canonical_window": "full",
+      "comparison_with_full": null,
+      "counts": {
+        "error": 0,
+        "generated": 823,
+        "invalid": 0,
+        "killed": 734,
+        "survived": 24,
+        "timeout": 65,
+        "uncovered": 0
+      },
+      "duration_seconds": 50921.314357625,
+      "raw_score": 0.9683377308707124,
+      "repetition_count": 1,
+      "selected_file_count": 19,
+      "shared_measurement": false,
+      "state": "complete",
+      "window": "full"
+    },
+    {
+      "canonical_window": "3",
+      "comparison_with_full": {
+        "comparable": true,
+        "full_mutants_in_scope": {
+          "killed": {
+            "present_count": 670,
+            "retained_fraction": 0.9128065395095368
+          },
+          "survived": {
+            "present_count": 17,
+            "retained_fraction": 0.7083333333333334
+          }
+        },
+        "new_mutant_count": 0,
+        "reason": null,
+        "status_change_count": 25,
+        "time_saved_fraction": 0.05288708381889478
+      },
+      "counts": {
+        "error": 0,
+        "generated": 749,
+        "invalid": 0,
+        "killed": 669,
+        "survived": 18,
+        "timeout": 62,
+        "uncovered": 0
+      },
+      "duration_seconds": 48228.234537025,
+      "raw_score": 0.9737991266375546,
+      "repetition_count": 1,
+      "selected_file_count": 13,
+      "shared_measurement": false,
+      "state": "complete",
+      "window": "3"
+    },
+    {
+      "canonical_window": "6",
+      "comparison_with_full": {
+        "comparable": true,
+        "full_mutants_in_scope": {
+          "killed": {
+            "present_count": 690,
+            "retained_fraction": 0.9400544959128065
+          },
+          "survived": {
+            "present_count": 17,
+            "retained_fraction": 0.7083333333333334
+          }
+        },
+        "new_mutant_count": 0,
+        "reason": null,
+        "status_change_count": 27,
+        "time_saved_fraction": 0.03920399582631885
+      },
+      "counts": {
+        "error": 0,
+        "generated": 769,
+        "invalid": 0,
+        "killed": 689,
+        "survived": 18,
+        "timeout": 62,
+        "uncovered": 0
+      },
+      "duration_seconds": 48924.995362078,
+      "raw_score": 0.9745403111739745,
+      "repetition_count": 1,
+      "selected_file_count": 14,
+      "shared_measurement": false,
+      "state": "complete",
+      "window": "6"
+    },
+    {
+      "canonical_window": "9",
+      "comparison_with_full": {
+        "comparable": true,
+        "full_mutants_in_scope": {
+          "killed": {
+            "present_count": 705,
+            "retained_fraction": 0.9604904632152589
+          },
+          "survived": {
+            "present_count": 18,
+            "retained_fraction": 0.75
+          }
+        },
+        "new_mutant_count": 0,
+        "reason": null,
+        "status_change_count": 32,
+        "time_saved_fraction": 0.02129468915634199
+      },
+      "counts": {
+        "error": 0,
+        "generated": 787,
+        "invalid": 0,
+        "killed": 703,
+        "survived": 19,
+        "timeout": 65,
+        "uncovered": 0
+      },
+      "duration_seconds": 49836.960796947,
+      "raw_score": 0.9736842105263158,
+      "repetition_count": 1,
+      "selected_file_count": 15,
+      "shared_measurement": false,
+      "state": "complete",
+      "window": "9"
+    },
+    {
+      "canonical_window": "12",
+      "comparison_with_full": {
+        "comparable": true,
+        "full_mutants_in_scope": {
+          "killed": {
+            "present_count": 705,
+            "retained_fraction": 0.9604904632152589
+          },
+          "survived": {
+            "present_count": 21,
+            "retained_fraction": 0.875
+          }
+        },
+        "new_mutant_count": 0,
+        "reason": null,
+        "status_change_count": 33,
+        "time_saved_fraction": 0.018016464506608446
+      },
+      "counts": {
+        "error": 0,
+        "generated": 790,
+        "invalid": 0,
+        "killed": 703,
+        "survived": 23,
+        "timeout": 64,
+        "uncovered": 0
+      },
+      "duration_seconds": 50003.892304871,
+      "raw_score": 0.9683195592286501,
+      "repetition_count": 1,
+      "selected_file_count": 16,
+      "shared_measurement": false,
+      "state": "complete",
+      "window": "12"
+    }
+  ]
+}

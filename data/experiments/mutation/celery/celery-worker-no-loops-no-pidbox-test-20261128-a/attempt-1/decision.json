@@ -1,0 +1,105 @@
+{
+  "automatic_decision": {
+    "anchor_sha": "ef3fed291863c7f5e6c73c0301d4c5e48b022e99",
+    "controller_sha256": "b0d0a0e5241ef2b7b48dc0388e47ceaecc301e4d433a9b0338c8253586b64a56",
+    "decision": "accepted",
+    "evidence": {
+      "decisions/collection.json": "00db94f86c057fadf0559d5a22bc1c82ca965b51f158686a68daada38932e1d8",
+      "report.json": "7d9f07e9675a067be9d7b983176329ea809821b90716013c81a16b5e977276ff",
+      "runs/3/official/rep-1/input.json": "702e03dcecbaef96d7c51a0fa50366640120a6aefc5c48751b9313f9d4bbc30f",
+      "runs/3/official/rep-1/mutants.jsonl": "a3585c8c0c0e3e456d4217fd24c297885ea42d5ca6dfb26c6a725f6c79fa7477",
+      "runs/3/official/rep-1/result.json": "17974535f7e51e2983c9717f737264751e042a764e3deb1a55544c92e4a624d3",
+      "runs/6/official/rep-1/input.json": "23f46cdf555d6fac3d200fa283a447db0c23b578ef226425fdaee65f877c9243",
+      "runs/6/official/rep-1/mutants.jsonl": "f83e10ef9476b19859076cf826668993872b463a6c9618370e652d6a29b8d8e2",
+      "runs/6/official/rep-1/result.json": "88601233b9daaa7642c75106d528c67bba8748fd1cff7ddb81cc55ea0e0bcec3",
+      "runs/9/official/rep-1/input.json": "697ad42a0bdd04c42193bb520a7146ba907bf4bd5eb655a82aab36a2ebfcebd3",
+      "runs/9/official/rep-1/mutants.jsonl": "aefd0d7d603a8f1d80660462f96b3637674096507f431eaa1298e527c8595d80",
+      "runs/9/official/rep-1/result.json": "94a8bc5e524e1df2406ad34328d453b7e94df9140f34d1b524a4196e19f609bb",
+      "runs/full/official/rep-1/input.json": "e8bb893c3684993d1274b058945691981f98583827088b4ef5eb4bef1eaf26ed",
+      "runs/full/official/rep-1/mutants.jsonl": "47de66c5f345b856857f566550edb991c838893c2402cef8b613a6db5ca5c412",
+      "runs/full/official/rep-1/result.json": "a2e9d37d0c6b8fa54b481dcab94d551867002a4d102a7c759c5c4d52a4cb3870"
+    },
+    "phase": "acceptance",
+    "project_id": "celery",
+    "reasons": [],
+    "repetition_count": 1,
+    "schema_version": 1,
+    "warnings": [
+      {
+        "count": 1,
+        "kind": "timeout",
+        "window": "full"
+      },
+      {
+        "count": 1,
+        "kind": "timeout",
+        "window": "3"
+      },
+      {
+        "count": 1,
+        "kind": "timeout",
+        "window": "6"
+      },
+      {
+        "count": 1,
+        "kind": "timeout",
+        "window": "9"
+      }
+    ]
+  },
+  "kind": "official",
+  "limitations": [
+    "Integrity and native audit do not grant scientific acceptance.",
+    "A new execution requires a fresh output and authorization."
+  ],
+  "native_audit": {
+    "collection_complete": true,
+    "collection_decision": {
+      "anchor_sha": "ef3fed291863c7f5e6c73c0301d4c5e48b022e99",
+      "controller_sha256": "b0d0a0e5241ef2b7b48dc0388e47ceaecc301e4d433a9b0338c8253586b64a56",
+      "decision": "ready-for-collection",
+      "evidence": {
+        "baseline/receipt.json": "bdd3653db3fbb464e9bbbffeabcd2dc33351f90a93b5e13048150900545ae557",
+        "baseline/verification/receipt.json": "f0e6a8723e7115dcc74b8dcf4f897059b2af313b6282e49f8dc3ed6f0f5cc3c0",
+        "image-build/receipt.json": "2dc0a4cd0ee3d81da6956f3d8e370343eb9b7b089a836981fd452b26d5810501",
+        "project.lock.json": "d0716a14e31b44a07a5b87702883c796f8008bb368b69783e27e633fa238f01c",
+        "qualification/decision.json": "c694050f5092e1b0a483977ea4259180a146ea385593ef3aeaa292b5e8058a8f",
+        "qualification/profile.json": "41c0827b3540760d6e2fb7f720ca8700772ef968a160bae85f076844c934f378",
+        "scopes.json": "307c555494ec35300f547dc3635707e41a509ef9e99c26cb99bf8540be3edc0b"
+      },
+      "phase": "collection",
+      "project_id": "celery",
+      "reasons": [],
+      "repetition_count": 1,
+      "schema_version": 1,
+      "screening_record": "https://github.com/celery/celery",
+      "screening_rows_sha256": "9f1673e2520e2824bfeb5b148ff714db406c322ded89525b73e90497fb38839b",
+      "screening_sha256": "3376888dc59bd4aa372f291db8eafdb8ac45b2981be445154a4ea65363dce6fb"
+    },
+    "collection_ready": true,
+    "collection_started": true,
+    "development_complete": false,
+    "development_paths": [],
+    "flow_contract": "mutation-flow",
+    "native_checks_complete": true,
+    "official_paths": [
+      "runs/full/official/rep-1/input.json",
+      "runs/full/official/rep-1/result.json",
+      "runs/full/official/rep-1/mutants.jsonl",
+      "runs/3/official/rep-1/input.json",
+      "runs/3/official/rep-1/result.json",
+      "runs/3/official/rep-1/mutants.jsonl",
+      "runs/6/official/rep-1/input.json",
+      "runs/6/official/rep-1/result.json",
+      "runs/6/official/rep-1/mutants.jsonl",
+      "runs/9/official/rep-1/input.json",
+      "runs/9/official/rep-1/result.json",
+      "runs/9/official/rep-1/mutants.jsonl"
+    ],
+    "profile_qualified": true,
+    "reasons": []
+  },
+  "repetition_count": 1,
+  "schema_version": 3,
+  "scientific_acceptance": "accepted"
+}

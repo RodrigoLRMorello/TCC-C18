@@ -1,0 +1,9 @@
+# aiohttp: preparação Web e WebSocket
+
+Em 27/11/2026 foi preparada em fila `aiohttp-web-server-diagnostic-20261127-a`, seguida de `aiohttp-web-server-qualification-20261127-a` somente se o diagnóstico passar, após o diagnóstico e preparação do Celery Worker. O escopo candidato reúne `aiohttp/web_*.py` e `aiohttp/_websocket`, com suíte candidata composta por 21 arquivos `test_web_*.py` e `test_websocket*.py`. A enumeração anterior mostrou 823 mutantes na integral e 749/769/787/790 nas janelas de 3/6/9/12 meses. A cobertura fora desses testes ainda precisa ser avaliada. Mantém modo Python puro, dois workers de pytest, um worker de mutação e timeout anterior de 300 s por mutante. Quatro timeouts em 19 mutantes da amostra WebSocket anterior exigem análise da nova qualificação antes de coleta. A fila solicitará desligamento ao terminar sem contêiner ativo. Nenhuma coleta automática.
+
+Consulta: diagnóstico passou com 1.337 testes aprovados e 5 ignorados em 31,84 s. Baseline e qualificação terminaram com exit_code=0 e collection_decision=ready-for-collection. Foram enumerados 823 mutantes; amostra de 20 teve 15 mortos, 1 sobrevivente e 4 timeouts. Janelas 3/6/9/12: 749/769/787/790 mutantes. Os 4 timeouts em 20 mutantes amostrados exigem análise antes de decidir a coleta; aceite científico pendente.
+
+Em 30/11/2026, a coleta `aiohttp-web-collection-20261127-a` foi confirmada como concluída e aceita nas cinco condições. A condição integral teve 823 mutantes, 734 mortos, 24 sobreviventes e 65 timeouts. Após desfazer a primeira importação a pedido, o pacote foi novamente verificado e importado em 01/12/2026; as evidências originais permanecem na VM.
+
+O [pacote oficial](../../mutation/aiohttp/aiohttp-web-collection-20261127-a/attempt-1/README.md) preserva a configuração executada em `workspace/config.json`, a imagem e o controlador em `reproduction.tar.gz`. As evidências da qualificação e da coleta estão em `evidence.tar.gz`.

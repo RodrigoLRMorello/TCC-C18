@@ -7,7 +7,9 @@ pacotes para reprodução ficam na [coleção de resultados](../mutation/README.
 
 ## Projetos
 
+- [aiohttp](aiohttp-web-server-2026-11-27/README.md)
 - [ansible](ansible/README.md)
+- [celery](celery-worker-2026-11-27/README.md)
 - [commons-codec](commons-codec/README.md)
 - [commons-configuration](commons-configuration/README.md)
 - [commons-csv](commons-csv/README.md)
@@ -26,6 +28,7 @@ pacotes para reprodução ficam na [coleção de resultados](../mutation/README.
 - [maven](maven/README.md)
 - [mockito](mockito/README.md)
 - [pydantic](pydantic/README.md)
+- [pytest](pytest-core-study-2026-11-29/README.md)
 - [sanic](sanic/README.md)
 - [spacy](spacy/README.md)
 - [spring-batch](spring-batch/README.md)
@@ -36,9 +39,6 @@ pacotes para reprodução ficam na [coleção de resultados](../mutation/README.
 
 - [Campanha de mutação](campaign/README.md)
 - [Validação técnica do fluxo](tool-validation/README.md)
-
-Celery e aiohttp ainda usam os diretórios originais enquanto as tentativas e
-a recuperação de suas evidências estão pendentes.
 
 ## Arquivo histórico
 
