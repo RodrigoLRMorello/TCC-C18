@@ -1,0 +1,12 @@
+{
+  "projeto": "Csv",
+  "bug": 4,
+  "status": "nao ranqueado (C2)",
+  "testes_falhando": 1,
+  "testes_aprovados": 184,
+  "linhas_ranking_completo": 51,
+  "gabarito_comandos": [
+    "src/main/java/org/apache/commons/csv/CSVParser.java:288"
+  ],
+  "gabarito_ranqueado": []
+}

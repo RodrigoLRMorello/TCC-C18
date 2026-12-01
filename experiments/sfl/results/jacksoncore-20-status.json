@@ -1,0 +1,14 @@
+{
+  "projeto": "JacksonCore",
+  "bug": 20,
+  "status": "ranqueado",
+  "testes_falhando": 2,
+  "testes_aprovados": 382,
+  "linhas_ranking_completo": 84,
+  "gabarito_comandos": [
+    "src/main/java/com/fasterxml/jackson/core/JsonGenerator.java:1330"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/com/fasterxml/jackson/core/JsonGenerator.java:1330"
+  ]
+}

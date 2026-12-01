@@ -1,0 +1,14 @@
+{
+  "projeto": "tornado",
+  "bug": 5,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 1447,
+  "linhas_ranking_completo": 8,
+  "gabarito_comandos": [
+    "tornado/ioloop.py:1221"
+  ],
+  "gabarito_ranqueado": [
+    "tornado/ioloop.py:1221"
+  ]
+}

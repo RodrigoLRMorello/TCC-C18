@@ -1,0 +1,25 @@
+{
+  "projeto": "scrapy",
+  "bug": 16,
+  "status": "ranqueado",
+  "testes_falhando": 7,
+  "testes_aprovados": 1231,
+  "linhas_ranking_completo": 17,
+  "gabarito_comandos": [
+    "scrapy/utils/url.py:10",
+    "scrapy/utils/url.py:18",
+    "scrapy/utils/url.py:40",
+    "scrapy/utils/url.py:58",
+    "scrapy/utils/url.py:59",
+    "scrapy/utils/url.py:67",
+    "scrapy/utils/url.py:75",
+    "scrapy/utils/url.py:84"
+  ],
+  "gabarito_ranqueado": [
+    "scrapy/utils/url.py:58",
+    "scrapy/utils/url.py:59",
+    "scrapy/utils/url.py:67",
+    "scrapy/utils/url.py:75",
+    "scrapy/utils/url.py:84"
+  ]
+}

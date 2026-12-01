@@ -1,0 +1,12 @@
+{
+  "projeto": "JacksonDatabind",
+  "bug": 26,
+  "status": "nao ranqueado (C2)",
+  "testes_falhando": 1,
+  "testes_aprovados": 1454,
+  "linhas_ranking_completo": 3422,
+  "gabarito_comandos": [
+    "src/main/java/com/fasterxml/jackson/databind/ser/BeanPropertyWriter.java:39"
+  ],
+  "gabarito_ranqueado": []
+}

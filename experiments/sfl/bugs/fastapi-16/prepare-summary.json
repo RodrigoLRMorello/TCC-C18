@@ -1,0 +1,22 @@
+{
+  "projeto": "fastapi",
+  "bug": 16,
+  "python": "3.8.20",
+  "requirements_removidos": [
+    "fastapi==0.55.1"
+  ],
+  "requirements_adicionados": [],
+  "testes_coletados": 286,
+  "testes_falhando": [
+    "tests/test_jsonable_encoder.py::test_encode_model_with_config"
+  ],
+  "falhas_extras_mantidas": [],
+  "quebrados_ambiente": [],
+  "instaveis": [
+    "tests/test_tutorial/test_body/test_tutorial001.py::test_post_broken_body"
+  ],
+  "exclusoes_base": [],
+  "p6_gabarito_executado_por_excluidos": {},
+  "deselecionados": 1,
+  "pct_excluido": 0.35
+}

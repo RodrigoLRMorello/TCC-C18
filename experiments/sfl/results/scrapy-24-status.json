@@ -1,0 +1,18 @@
+{
+  "projeto": "scrapy",
+  "bug": 24,
+  "status": "ranqueado",
+  "testes_falhando": 2,
+  "testes_aprovados": 943,
+  "linhas_ranking_completo": 201,
+  "gabarito_comandos": [
+    "scrapy/core/downloader/handlers/http11.py:81",
+    "scrapy/core/downloader/handlers/http11.py:95",
+    "scrapy/core/downloader/handlers/http11.py:98",
+    "scrapy/core/downloader/handlers/http11.py:99"
+  ],
+  "gabarito_ranqueado": [
+    "scrapy/core/downloader/handlers/http11.py:95",
+    "scrapy/core/downloader/handlers/http11.py:99"
+  ]
+}

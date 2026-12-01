@@ -1,0 +1,7 @@
+arquivo,linha,ef,ep,nf,np,ochiai,tarantula,jaccard,ultima_modificacao_arquivo,menor_janela_arquivo,gabarito,classe
+src/main/java/org/jsoup/helper/DataUtil.java,128,2,3,0,340,0.632455532034,0.991329479769,0.4,2012-05-28T18:14:06Z,3,nao,org/jsoup/helper/DataUtil
+src/main/java/org/jsoup/helper/DataUtil.java,129,2,3,0,340,0.632455532034,0.991329479769,0.4,2012-05-28T18:14:06Z,3,nao,org/jsoup/helper/DataUtil
+src/main/java/org/jsoup/helper/DataUtil.java,130,2,3,0,340,0.632455532034,0.991329479769,0.4,2012-05-28T18:14:06Z,3,nao,org/jsoup/helper/DataUtil
+src/main/java/org/jsoup/helper/DataUtil.java,131,2,3,0,340,0.632455532034,0.991329479769,0.4,2012-05-28T18:14:06Z,3,nao,org/jsoup/helper/DataUtil
+src/main/java/org/jsoup/helper/DataUtil.java,132,2,3,0,340,0.632455532034,0.991329479769,0.4,2012-05-28T18:14:06Z,3,nao,org/jsoup/helper/DataUtil
+src/main/java/org/jsoup/helper/DataUtil.java,133,2,3,0,340,0.632455532034,0.991329479769,0.4,2012-05-28T18:14:06Z,3,sim,org/jsoup/helper/DataUtil

@@ -1,0 +1,24 @@
+{
+  "projeto": "fastapi",
+  "bug": 9,
+  "python": "3.8.20",
+  "requirements_removidos": [
+    "fastapi==0.55.1"
+  ],
+  "requirements_adicionados": [],
+  "requirements_fixados": [
+    "pydantic==0.32.2 -> pydantic==0.30",
+    "starlette==0.12.8 -> starlette==0.12.7"
+  ],
+  "testes_coletados": 608,
+  "testes_falhando": [
+    "tests/test_request_body_parameters_media_type.py::test_openapi_schema"
+  ],
+  "falhas_extras_mantidas": [],
+  "quebrados_ambiente": [],
+  "instaveis": [],
+  "exclusoes_base": [],
+  "p6_gabarito_executado_por_excluidos": {},
+  "deselecionados": 0,
+  "pct_excluido": 0.0
+}

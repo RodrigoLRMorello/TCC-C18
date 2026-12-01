@@ -1,0 +1,14 @@
+{
+  "projeto": "JacksonDatabind",
+  "bug": 12,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 1243,
+  "linhas_ranking_completo": 2097,
+  "gabarito_comandos": [
+    "src/main/java/com/fasterxml/jackson/databind/deser/std/MapDeserializer.java:303"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/com/fasterxml/jackson/databind/deser/std/MapDeserializer.java:303"
+  ]
+}

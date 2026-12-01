@@ -1,0 +1,76 @@
+{
+  "projeto": "luigi",
+  "bug": 20,
+  "python": "3.8.20",
+  "requirements_removidos": [
+    "-e git+https://github.com/spotify/luigi.git@b958140c2ec838e590a5be02dbac7414d5d0bf17#egg=luigi",
+    "pypiwin32==223",
+    "pywin32==227",
+    "requests-async==0.5.0"
+  ],
+  "testes_coletados": 655,
+  "testes_falhando": [
+    "test/task_test.py::TaskTest::test_task_to_str_to_task"
+  ],
+  "falhas_extras_mantidas": [],
+  "quebrados_ambiente": [
+    "test/_mysqldb_test.py",
+    "test/contrib/_webhdfs_test.py::TestWebHdfsTarget::test_read",
+    "test/contrib/_webhdfs_test.py::TestWebHdfsTarget::test_read_lines",
+    "test/contrib/_webhdfs_test.py::TestWebHdfsTarget::test_write",
+    "test/contrib/sqla_test.py",
+    "test/customized_run_test.py::CustomizedWorkerTest::test_cmdline_custom_worker",
+    "test/date_interval_test.py::DateIntervalTest::test_parameter_parse_and_default",
+    "test/db_task_history_test.py",
+    "test/esindex_test.py",
+    "test/parameter_test.py::TestParamWithDefaultFromConfig::testWithNamespaceCli",
+    "test/postgres_test.py::DailyCopyToTableTest::test_bulk_complete",
+    "test/redshift_test.py::TestRedshiftManifestTask::test_run",
+    "test/redshift_test.py::TestRedshiftManifestTask::test_run_multiple_paths",
+    "test/s3_test.py::TestS3Client::test_exists",
+    "test/s3_test.py::TestS3Client::test_get_key",
+    "test/s3_test.py::TestS3Client::test_isdir",
+    "test/s3_test.py::TestS3Client::test_listdir",
+    "test/s3_test.py::TestS3Client::test_mkdir",
+    "test/s3_test.py::TestS3Client::test_put",
+    "test/s3_test.py::TestS3Client::test_put_multipart_empty_file",
+    "test/s3_test.py::TestS3Client::test_put_multipart_less_than_split_size",
+    "test/s3_test.py::TestS3Client::test_put_multipart_multiple_parts_exact_fit",
+    "test/s3_test.py::TestS3Client::test_put_multipart_multiple_parts_non_exact_fit",
+    "test/s3_test.py::TestS3Client::test_put_string",
+    "test/s3_test.py::TestS3Client::test_remove",
+    "test/s3_test.py::TestS3Target::test_atomicity",
+    "test/s3_test.py::TestS3Target::test_binary_write",
+    "test/s3_test.py::TestS3Target::test_del",
+    "test/s3_test.py::TestS3Target::test_del_with_Text",
+    "test/s3_test.py::TestS3Target::test_format_injection",
+    "test/s3_test.py::TestS3Target::test_gzip",
+    "test/s3_test.py::TestS3Target::test_gzip_works_and_cleans_up",
+    "test/s3_test.py::TestS3Target::test_read",
+    "test/s3_test.py::TestS3Target::test_read_iterator",
+    "test/s3_test.py::TestS3Target::test_read_iterator_long",
+    "test/s3_test.py::TestS3Target::test_read_no_file",
+    "test/s3_test.py::TestS3Target::test_readback",
+    "test/s3_test.py::TestS3Target::test_text",
+    "test/s3_test.py::TestS3Target::test_unicode_obj",
+    "test/s3_test.py::TestS3Target::test_with_close",
+    "test/s3_test.py::TestS3Target::test_with_exception",
+    "test/s3_test.py::TestS3Target::test_write_cleanup_no_close",
+    "test/s3_test.py::TestS3Target::test_writelines",
+    "test/worker_parallel_scheduling_test.py::ParallelSchedulingTest::test_raise_unpicklable_exception_in_complete"
+  ],
+  "instaveis": [],
+  "exclusoes_base": [
+    "--deselect test/server_test.py::UNIXServerTest"
+  ],
+  "p6_gabarito_executado_por_excluidos": {
+    "luigi/task.py:309": [
+      "test/parameter_test.py::TestParamWithDefaultFromConfig::testWithNamespaceCli"
+    ],
+    "luigi/task.py:310": [
+      "test/parameter_test.py::TestParamWithDefaultFromConfig::testWithNamespaceCli"
+    ]
+  },
+  "deselecionados": 40,
+  "pct_excluido": 6.11
+}

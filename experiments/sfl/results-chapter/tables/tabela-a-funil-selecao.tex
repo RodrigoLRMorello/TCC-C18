@@ -1,0 +1,33 @@
+% Gerado por experiments/sfl/results-chapter/make-figures-tables.py. Não editar à mão.
+\begin{table}[htbp]
+\centering
+\caption{Seleção dos bugs da trilha de SFL, por projeto}
+\label{tab:sfl-funil}
+\footnotesize
+\begin{tabular}{lrrrrrrrrr}
+\hline
+Projeto & Bugs & B2 & A5 & Candidatos & Elegíveis & \% eleg. & Excl. exec. & C2 & Analisados \\
+\hline
+Csv & 16 & 7 & 0 & 9 & 8 & 89\% & 0 & 2 & 6 \\
+Codec & 18 & 2 & 0 & 16 & 7 & 44\% & 0 & 1 & 6 \\
+Compress & 47 & 12 & 0 & 35 & 27 & 77\% & 0 & 2 & 25 \\
+Jsoup & 93 & 32 & 12 & 49 & 26 & 53\% & 0 & 3 & 23 \\
+Gson & 18 & 8 & 0 & 10 & 6 & 60\% & 0 & 1 & 5 \\
+JacksonCore & 26 & 10 & 0 & 16 & 11 & 69\% & 1 & 2 & 8 \\
+JacksonDatabind & 110 & 39 & 0 & 71 & 32 & 45\% & 0 & 3 & 29 \\
+JacksonXml & 6 & 1 & 0 & 5 & 1 & 20\% & 0 & 0 & 1 \\
+\hline
+\textbf{Total Java} & \textbf{334} & \textbf{111} & \textbf{12} & \textbf{211} & \textbf{118} & \textbf{55,9\%} & \textbf{1} & \textbf{14} & \textbf{103} \\
+\hline
+luigi & 33 & 2 & 0 & 31 & 24 & 77\% & 0 & 1 & 23 \\
+tornado & 16 & 4 & 0 & 12 & 10 & 83\% & 1 & 1 & 8 \\
+scrapy & 40 & 6 & 0 & 34 & 21 & 62\% & 2 & 2 & 17 \\
+fastapi & 16 & 2 & 0 & 14 & 13 & 93\% & 0 & 7 & 6 \\
+sanic & 5 & 1 & 0 & 4 & 4 & 100\% & 0 & 2 & 2 \\
+\hline
+\textbf{Total Python} & \textbf{110} & \textbf{15} & \textbf{0} & \textbf{95} & \textbf{72} & \textbf{75,8\%} & \textbf{3} & \textbf{13} & \textbf{56} \\
+\hline
+\end{tabular}
+\par\smallskip{\footnotesize B2: correção só com linhas adicionadas; A5: histórico reescrito; \% eleg.: elegíveis sobre candidatos (H1); Excl. exec.: bug que não se reproduz no ambiente de coleta; C2: gabarito sem nota positiva (não ranqueado).}
+\fonte{Elaborado pelos autores.}
+\end{table}

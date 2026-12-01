@@ -1,0 +1,25 @@
+Indicador,Completa,12 meses,9 meses,6 meses,3 meses
+Java (103 bugs analisados),,,,,
+Elementos no ranking (soma),76.998,71.554,68.085,61.289,49.187
+"Fração mantida, soma","100,0%","92,9%","88,4%","79,6%","63,9%"
+"Fração mantida, mediana por bug","100,0%","97,0%","94,9%","91,9%","76,2%"
+Bugs em que o defeito sobe,--,21,25,30,40
+Subida mediana (posições),--,8,7,"8,25","9,75"
+Posição mediana,"14,5",13,"12,5","12,5",11
+EXAM mediano,"4,2%","3,9%","3,9%","3,6%","3,6%"
+Top-5 (bugs),31,32,32,34,37
+Top-10 (bugs),46,47,47,48,50
+Top-20 (bugs),61,62,62,64,65
+Top-30 (bugs),71,71,73,74,75
+Python (56 bugs analisados),,,,,
+Elementos no ranking (soma),17.977,17.543,17.371,16.840,15.431
+"Fração mantida, soma","100,0%","97,6%","96,6%","93,7%","85,8%"
+"Fração mantida, mediana por bug","100,0%","100,0%","100,0%","99,6%","90,3%"
+Bugs em que o defeito sobe,--,5,9,11,15
+Subida mediana (posições),--,"2,5",2,2,"2,5"
+Posição mediana,"8,5","8,5",8,8,"7,75"
+EXAM mediano,"9,7%","9,7%","9,5%","9,5%","9,2%"
+Top-5 (bugs),24,24,24,24,24
+Top-10 (bugs),31,31,31,31,33
+Top-20 (bugs),43,43,43,43,43
+Top-30 (bugs),43,44,44,44,44

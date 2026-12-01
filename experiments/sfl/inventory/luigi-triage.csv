@@ -1,0 +1,32 @@
+projeto,bug,data_ancora_utc,corte_3m_utc,ultima_modificacao,idade_dias,menor_janela,elegivel,motivo
+luigi,1,2019-05-09T11:33:45Z,2019-02-09T11:33:45Z,luigi/server.py=2019-05-09T07:48:08Z,0.2,3,sim,
+luigi,2,2019-05-09T07:48:08Z,2019-02-09T07:48:08Z,luigi/contrib/beam_dataflow.py=2019-04-15T13:08:03Z,23.8,3,sim,
+luigi,3,2019-01-17T08:23:49Z,2018-10-17T08:23:49Z,luigi/parameter.py=2018-11-21T19:41:27Z,56.5,3,sim,
+luigi,4,2018-02-16T19:42:14Z,2017-11-16T19:42:14Z,luigi/contrib/redshift.py=2018-02-16T19:39:47Z,0.0,3,sim,
+luigi,5,2017-12-13T19:38:20Z,2017-09-13T19:38:20Z,luigi/util.py=2016-12-23T02:51:19Z,355.7,12,nao,fora da janela de 3 meses: util.py
+luigi,6,2017-09-12T11:48:49Z,2017-06-12T11:48:49Z,luigi/parameter.py=2017-05-21T11:28:57Z,114.0,6,nao,fora da janela de 3 meses: parameter.py
+luigi,7,2017-07-31T13:39:52Z,2017-04-30T13:39:52Z,luigi/scheduler.py=2017-06-30T10:00:28Z,31.2,3,sim,
+luigi,8,2017-06-16T19:31:09Z,2017-03-16T19:31:09Z,luigi/contrib/redshift.py=2017-02-09T02:30:29Z,127.7,6,nao,fora da janela de 3 meses: redshift.py
+luigi,9,2017-01-05T02:13:50Z,2016-10-05T02:13:50Z,luigi/execution_summary.py=2016-07-20T08:33:23Z,168.7,6,nao,fora da janela de 3 meses: execution_summary.py
+luigi,10,2016-09-12T02:36:41Z,2016-06-12T02:36:41Z,luigi/scheduler.py=2016-09-12T02:36:41Z,0.0,3,sim,
+luigi,11,2016-09-07T04:50:16Z,2016-06-07T04:50:16Z,luigi/scheduler.py=2016-08-12T02:40:56Z,26.1,3,sim,
+luigi,12,2016-06-30T02:41:18Z,2016-03-30T02:41:18Z,luigi/contrib/hdfs/clients.py=2015-12-07T04:04:39Z,205.9,9,nao,fora da janela de 3 meses: clients.py
+luigi,13,2016-04-11T01:50:54Z,2016-01-11T01:50:54Z,luigi/file.py=2016-01-08T15:34:08Z,93.4,6,nao,fora da janela de 3 meses: file.py
+luigi,14,2016-04-07T09:35:48Z,2016-01-07T09:35:48Z,luigi/scheduler.py=2016-04-07T07:25:38Z,0.1,3,sim,
+luigi,15,2016-03-22T04:14:47Z,2015-12-22T04:14:47Z,luigi/scheduler.py=2016-03-22T04:14:47Z,0.0,3,sim,
+luigi,16,2016-01-11T00:40:05Z,2015-10-11T00:40:05Z,luigi/scheduler.py=2015-12-16T14:47:36Z,25.4,3,sim,
+luigi,17,2016-01-11T00:39:38Z,2015-10-11T00:39:38Z,luigi/interface.py=2015-11-29T15:08:18Z,42.4,3,sim,
+luigi,18,2015-10-26T18:28:26Z,2015-07-26T18:28:26Z,luigi/scheduler.py=2015-10-26T18:28:26Z,0.0,3,sim,
+luigi,19,2015-10-26T18:28:22Z,2015-07-26T18:28:22Z,luigi/scheduler.py=2015-10-26T18:28:22Z,0.0,3,sim,
+luigi,20,2015-08-01T15:18:52Z,2015-05-01T15:18:52Z,luigi/task.py=2015-07-20T09:34:20Z,12.2,3,sim,
+luigi,22,2015-06-18T09:10:28Z,2015-03-18T09:10:28Z,luigi/scheduler.py=2015-06-14T20:41:10Z,3.5,3,sim,
+luigi,23,2015-06-29T18:26:31Z,2015-03-29T18:26:31Z,luigi/interface.py=2015-04-04T15:25:37Z;luigi/scheduler.py=2015-06-29T16:17:03Z,86.1,3,sim,
+luigi,24,2015-06-14T20:41:10Z,2015-03-14T20:41:10Z,luigi/contrib/spark.py=2015-05-22T13:35:35Z,23.3,3,sim,
+luigi,25,2015-06-08T14:18:31Z,2015-03-08T14:18:31Z,luigi/contrib/redshift.py=2015-02-25T07:37:30Z,103.3,6,nao,fora da janela de 3 meses: redshift.py
+luigi,26,2015-05-22T00:24:12Z,2015-02-22T00:24:12Z,luigi/contrib/hadoop_jar.py=2015-05-22T00:24:12Z,0.0,3,sim,
+luigi,27,2015-05-19T10:40:46Z,2015-02-19T10:40:46Z,luigi/parameter.py=2015-03-23T11:33:59Z,57.0,3,sim,
+luigi,28,2015-04-20T12:46:39Z,2015-01-20T12:46:39Z,luigi/contrib/hive.py=2015-02-17T12:35:06Z,62.0,3,sim,
+luigi,29,2015-04-06T10:10:51Z,2015-01-06T10:10:51Z,luigi/task_register.py=2015-03-23T11:33:59Z,13.9,3,sim,
+luigi,30,2015-03-26T12:51:32Z,2014-12-26T12:51:32Z,luigi/worker.py=2015-03-26T12:51:32Z,0.0,3,sim,
+luigi,31,2015-03-18T00:51:46Z,2014-12-18T00:51:46Z,luigi/scheduler.py=2015-03-12T11:47:32Z,5.5,3,sim,
+luigi,33,2015-02-23T10:12:13Z,2014-11-23T10:12:13Z,luigi/task.py=2015-02-16T17:14:00Z,6.7,3,sim,

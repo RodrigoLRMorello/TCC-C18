@@ -1,0 +1,17 @@
+{
+  "projeto": "tornado",
+  "bug": 12,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 1183,
+  "linhas_ranking_completo": 1873,
+  "gabarito_comandos": [
+    "tornado/auth.py:78",
+    "tornado/auth.py:988",
+    "tornado/auth.py:1065"
+  ],
+  "gabarito_ranqueado": [
+    "tornado/auth.py:988",
+    "tornado/auth.py:1065"
+  ]
+}

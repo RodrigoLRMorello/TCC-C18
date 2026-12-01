@@ -1,0 +1,20 @@
+{
+  "projeto": "fastapi",
+  "bug": 2,
+  "python": "3.8.20",
+  "requirements_removidos": [
+    "fastapi==0.55.1"
+  ],
+  "requirements_adicionados": [],
+  "testes_coletados": 776,
+  "testes_falhando": [
+    "tests/test_ws_router.py::test_router_ws_depends_with_override"
+  ],
+  "falhas_extras_mantidas": [],
+  "quebrados_ambiente": [],
+  "instaveis": [],
+  "exclusoes_base": [],
+  "p6_gabarito_executado_por_excluidos": {},
+  "deselecionados": 0,
+  "pct_excluido": 0.0
+}

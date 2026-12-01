@@ -1,0 +1,20 @@
+{
+  "projeto": "Compress",
+  "bug": 20,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 363,
+  "linhas_ranking_completo": 188,
+  "gabarito_comandos": [
+    "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveInputStream.java:331",
+    "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveInputStream.java:347",
+    "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveInputStream.java:361",
+    "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveInputStream.java:373",
+    "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveInputStream.java:387",
+    "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveInputStream.java:399"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveInputStream.java:331",
+    "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveInputStream.java:347"
+  ]
+}

@@ -8,3 +8,13 @@ __pycache__/
 !.agents/skills/project-coding-standards/
 !.agents/skills/project-coding-standards/**
 .obsidian
+
+# SFL experiment: local-only folders (clones, heavy per-bug artifacts, run logs)
+experiments/sfl/repos/
+experiments/sfl/BugsInPy/
+experiments/sfl/CharmFL/
+experiments/sfl/logs/
+experiments/sfl/docker/*.log
+experiments/sfl/bugs/**
+!experiments/sfl/bugs/*/
+!experiments/sfl/bugs/*/prepare-summary.json

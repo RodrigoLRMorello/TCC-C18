@@ -1,0 +1,16 @@
+projeto,bug,janela,formula,linhas_no_ranking,posicao_otimista,posicao_media,posicao_pessimista,exam_otimista,exam_media,exam_pessimista
+scrapy,36,completa,ochiai,9,2,2.0,2,0.222222,0.222222,0.222222
+scrapy,36,completa,tarantula,9,2,2.0,2,0.222222,0.222222,0.222222
+scrapy,36,completa,jaccard,9,2,2.0,2,0.222222,0.222222,0.222222
+scrapy,36,12,ochiai,9,2,2.0,2,0.222222,0.222222,0.222222
+scrapy,36,12,tarantula,9,2,2.0,2,0.222222,0.222222,0.222222
+scrapy,36,12,jaccard,9,2,2.0,2,0.222222,0.222222,0.222222
+scrapy,36,9,ochiai,9,2,2.0,2,0.222222,0.222222,0.222222
+scrapy,36,9,tarantula,9,2,2.0,2,0.222222,0.222222,0.222222
+scrapy,36,9,jaccard,9,2,2.0,2,0.222222,0.222222,0.222222
+scrapy,36,6,ochiai,9,2,2.0,2,0.222222,0.222222,0.222222
+scrapy,36,6,tarantula,9,2,2.0,2,0.222222,0.222222,0.222222
+scrapy,36,6,jaccard,9,2,2.0,2,0.222222,0.222222,0.222222
+scrapy,36,3,ochiai,9,2,2.0,2,0.222222,0.222222,0.222222
+scrapy,36,3,tarantula,9,2,2.0,2,0.222222,0.222222,0.222222
+scrapy,36,3,jaccard,9,2,2.0,2,0.222222,0.222222,0.222222

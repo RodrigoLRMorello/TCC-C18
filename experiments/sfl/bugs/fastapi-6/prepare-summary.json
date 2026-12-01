@@ -1,0 +1,22 @@
+{
+  "projeto": "fastapi",
+  "bug": 6,
+  "python": "3.8.20",
+  "requirements_removidos": [
+    "fastapi==0.55.1"
+  ],
+  "requirements_adicionados": [],
+  "testes_coletados": 737,
+  "testes_falhando": [
+    "tests/test_forms_from_non_typing_sequences.py::test_python_list_param_as_form",
+    "tests/test_forms_from_non_typing_sequences.py::test_python_set_param_as_form",
+    "tests/test_forms_from_non_typing_sequences.py::test_python_tuple_param_as_form"
+  ],
+  "falhas_extras_mantidas": [],
+  "quebrados_ambiente": [],
+  "instaveis": [],
+  "exclusoes_base": [],
+  "p6_gabarito_executado_por_excluidos": {},
+  "deselecionados": 0,
+  "pct_excluido": 0.0
+}

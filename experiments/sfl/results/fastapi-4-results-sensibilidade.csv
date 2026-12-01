@@ -1,0 +1,16 @@
+projeto,bug,janela,formula,linhas_no_ranking,posicao_otimista,posicao_media,posicao_pessimista,exam_otimista,exam_media,exam_pessimista
+fastapi,4,completa,ochiai,175,9,12.0,15,0.051429,0.068571,0.085714
+fastapi,4,completa,tarantula,175,9,12.0,15,0.051429,0.068571,0.085714
+fastapi,4,completa,jaccard,175,9,12.0,15,0.051429,0.068571,0.085714
+fastapi,4,12,ochiai,175,9,12.0,15,0.051429,0.068571,0.085714
+fastapi,4,12,tarantula,175,9,12.0,15,0.051429,0.068571,0.085714
+fastapi,4,12,jaccard,175,9,12.0,15,0.051429,0.068571,0.085714
+fastapi,4,9,ochiai,175,9,12.0,15,0.051429,0.068571,0.085714
+fastapi,4,9,tarantula,175,9,12.0,15,0.051429,0.068571,0.085714
+fastapi,4,9,jaccard,175,9,12.0,15,0.051429,0.068571,0.085714
+fastapi,4,6,ochiai,175,9,12.0,15,0.051429,0.068571,0.085714
+fastapi,4,6,tarantula,175,9,12.0,15,0.051429,0.068571,0.085714
+fastapi,4,6,jaccard,175,9,12.0,15,0.051429,0.068571,0.085714
+fastapi,4,3,ochiai,157,9,12.0,15,0.051429,0.068571,0.085714
+fastapi,4,3,tarantula,157,9,12.0,15,0.051429,0.068571,0.085714
+fastapi,4,3,jaccard,157,9,12.0,15,0.051429,0.068571,0.085714

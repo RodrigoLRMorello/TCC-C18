@@ -1,0 +1,16 @@
+projeto,bug,janela,formula,linhas_no_ranking,posicao_otimista,posicao_media,posicao_pessimista,exam_otimista,exam_media,exam_pessimista
+luigi,4,completa,ochiai,146,2,6.5,11,0.013699,0.044521,0.075342
+luigi,4,completa,tarantula,146,2,6.5,11,0.013699,0.044521,0.075342
+luigi,4,completa,jaccard,146,2,6.5,11,0.013699,0.044521,0.075342
+luigi,4,12,ochiai,121,2,6.5,11,0.013699,0.044521,0.075342
+luigi,4,12,tarantula,121,2,6.5,11,0.013699,0.044521,0.075342
+luigi,4,12,jaccard,121,2,6.5,11,0.013699,0.044521,0.075342
+luigi,4,9,ochiai,121,2,6.5,11,0.013699,0.044521,0.075342
+luigi,4,9,tarantula,121,2,6.5,11,0.013699,0.044521,0.075342
+luigi,4,9,jaccard,121,2,6.5,11,0.013699,0.044521,0.075342
+luigi,4,6,ochiai,121,2,6.5,11,0.013699,0.044521,0.075342
+luigi,4,6,tarantula,121,2,6.5,11,0.013699,0.044521,0.075342
+luigi,4,6,jaccard,121,2,6.5,11,0.013699,0.044521,0.075342
+luigi,4,3,ochiai,120,2,6.5,11,0.013699,0.044521,0.075342
+luigi,4,3,tarantula,120,2,6.5,11,0.013699,0.044521,0.075342
+luigi,4,3,jaccard,120,2,6.5,11,0.013699,0.044521,0.075342

@@ -1,0 +1,21 @@
+{
+  "projeto": "JacksonCore",
+  "bug": 12,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 341,
+  "linhas_ranking_completo": 262,
+  "gabarito_comandos": [
+    "src/main/java/com/fasterxml/jackson/core/json/ReaderBasedJsonParser.java:622",
+    "src/main/java/com/fasterxml/jackson/core/json/ReaderBasedJsonParser.java:773",
+    "src/main/java/com/fasterxml/jackson/core/json/ReaderBasedJsonParser.java:851",
+    "src/main/java/com/fasterxml/jackson/core/json/ReaderBasedJsonParser.java:2672",
+    "src/main/java/com/fasterxml/jackson/core/json/ReaderBasedJsonParser.java:2673",
+    "src/main/java/com/fasterxml/jackson/core/json/UTF8StreamJsonParser.java:3622"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/com/fasterxml/jackson/core/json/ReaderBasedJsonParser.java:622",
+    "src/main/java/com/fasterxml/jackson/core/json/ReaderBasedJsonParser.java:2672",
+    "src/main/java/com/fasterxml/jackson/core/json/ReaderBasedJsonParser.java:2673"
+  ]
+}

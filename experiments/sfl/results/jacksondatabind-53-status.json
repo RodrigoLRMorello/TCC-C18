@@ -1,0 +1,39 @@
+{
+  "projeto": "JacksonDatabind",
+  "bug": 53,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 1553,
+  "linhas_ranking_completo": 2741,
+  "gabarito_comandos": [
+    "src/main/java/com/fasterxml/jackson/databind/type/TypeFactory.java:117",
+    "src/main/java/com/fasterxml/jackson/databind/type/TypeFactory.java:386",
+    "src/main/java/com/fasterxml/jackson/databind/type/TypeFactory.java:388",
+    "src/main/java/com/fasterxml/jackson/databind/type/TypeFactory.java:392",
+    "src/main/java/com/fasterxml/jackson/databind/type/TypeFactory.java:393",
+    "src/main/java/com/fasterxml/jackson/databind/type/TypeFactory.java:394",
+    "src/main/java/com/fasterxml/jackson/databind/type/TypeFactory.java:395",
+    "src/main/java/com/fasterxml/jackson/databind/type/TypeFactory.java:396",
+    "src/main/java/com/fasterxml/jackson/databind/type/TypeFactory.java:397",
+    "src/main/java/com/fasterxml/jackson/databind/type/TypeFactory.java:398",
+    "src/main/java/com/fasterxml/jackson/databind/type/TypeFactory.java:399",
+    "src/main/java/com/fasterxml/jackson/databind/type/TypeFactory.java:400",
+    "src/main/java/com/fasterxml/jackson/databind/type/TypeFactory.java:401",
+    "src/main/java/com/fasterxml/jackson/databind/type/TypeFactory.java:402",
+    "src/main/java/com/fasterxml/jackson/databind/type/TypeFactory.java:1160",
+    "src/main/java/com/fasterxml/jackson/databind/type/TypeFactory.java:1161",
+    "src/main/java/com/fasterxml/jackson/databind/type/TypeFactory.java:1162",
+    "src/main/java/com/fasterxml/jackson/databind/type/TypeFactory.java:1165",
+    "src/main/java/com/fasterxml/jackson/databind/type/TypeFactory.java:1225",
+    "src/main/java/com/fasterxml/jackson/databind/type/TypeFactory.java:1226",
+    "src/main/java/com/fasterxml/jackson/databind/type/TypeFactory.java:1227"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/com/fasterxml/jackson/databind/type/TypeFactory.java:386",
+    "src/main/java/com/fasterxml/jackson/databind/type/TypeFactory.java:1160",
+    "src/main/java/com/fasterxml/jackson/databind/type/TypeFactory.java:1161",
+    "src/main/java/com/fasterxml/jackson/databind/type/TypeFactory.java:1162",
+    "src/main/java/com/fasterxml/jackson/databind/type/TypeFactory.java:1225",
+    "src/main/java/com/fasterxml/jackson/databind/type/TypeFactory.java:1226"
+  ]
+}

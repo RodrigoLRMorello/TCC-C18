@@ -1,0 +1,6 @@
+projeto,bug,data_ancora_utc,corte_3m_utc,ultima_modificacao,idade_dias,menor_janela,elegivel,motivo
+JacksonXml,1,2016-01-07T02:40:27Z,2015-10-07T02:40:27Z,src/main/java/com/fasterxml/jackson/dataformat/xml/deser/FromXmlParser.java=2015-12-24T04:34:32Z,13.9,3,sim,
+JacksonXml,2,2016-06-10T03:54:04Z,2016-03-10T03:54:04Z,src/main/java/com/fasterxml/jackson/dataformat/xml/deser/XmlTokenStream.java=2015-12-24T05:02:02Z,169.0,6,nao,fora da janela de 3 meses: XmlTokenStream.java
+JacksonXml,3,2016-08-18T21:57:33Z,2016-05-18T21:57:33Z,src/main/java/com/fasterxml/jackson/dataformat/xml/deser/FromXmlParser.java=2016-04-22T02:07:09Z,118.8,6,nao,fora da janela de 3 meses: FromXmlParser.java
+JacksonXml,4,2016-11-15T02:23:28Z,2016-08-15T02:23:28Z,src/main/java/com/fasterxml/jackson/dataformat/xml/ser/XmlSerializerProvider.java=2016-05-28T22:13:04Z,170.2,6,nao,fora da janela de 3 meses: XmlSerializerProvider.java
+JacksonXml,5,2018-05-21T18:55:03Z,2018-02-21T18:55:03Z,src/main/java/com/fasterxml/jackson/dataformat/xml/ser/XmlSerializerProvider.java=2017-07-17T23:49:43Z,307.8,12,nao,fora da janela de 3 meses: XmlSerializerProvider.java

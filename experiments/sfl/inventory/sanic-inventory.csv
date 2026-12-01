@@ -1,0 +1,6 @@
+projeto,bug,commit_buggy,data_ancora_utc,n_testes_falhando,testes_falhando,arquivos_gabarito,linhas_gabarito,n_linhas_gabarito,so_adicao,python_version,pytest_fixado,executor,status,motivo
+sanic,1,e7001b00747b659f7042b0534802b936ee8a53e0,2020-05-12T23:58:42Z,1,tests/test_blueprints.py::test_bp_middleware_order,sanic/app.py,sanic/app.py:656,1,nao,3.8.3,5.2.1,pytest,candidato,
+sanic,2,ba9b432993019b0af0c4827a5ed42aaa091bd17d,2020-01-20T14:58:14Z,1,tests/test_app.py::test_asyncio_server_start_serving,,,0,sim,3.8.3,5.2.1,pytest,excluido,so linhas adicionadas (B2)
+sanic,3,91f6abaa81248189fbcbdf685e8bdcbb7846609f,2020-02-17T16:16:58Z,1,tests/test_url_for.py::test_routes_with_host,sanic/app.py,sanic/app.py:865,1,nao,3.8.3,5.2.1,pytest,candidato,
+sanic,4,e506c89304948bba593e8603ecace1c495b06fd5,2019-10-23T16:12:20Z,1,tests/test_requests.py::test_url_for_without_server_name,sanic/request.py,sanic/request.py:522;sanic/request.py:523,2,nao,3.8.3,5.2.1,pytest,candidato,
+sanic,5,e3a27c2cc485d57aa1ff87d9f69098e4ab12727e,2018-11-05T14:19:01Z,1,tests/test_logging.py::test_logging_modified_root_logger_config,sanic/log.py,sanic/log.py:9,1,nao,3.8.3,5.4.3,pytest,candidato,

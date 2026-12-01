@@ -1,0 +1,21 @@
+{
+  "projeto": "Compress",
+  "bug": 43,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 793,
+  "linhas_ranking_completo": 813,
+  "gabarito_comandos": [
+    "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java:1034",
+    "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java:1075",
+    "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java:1171",
+    "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java:1492",
+    "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java:1493"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java:1034",
+    "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java:1075",
+    "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java:1171",
+    "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java:1493"
+  ]
+}

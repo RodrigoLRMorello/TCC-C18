@@ -1,0 +1,16 @@
+{
+  "projeto": "Gson",
+  "bug": 7,
+  "status": "ranqueado",
+  "testes_falhando": 3,
+  "testes_aprovados": 986,
+  "linhas_ranking_completo": 507,
+  "gabarito_comandos": [
+    "gson/src/main/java/com/google/gson/stream/JsonReader.java:954",
+    "gson/src/main/java/com/google/gson/stream/JsonReader.java:1182"
+  ],
+  "gabarito_ranqueado": [
+    "gson/src/main/java/com/google/gson/stream/JsonReader.java:954",
+    "gson/src/main/java/com/google/gson/stream/JsonReader.java:1182"
+  ]
+}

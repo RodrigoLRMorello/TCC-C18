@@ -1,0 +1,14 @@
+{
+  "projeto": "Jsoup",
+  "bug": 5,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 193,
+  "linhas_ranking_completo": 245,
+  "gabarito_comandos": [
+    "src/main/java/org/jsoup/parser/Parser.java:206"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/org/jsoup/parser/Parser.java:206"
+  ]
+}

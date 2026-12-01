@@ -1,0 +1,14 @@
+{
+  "projeto": "luigi",
+  "bug": 31,
+  "status": "ranqueado",
+  "testes_falhando": 2,
+  "testes_aprovados": 587,
+  "linhas_ranking_completo": 251,
+  "gabarito_comandos": [
+    "luigi/scheduler.py:656"
+  ],
+  "gabarito_ranqueado": [
+    "luigi/scheduler.py:656"
+  ]
+}

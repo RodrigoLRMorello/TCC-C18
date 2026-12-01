@@ -1,0 +1,12 @@
+# The test certificates of old tornado versions have 1024-bit keys, which OpenSSL 3
+# (python:3.7 image) refuses at its default security level: EE_KEY_TOO_SMALL.
+openssl_conf = openssl_init
+
+[openssl_init]
+ssl_conf = ssl_sect
+
+[ssl_sect]
+system_default = system_default_sect
+
+[system_default_sect]
+CipherString = DEFAULT@SECLEVEL=1

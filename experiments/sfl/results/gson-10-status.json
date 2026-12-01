@@ -1,0 +1,16 @@
+{
+  "projeto": "Gson",
+  "bug": 10,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 995,
+  "linhas_ranking_completo": 460,
+  "gabarito_comandos": [
+    "gson/src/main/java/com/google/gson/internal/bind/ReflectiveTypeAdapterFactory.java:122",
+    "gson/src/main/java/com/google/gson/internal/bind/ReflectiveTypeAdapterFactory.java:123"
+  ],
+  "gabarito_ranqueado": [
+    "gson/src/main/java/com/google/gson/internal/bind/ReflectiveTypeAdapterFactory.java:122",
+    "gson/src/main/java/com/google/gson/internal/bind/ReflectiveTypeAdapterFactory.java:123"
+  ]
+}

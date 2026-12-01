@@ -1,0 +1,15 @@
+{
+  "projeto": "JacksonDatabind",
+  "bug": 67,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 1668,
+  "linhas_ranking_completo": 1884,
+  "gabarito_comandos": [
+    "src/main/java/com/fasterxml/jackson/databind/deser/BasicDeserializerFactory.java:1403",
+    "src/main/java/com/fasterxml/jackson/databind/deser/BasicDeserializerFactory.java:1405"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/com/fasterxml/jackson/databind/deser/BasicDeserializerFactory.java:1403"
+  ]
+}

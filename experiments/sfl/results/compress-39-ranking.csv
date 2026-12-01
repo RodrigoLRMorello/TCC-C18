@@ -1,0 +1,12 @@
+arquivo,linha,ef,ep,nf,np,ochiai,tarantula,jaccard,ultima_modificacao_arquivo,menor_janela_arquivo,gabarito,classe
+src/main/java/org/apache/commons/compress/utils/ArchiveUtils.java,273,1,2,0,568,0.57735026919,0.996503496503,0.333333333333,2016-04-25T04:31:16Z,3,sim,org/apache/commons/compress/utils/ArchiveUtils
+src/main/java/org/apache/commons/compress/utils/ArchiveUtils.java,274,1,2,0,568,0.57735026919,0.996503496503,0.333333333333,2016-04-25T04:31:16Z,3,nao,org/apache/commons/compress/utils/ArchiveUtils
+src/main/java/org/apache/commons/compress/utils/ArchiveUtils.java,275,1,2,0,568,0.57735026919,0.996503496503,0.333333333333,2016-04-25T04:31:16Z,3,nao,org/apache/commons/compress/utils/ArchiveUtils
+src/main/java/org/apache/commons/compress/utils/ArchiveUtils.java,276,1,2,0,568,0.57735026919,0.996503496503,0.333333333333,2016-04-25T04:31:16Z,3,nao,org/apache/commons/compress/utils/ArchiveUtils
+src/main/java/org/apache/commons/compress/utils/ArchiveUtils.java,277,1,2,0,568,0.57735026919,0.996503496503,0.333333333333,2016-04-25T04:31:16Z,3,nao,org/apache/commons/compress/utils/ArchiveUtils
+src/main/java/org/apache/commons/compress/utils/ArchiveUtils.java,278,1,2,0,568,0.57735026919,0.996503496503,0.333333333333,2016-04-25T04:31:16Z,3,nao,org/apache/commons/compress/utils/ArchiveUtils
+src/main/java/org/apache/commons/compress/utils/ArchiveUtils.java,279,1,2,0,568,0.57735026919,0.996503496503,0.333333333333,2016-04-25T04:31:16Z,3,nao,org/apache/commons/compress/utils/ArchiveUtils
+src/main/java/org/apache/commons/compress/utils/ArchiveUtils.java,280,1,2,0,568,0.57735026919,0.996503496503,0.333333333333,2016-04-25T04:31:16Z,3,nao,org/apache/commons/compress/utils/ArchiveUtils
+src/main/java/org/apache/commons/compress/utils/ArchiveUtils.java,281,1,2,0,568,0.57735026919,0.996503496503,0.333333333333,2016-04-25T04:31:16Z,3,nao,org/apache/commons/compress/utils/ArchiveUtils
+src/main/java/org/apache/commons/compress/utils/ArchiveUtils.java,282,1,2,0,568,0.57735026919,0.996503496503,0.333333333333,2016-04-25T04:31:16Z,3,nao,org/apache/commons/compress/utils/ArchiveUtils
+src/main/java/org/apache/commons/compress/utils/ArchiveUtils.java,287,1,2,0,568,0.57735026919,0.996503496503,0.333333333333,2016-04-25T04:31:16Z,3,nao,org/apache/commons/compress/utils/ArchiveUtils

@@ -1,0 +1,27 @@
+{
+  "projeto": "fastapi",
+  "bug": 3,
+  "python": "3.8.20",
+  "requirements_removidos": [
+    "fastapi==0.55.1"
+  ],
+  "requirements_adicionados": [],
+  "testes_coletados": 775,
+  "testes_falhando": [
+    "tests/test_serialize_response_model.py::test_valid",
+    "tests/test_serialize_response_model.py::test_coerce",
+    "tests/test_serialize_response_model.py::test_validlist",
+    "tests/test_serialize_response_model.py::test_validdict",
+    "tests/test_serialize_response_model.py::test_valid_exclude_unset",
+    "tests/test_serialize_response_model.py::test_coerce_exclude_unset",
+    "tests/test_serialize_response_model.py::test_validlist_exclude_unset",
+    "tests/test_serialize_response_model.py::test_validdict_exclude_unset"
+  ],
+  "falhas_extras_mantidas": [],
+  "quebrados_ambiente": [],
+  "instaveis": [],
+  "exclusoes_base": [],
+  "p6_gabarito_executado_por_excluidos": {},
+  "deselecionados": 0,
+  "pct_excluido": 0.0
+}

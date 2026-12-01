@@ -1,0 +1,14 @@
+{
+  "projeto": "Compress",
+  "bug": 40,
+  "status": "ranqueado",
+  "testes_falhando": 2,
+  "testes_aprovados": 577,
+  "linhas_ranking_completo": 22,
+  "gabarito_comandos": [
+    "src/main/java/org/apache/commons/compress/utils/BitInputStream.java:85"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/org/apache/commons/compress/utils/BitInputStream.java:85"
+  ]
+}

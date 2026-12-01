@@ -1,0 +1,14 @@
+{
+  "projeto": "Jsoup",
+  "bug": 51,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 474,
+  "linhas_ranking_completo": 578,
+  "gabarito_comandos": [
+    "src/main/java/org/jsoup/parser/CharacterReader.java:300"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/org/jsoup/parser/CharacterReader.java:300"
+  ]
+}

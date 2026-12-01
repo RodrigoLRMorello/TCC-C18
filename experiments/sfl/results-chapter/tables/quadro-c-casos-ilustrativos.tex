@@ -1,0 +1,22 @@
+% Gerado por experiments/sfl/results-chapter/make-figures-tables.py. Não editar à mão.
+\begin{quadro}[htbp]
+\centering
+\caption{Casos ilustrativos dos efeitos da janela de 3 meses}
+\label{qua:sfl-casos}
+\small
+\begin{tabular}{|p{2.6cm}|l|p{4.2cm}|p{5cm}|}
+\hline
+Caso & Bug & Números (Ochiai, posição média) & Mecanismo \\
+\hline
+\hline
+Ganho grande & JacksonDatabind-12 & Posição 214 $\to$ 36; ranking 2.097 $\to$ 92 elementos & A janela retira a maior parte dos elementos que competiam com o defeito. \\
+\hline
+Janela sem efeito & Csv-1 & Posição 105 $\to$ 105; ranking 125 $\to$ 125 elementos & Todos os arquivos do ranking foram modificados nos 3 meses anteriores. \\
+\hline
+Modificação só em comentário (A4) & Gson-3 & Posição 34 $\to$ 21; ranking 504 $\to$ 315 elementos; idade do gabarito 38,5 dias & O arquivo do gabarito só entra na janela de 3 meses por uma correção de digitação no Javadoc. \\
+\hline
+Sensibilidade à exclusão de testes (P6) & scrapy-27 & Posição 10,5 $\to$ 7,5; ranking 268 $\to$ 121 elementos; na sensibilidade, 5 $\to$ 5 & O ganho da janela desaparece quando os testes excluídos entram como aprovados. \\
+\hline
+\end{tabular}
+\fonte{Elaborado pelos autores.}
+\end{quadro}

@@ -1,0 +1,16 @@
+projeto,bug,janela,formula,linhas_no_ranking,posicao_otimista,posicao_media,posicao_pessimista,exam_otimista,exam_media,exam_pessimista
+tornado,5,completa,ochiai,8,1,4.5,8,0.125,0.5625,1.0
+tornado,5,completa,tarantula,8,1,4.5,8,0.125,0.5625,1.0
+tornado,5,completa,jaccard,8,1,4.5,8,0.125,0.5625,1.0
+tornado,5,12,ochiai,8,1,4.5,8,0.125,0.5625,1.0
+tornado,5,12,tarantula,8,1,4.5,8,0.125,0.5625,1.0
+tornado,5,12,jaccard,8,1,4.5,8,0.125,0.5625,1.0
+tornado,5,9,ochiai,8,1,4.5,8,0.125,0.5625,1.0
+tornado,5,9,tarantula,8,1,4.5,8,0.125,0.5625,1.0
+tornado,5,9,jaccard,8,1,4.5,8,0.125,0.5625,1.0
+tornado,5,6,ochiai,8,1,4.5,8,0.125,0.5625,1.0
+tornado,5,6,tarantula,8,1,4.5,8,0.125,0.5625,1.0
+tornado,5,6,jaccard,8,1,4.5,8,0.125,0.5625,1.0
+tornado,5,3,ochiai,8,1,4.5,8,0.125,0.5625,1.0
+tornado,5,3,tarantula,8,1,4.5,8,0.125,0.5625,1.0
+tornado,5,3,jaccard,8,1,4.5,8,0.125,0.5625,1.0

@@ -1,0 +1,62 @@
+{
+  "projeto": "luigi",
+  "bug": 17,
+  "python": "3.8.20",
+  "requirements_removidos": [
+    "-e git+https://github.com/spotify/luigi.git@c39922350cba3a93c96c2ed223283bf8cf315a7d#egg=luigi",
+    "pywin32==227",
+    "requests-async==0.5.0"
+  ],
+  "testes_coletados": 804,
+  "testes_falhando": [
+    "test/scheduler_test.py::SchedulerTest::test_local_scheduler_task_history_status"
+  ],
+  "falhas_extras_mantidas": [],
+  "quebrados_ambiente": [
+    "test/_mysqldb_test.py",
+    "test/contrib/_webhdfs_test.py::TestWebHdfsTarget::test_read",
+    "test/contrib/_webhdfs_test.py::TestWebHdfsTarget::test_read_lines",
+    "test/contrib/_webhdfs_test.py::TestWebHdfsTarget::test_write",
+    "test/contrib/ecs_test.py",
+    "test/contrib/esindex_test.py",
+    "test/contrib/sge_test.py",
+    "test/contrib/sqla_test.py",
+    "test/customized_run_test.py::CustomizedWorkerTest::test_cmdline_custom_worker",
+    "test/db_task_history_test.py",
+    "test/file_test.py::LocalTargetCreateDirectoriesTest::test_rename_dont_move_on_fs",
+    "test/file_test.py::LocalTargetRelativeTest::test_rename_dont_move_on_fs",
+    "test/file_test.py::LocalTargetTest::test_rename_dont_move_on_fs",
+    "test/notifications_test.py::ExceptionFormatTest::test_fail_run_html",
+    "test/notifications_test.py::ExceptionFormatTest::test_fail_schedule_html",
+    "test/parameter_test.py::TestParamWithDefaultFromConfig::testWithNamespaceCli",
+    "test/postgres_test.py::DailyCopyToTableTest::test_bulk_complete",
+    "test/redshift_test.py",
+    "test/retcodes_test.py::RetcodesTest::test_task_failed",
+    "test/s3_test.py",
+    "test/server_test.py::_INETServerTest::test_404",
+    "test/server_test.py::_INETServerTest::test_ping",
+    "test/server_test.py::_INETServerTest::test_raw_ping",
+    "test/server_test.py::_INETServerTest::test_raw_ping_extended",
+    "test/server_test.py::_INETServerTest::test_save_state",
+    "test/server_test.py::_INETServerTest::test_with_cmdline",
+    "test/server_test.py::_ServerTest::test_404",
+    "test/server_test.py::_ServerTest::test_ping",
+    "test/server_test.py::_ServerTest::test_raw_ping",
+    "test/server_test.py::_ServerTest::test_raw_ping_extended",
+    "test/server_test.py::_ServerTest::test_save_state",
+    "test/task_serialize_test.py",
+    "test/worker_task_test.py::TaskProcessTest::test_cleanup_children_on_terminate"
+  ],
+  "instaveis": [],
+  "exclusoes_base": [
+    "--deselect test/server_test.py::UNIXServerTest"
+  ],
+  "p6_gabarito_executado_por_excluidos": {
+    "luigi/interface.py:134": [
+      "test/parameter_test.py::TestParamWithDefaultFromConfig::testWithNamespaceCli",
+      "test/retcodes_test.py::RetcodesTest::test_task_failed"
+    ]
+  },
+  "deselecionados": 29,
+  "pct_excluido": 3.61
+}

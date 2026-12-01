@@ -1,0 +1,30 @@
+{
+  "projeto": "fastapi",
+  "bug": 1,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 783,
+  "linhas_ranking_completo": 21,
+  "gabarito_comandos": [
+    "fastapi/encoders.py:30",
+    "fastapi/encoders.py:69",
+    "fastapi/encoders.py:84",
+    "fastapi/encoders.py:93",
+    "fastapi/encoders.py:101",
+    "fastapi/encoders.py:114",
+    "fastapi/encoders.py:152",
+    "fastapi/openapi/utils.py:81",
+    "fastapi/openapi/utils.py:313",
+    "fastapi/routing.py:51",
+    "fastapi/routing.py:56",
+    "fastapi/routing.py:62",
+    "fastapi/routing.py:66",
+    "fastapi/routing.py:85"
+  ],
+  "gabarito_ranqueado": [
+    "fastapi/encoders.py:69",
+    "fastapi/encoders.py:84",
+    "fastapi/encoders.py:93",
+    "fastapi/encoders.py:101"
+  ]
+}

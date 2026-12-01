@@ -1,0 +1,12 @@
+{
+  "projeto": "JacksonDatabind",
+  "bug": 66,
+  "status": "nao ranqueado (C2)",
+  "testes_falhando": 1,
+  "testes_aprovados": 1667,
+  "linhas_ranking_completo": 2929,
+  "gabarito_comandos": [
+    "src/main/java/com/fasterxml/jackson/databind/deser/std/StdKeyDeserializer.java:316"
+  ],
+  "gabarito_ranqueado": []
+}

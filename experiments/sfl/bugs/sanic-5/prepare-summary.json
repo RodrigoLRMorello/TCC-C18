@@ -1,0 +1,32 @@
+{
+  "projeto": "sanic",
+  "bug": 5,
+  "python": "3.7.17",
+  "requirements_removidos": [
+    "pywin32==227",
+    "-e git+https://github.com/huge-success/sanic@e3a27c2cc485d57aa1ff87d9f69098e4ab12727e#egg=sanic"
+  ],
+  "python_bugsinpy": "3.8.3",
+  "requirements_adicionados": [
+    "importlib-metadata==1.6.1",
+    "zipp==3.1.0"
+  ],
+  "requirements_fixados": [
+    "requests-async==0.5.0 -> requests-async @ git+https://github.com/encode/requests-async@0.5.0"
+  ],
+  "testes_coletados": 380,
+  "testes_falhando": [
+    "tests/test_logging.py::test_logging_modified_root_logger_config"
+  ],
+  "falhas_extras_mantidas": [],
+  "quebrados_ambiente": [
+    "tests/test_response.py::test_response_header"
+  ],
+  "instaveis": [
+    "tests/test_request_timeout.py::test_default_server_error_request_timeout"
+  ],
+  "exclusoes_base": [],
+  "p6_gabarito_executado_por_excluidos": {},
+  "deselecionados": 2,
+  "pct_excluido": 0.53
+}

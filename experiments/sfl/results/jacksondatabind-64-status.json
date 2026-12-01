@@ -1,0 +1,16 @@
+{
+  "projeto": "JacksonDatabind",
+  "bug": 64,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 1650,
+  "linhas_ranking_completo": 2121,
+  "gabarito_comandos": [
+    "src/main/java/com/fasterxml/jackson/databind/ser/PropertyBuilder.java:157",
+    "src/main/java/com/fasterxml/jackson/databind/ser/PropertyBuilder.java:162"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/com/fasterxml/jackson/databind/ser/PropertyBuilder.java:157",
+    "src/main/java/com/fasterxml/jackson/databind/ser/PropertyBuilder.java:162"
+  ]
+}

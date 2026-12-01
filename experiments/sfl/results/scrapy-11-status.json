@@ -1,0 +1,12 @@
+{
+  "projeto": "scrapy",
+  "bug": 11,
+  "status": "nao ranqueado (C2)",
+  "testes_falhando": 1,
+  "testes_aprovados": 1236,
+  "linhas_ranking_completo": 0,
+  "gabarito_comandos": [
+    "scrapy/utils/gz.py:46"
+  ],
+  "gabarito_ranqueado": []
+}

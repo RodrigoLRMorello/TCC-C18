@@ -1,0 +1,23 @@
+{
+  "projeto": "Compress",
+  "bug": 35,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 559,
+  "linhas_ranking_completo": 273,
+  "gabarito_comandos": [
+    "src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java:594",
+    "src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java:602",
+    "src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java:603",
+    "src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java:604",
+    "src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java:605",
+    "src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java:606"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java:594",
+    "src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java:602",
+    "src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java:603",
+    "src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java:604",
+    "src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java:605"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "projeto": "Jsoup",
+  "bug": 64,
+  "status": "ranqueado",
+  "testes_falhando": 2,
+  "testes_aprovados": 544,
+  "linhas_ranking_completo": 735,
+  "gabarito_comandos": [
+    "src/main/java/org/jsoup/parser/HtmlTreeBuilderState.java:1489"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/org/jsoup/parser/HtmlTreeBuilderState.java:1489"
+  ]
+}

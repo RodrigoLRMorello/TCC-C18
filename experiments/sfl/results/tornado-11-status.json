@@ -1,0 +1,14 @@
+{
+  "projeto": "tornado",
+  "bug": 11,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 1232,
+  "linhas_ranking_completo": 1347,
+  "gabarito_comandos": [
+    "tornado/http1connection.py:568"
+  ],
+  "gabarito_ranqueado": [
+    "tornado/http1connection.py:568"
+  ]
+}

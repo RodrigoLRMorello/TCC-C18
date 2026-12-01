@@ -1,0 +1,14 @@
+{
+  "projeto": "JacksonDatabind",
+  "bug": 34,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 1507,
+  "linhas_ranking_completo": 1767,
+  "gabarito_comandos": [
+    "src/main/java/com/fasterxml/jackson/databind/ser/std/NumberSerializer.java:81"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/com/fasterxml/jackson/databind/ser/std/NumberSerializer.java:81"
+  ]
+}

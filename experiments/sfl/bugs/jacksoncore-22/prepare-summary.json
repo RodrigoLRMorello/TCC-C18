@@ -1,0 +1,65 @@
+{
+  "projeto": "JacksonCore",
+  "bug": 22,
+  "imagens": [
+    "defects4j:3.0.1",
+    "maven:3.9.16-eclipse-temurin-11"
+  ],
+  "jaguar2": "0.0.2",
+  "jacoco": "0.8.7",
+  "d4j_falhas_buggy": [
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testAllowMultipleMatchesWithPath1",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testAllowMultipleMatchesWithPath2",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testAllowMultipleMatchesWithoutPath",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testIndexMatchWithPath1",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testIndexMatchWithPath2",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testMultipleMatchFilteringWithPath1",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testMultipleMatchFilteringWithPath2",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testMultipleMatchFilteringWithPath3",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testNotAllowMultipleMatchesWithoutPath1",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testNotAllowMultipleMatchesWithoutPath2",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testSingleMatchFilteringWithPath",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testSingleMatchFilteringWithoutPath"
+  ],
+  "d4j_falhas_fixed": [],
+  "d4j_testes_executados": 479,
+  "src_dir": "src/main/java",
+  "java_pom": "${javac.src.version}",
+  "opcoes_maven": [
+    "--batch-mode",
+    "--no-transfer-progress",
+    "-Dmaven.repo.local=/work/tools/m2",
+    "-Dcommons.surefire.version=2.22.2",
+    "-P",
+    "!jacoco",
+    "-Drat.skip=true",
+    "-Danimal.sniffer.skip=true",
+    "-Dcommons.encoding=UTF-8",
+    "-Dproject.build.sourceEncoding=UTF-8"
+  ],
+  "ajustes_pom_baseline": [
+    "exclude **/read/TrailingCommasTest.java",
+    "exclude **/async/AsyncMissingValuesInArrayTest.java",
+    "exclude **/async/AsyncMissingValuesInObjectTest.java"
+  ],
+  "gerados_pelo_maven": [
+    "src/main/java/com/fasterxml/jackson/core/json/PackageVersion.java"
+  ],
+  "maven_falhas": [
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testAllowMultipleMatchesWithPath1",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testAllowMultipleMatchesWithPath2",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testAllowMultipleMatchesWithoutPath",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testIndexMatchWithPath1",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testIndexMatchWithPath2",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testMultipleMatchFilteringWithPath1",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testMultipleMatchFilteringWithPath2",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testMultipleMatchFilteringWithPath3",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testNotAllowMultipleMatchesWithoutPath1",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testNotAllowMultipleMatchesWithoutPath2",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testSingleMatchFilteringWithPath",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testSingleMatchFilteringWithoutPath"
+  ],
+  "maven_testes_executados": 479,
+  "jaguar_falhas": 12,
+  "jaguar_aprovados": 467
+}

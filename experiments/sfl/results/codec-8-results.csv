@@ -1,0 +1,16 @@
+projeto,bug,janela,formula,linhas_no_ranking,posicao_otimista,posicao_media,posicao_pessimista,exam_otimista,exam_media,exam_pessimista
+Codec,8,completa,ochiai,68,7,9.5,12,0.102941,0.139706,0.176471
+Codec,8,completa,tarantula,68,7,9.5,12,0.102941,0.139706,0.176471
+Codec,8,completa,jaccard,68,7,9.5,12,0.102941,0.139706,0.176471
+Codec,8,12,ochiai,68,7,9.5,12,0.102941,0.139706,0.176471
+Codec,8,12,tarantula,68,7,9.5,12,0.102941,0.139706,0.176471
+Codec,8,12,jaccard,68,7,9.5,12,0.102941,0.139706,0.176471
+Codec,8,9,ochiai,68,7,9.5,12,0.102941,0.139706,0.176471
+Codec,8,9,tarantula,68,7,9.5,12,0.102941,0.139706,0.176471
+Codec,8,9,jaccard,68,7,9.5,12,0.102941,0.139706,0.176471
+Codec,8,6,ochiai,68,7,9.5,12,0.102941,0.139706,0.176471
+Codec,8,6,tarantula,68,7,9.5,12,0.102941,0.139706,0.176471
+Codec,8,6,jaccard,68,7,9.5,12,0.102941,0.139706,0.176471
+Codec,8,3,ochiai,68,7,9.5,12,0.102941,0.139706,0.176471
+Codec,8,3,tarantula,68,7,9.5,12,0.102941,0.139706,0.176471
+Codec,8,3,jaccard,68,7,9.5,12,0.102941,0.139706,0.176471

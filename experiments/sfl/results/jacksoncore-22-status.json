@@ -1,0 +1,18 @@
+{
+  "projeto": "JacksonCore",
+  "bug": 22,
+  "status": "ranqueado",
+  "testes_falhando": 12,
+  "testes_aprovados": 467,
+  "linhas_ranking_completo": 1001,
+  "gabarito_comandos": [
+    "src/main/java/com/fasterxml/jackson/core/filter/FilteringParserDelegate.java:417",
+    "src/main/java/com/fasterxml/jackson/core/filter/FilteringParserDelegate.java:575",
+    "src/main/java/com/fasterxml/jackson/core/filter/FilteringParserDelegate.java:717"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/com/fasterxml/jackson/core/filter/FilteringParserDelegate.java:417",
+    "src/main/java/com/fasterxml/jackson/core/filter/FilteringParserDelegate.java:575",
+    "src/main/java/com/fasterxml/jackson/core/filter/FilteringParserDelegate.java:717"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "projeto": "JacksonDatabind",
+  "bug": 18,
+  "status": "ranqueado",
+  "testes_falhando": 3,
+  "testes_aprovados": 1408,
+  "linhas_ranking_completo": 1747,
+  "gabarito_comandos": [
+    "src/main/java/com/fasterxml/jackson/databind/MappingIterator.java:69",
+    "src/main/java/com/fasterxml/jackson/databind/MappingIterator.java:98",
+    "src/main/java/com/fasterxml/jackson/databind/MappingIterator.java:138",
+    "src/main/java/com/fasterxml/jackson/databind/MappingIterator.java:210",
+    "src/main/java/com/fasterxml/jackson/databind/MappingIterator.java:213",
+    "src/main/java/com/fasterxml/jackson/databind/MappingIterator.java:214",
+    "src/main/java/com/fasterxml/jackson/databind/MappingIterator.java:216",
+    "src/main/java/com/fasterxml/jackson/databind/MappingIterator.java:221",
+    "src/main/java/com/fasterxml/jackson/databind/MappingIterator.java:222",
+    "src/main/java/com/fasterxml/jackson/databind/MappingIterator.java:223",
+    "src/main/java/com/fasterxml/jackson/databind/MappingIterator.java:224",
+    "src/main/java/com/fasterxml/jackson/databind/MappingIterator.java:236",
+    "src/main/java/com/fasterxml/jackson/databind/MappingIterator.java:241",
+    "src/main/java/com/fasterxml/jackson/databind/MappingIterator.java:242",
+    "src/main/java/com/fasterxml/jackson/databind/MappingIterator.java:243",
+    "src/main/java/com/fasterxml/jackson/databind/MappingIterator.java:244"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/com/fasterxml/jackson/databind/MappingIterator.java:138",
+    "src/main/java/com/fasterxml/jackson/databind/MappingIterator.java:210",
+    "src/main/java/com/fasterxml/jackson/databind/MappingIterator.java:214",
+    "src/main/java/com/fasterxml/jackson/databind/MappingIterator.java:216",
+    "src/main/java/com/fasterxml/jackson/databind/MappingIterator.java:236",
+    "src/main/java/com/fasterxml/jackson/databind/MappingIterator.java:241",
+    "src/main/java/com/fasterxml/jackson/databind/MappingIterator.java:244"
+  ]
+}

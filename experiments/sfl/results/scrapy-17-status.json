@@ -1,0 +1,15 @@
+{
+  "projeto": "scrapy",
+  "bug": 17,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 1143,
+  "linhas_ranking_completo": 9,
+  "gabarito_comandos": [
+    "scrapy/utils/response.py:48",
+    "scrapy/utils/response.py:57"
+  ],
+  "gabarito_ranqueado": [
+    "scrapy/utils/response.py:57"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "projeto": "JacksonDatabind",
+  "bug": 22,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 1431,
+  "linhas_ranking_completo": 1022,
+  "gabarito_comandos": [
+    "src/main/java/com/fasterxml/jackson/databind/ser/BasicSerializerFactory.java:580",
+    "src/main/java/com/fasterxml/jackson/databind/ser/BasicSerializerFactory.java:586",
+    "src/main/java/com/fasterxml/jackson/databind/ser/BasicSerializerFactory.java:594",
+    "src/main/java/com/fasterxml/jackson/databind/ser/BasicSerializerFactory.java:595",
+    "src/main/java/com/fasterxml/jackson/databind/ser/BasicSerializerFactory.java:598",
+    "src/main/java/com/fasterxml/jackson/databind/ser/BasicSerializerFactory.java:603",
+    "src/main/java/com/fasterxml/jackson/databind/ser/BasicSerializerFactory.java:616",
+    "src/main/java/com/fasterxml/jackson/databind/ser/BasicSerializerFactory.java:618",
+    "src/main/java/com/fasterxml/jackson/databind/ser/BasicSerializerFactory.java:621",
+    "src/main/java/com/fasterxml/jackson/databind/ser/BasicSerializerFactory.java:624",
+    "src/main/java/com/fasterxml/jackson/databind/ser/BasicSerializerFactory.java:636",
+    "src/main/java/com/fasterxml/jackson/databind/ser/BasicSerializerFactory.java:737",
+    "src/main/java/com/fasterxml/jackson/databind/ser/BasicSerializerFactory.java:831",
+    "src/main/java/com/fasterxml/jackson/databind/ser/BeanSerializerFactory.java:174",
+    "src/main/java/com/fasterxml/jackson/databind/ser/BeanSerializerFactory.java:175",
+    "src/main/java/com/fasterxml/jackson/databind/ser/BeanSerializerFactory.java:176",
+    "src/main/java/com/fasterxml/jackson/databind/ser/BeanSerializerFactory.java:177"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/com/fasterxml/jackson/databind/ser/BeanSerializerFactory.java:174",
+    "src/main/java/com/fasterxml/jackson/databind/ser/BeanSerializerFactory.java:175",
+    "src/main/java/com/fasterxml/jackson/databind/ser/BeanSerializerFactory.java:176"
+  ]
+}

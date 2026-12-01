@@ -1,0 +1,17 @@
+{
+  "projeto": "Compress",
+  "bug": 6,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 148,
+  "linhas_ranking_completo": 14,
+  "gabarito_comandos": [
+    "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java:462",
+    "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java:463",
+    "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java:466"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java:462",
+    "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java:463"
+  ]
+}

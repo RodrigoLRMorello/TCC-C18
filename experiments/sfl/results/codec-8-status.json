@@ -1,0 +1,29 @@
+{
+  "projeto": "Codec",
+  "bug": 8,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 312,
+  "linhas_ranking_completo": 68,
+  "gabarito_comandos": [
+    "src/java/org/apache/commons/codec/binary/Base64.java:419",
+    "src/java/org/apache/commons/codec/binary/Base64.java:420",
+    "src/java/org/apache/commons/codec/binary/Base64.java:421",
+    "src/java/org/apache/commons/codec/binary/Base64.java:422",
+    "src/java/org/apache/commons/codec/binary/Base64.java:423",
+    "src/java/org/apache/commons/codec/binary/Base64.java:424",
+    "src/java/org/apache/commons/codec/binary/Base64.java:425",
+    "src/java/org/apache/commons/codec/binary/Base64InputStream.java:169",
+    "src/java/org/apache/commons/codec/binary/Base64InputStream.java:170",
+    "src/java/org/apache/commons/codec/binary/Base64InputStream.java:171"
+  ],
+  "gabarito_ranqueado": [
+    "src/java/org/apache/commons/codec/binary/Base64.java:420",
+    "src/java/org/apache/commons/codec/binary/Base64.java:421",
+    "src/java/org/apache/commons/codec/binary/Base64.java:422",
+    "src/java/org/apache/commons/codec/binary/Base64.java:423",
+    "src/java/org/apache/commons/codec/binary/Base64.java:425",
+    "src/java/org/apache/commons/codec/binary/Base64InputStream.java:169",
+    "src/java/org/apache/commons/codec/binary/Base64InputStream.java:170"
+  ]
+}

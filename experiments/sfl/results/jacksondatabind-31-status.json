@@ -1,0 +1,31 @@
+{
+  "projeto": "JacksonDatabind",
+  "bug": 31,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 1469,
+  "linhas_ranking_completo": 53,
+  "gabarito_comandos": [
+    "src/main/java/com/fasterxml/jackson/databind/util/TokenBuffer.java:672",
+    "src/main/java/com/fasterxml/jackson/databind/util/TokenBuffer.java:686",
+    "src/main/java/com/fasterxml/jackson/databind/util/TokenBuffer.java:731",
+    "src/main/java/com/fasterxml/jackson/databind/util/TokenBuffer.java:739",
+    "src/main/java/com/fasterxml/jackson/databind/util/TokenBuffer.java:744",
+    "src/main/java/com/fasterxml/jackson/databind/util/TokenBuffer.java:755",
+    "src/main/java/com/fasterxml/jackson/databind/util/TokenBuffer.java:760",
+    "src/main/java/com/fasterxml/jackson/databind/util/TokenBuffer.java:765",
+    "src/main/java/com/fasterxml/jackson/databind/util/TokenBuffer.java:770",
+    "src/main/java/com/fasterxml/jackson/databind/util/TokenBuffer.java:775",
+    "src/main/java/com/fasterxml/jackson/databind/util/TokenBuffer.java:783",
+    "src/main/java/com/fasterxml/jackson/databind/util/TokenBuffer.java:792",
+    "src/main/java/com/fasterxml/jackson/databind/util/TokenBuffer.java:801",
+    "src/main/java/com/fasterxml/jackson/databind/util/TokenBuffer.java:806",
+    "src/main/java/com/fasterxml/jackson/databind/util/TokenBuffer.java:811",
+    "src/main/java/com/fasterxml/jackson/databind/util/TokenBuffer.java:829",
+    "src/main/java/com/fasterxml/jackson/databind/util/TokenBuffer.java:837",
+    "src/main/java/com/fasterxml/jackson/databind/util/TokenBuffer.java:853"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/com/fasterxml/jackson/databind/util/TokenBuffer.java:760"
+  ]
+}

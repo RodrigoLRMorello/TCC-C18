@@ -1,0 +1,17 @@
+{
+  "projeto": "JacksonCore",
+  "bug": 14,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 343,
+  "linhas_ranking_completo": 28,
+  "gabarito_comandos": [
+    "src/main/java/com/fasterxml/jackson/core/io/IOContext.java:274",
+    "src/main/java/com/fasterxml/jackson/core/io/IOContext.java:279",
+    "src/main/java/com/fasterxml/jackson/core/io/IOContext.java:284"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/com/fasterxml/jackson/core/io/IOContext.java:274",
+    "src/main/java/com/fasterxml/jackson/core/io/IOContext.java:284"
+  ]
+}

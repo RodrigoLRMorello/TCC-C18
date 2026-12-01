@@ -1,0 +1,14 @@
+{
+  "projeto": "Gson",
+  "bug": 3,
+  "status": "ranqueado",
+  "testes_falhando": 2,
+  "testes_aprovados": 969,
+  "linhas_ranking_completo": 504,
+  "gabarito_comandos": [
+    "gson/src/main/java/com/google/gson/internal/ConstructorConstructor.java:175"
+  ],
+  "gabarito_ranqueado": [
+    "gson/src/main/java/com/google/gson/internal/ConstructorConstructor.java:175"
+  ]
+}

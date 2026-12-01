@@ -1,0 +1,16 @@
+projeto,bug,janela,formula,linhas_no_ranking,posicao_otimista,posicao_media,posicao_pessimista,exam_otimista,exam_media,exam_pessimista
+Codec,18,completa,ochiai,15,1,6.0,11,0.066667,0.4,0.733333
+Codec,18,completa,tarantula,15,1,6.0,11,0.066667,0.4,0.733333
+Codec,18,completa,jaccard,15,1,6.0,11,0.066667,0.4,0.733333
+Codec,18,12,ochiai,5,1,1.0,1,0.066667,0.066667,0.066667
+Codec,18,12,tarantula,5,1,1.0,1,0.066667,0.066667,0.066667
+Codec,18,12,jaccard,5,1,1.0,1,0.066667,0.066667,0.066667
+Codec,18,9,ochiai,5,1,1.0,1,0.066667,0.066667,0.066667
+Codec,18,9,tarantula,5,1,1.0,1,0.066667,0.066667,0.066667
+Codec,18,9,jaccard,5,1,1.0,1,0.066667,0.066667,0.066667
+Codec,18,6,ochiai,5,1,1.0,1,0.066667,0.066667,0.066667
+Codec,18,6,tarantula,5,1,1.0,1,0.066667,0.066667,0.066667
+Codec,18,6,jaccard,5,1,1.0,1,0.066667,0.066667,0.066667
+Codec,18,3,ochiai,5,1,1.0,1,0.066667,0.066667,0.066667
+Codec,18,3,tarantula,5,1,1.0,1,0.066667,0.066667,0.066667
+Codec,18,3,jaccard,5,1,1.0,1,0.066667,0.066667,0.066667

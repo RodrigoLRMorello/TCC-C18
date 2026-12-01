@@ -1,0 +1,35 @@
+{
+  "projeto": "Jsoup",
+  "bug": 63,
+  "status": "ranqueado",
+  "testes_falhando": 3,
+  "testes_aprovados": 540,
+  "linhas_ranking_completo": 911,
+  "gabarito_comandos": [
+    "src/main/java/org/jsoup/parser/HtmlTreeBuilder.java:227",
+    "src/main/java/org/jsoup/parser/HtmlTreeBuilder.java:229",
+    "src/main/java/org/jsoup/parser/HtmlTreeBuilder.java:231",
+    "src/main/java/org/jsoup/parser/HtmlTreeBuilder.java:232",
+    "src/main/java/org/jsoup/parser/Tokeniser.java:36",
+    "src/main/java/org/jsoup/parser/Tokeniser.java:44",
+    "src/main/java/org/jsoup/parser/Tokeniser.java:45",
+    "src/main/java/org/jsoup/parser/Tokeniser.java:46",
+    "src/main/java/org/jsoup/parser/Tokeniser.java:47",
+    "src/main/java/org/jsoup/parser/Tokeniser.java:76",
+    "src/main/java/org/jsoup/parser/Tokeniser.java:77",
+    "src/main/java/org/jsoup/parser/Tokeniser.java:124",
+    "src/main/java/org/jsoup/parser/Tokeniser.java:125",
+    "src/main/java/org/jsoup/parser/Tokeniser.java:126"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/org/jsoup/parser/HtmlTreeBuilder.java:227",
+    "src/main/java/org/jsoup/parser/Tokeniser.java:36",
+    "src/main/java/org/jsoup/parser/Tokeniser.java:44",
+    "src/main/java/org/jsoup/parser/Tokeniser.java:45",
+    "src/main/java/org/jsoup/parser/Tokeniser.java:46",
+    "src/main/java/org/jsoup/parser/Tokeniser.java:76",
+    "src/main/java/org/jsoup/parser/Tokeniser.java:77",
+    "src/main/java/org/jsoup/parser/Tokeniser.java:125",
+    "src/main/java/org/jsoup/parser/Tokeniser.java:126"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "projeto": "luigi",
+  "bug": 4,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 1326,
+  "linhas_ranking_completo": 146,
+  "gabarito_comandos": [
+    "luigi/contrib/redshift.py:356"
+  ],
+  "gabarito_ranqueado": [
+    "luigi/contrib/redshift.py:356"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "projeto": "Codec",
+  "bug": 9,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 330,
+  "linhas_ranking_completo": 84,
+  "gabarito_comandos": [
+    "src/java/org/apache/commons/codec/binary/Base64.java:827"
+  ],
+  "gabarito_ranqueado": [
+    "src/java/org/apache/commons/codec/binary/Base64.java:827"
+  ]
+}

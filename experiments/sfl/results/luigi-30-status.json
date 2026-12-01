@@ -1,0 +1,33 @@
+{
+  "projeto": "luigi",
+  "bug": 30,
+  "status": "ranqueado",
+  "testes_falhando": 2,
+  "testes_aprovados": 592,
+  "linhas_ranking_completo": 507,
+  "gabarito_comandos": [
+    "luigi/worker.py:188",
+    "luigi/worker.py:189",
+    "luigi/worker.py:190",
+    "luigi/worker.py:191",
+    "luigi/worker.py:193",
+    "luigi/worker.py:194",
+    "luigi/worker.py:197",
+    "luigi/worker.py:199",
+    "luigi/worker.py:200",
+    "luigi/worker.py:202",
+    "luigi/worker.py:203",
+    "luigi/worker.py:205",
+    "luigi/worker.py:206"
+  ],
+  "gabarito_ranqueado": [
+    "luigi/worker.py:188",
+    "luigi/worker.py:189",
+    "luigi/worker.py:199",
+    "luigi/worker.py:200",
+    "luigi/worker.py:202",
+    "luigi/worker.py:203",
+    "luigi/worker.py:205",
+    "luigi/worker.py:206"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "projeto": "JacksonCore",
+  "bug": 1,
+  "status": "nao ranqueado (C2)",
+  "testes_falhando": 1,
+  "testes_aprovados": 205,
+  "linhas_ranking_completo": 316,
+  "gabarito_comandos": [
+    "src/main/java/com/fasterxml/jackson/core/util/TextBuffer.java:390",
+    "src/main/java/com/fasterxml/jackson/core/util/TextBuffer.java:394"
+  ],
+  "gabarito_ranqueado": []
+}

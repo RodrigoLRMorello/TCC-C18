@@ -1,0 +1,14 @@
+{
+  "projeto": "scrapy",
+  "bug": 35,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 213,
+  "linhas_ranking_completo": 57,
+  "gabarito_comandos": [
+    "scrapy/crawler.py:195"
+  ],
+  "gabarito_ranqueado": [
+    "scrapy/crawler.py:195"
+  ]
+}

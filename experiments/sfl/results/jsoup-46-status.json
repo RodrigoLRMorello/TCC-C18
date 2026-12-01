@@ -1,0 +1,14 @@
+{
+  "projeto": "Jsoup",
+  "bug": 46,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 459,
+  "linhas_ranking_completo": 1028,
+  "gabarito_comandos": [
+    "src/main/java/org/jsoup/nodes/Entities.java:118"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/org/jsoup/nodes/Entities.java:118"
+  ]
+}

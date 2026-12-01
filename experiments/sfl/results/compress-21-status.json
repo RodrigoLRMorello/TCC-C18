@@ -1,0 +1,18 @@
+{
+  "projeto": "Compress",
+  "bug": 21,
+  "status": "ranqueado",
+  "testes_falhando": 8,
+  "testes_aprovados": 418,
+  "linhas_ranking_completo": 756,
+  "gabarito_comandos": [
+    "src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZOutputFile.java:639",
+    "src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZOutputFile.java:640",
+    "src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZOutputFile.java:646"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZOutputFile.java:639",
+    "src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZOutputFile.java:640",
+    "src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZOutputFile.java:646"
+  ]
+}

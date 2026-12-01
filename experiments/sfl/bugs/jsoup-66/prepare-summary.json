@@ -1,0 +1,36 @@
+{
+  "projeto": "Jsoup",
+  "bug": 66,
+  "imagens": [
+    "defects4j:3.0.1",
+    "maven:3.9.16-eclipse-temurin-11"
+  ],
+  "jaguar2": "0.0.2",
+  "jacoco": "0.8.7",
+  "d4j_falhas_buggy": [
+    "org.jsoup.nodes.ElementTest::testNextElementSiblingAfterClone"
+  ],
+  "d4j_falhas_fixed": [],
+  "d4j_testes_executados": 571,
+  "src_dir": "src/main/java",
+  "java_pom": "1.7",
+  "opcoes_maven": [
+    "--batch-mode",
+    "--no-transfer-progress",
+    "-Dmaven.repo.local=/work/tools/m2",
+    "-Dcommons.surefire.version=2.22.2",
+    "-P",
+    "!jacoco",
+    "-Drat.skip=true",
+    "-Danimal.sniffer.skip=true",
+    "-Dcommons.encoding=UTF-8",
+    "-Dproject.build.sourceEncoding=UTF-8"
+  ],
+  "ajustes_pom_baseline": [],
+  "maven_falhas": [
+    "org.jsoup.nodes.ElementTest::testNextElementSiblingAfterClone"
+  ],
+  "maven_testes_executados": 571,
+  "jaguar_falhas": 1,
+  "jaguar_aprovados": 570
+}

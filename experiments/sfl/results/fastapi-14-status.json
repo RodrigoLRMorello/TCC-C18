@@ -1,0 +1,14 @@
+{
+  "projeto": "fastapi",
+  "bug": 14,
+  "status": "nao ranqueado (C2)",
+  "testes_falhando": 1,
+  "testes_aprovados": 320,
+  "linhas_ranking_completo": 150,
+  "gabarito_comandos": [
+    "fastapi/openapi/models.py:102",
+    "fastapi/openapi/models.py:123",
+    "fastapi/openapi/models.py:223"
+  ],
+  "gabarito_ranqueado": []
+}

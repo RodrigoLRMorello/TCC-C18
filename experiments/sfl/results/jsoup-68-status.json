@@ -1,0 +1,19 @@
+{
+  "projeto": "Jsoup",
+  "bug": 68,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 593,
+  "linhas_ranking_completo": 546,
+  "gabarito_comandos": [
+    "src/main/java/org/jsoup/parser/HtmlTreeBuilder.java:468",
+    "src/main/java/org/jsoup/parser/HtmlTreeBuilder.java:469",
+    "src/main/java/org/jsoup/parser/HtmlTreeBuilder.java:470",
+    "src/main/java/org/jsoup/parser/HtmlTreeBuilder.java:471"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/org/jsoup/parser/HtmlTreeBuilder.java:468",
+    "src/main/java/org/jsoup/parser/HtmlTreeBuilder.java:469",
+    "src/main/java/org/jsoup/parser/HtmlTreeBuilder.java:470"
+  ]
+}

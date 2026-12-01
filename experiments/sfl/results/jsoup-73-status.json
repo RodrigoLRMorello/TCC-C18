@@ -1,0 +1,18 @@
+{
+  "projeto": "Jsoup",
+  "bug": 73,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 610,
+  "linhas_ranking_completo": 1093,
+  "gabarito_comandos": [
+    "src/main/java/org/jsoup/helper/W3CDom.java:73",
+    "src/main/java/org/jsoup/helper/W3CDom.java:85",
+    "src/main/java/org/jsoup/helper/W3CDom.java:144"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/org/jsoup/helper/W3CDom.java:73",
+    "src/main/java/org/jsoup/helper/W3CDom.java:85",
+    "src/main/java/org/jsoup/helper/W3CDom.java:144"
+  ]
+}

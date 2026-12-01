@@ -1,0 +1,16 @@
+{
+  "projeto": "scrapy",
+  "bug": 39,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 1295,
+  "linhas_ranking_completo": 39,
+  "gabarito_comandos": [
+    "scrapy/spiders/__init__.py:69",
+    "scrapy/spiders/__init__.py:70"
+  ],
+  "gabarito_ranqueado": [
+    "scrapy/spiders/__init__.py:69",
+    "scrapy/spiders/__init__.py:70"
+  ]
+}

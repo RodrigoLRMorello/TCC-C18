@@ -1,0 +1,14 @@
+{
+  "projeto": "sanic",
+  "bug": 1,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 637,
+  "linhas_ranking_completo": 559,
+  "gabarito_comandos": [
+    "sanic/app.py:656"
+  ],
+  "gabarito_ranqueado": [
+    "sanic/app.py:656"
+  ]
+}

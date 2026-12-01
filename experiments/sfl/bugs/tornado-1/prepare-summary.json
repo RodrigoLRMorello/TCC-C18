@@ -1,0 +1,24 @@
+{
+  "projeto": "tornado",
+  "bug": 1,
+  "python": "3.7.17",
+  "requirements_removidos": [
+    "tornado==6.0.4"
+  ],
+  "testes_coletados": 1134,
+  "testes_falhando": [
+    "tornado/test/websocket_test.py::WebSocketTest::test_nodelay"
+  ],
+  "falhas_extras_mantidas": [],
+  "quebrados_ambiente": [
+    "tornado/test/iostream_test.py::TestIOStreamWebHTTPS::test_future_read_until_close",
+    "tornado/test/simple_httpclient_test.py::SimpleHTTPSClientTestCase::test_no_content_length"
+  ],
+  "instaveis": [
+    "tornado/test/tcpclient_test.py::TCPClientTest::test_source_port_fail"
+  ],
+  "exclusoes_base": [],
+  "p6_gabarito_executado_por_excluidos": {},
+  "deselecionados": 3,
+  "pct_excluido": 0.26
+}

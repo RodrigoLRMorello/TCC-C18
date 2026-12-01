@@ -1,0 +1,14 @@
+{
+  "projeto": "luigi",
+  "bug": 33,
+  "status": "ranqueado",
+  "testes_falhando": 5,
+  "testes_aprovados": 441,
+  "linhas_ranking_completo": 458,
+  "gabarito_comandos": [
+    "luigi/task.py:334"
+  ],
+  "gabarito_ranqueado": [
+    "luigi/task.py:334"
+  ]
+}

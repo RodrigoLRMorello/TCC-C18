@@ -1,0 +1,14 @@
+{
+  "projeto": "Compress",
+  "bug": 41,
+  "status": "ranqueado",
+  "testes_falhando": 2,
+  "testes_aprovados": 609,
+  "linhas_ranking_completo": 459,
+  "gabarito_comandos": [
+    "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java:249"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java:249"
+  ]
+}

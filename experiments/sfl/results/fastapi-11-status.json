@@ -1,0 +1,12 @@
+{
+  "projeto": "fastapi",
+  "bug": 11,
+  "status": "nao ranqueado (C2)",
+  "testes_falhando": 6,
+  "testes_aprovados": 592,
+  "linhas_ranking_completo": 135,
+  "gabarito_comandos": [
+    "fastapi/dependencies/utils.py:134"
+  ],
+  "gabarito_ranqueado": []
+}

@@ -1,0 +1,16 @@
+projeto,bug,janela,formula,linhas_no_ranking,posicao_otimista,posicao_media,posicao_pessimista,exam_otimista,exam_media,exam_pessimista
+luigi,3,completa,ochiai,33,1,1.0,1,0.030303,0.030303,0.030303
+luigi,3,completa,tarantula,33,1,1.0,1,0.030303,0.030303,0.030303
+luigi,3,completa,jaccard,33,1,1.0,1,0.030303,0.030303,0.030303
+luigi,3,12,ochiai,24,1,1.0,1,0.030303,0.030303,0.030303
+luigi,3,12,tarantula,24,1,1.0,1,0.030303,0.030303,0.030303
+luigi,3,12,jaccard,24,1,1.0,1,0.030303,0.030303,0.030303
+luigi,3,9,ochiai,24,1,1.0,1,0.030303,0.030303,0.030303
+luigi,3,9,tarantula,24,1,1.0,1,0.030303,0.030303,0.030303
+luigi,3,9,jaccard,24,1,1.0,1,0.030303,0.030303,0.030303
+luigi,3,6,ochiai,24,1,1.0,1,0.030303,0.030303,0.030303
+luigi,3,6,tarantula,24,1,1.0,1,0.030303,0.030303,0.030303
+luigi,3,6,jaccard,24,1,1.0,1,0.030303,0.030303,0.030303
+luigi,3,3,ochiai,24,1,1.0,1,0.030303,0.030303,0.030303
+luigi,3,3,tarantula,24,1,1.0,1,0.030303,0.030303,0.030303
+luigi,3,3,jaccard,24,1,1.0,1,0.030303,0.030303,0.030303

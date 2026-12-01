@@ -1,0 +1,14 @@
+{
+  "projeto": "tornado",
+  "bug": 15,
+  "status": "ranqueado",
+  "testes_falhando": 3,
+  "testes_aprovados": 1133,
+  "linhas_ranking_completo": 1838,
+  "gabarito_comandos": [
+    "tornado/web.py:2379"
+  ],
+  "gabarito_ranqueado": [
+    "tornado/web.py:2379"
+  ]
+}

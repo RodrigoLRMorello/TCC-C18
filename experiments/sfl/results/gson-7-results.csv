@@ -1,0 +1,16 @@
+projeto,bug,janela,formula,linhas_no_ranking,posicao_otimista,posicao_media,posicao_pessimista,exam_otimista,exam_media,exam_pessimista
+Gson,7,completa,ochiai,507,10,10.5,11,0.019724,0.02071,0.021696
+Gson,7,completa,tarantula,507,8,8.0,8,0.015779,0.015779,0.015779
+Gson,7,completa,jaccard,507,10,10.5,11,0.019724,0.02071,0.021696
+Gson,7,12,ochiai,480,10,10.5,11,0.019724,0.02071,0.021696
+Gson,7,12,tarantula,480,8,8.0,8,0.015779,0.015779,0.015779
+Gson,7,12,jaccard,480,10,10.5,11,0.019724,0.02071,0.021696
+Gson,7,9,ochiai,480,10,10.5,11,0.019724,0.02071,0.021696
+Gson,7,9,tarantula,480,8,8.0,8,0.015779,0.015779,0.015779
+Gson,7,9,jaccard,480,10,10.5,11,0.019724,0.02071,0.021696
+Gson,7,6,ochiai,473,10,10.5,11,0.019724,0.02071,0.021696
+Gson,7,6,tarantula,473,8,8.0,8,0.015779,0.015779,0.015779
+Gson,7,6,jaccard,473,10,10.5,11,0.019724,0.02071,0.021696
+Gson,7,3,ochiai,403,7,7.5,8,0.013807,0.014793,0.015779
+Gson,7,3,tarantula,403,7,7.0,7,0.013807,0.013807,0.013807
+Gson,7,3,jaccard,403,7,7.5,8,0.013807,0.014793,0.015779

@@ -1,0 +1,12 @@
+{
+  "projeto": "Gson",
+  "bug": 1,
+  "status": "nao ranqueado (C2)",
+  "testes_falhando": 1,
+  "testes_aprovados": 719,
+  "linhas_ranking_completo": 250,
+  "gabarito_comandos": [
+    "gson/src/main/java/com/google/gson/TypeInfoFactory.java:113"
+  ],
+  "gabarito_ranqueado": []
+}

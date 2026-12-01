@@ -1,0 +1,14 @@
+{
+  "projeto": "JacksonDatabind",
+  "bug": 81,
+  "status": "nao ranqueado (C2)",
+  "testes_falhando": 1,
+  "testes_aprovados": 1976,
+  "linhas_ranking_completo": 1308,
+  "gabarito_comandos": [
+    "src/main/java/com/fasterxml/jackson/databind/introspect/JacksonAnnotationIntrospector.java:1119",
+    "src/main/java/com/fasterxml/jackson/databind/introspect/JacksonAnnotationIntrospector.java:1135",
+    "src/main/java/com/fasterxml/jackson/databind/introspect/JacksonAnnotationIntrospector.java:1151"
+  ],
+  "gabarito_ranqueado": []
+}

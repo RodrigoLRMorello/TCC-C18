@@ -1,0 +1,20 @@
+{
+  "projeto": "JacksonXml",
+  "bug": 1,
+  "status": "ranqueado",
+  "testes_falhando": 3,
+  "testes_aprovados": 135,
+  "linhas_ranking_completo": 395,
+  "gabarito_comandos": [
+    "src/main/java/com/fasterxml/jackson/dataformat/xml/deser/FromXmlParser.java:550",
+    "src/main/java/com/fasterxml/jackson/dataformat/xml/deser/FromXmlParser.java:551",
+    "src/main/java/com/fasterxml/jackson/dataformat/xml/deser/FromXmlParser.java:552",
+    "src/main/java/com/fasterxml/jackson/dataformat/xml/deser/FromXmlParser.java:553"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/com/fasterxml/jackson/dataformat/xml/deser/FromXmlParser.java:550",
+    "src/main/java/com/fasterxml/jackson/dataformat/xml/deser/FromXmlParser.java:551",
+    "src/main/java/com/fasterxml/jackson/dataformat/xml/deser/FromXmlParser.java:552",
+    "src/main/java/com/fasterxml/jackson/dataformat/xml/deser/FromXmlParser.java:553"
+  ]
+}

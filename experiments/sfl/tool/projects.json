@@ -1,0 +1,62 @@
+{
+  "luigi": {
+    "validated": true,
+    "package": "luigi",
+    "tests": "test",
+    "env": {"LUIGI_CONFIG_PATH": "test/testconfig/luigi.cfg"},
+    "base_excludes": ["--deselect test/server_test.py::UNIXServerTest"],
+    "requirements_drop": ["^-e ", "^pywin32==", "^pypiwin32==", "^requests-async==",
+                          "^mysql-connector-python=="],
+    "notes": "luigi-3 (2026-10-18): UNIXServerTest keeps a UNIX-socket server alive and the process never exits; requests-async does not build on 3.8; pywin32 is Windows-only. Batch 2026-10-25: mysql-connector-python==8.0.20 (bugs 22-33) was removed from PyPI; its tests need a MySQL server anyway."
+  },
+  "tornado": {
+    "validated": true,
+    "package": "tornado",
+    "tests": "tornado/test",
+    "env": {"SFL_PYTEST_OPTS": "-o python_classes=__unittest_only__ -o python_functions=__unittest_only__ --log-level=INFO",
+            "OPENSSL_CONF": "/lab/tool/openssl-seclevel1.cnf"},
+    "base_excludes": [],
+    "requirements_drop": ["^-e ", "^tornado=="],
+    "excluded_bugs": {"3": "o teste do benchmark roda em subprocesso e so falha sem cobertura: passa na coleta, entao nao ha teste que falha para localizar"},
+    "notes": "Validated on tornado-1 (2026-11-06). BugsInPy requirements hold only tornado==6.0.4, a second copy of the project (P3), or nothing; pytest comes from DEFAULT_PYTEST. Its setup.sh also installs python-gettext, which tornado does not import. SFL_PYTEST_OPTS makes pytest run what tornado.test.runtests runs (checked on tornado-1: the same 1134 test cases, plus 13 doctests that only runtests has): pytest alone also collects the Test* mixins, which are not TestCase (57 false failures), and leaves the root logger at WARNING, so ExpectLog(level=INFO) tests fail (41 false failures). OPENSSL_CONF: the 1024-bit test certificates of older versions are refused by OpenSSL 3 (about 120 false failures in bugs 5-15). asyncio_test.py does not parse on 3.7 in bugs 7-15 (asyncio.async): it falls into the exclusions."
+  },
+  "scrapy": {
+    "validated": true,
+    "package": "scrapy",
+    "tests": "tests",
+    "env": {},
+    "ignore_list": "tests/py3-ignores.txt",
+    "base_excludes": [],
+    "requirements_drop": ["^-e ", "^Scrapy==", "^pywin32==", "^pypiwin32=="],
+    "requirements_add": ["pytest-twisted==1.12"],
+    "excluded_bugs": {"11": "o teste do benchmark so falha porque falta na versao com bug o arquivo de dados que a correcao adicionou (tests/sample_data/compressed/unexpected-eof.gz; o BugsInPy copia so o arquivo de teste); com o arquivo, o teste passa nas duas versoes, entao nao ha teste que falha pelo defeito",
+                      "33":"dois dos tres testes do benchmark nao chegam a rodar na versao com bug: o arquivo de teste da correcao importa failure_to_exc_info, que nao existe nela, e a coleta do pytest para (exit 4)"},
+    "notes": "Validated on scrapy-37, 40 and 13 (2026-11-06). Bugs 24, 26, 27, 32, 35 and 36 were prepared on 2026-11-07 with pytest-twisted; the other 14 without it (checked on scrapy-37: identical results). The project's real runner is pytest (tox.ini) with its own pytest.ini, so no SFL_PYTEST_OPTS. BugsInPy requirements hold Scrapy==2.1.0, a second copy of the project, and pywin32 (Windows only). OPENSSL_CONF does not help here: pyOpenSSL still fails with ee key too small (same 110 failures in scrapy-40). Three bugs in parallel gave the same counts as one alone."
+  },
+  "fastapi": {
+    "validated": true,
+    "package": "fastapi",
+    "tests": "tests",
+    "env": {"PYTHONPATH": "docs_src:docs/src", "SFL_CLEAN_FILES": "test.db"},
+    "base_excludes": [],
+    "requirements_drop": ["^-e ", "^fastapi=="],
+    "install": "pth",
+    "requirements_pin": {"9": ["pydantic==0.30", "starlette==0.12.7"],
+                         "11": ["pydantic==0.30", "starlette==0.12.7"]},
+    "notes": "Real runner: scripts/test.sh, which sets PYTHONPATH to the tutorial sources (./docs_src in bugs 1-3, ./docs/src in bugs 4-16) before pytest; tutorial tests import them. Both folders are listed (relative to the version folder; the missing one is ignored). BugsInPy requirements hold fastapi==0.55.1, a second copy of the project (P3). install=pth: pip install -e fails (current flit_core refuses [tool.flit.metadata], no setup.py), so the version folder goes on the venv path through a .pth file. SFL_CLEAN_FILES: the sql_app tutorial writes ./test.db and never removes it; on the next run test_create_user fails (user already registered), which stopped bugs 8, 9 and 11 on 2026-11-07. requirements_pin (decided by Rodrigo 2026-11-07): in bugs 9 and 11 BugsInPy pins pydantic 0.32.2 and starlette 0.12.8, but the project requires pydantic 0.30.0 and starlette <= 0.12.7 at those commits; with BugsInPy versions 98 tests (16%) break on both versions, with the declared ones 0."
+  },
+  "sanic": {
+    "validated": true,
+    "package": "sanic",
+    "tests": "tests",
+    "env": {},
+    "base_excludes": [],
+    "requirements_drop": ["^-e ", "^sanic==", "^pywin32==", "^pypiwin32=="],
+    "pip_no_deps": true,
+    "python_override": {"5": "3.7"},
+    "requirements_add_bug": {"5": ["importlib-metadata==1.6.1", "zipp==3.1.0"]},
+    "requirements_pin": {"4": ["requests-async @ git+https://github.com/encode/requests-async@0.5.0"],
+                         "5": ["requests-async @ git+https://github.com/encode/requests-async@0.5.0"]},
+    "notes": "Real runner: tox.ini, pytest tests. BugsInPy requirements hold -e git+...sanic, a second copy of the project (P3), and pywin32 (Windows only). pip_no_deps: the BugsInPy list is a complete pip freeze; today's resolver refuses its h11/httpcore conflict in sanic-1, so it is installed as is. requirements_pin (decided by Rodrigo 2026-11-07, option A): requests-async 0.5.0 was removed from PyPI (only up to 0.2.4 is left); the same version is installed from the authors' archived repository (tag 0.5.0). sanic/testing.py of bug 4 imports it; bug 5 lists it but does not use it. python_override (decided by Rodrigo 2026-11-07, option A): sanic-5 is from 2018-11, when the project's tox/CI ran Python 3.5-3.7; on BugsInPy's 3.8 its test server disconnects (283 of 380 tests broken on both versions; aiohttp 3.2.1 and httptools 0.0.13 did not help), on 3.7 they pass. The 3.8 freeze lacks the importlib-metadata and zipp backports that 3.7 needs, so bug 5 adds them."
+  }
+}

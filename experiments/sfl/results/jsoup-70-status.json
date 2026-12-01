@@ -1,0 +1,15 @@
+{
+  "projeto": "Jsoup",
+  "bug": 70,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 602,
+  "linhas_ranking_completo": 703,
+  "gabarito_comandos": [
+    "src/main/java/org/jsoup/nodes/Element.java:1093",
+    "src/main/java/org/jsoup/nodes/Element.java:1094"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/org/jsoup/nodes/Element.java:1094"
+  ]
+}

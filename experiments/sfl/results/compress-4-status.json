@@ -1,0 +1,16 @@
+{
+  "projeto": "Compress",
+  "bug": 4,
+  "status": "ranqueado",
+  "testes_falhando": 10,
+  "testes_aprovados": 110,
+  "linhas_ranking_completo": 523,
+  "gabarito_comandos": [
+    "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveOutputStream.java:336",
+    "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveOutputStream.java:126",
+    "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java:530"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java:530"
+  ]
+}

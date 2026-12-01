@@ -1,0 +1,15 @@
+{
+  "projeto": "fastapi",
+  "bug": 13,
+  "status": "nao ranqueado (C2)",
+  "testes_falhando": 1,
+  "testes_aprovados": 383,
+  "linhas_ranking_completo": 125,
+  "gabarito_comandos": [
+    "fastapi/routing.py:290",
+    "fastapi/routing.py:291",
+    "fastapi/routing.py:292",
+    "fastapi/routing.py:293"
+  ],
+  "gabarito_ranqueado": []
+}

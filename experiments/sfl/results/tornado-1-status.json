@@ -1,0 +1,15 @@
+{
+  "projeto": "tornado",
+  "bug": 1,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 1081,
+  "linhas_ranking_completo": 1642,
+  "gabarito_comandos": [
+    "tornado/websocket.py:561",
+    "tornado/websocket.py:562"
+  ],
+  "gabarito_ranqueado": [
+    "tornado/websocket.py:561"
+  ]
+}

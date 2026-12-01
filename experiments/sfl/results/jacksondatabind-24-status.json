@@ -1,0 +1,15 @@
+{
+  "projeto": "JacksonDatabind",
+  "bug": 24,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 1452,
+  "linhas_ranking_completo": 254,
+  "gabarito_comandos": [
+    "src/main/java/com/fasterxml/jackson/databind/cfg/BaseSettings.java:234",
+    "src/main/java/com/fasterxml/jackson/databind/cfg/BaseSettings.java:237"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/com/fasterxml/jackson/databind/cfg/BaseSettings.java:234"
+  ]
+}

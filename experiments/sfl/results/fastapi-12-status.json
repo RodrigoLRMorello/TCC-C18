@@ -1,0 +1,14 @@
+{
+  "projeto": "fastapi",
+  "bug": 12,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 509,
+  "linhas_ranking_completo": 48,
+  "gabarito_comandos": [
+    "fastapi/security/http.py:115"
+  ],
+  "gabarito_ranqueado": [
+    "fastapi/security/http.py:115"
+  ]
+}

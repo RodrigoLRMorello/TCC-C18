@@ -1,0 +1,22 @@
+{
+  "projeto": "sanic",
+  "bug": 3,
+  "python": "3.8.20",
+  "requirements_removidos": [
+    "pywin32==227",
+    "-e git+https://github.com/huge-success/sanic@91f6abaa81248189fbcbdf685e8bdcbb7846609f#egg=sanic"
+  ],
+  "requirements_adicionados": [],
+  "requirements_fixados": [],
+  "testes_coletados": 643,
+  "testes_falhando": [
+    "tests/test_url_for.py::test_routes_with_host"
+  ],
+  "falhas_extras_mantidas": [],
+  "quebrados_ambiente": [],
+  "instaveis": [],
+  "exclusoes_base": [],
+  "p6_gabarito_executado_por_excluidos": {},
+  "deselecionados": 0,
+  "pct_excluido": 0.0
+}

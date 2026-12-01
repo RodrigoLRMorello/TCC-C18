@@ -1,0 +1,12 @@
+{
+  "projeto": "scrapy",
+  "bug": 13,
+  "status": "nao ranqueado (C2)",
+  "testes_falhando": 2,
+  "testes_aprovados": 1259,
+  "linhas_ranking_completo": 92,
+  "gabarito_comandos": [
+    "scrapy/pipelines/images.py:45"
+  ],
+  "gabarito_ranqueado": []
+}

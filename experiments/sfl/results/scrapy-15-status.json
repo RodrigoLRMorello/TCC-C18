@@ -1,0 +1,14 @@
+{
+  "projeto": "scrapy",
+  "bug": 15,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 1241,
+  "linhas_ranking_completo": 10,
+  "gabarito_comandos": [
+    "scrapy/utils/url.py:44"
+  ],
+  "gabarito_ranqueado": [
+    "scrapy/utils/url.py:44"
+  ]
+}

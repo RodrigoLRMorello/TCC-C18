@@ -1,0 +1,25 @@
+{
+  "projeto": "tornado",
+  "bug": 7,
+  "python": "3.7.17",
+  "requirements_removidos": [],
+  "testes_coletados": 1410,
+  "testes_falhando": [
+    "tornado/test/ioloop_test.py::TestIOLoopFutures::test_run_in_executor_native"
+  ],
+  "falhas_extras_mantidas": [],
+  "quebrados_ambiente": [
+    "tornado/test/asyncio_test.py",
+    "tornado/test/iostream_test.py::TestIOStreamSSL::test_close_callback_with_pending_read",
+    "tornado/test/iostream_test.py::TestIOStreamSSLContext::test_close_callback_with_pending_read",
+    "tornado/test/iostream_test.py::TestIOStreamWebHTTPS::test_future_read_until_close",
+    "tornado/test/simple_httpclient_test.py::SimpleHTTPSClientTestCase::test_no_content_length"
+  ],
+  "instaveis": [
+    "tornado/test/tcpclient_test.py::TCPClientTest::test_source_port_fail"
+  ],
+  "exclusoes_base": [],
+  "p6_gabarito_executado_por_excluidos": {},
+  "deselecionados": 5,
+  "pct_excluido": 0.35
+}

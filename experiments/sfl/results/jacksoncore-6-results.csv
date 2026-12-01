@@ -1,0 +1,16 @@
+projeto,bug,janela,formula,linhas_no_ranking,posicao_otimista,posicao_media,posicao_pessimista,exam_otimista,exam_media,exam_pessimista
+JacksonCore,6,completa,ochiai,39,19,29.0,39,0.487179,0.74359,1.0
+JacksonCore,6,completa,tarantula,39,19,29.0,39,0.487179,0.74359,1.0
+JacksonCore,6,completa,jaccard,39,19,29.0,39,0.487179,0.74359,1.0
+JacksonCore,6,12,ochiai,39,19,29.0,39,0.487179,0.74359,1.0
+JacksonCore,6,12,tarantula,39,19,29.0,39,0.487179,0.74359,1.0
+JacksonCore,6,12,jaccard,39,19,29.0,39,0.487179,0.74359,1.0
+JacksonCore,6,9,ochiai,39,19,29.0,39,0.487179,0.74359,1.0
+JacksonCore,6,9,tarantula,39,19,29.0,39,0.487179,0.74359,1.0
+JacksonCore,6,9,jaccard,39,19,29.0,39,0.487179,0.74359,1.0
+JacksonCore,6,6,ochiai,25,5,15.0,25,0.128205,0.384615,0.641026
+JacksonCore,6,6,tarantula,25,5,15.0,25,0.128205,0.384615,0.641026
+JacksonCore,6,6,jaccard,25,5,15.0,25,0.128205,0.384615,0.641026
+JacksonCore,6,3,ochiai,25,5,15.0,25,0.128205,0.384615,0.641026
+JacksonCore,6,3,tarantula,25,5,15.0,25,0.128205,0.384615,0.641026
+JacksonCore,6,3,jaccard,25,5,15.0,25,0.128205,0.384615,0.641026

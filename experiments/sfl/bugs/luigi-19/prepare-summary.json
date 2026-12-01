@@ -1,0 +1,62 @@
+{
+  "projeto": "luigi",
+  "bug": 19,
+  "python": "3.8.20",
+  "requirements_removidos": [
+    "-e git+https://github.com/spotify/luigi.git@3d2f75224c7649402927a5ef57558d8c3717cd94#egg=luigi",
+    "pywin32==227",
+    "requests-async==0.5.0"
+  ],
+  "testes_coletados": 737,
+  "testes_falhando": [
+    "test/central_planner_test.py::CentralPlannerTest::test_automatic_re_enable_with_one_failure_allowed",
+    "test/rpc_test.py::RPCTest::test_automatic_re_enable_with_one_failure_allowed"
+  ],
+  "falhas_extras_mantidas": [
+    "test/rpc_test.py::RPCTest::test_automatic_re_enable_with_one_failure_allowed"
+  ],
+  "quebrados_ambiente": [
+    "test/_mysqldb_test.py",
+    "test/contrib/_webhdfs_test.py::TestWebHdfsTarget::test_read",
+    "test/contrib/_webhdfs_test.py::TestWebHdfsTarget::test_read_lines",
+    "test/contrib/_webhdfs_test.py::TestWebHdfsTarget::test_write",
+    "test/contrib/ecs_test.py",
+    "test/contrib/esindex_test.py",
+    "test/contrib/sqla_test.py",
+    "test/customized_run_test.py::CustomizedWorkerTest::test_cmdline_custom_worker",
+    "test/db_task_history_test.py",
+    "test/email_test.py::ExceptionFormatTest::test_fail_run_html",
+    "test/email_test.py::ExceptionFormatTest::test_fail_schedule_html",
+    "test/parameter_test.py::TestParamWithDefaultFromConfig::testWithNamespaceCli",
+    "test/postgres_test.py::DailyCopyToTableTest::test_bulk_complete",
+    "test/redshift_test.py",
+    "test/retcodes_test.py::RetcodesTest::test_task_failed",
+    "test/s3_test.py",
+    "test/server_test.py::_INETServerTest::test_404",
+    "test/server_test.py::_INETServerTest::test_ping",
+    "test/server_test.py::_INETServerTest::test_raw_ping",
+    "test/server_test.py::_INETServerTest::test_raw_ping_extended",
+    "test/server_test.py::_INETServerTest::test_save_state",
+    "test/server_test.py::_INETServerTest::test_with_cmdline",
+    "test/server_test.py::_ServerTest::test_404",
+    "test/server_test.py::_ServerTest::test_ping",
+    "test/server_test.py::_ServerTest::test_raw_ping",
+    "test/server_test.py::_ServerTest::test_raw_ping_extended",
+    "test/server_test.py::_ServerTest::test_save_state",
+    "test/worker_parallel_scheduling_test.py::ParallelSchedulingTest::test_raise_unpicklable_exception_in_complete",
+    "test/worker_task_test.py::TaskProcessTest::test_cleanup_children_on_terminate"
+  ],
+  "instaveis": [],
+  "exclusoes_base": [
+    "--deselect test/server_test.py::UNIXServerTest"
+  ],
+  "p6_gabarito_executado_por_excluidos": {
+    "luigi/scheduler.py:408": [
+      "test/email_test.py::ExceptionFormatTest::test_fail_run_html",
+      "test/parameter_test.py::TestParamWithDefaultFromConfig::testWithNamespaceCli",
+      "test/retcodes_test.py::RetcodesTest::test_task_failed"
+    ]
+  },
+  "deselecionados": 27,
+  "pct_excluido": 3.66
+}

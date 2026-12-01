@@ -1,0 +1,14 @@
+{
+  "projeto": "luigi",
+  "bug": 26,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 630,
+  "linhas_ranking_completo": 90,
+  "gabarito_comandos": [
+    "luigi/contrib/hadoop_jar.py:86"
+  ],
+  "gabarito_ranqueado": [
+    "luigi/contrib/hadoop_jar.py:86"
+  ]
+}

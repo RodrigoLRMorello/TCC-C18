@@ -1,0 +1,15 @@
+{
+  "projeto": "JacksonDatabind",
+  "bug": 73,
+  "status": "ranqueado",
+  "testes_falhando": 2,
+  "testes_aprovados": 1686,
+  "linhas_ranking_completo": 2770,
+  "gabarito_comandos": [
+    "src/main/java/com/fasterxml/jackson/databind/introspect/POJOPropertiesCollector.java:731",
+    "src/main/java/com/fasterxml/jackson/databind/introspect/POJOPropertyBuilder.java:644"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/com/fasterxml/jackson/databind/introspect/POJOPropertiesCollector.java:731"
+  ]
+}

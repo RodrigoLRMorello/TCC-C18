@@ -1,0 +1,16 @@
+projeto,bug,janela,formula,linhas_no_ranking,posicao_otimista,posicao_media,posicao_pessimista,exam_otimista,exam_media,exam_pessimista
+JacksonCore,14,completa,ochiai,28,1,1.0,1,0.035714,0.035714,0.035714
+JacksonCore,14,completa,tarantula,28,1,1.0,1,0.035714,0.035714,0.035714
+JacksonCore,14,completa,jaccard,28,1,1.0,1,0.035714,0.035714,0.035714
+JacksonCore,14,12,ochiai,12,1,1.0,1,0.035714,0.035714,0.035714
+JacksonCore,14,12,tarantula,12,1,1.0,1,0.035714,0.035714,0.035714
+JacksonCore,14,12,jaccard,12,1,1.0,1,0.035714,0.035714,0.035714
+JacksonCore,14,9,ochiai,12,1,1.0,1,0.035714,0.035714,0.035714
+JacksonCore,14,9,tarantula,12,1,1.0,1,0.035714,0.035714,0.035714
+JacksonCore,14,9,jaccard,12,1,1.0,1,0.035714,0.035714,0.035714
+JacksonCore,14,6,ochiai,12,1,1.0,1,0.035714,0.035714,0.035714
+JacksonCore,14,6,tarantula,12,1,1.0,1,0.035714,0.035714,0.035714
+JacksonCore,14,6,jaccard,12,1,1.0,1,0.035714,0.035714,0.035714
+JacksonCore,14,3,ochiai,12,1,1.0,1,0.035714,0.035714,0.035714
+JacksonCore,14,3,tarantula,12,1,1.0,1,0.035714,0.035714,0.035714
+JacksonCore,14,3,jaccard,12,1,1.0,1,0.035714,0.035714,0.035714

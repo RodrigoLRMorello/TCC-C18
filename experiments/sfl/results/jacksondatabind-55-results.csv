@@ -1,0 +1,16 @@
+projeto,bug,janela,formula,linhas_no_ranking,posicao_otimista,posicao_media,posicao_pessimista,exam_otimista,exam_media,exam_pessimista
+JacksonDatabind,55,completa,ochiai,1386,6,7.0,8,0.004329,0.005051,0.005772
+JacksonDatabind,55,completa,tarantula,1386,6,7.0,8,0.004329,0.005051,0.005772
+JacksonDatabind,55,completa,jaccard,1386,6,7.0,8,0.004329,0.005051,0.005772
+JacksonDatabind,55,12,ochiai,1327,6,7.0,8,0.004329,0.005051,0.005772
+JacksonDatabind,55,12,tarantula,1327,6,7.0,8,0.004329,0.005051,0.005772
+JacksonDatabind,55,12,jaccard,1327,6,7.0,8,0.004329,0.005051,0.005772
+JacksonDatabind,55,9,ochiai,1205,6,7.0,8,0.004329,0.005051,0.005772
+JacksonDatabind,55,9,tarantula,1205,6,7.0,8,0.004329,0.005051,0.005772
+JacksonDatabind,55,9,jaccard,1205,6,7.0,8,0.004329,0.005051,0.005772
+JacksonDatabind,55,6,ochiai,679,6,7.0,8,0.004329,0.005051,0.005772
+JacksonDatabind,55,6,tarantula,679,6,7.0,8,0.004329,0.005051,0.005772
+JacksonDatabind,55,6,jaccard,679,6,7.0,8,0.004329,0.005051,0.005772
+JacksonDatabind,55,3,ochiai,143,6,7.0,8,0.004329,0.005051,0.005772
+JacksonDatabind,55,3,tarantula,143,6,7.0,8,0.004329,0.005051,0.005772
+JacksonDatabind,55,3,jaccard,143,6,7.0,8,0.004329,0.005051,0.005772

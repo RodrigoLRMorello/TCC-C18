@@ -1,0 +1,12 @@
+{
+  "projeto": "scrapy",
+  "bug": 22,
+  "status": "nao ranqueado (C2)",
+  "testes_falhando": 1,
+  "testes_aprovados": 1120,
+  "linhas_ranking_completo": 43,
+  "gabarito_comandos": [
+    "scrapy/exporters.py:146"
+  ],
+  "gabarito_ranqueado": []
+}

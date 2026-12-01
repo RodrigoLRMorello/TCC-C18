@@ -1,0 +1,16 @@
+{
+  "projeto": "JacksonCore",
+  "bug": 10,
+  "status": "ranqueado",
+  "testes_falhando": 4,
+  "testes_aprovados": 326,
+  "linhas_ranking_completo": 687,
+  "gabarito_comandos": [
+    "src/main/java/com/fasterxml/jackson/core/sym/ByteQuadsCanonicalizer.java:925",
+    "src/main/java/com/fasterxml/jackson/core/sym/ByteQuadsCanonicalizer.java:984"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/com/fasterxml/jackson/core/sym/ByteQuadsCanonicalizer.java:925",
+    "src/main/java/com/fasterxml/jackson/core/sym/ByteQuadsCanonicalizer.java:984"
+  ]
+}

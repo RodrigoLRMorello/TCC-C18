@@ -1,0 +1,20 @@
+{
+  "projeto": "scrapy",
+  "bug": 26,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 856,
+  "linhas_ranking_completo": 48,
+  "gabarito_comandos": [
+    "scrapy/settings/__init__.py:116",
+    "scrapy/settings/__init__.py:206",
+    "scrapy/settings/__init__.py:207",
+    "scrapy/settings/__init__.py:208",
+    "scrapy/settings/__init__.py:210"
+  ],
+  "gabarito_ranqueado": [
+    "scrapy/settings/__init__.py:206",
+    "scrapy/settings/__init__.py:207",
+    "scrapy/settings/__init__.py:208"
+  ]
+}

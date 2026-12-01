@@ -1,0 +1,24 @@
+{
+  "projeto": "Csv",
+  "bug": 8,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 196,
+  "linhas_ranking_completo": 28,
+  "gabarito_comandos": [
+    "src/main/java/org/apache/commons/csv/CSVFormat.java:665",
+    "src/main/java/org/apache/commons/csv/CSVFormat.java:666",
+    "src/main/java/org/apache/commons/csv/CSVFormat.java:667",
+    "src/main/java/org/apache/commons/csv/CSVFormat.java:668",
+    "src/main/java/org/apache/commons/csv/CSVFormat.java:669",
+    "src/main/java/org/apache/commons/csv/CSVFormat.java:670",
+    "src/main/java/org/apache/commons/csv/CSVFormat.java:671"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/org/apache/commons/csv/CSVFormat.java:665",
+    "src/main/java/org/apache/commons/csv/CSVFormat.java:666",
+    "src/main/java/org/apache/commons/csv/CSVFormat.java:667",
+    "src/main/java/org/apache/commons/csv/CSVFormat.java:668",
+    "src/main/java/org/apache/commons/csv/CSVFormat.java:669"
+  ]
+}

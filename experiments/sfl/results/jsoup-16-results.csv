@@ -1,0 +1,16 @@
+projeto,bug,janela,formula,linhas_no_ranking,posicao_otimista,posicao_media,posicao_pessimista,exam_otimista,exam_media,exam_pessimista
+Jsoup,16,completa,ochiai,132,1,1.5,2,0.007576,0.011364,0.015152
+Jsoup,16,completa,tarantula,132,1,1.5,2,0.007576,0.011364,0.015152
+Jsoup,16,completa,jaccard,132,1,1.5,2,0.007576,0.011364,0.015152
+Jsoup,16,12,ochiai,132,1,1.5,2,0.007576,0.011364,0.015152
+Jsoup,16,12,tarantula,132,1,1.5,2,0.007576,0.011364,0.015152
+Jsoup,16,12,jaccard,132,1,1.5,2,0.007576,0.011364,0.015152
+Jsoup,16,9,ochiai,132,1,1.5,2,0.007576,0.011364,0.015152
+Jsoup,16,9,tarantula,132,1,1.5,2,0.007576,0.011364,0.015152
+Jsoup,16,9,jaccard,132,1,1.5,2,0.007576,0.011364,0.015152
+Jsoup,16,6,ochiai,132,1,1.5,2,0.007576,0.011364,0.015152
+Jsoup,16,6,tarantula,132,1,1.5,2,0.007576,0.011364,0.015152
+Jsoup,16,6,jaccard,132,1,1.5,2,0.007576,0.011364,0.015152
+Jsoup,16,3,ochiai,132,1,1.5,2,0.007576,0.011364,0.015152
+Jsoup,16,3,tarantula,132,1,1.5,2,0.007576,0.011364,0.015152
+Jsoup,16,3,jaccard,132,1,1.5,2,0.007576,0.011364,0.015152

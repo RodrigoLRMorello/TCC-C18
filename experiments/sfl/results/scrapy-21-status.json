@@ -1,0 +1,14 @@
+{
+  "projeto": "scrapy",
+  "bug": 21,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 1120,
+  "linhas_ranking_completo": 109,
+  "gabarito_comandos": [
+    "scrapy/downloadermiddlewares/robotstxt.py:104"
+  ],
+  "gabarito_ranqueado": [
+    "scrapy/downloadermiddlewares/robotstxt.py:104"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "projeto": "JacksonDatabind",
+  "bug": 87,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 1725,
+  "linhas_ranking_completo": 585,
+  "gabarito_comandos": [
+    "src/main/java/com/fasterxml/jackson/databind/util/StdDateFormat.java:514",
+    "src/main/java/com/fasterxml/jackson/databind/util/StdDateFormat.java:527",
+    "src/main/java/com/fasterxml/jackson/databind/util/StdDateFormat.java:528",
+    "src/main/java/com/fasterxml/jackson/databind/util/StdDateFormat.java:529",
+    "src/main/java/com/fasterxml/jackson/databind/util/StdDateFormat.java:530",
+    "src/main/java/com/fasterxml/jackson/databind/util/StdDateFormat.java:535",
+    "src/main/java/com/fasterxml/jackson/databind/util/StdDateFormat.java:536"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/com/fasterxml/jackson/databind/util/StdDateFormat.java:514",
+    "src/main/java/com/fasterxml/jackson/databind/util/StdDateFormat.java:527",
+    "src/main/java/com/fasterxml/jackson/databind/util/StdDateFormat.java:528",
+    "src/main/java/com/fasterxml/jackson/databind/util/StdDateFormat.java:529",
+    "src/main/java/com/fasterxml/jackson/databind/util/StdDateFormat.java:530",
+    "src/main/java/com/fasterxml/jackson/databind/util/StdDateFormat.java:535"
+  ]
+}

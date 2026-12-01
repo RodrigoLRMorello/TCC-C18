@@ -1,0 +1,16 @@
+{
+  "projeto": "JacksonDatabind",
+  "bug": 41,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 1525,
+  "linhas_ranking_completo": 124,
+  "gabarito_comandos": [
+    "src/main/java/com/fasterxml/jackson/databind/type/TypeFactory.java:602",
+    "src/main/java/com/fasterxml/jackson/databind/type/TypeFactory.java:610"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/com/fasterxml/jackson/databind/type/TypeFactory.java:602",
+    "src/main/java/com/fasterxml/jackson/databind/type/TypeFactory.java:610"
+  ]
+}

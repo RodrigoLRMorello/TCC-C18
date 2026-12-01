@@ -1,0 +1,20 @@
+{
+  "projeto": "fastapi",
+  "bug": 4,
+  "python": "3.8.20",
+  "requirements_removidos": [
+    "fastapi==0.55.1"
+  ],
+  "requirements_adicionados": [],
+  "testes_coletados": 747,
+  "testes_falhando": [
+    "tests/test_param_in_path_and_dependency.py::test_reused_param"
+  ],
+  "falhas_extras_mantidas": [],
+  "quebrados_ambiente": [],
+  "instaveis": [],
+  "exclusoes_base": [],
+  "p6_gabarito_executado_por_excluidos": {},
+  "deselecionados": 0,
+  "pct_excluido": 0.0
+}

@@ -1,0 +1,6 @@
+arquivo,linha,ef,ep,nf,np,ochiai,tarantula,jaccard,ultima_modificacao_arquivo,menor_janela_arquivo,gabarito
+luigi/contrib/beam_dataflow.py,474,1,4,0,1463,0.4472135955,0.997280761387,0.2,2019-04-15T13:08:03Z,3,nao
+luigi/contrib/beam_dataflow.py,476,1,0,0,1467,1.0,1.0,1.0,2019-04-15T13:08:03Z,3,nao
+luigi/contrib/beam_dataflow.py,477,1,0,0,1467,1.0,1.0,1.0,2019-04-15T13:08:03Z,3,sim
+luigi/contrib/bigquery.py,398,1,11,0,1456,0.288675134595,0.992557510149,0.083333333333,2019-01-18T16:25:40Z,6,nao
+luigi/contrib/bigquery.py,399,1,11,0,1456,0.288675134595,0.992557510149,0.083333333333,2019-01-18T16:25:40Z,6,nao

@@ -1,0 +1,11 @@
+Linguagem,Causa,Bugs,n
+Java,Linha que lança exceção ou bloco que termina em exceção: o JaCoCo não marca a linha como executada,"Csv-4, Compress-12, Compress-32, JacksonCore-1, JacksonDatabind-66, Jsoup-89",6
+,"Inicializador estático ou campo estático, executado na carga da classe e não pelo teste","Csv-12, Codec-16, Jsoup-25",3
+,"Linha sem código executável (declaração de classe, else {)","JacksonDatabind-26, Jsoup-74",2
+,Correção quase só de adição: a regra B1 escolhe como gabarito linhas que o teste que falha não executa,"JacksonCore-2, JacksonDatabind-81",2
+,Gabarito formado só por linha em branco (artefato do patch),Gson-1,1
+Total Java,,,14
+Python,"Código executado na definição (importação, rotas, modelos, decoradores), descartado pela regra P7","luigi-22, tornado-6, scrapy-13, fastapi-2, fastapi-5, fastapi-8, fastapi-9, fastapi-11, fastapi-13, fastapi-14, sanic-5",11
+,"Linha else: associada ao comando anterior (regra P8), em outro bloco",scrapy-22,1
+,"Gabarito em um ramo que o teste que falha não alcança: a falha ocorre antes, e as linhas acrescentadas pela correção não entram no gabarito (B1)",sanic-3,1
+Total Python,,,13

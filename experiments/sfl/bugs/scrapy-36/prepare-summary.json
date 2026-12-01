@@ -1,0 +1,40 @@
+{
+  "projeto": "scrapy",
+  "bug": 36,
+  "python": "3.8.20",
+  "requirements_removidos": [
+    "pywin32==227",
+    "Scrapy==2.1.0"
+  ],
+  "requirements_adicionados": [
+    "pytest-twisted==1.12"
+  ],
+  "testes_coletados": 2032,
+  "testes_falhando": [
+    "tests/test_utils_misc/__init__.py::UtilsMiscTestCase::test_create_instance"
+  ],
+  "falhas_extras_mantidas": [],
+  "quebrados_ambiente": [
+    "tests/test_feedexport.py::S3FeedStorageTest::test_from_crawler_with_acl",
+    "tests/test_feedexport.py::S3FeedStorageTest::test_from_crawler_without_acl",
+    "tests/test_feedexport.py::S3FeedStorageTest::test_init_with_acl",
+    "tests/test_feedexport.py::S3FeedStorageTest::test_init_without_acl",
+    "tests/test_feedexport.py::S3FeedStorageTest::test_store_not_botocore_with_acl",
+    "tests/test_feedexport.py::S3FeedStorageTest::test_store_not_botocore_without_acl",
+    "tests/test_loader.py::SelectJmesTestCase::test_output",
+    "tests/test_pipeline_files.py::FilesPipelineTestCaseFields::test_item_fields_default",
+    "tests/test_pipeline_files.py::FilesPipelineTestCaseFields::test_item_fields_override_settings",
+    "tests/test_pipeline_images.py::ImagesPipelineTestCaseFields::test_item_fields_default",
+    "tests/test_pipeline_images.py::ImagesPipelineTestCaseFields::test_item_fields_override_settings"
+  ],
+  "instaveis": [],
+  "exclusoes_base": [],
+  "p6_gabarito_executado_por_excluidos": {
+    "scrapy/utils/misc.py:146": [
+      "tests/test_feedexport.py::S3FeedStorageTest::test_from_crawler_with_acl",
+      "tests/test_feedexport.py::S3FeedStorageTest::test_from_crawler_without_acl"
+    ]
+  },
+  "deselecionados": 11,
+  "pct_excluido": 0.54
+}

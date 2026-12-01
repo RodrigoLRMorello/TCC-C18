@@ -1,0 +1,43 @@
+{
+  "projeto": "Csv",
+  "bug": 14,
+  "imagens": [
+    "defects4j:3.0.1",
+    "maven:3.9.16-eclipse-temurin-11"
+  ],
+  "jaguar2": "0.0.2",
+  "jacoco": "0.8.7",
+  "d4j_falhas_buggy": [
+    "org.apache.commons.csv.CSVPrinterTest::testEscapeBackslash1",
+    "org.apache.commons.csv.CSVPrinterTest::testEscapeBackslash4",
+    "org.apache.commons.csv.CSVPrinterTest::testEscapeBackslash5",
+    "org.apache.commons.csv.CSVPrinterTest::testEscapeNull1",
+    "org.apache.commons.csv.CSVPrinterTest::testEscapeNull4",
+    "org.apache.commons.csv.CSVPrinterTest::testEscapeNull5"
+  ],
+  "d4j_falhas_fixed": [],
+  "d4j_testes_executados": 257,
+  "src_dir": "src/main/java",
+  "java_pom": "1.7",
+  "opcoes_maven": [
+    "--batch-mode",
+    "--no-transfer-progress",
+    "-Dmaven.repo.local=/work/tools/m2",
+    "-Dcommons.surefire.version=2.22.2",
+    "-P",
+    "!jacoco",
+    "-Drat.skip=true",
+    "-Danimal.sniffer.skip=true"
+  ],
+  "maven_falhas": [
+    "org.apache.commons.csv.CSVPrinterTest::testEscapeBackslash1",
+    "org.apache.commons.csv.CSVPrinterTest::testEscapeBackslash4",
+    "org.apache.commons.csv.CSVPrinterTest::testEscapeBackslash5",
+    "org.apache.commons.csv.CSVPrinterTest::testEscapeNull1",
+    "org.apache.commons.csv.CSVPrinterTest::testEscapeNull4",
+    "org.apache.commons.csv.CSVPrinterTest::testEscapeNull5"
+  ],
+  "maven_testes_executados": 257,
+  "jaguar_falhas": 6,
+  "jaguar_aprovados": 251
+}

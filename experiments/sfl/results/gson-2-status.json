@@ -1,0 +1,14 @@
+{
+  "projeto": "Gson",
+  "bug": 2,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 966,
+  "linhas_ranking_completo": 276,
+  "gabarito_comandos": [
+    "gson/src/main/java/com/google/gson/internal/bind/TypeAdapters.java:833"
+  ],
+  "gabarito_ranqueado": [
+    "gson/src/main/java/com/google/gson/internal/bind/TypeAdapters.java:833"
+  ]
+}

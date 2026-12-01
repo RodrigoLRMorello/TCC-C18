@@ -1,0 +1,15 @@
+{
+  "projeto": "luigi",
+  "bug": 3,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 1432,
+  "linhas_ranking_completo": 33,
+  "gabarito_comandos": [
+    "luigi/parameter.py:1117",
+    "luigi/parameter.py:1118"
+  ],
+  "gabarito_ranqueado": [
+    "luigi/parameter.py:1117"
+  ]
+}

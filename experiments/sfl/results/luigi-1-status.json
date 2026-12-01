@@ -1,0 +1,16 @@
+{
+  "projeto": "luigi",
+  "bug": 1,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 1467,
+  "linhas_ranking_completo": 5,
+  "gabarito_comandos": [
+    "luigi/server.py:282",
+    "luigi/server.py:284"
+  ],
+  "gabarito_ranqueado": [
+    "luigi/server.py:282",
+    "luigi/server.py:284"
+  ]
+}

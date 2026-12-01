@@ -1,0 +1,17 @@
+projeto,bug,data_ancora_utc,corte_3m_utc,ultima_modificacao,idade_dias,menor_janela,elegivel,motivo
+Codec,1,2008-04-27T00:33:06Z,2008-01-27T00:33:06Z,src/java/org/apache/commons/codec/language/Caverphone.java=2008-04-25T11:11:21Z;src/java/org/apache/commons/codec/language/Metaphone.java=2008-04-27T00:33:06Z;src/java/org/apache/commons/codec/language/SoundexUtils.java=2006-11-29T04:56:58Z,514.8,completa,nao,fora da janela de 3 meses: SoundexUtils.java
+Codec,2,2009-07-13T20:37:32Z,2009-04-13T20:37:32Z,src/java/org/apache/commons/codec/binary/Base64.java=2009-07-13T20:37:32Z,0.0,3,sim,
+Codec,3,2009-08-02T02:56:37Z,2009-05-02T02:56:37Z,src/java/org/apache/commons/codec/language/DoubleMetaphone.java=2008-04-27T00:35:56Z,462.1,completa,nao,fora da janela de 3 meses: DoubleMetaphone.java
+Codec,4,2010-03-26T23:52:46Z,2009-12-26T23:52:46Z,src/java/org/apache/commons/codec/binary/Base64.java=2009-08-06T16:27:06Z,232.3,9,nao,fora da janela de 3 meses: Base64.java
+Codec,6,2011-01-20T16:33:34Z,2010-10-20T16:33:34Z,src/java/org/apache/commons/codec/binary/Base64InputStream.java=2010-03-27T00:02:22Z,299.7,12,nao,fora da janela de 3 meses: Base64InputStream.java
+Codec,7,2011-01-22T05:57:53Z,2010-10-22T05:57:53Z,src/java/org/apache/commons/codec/binary/Base64.java=2010-06-01T21:52:33Z,234.3,9,nao,fora da janela de 3 meses: Base64.java
+Codec,8,2011-01-23T23:17:18Z,2010-10-23T23:17:18Z,src/java/org/apache/commons/codec/binary/Base64.java=2011-01-23T05:52:42Z;src/java/org/apache/commons/codec/binary/Base64InputStream.java=2011-01-21T19:19:51Z,2.2,3,sim,
+Codec,9,2011-01-26T19:09:00Z,2010-10-26T19:09:00Z,src/java/org/apache/commons/codec/binary/Base64.java=2011-01-26T15:20:03Z,0.2,3,sim,
+Codec,10,2011-03-01T17:34:35Z,2010-12-01T17:34:35Z,src/java/org/apache/commons/codec/language/Caverphone.java=2011-02-28T16:06:57Z,1.1,3,sim,
+Codec,11,2012-03-02T20:58:43Z,2011-12-02T20:58:43Z,src/main/java/org/apache/commons/codec/net/QuotedPrintableCodec.java=2011-08-12T17:27:38Z,203.1,9,nao,fora da janela de 3 meses: QuotedPrintableCodec.java
+Codec,13,2014-04-10T13:50:21Z,2014-01-10T13:50:21Z,src/main/java/org/apache/commons/codec/language/DoubleMetaphone.java=2013-11-21T22:30:31Z,139.6,6,nao,fora da janela de 3 meses: DoubleMetaphone.java
+Codec,14,2014-06-29T01:55:09Z,2014-03-29T01:55:09Z,src/main/java/org/apache/commons/codec/language/bm/Lang.java=2013-11-17T20:52:32Z;src/main/java/org/apache/commons/codec/language/bm/PhoneticEngine.java=2013-12-10T15:54:15Z,223.2,9,nao,"fora da janela de 3 meses: Lang.java, PhoneticEngine.java"
+Codec,15,2015-03-22T17:32:16Z,2014-12-22T17:32:16Z,src/main/java/org/apache/commons/codec/language/Soundex.java=2015-03-19T22:46:34Z,2.8,3,sim,
+Codec,16,2015-06-04T13:29:28Z,2015-03-04T13:29:28Z,src/main/java/org/apache/commons/codec/binary/Base32.java=2015-06-04T13:29:28Z,0.0,3,sim,
+Codec,17,2016-11-19T04:18:00Z,2016-08-19T04:18:00Z,src/main/java/org/apache/commons/codec/binary/StringUtils.java=2014-11-10T15:29:02Z,739.5,completa,nao,fora da janela de 3 meses: StringUtils.java
+Codec,18,2017-03-26T18:34:51Z,2016-12-26T18:34:51Z,src/main/java/org/apache/commons/codec/binary/StringUtils.java=2017-03-26T17:38:43Z,0.0,3,sim,

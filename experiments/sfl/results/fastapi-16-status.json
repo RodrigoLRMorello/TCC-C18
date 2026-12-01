@@ -1,0 +1,16 @@
+{
+  "projeto": "fastapi",
+  "bug": 16,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 284,
+  "linhas_ranking_completo": 2,
+  "gabarito_comandos": [
+    "fastapi/encoders.py:18",
+    "fastapi/encoders.py:19",
+    "fastapi/encoders.py:24"
+  ],
+  "gabarito_ranqueado": [
+    "fastapi/encoders.py:18"
+  ]
+}

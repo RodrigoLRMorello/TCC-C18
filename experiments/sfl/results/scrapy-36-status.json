@@ -1,0 +1,18 @@
+{
+  "projeto": "scrapy",
+  "bug": 36,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 1947,
+  "linhas_ranking_completo": 9,
+  "gabarito_comandos": [
+    "scrapy/utils/misc.py:146",
+    "scrapy/utils/misc.py:148",
+    "scrapy/utils/misc.py:150"
+  ],
+  "gabarito_ranqueado": [
+    "scrapy/utils/misc.py:146",
+    "scrapy/utils/misc.py:148",
+    "scrapy/utils/misc.py:150"
+  ]
+}

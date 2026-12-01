@@ -1,0 +1,16 @@
+arquivo,linha,ef,ep,nf,np,ochiai,tarantula,jaccard,ultima_modificacao_arquivo,menor_janela_arquivo,gabarito,classe
+src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java,103,1,43,0,390,0.150755672289,0.909663865546,0.022727272727,2013-12-20T17:11:27Z,3,nao,org/apache/commons/compress/archivers/tar/TarUtils
+src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java,104,1,43,0,390,0.150755672289,0.909663865546,0.022727272727,2013-12-20T17:11:27Z,3,nao,org/apache/commons/compress/archivers/tar/TarUtils
+src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java,105,1,43,0,390,0.150755672289,0.909663865546,0.022727272727,2013-12-20T17:11:27Z,3,nao,org/apache/commons/compress/archivers/tar/TarUtils
+src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java,107,1,43,0,390,0.150755672289,0.909663865546,0.022727272727,2013-12-20T17:11:27Z,3,nao,org/apache/commons/compress/archivers/tar/TarUtils
+src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java,111,1,43,0,390,0.150755672289,0.909663865546,0.022727272727,2013-12-20T17:11:27Z,3,nao,org/apache/commons/compress/archivers/tar/TarUtils
+src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java,116,1,42,0,391,0.152498570333,0.911578947368,0.023255813953,2013-12-20T17:11:27Z,3,nao,org/apache/commons/compress/archivers/tar/TarUtils
+src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java,117,1,42,0,391,0.152498570333,0.911578947368,0.023255813953,2013-12-20T17:11:27Z,3,nao,org/apache/commons/compress/archivers/tar/TarUtils
+src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java,128,1,42,0,391,0.152498570333,0.911578947368,0.023255813953,2013-12-20T17:11:27Z,3,nao,org/apache/commons/compress/archivers/tar/TarUtils
+src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java,129,1,42,0,391,0.152498570333,0.911578947368,0.023255813953,2013-12-20T17:11:27Z,3,sim,org/apache/commons/compress/archivers/tar/TarUtils
+src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java,132,1,0,0,433,1.0,1.0,1.0,2013-12-20T17:11:27Z,3,nao,org/apache/commons/compress/archivers/tar/TarUtils
+src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java,133,1,0,0,433,1.0,1.0,1.0,2013-12-20T17:11:27Z,3,sim,org/apache/commons/compress/archivers/tar/TarUtils
+src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java,250,1,2,0,431,0.57735026919,0.995402298851,0.333333333333,2013-12-20T17:11:27Z,3,nao,org/apache/commons/compress/archivers/tar/TarUtils
+src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java,252,1,2,0,431,0.57735026919,0.995402298851,0.333333333333,2013-12-20T17:11:27Z,3,nao,org/apache/commons/compress/archivers/tar/TarUtils
+src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java,253,1,2,0,431,0.57735026919,0.995402298851,0.333333333333,2013-12-20T17:11:27Z,3,nao,org/apache/commons/compress/archivers/tar/TarUtils
+src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java,254,1,2,0,431,0.57735026919,0.995402298851,0.333333333333,2013-12-20T17:11:27Z,3,nao,org/apache/commons/compress/archivers/tar/TarUtils

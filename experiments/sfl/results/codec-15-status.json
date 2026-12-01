@@ -1,0 +1,22 @@
+{
+  "projeto": "Codec",
+  "bug": 15,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 674,
+  "linhas_ranking_completo": 37,
+  "gabarito_comandos": [
+    "src/main/java/org/apache/commons/codec/language/Soundex.java:188",
+    "src/main/java/org/apache/commons/codec/language/Soundex.java:189",
+    "src/main/java/org/apache/commons/codec/language/Soundex.java:190",
+    "src/main/java/org/apache/commons/codec/language/Soundex.java:191",
+    "src/main/java/org/apache/commons/codec/language/Soundex.java:192"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/org/apache/commons/codec/language/Soundex.java:188",
+    "src/main/java/org/apache/commons/codec/language/Soundex.java:189",
+    "src/main/java/org/apache/commons/codec/language/Soundex.java:190",
+    "src/main/java/org/apache/commons/codec/language/Soundex.java:191",
+    "src/main/java/org/apache/commons/codec/language/Soundex.java:192"
+  ]
+}

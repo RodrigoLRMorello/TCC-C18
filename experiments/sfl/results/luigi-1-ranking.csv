@@ -1,0 +1,6 @@
+arquivo,linha,ef,ep,nf,np,ochiai,tarantula,jaccard,ultima_modificacao_arquivo,menor_janela_arquivo,gabarito
+luigi/server.py,279,1,2,0,1465,0.57735026919,0.998638529612,0.333333333333,2019-05-09T07:48:08Z,3,nao
+luigi/server.py,282,1,1,0,1466,0.707106781187,0.99931880109,0.5,2019-05-09T07:48:08Z,3,sim
+luigi/server.py,283,1,1,0,1466,0.707106781187,0.99931880109,0.5,2019-05-09T07:48:08Z,3,nao
+luigi/server.py,284,1,0,0,1467,1.0,1.0,1.0,2019-05-09T07:48:08Z,3,sim
+luigi/server.py,285,1,0,0,1467,1.0,1.0,1.0,2019-05-09T07:48:08Z,3,nao

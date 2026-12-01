@@ -1,0 +1,15 @@
+projeto,bug,data_ancora_utc,corte_3m_utc,ultima_modificacao,idade_dias,menor_janela,elegivel,motivo
+fastapi,1,2020-04-05T11:57:45Z,2020-01-05T11:57:45Z,fastapi/encoders.py=2020-02-16T20:06:41Z;fastapi/openapi/utils.py=2020-02-28T21:36:30Z;fastapi/routing.py=2020-03-30T18:45:05Z,48.7,3,sim,
+fastapi,2,2020-03-30T18:42:46Z,2019-12-30T18:42:46Z,fastapi/routing.py=2020-03-27T15:19:17Z,3.1,3,sim,
+fastapi,3,2020-03-27T14:34:16Z,2019-12-27T14:34:16Z,fastapi/routing.py=2020-03-01T20:49:20Z,25.7,3,sim,
+fastapi,4,2020-02-28T16:27:43Z,2019-11-28T16:27:43Z,fastapi/openapi/utils.py=2019-12-11T16:58:00Z,79.0,3,sim,
+fastapi,5,2020-01-18T16:32:57Z,2019-10-18T16:32:57Z,fastapi/utils.py=2019-12-11T16:58:00Z,38.0,3,sim,
+fastapi,6,2020-01-17T11:37:44Z,2019-10-17T11:37:44Z,fastapi/dependencies/utils.py=2019-11-27T19:51:30Z,50.7,3,sim,
+fastapi,7,2019-11-27T21:16:29Z,2019-08-27T21:16:29Z,fastapi/exception_handlers.py=2019-05-29T12:27:55Z,182.4,6,nao,fora da janela de 3 meses: exception_handlers.py
+fastapi,8,2019-10-04T20:38:03Z,2019-07-04T20:38:03Z,fastapi/routing.py=2019-10-04T20:02:40Z,0.0,3,sim,
+fastapi,9,2019-08-30T22:02:40Z,2019-05-30T22:02:40Z,fastapi/dependencies/utils.py=2019-08-25T02:55:25Z,5.8,3,sim,
+fastapi,11,2019-08-06T12:22:06Z,2019-05-06T12:22:06Z,fastapi/dependencies/utils.py=2019-06-27T18:51:17Z,39.7,3,sim,
+fastapi,12,2019-05-30T15:43:32Z,2019-02-28T15:43:32Z,fastapi/security/http.py=2019-04-21T17:44:25Z,38.9,3,sim,
+fastapi,13,2019-04-05T12:24:04Z,2019-01-05T12:24:04Z,fastapi/routing.py=2019-04-05T10:18:28Z,0.1,3,sim,
+fastapi,14,2019-03-25T19:48:27Z,2018-12-25T19:48:27Z,fastapi/openapi/models.py=2018-12-30T17:43:34Z,85.1,3,sim,
+fastapi,16,2019-02-08T12:09:48Z,2018-11-08T12:09:48Z,fastapi/encoders.py=2019-02-08T12:06:19Z,0.0,3,sim,

@@ -1,0 +1,25 @@
+{
+  "projeto": "luigi",
+  "bug": 27,
+  "status": "ranqueado",
+  "testes_falhando": 2,
+  "testes_aprovados": 625,
+  "linhas_ranking_completo": 452,
+  "gabarito_comandos": [
+    "luigi/parameter.py:282",
+    "luigi/parameter.py:292",
+    "luigi/parameter.py:293",
+    "luigi/parameter.py:336",
+    "luigi/parameter.py:337",
+    "luigi/parameter.py:359",
+    "luigi/parameter.py:367"
+  ],
+  "gabarito_ranqueado": [
+    "luigi/parameter.py:292",
+    "luigi/parameter.py:293",
+    "luigi/parameter.py:336",
+    "luigi/parameter.py:337",
+    "luigi/parameter.py:359",
+    "luigi/parameter.py:367"
+  ]
+}

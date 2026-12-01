@@ -1,0 +1,22 @@
+% Gerado por experiments/sfl/results-chapter/make-figures-tables.py. Não editar à mão.
+\begin{table}[htbp]
+\centering
+\caption{Bugs Python cuja posição muda na análise de sensibilidade da regra P6}
+\label{tab:sfl-sensibilidade}
+\footnotesize
+\begin{tabular}{lrrrrr}
+\hline
+Bug & Testes excluídos & Completa: base & sensib. & 3 meses: base & sensib. \\
+\hline
+luigi-10 & 3,15\% & 9 & 10 & 8 & 9 \\
+luigi-11 & 3,16\% & 87,5 & 88 & 86,5 & 87 \\
+luigi-29 & 15,30\% & 13 & 14 & 13 & 14 \\
+scrapy-25 & 5,62\% & 5 & 8,5 & 5 & 8,5 \\
+scrapy-27 & 16,50\% & 10,5 & 5 & 7,5 & 5 \\
+scrapy-35 & 20,68\% & 15 & 19 & 12 & 14,5 \\
+tornado-12 & 2,90\% & 15,5 & 9 & 12,5 & 9 \\
+\hline
+\end{tabular}
+\par\smallskip{\footnotesize Ochiai, posição média. Na sensibilidade, os testes excluídos entram como aprovados. Nos demais 48 bugs com sensibilidade, nenhuma posição muda. Sem análise de sensibilidade: luigi-3 (piloto preparado à mão).}
+\fonte{Elaborado pelos autores.}
+\end{table}

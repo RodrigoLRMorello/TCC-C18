@@ -1,0 +1,40 @@
+{
+  "projeto": "scrapy",
+  "bug": 37,
+  "python": "3.8.20",
+  "requirements_removidos": [
+    "pywin32==227",
+    "Scrapy==2.1.0"
+  ],
+  "testes_coletados": 1810,
+  "testes_falhando": [
+    "tests/test_http_request.py::RequestTest::test_url_no_scheme",
+    "tests/test_http_request.py::FormRequestTest::test_url_no_scheme",
+    "tests/test_http_request.py::XmlRpcRequestTest::test_url_no_scheme",
+    "tests/test_http_request.py::JsonRequestTest::test_url_no_scheme"
+  ],
+  "falhas_extras_mantidas": [
+    "tests/test_http_request.py::FormRequestTest::test_url_no_scheme",
+    "tests/test_http_request.py::JsonRequestTest::test_url_no_scheme",
+    "tests/test_http_request.py::XmlRpcRequestTest::test_url_no_scheme"
+  ],
+  "quebrados_ambiente": [
+    "tests/test_crawler.py::CrawlerRunnerTestCase::test_spider_manager_verify_interface",
+    "tests/test_feedexport.py::S3FeedStorageTest::test_from_crawler_with_acl",
+    "tests/test_feedexport.py::S3FeedStorageTest::test_from_crawler_without_acl",
+    "tests/test_feedexport.py::S3FeedStorageTest::test_init_with_acl",
+    "tests/test_feedexport.py::S3FeedStorageTest::test_init_without_acl",
+    "tests/test_feedexport.py::S3FeedStorageTest::test_store_not_botocore_with_acl",
+    "tests/test_feedexport.py::S3FeedStorageTest::test_store_not_botocore_without_acl",
+    "tests/test_loader.py::SelectJmesTestCase::test_output",
+    "tests/test_pipeline_files.py::FilesPipelineTestCaseFields::test_item_fields_default",
+    "tests/test_pipeline_files.py::FilesPipelineTestCaseFields::test_item_fields_override_settings",
+    "tests/test_pipeline_images.py::ImagesPipelineTestCaseFields::test_item_fields_default",
+    "tests/test_pipeline_images.py::ImagesPipelineTestCaseFields::test_item_fields_override_settings"
+  ],
+  "instaveis": [],
+  "exclusoes_base": [],
+  "p6_gabarito_executado_por_excluidos": {},
+  "deselecionados": 12,
+  "pct_excluido": 0.66
+}

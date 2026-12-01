@@ -1,0 +1,12 @@
+{
+  "projeto": "Codec",
+  "bug": 16,
+  "status": "nao ranqueado (C2)",
+  "testes_falhando": 1,
+  "testes_aprovados": 675,
+  "linhas_ranking_completo": 21,
+  "gabarito_comandos": [
+    "src/main/java/org/apache/commons/codec/binary/Base32.java:99"
+  ],
+  "gabarito_ranqueado": []
+}

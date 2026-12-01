@@ -1,0 +1,14 @@
+{
+  "projeto": "Compress",
+  "bug": 38,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 568,
+  "linhas_ranking_completo": 237,
+  "gabarito_comandos": [
+    "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveEntry.java:859"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveEntry.java:859"
+  ]
+}

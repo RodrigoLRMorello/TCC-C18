@@ -1,0 +1,15 @@
+{
+  "projeto": "luigi",
+  "bug": 2,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 1467,
+  "linhas_ranking_completo": 5,
+  "gabarito_comandos": [
+    "luigi/contrib/beam_dataflow.py:477",
+    "luigi/contrib/beam_dataflow.py:479"
+  ],
+  "gabarito_ranqueado": [
+    "luigi/contrib/beam_dataflow.py:477"
+  ]
+}

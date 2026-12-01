@@ -1,0 +1,14 @@
+{
+  "projeto": "Csv",
+  "bug": 1,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 53,
+  "linhas_ranking_completo": 125,
+  "gabarito_comandos": [
+    "src/main/java/org/apache/commons/csv/ExtendedBufferedReader.java:58"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/org/apache/commons/csv/ExtendedBufferedReader.java:58"
+  ]
+}

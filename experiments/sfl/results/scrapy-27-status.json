@@ -1,0 +1,14 @@
+{
+  "projeto": "scrapy",
+  "bug": 27,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 573,
+  "linhas_ranking_completo": 268,
+  "gabarito_comandos": [
+    "scrapy/downloadermiddlewares/redirect.py:57"
+  ],
+  "gabarito_ranqueado": [
+    "scrapy/downloadermiddlewares/redirect.py:57"
+  ]
+}

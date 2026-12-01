@@ -1,0 +1,14 @@
+{
+  "projeto": "Codec",
+  "bug": 10,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 357,
+  "linhas_ranking_completo": 62,
+  "gabarito_comandos": [
+    "src/java/org/apache/commons/codec/language/Caverphone.java:76"
+  ],
+  "gabarito_ranqueado": [
+    "src/java/org/apache/commons/codec/language/Caverphone.java:76"
+  ]
+}

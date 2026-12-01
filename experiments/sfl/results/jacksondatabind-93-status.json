@@ -1,0 +1,16 @@
+{
+  "projeto": "JacksonDatabind",
+  "bug": 93,
+  "status": "ranqueado",
+  "testes_falhando": 1,
+  "testes_aprovados": 1755,
+  "linhas_ranking_completo": 2318,
+  "gabarito_comandos": [
+    "src/main/java/com/fasterxml/jackson/databind/jsontype/impl/SubTypeValidator.java:83",
+    "src/main/java/com/fasterxml/jackson/databind/jsontype/impl/SubTypeValidator.java:84"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/com/fasterxml/jackson/databind/jsontype/impl/SubTypeValidator.java:83",
+    "src/main/java/com/fasterxml/jackson/databind/jsontype/impl/SubTypeValidator.java:84"
+  ]
+}

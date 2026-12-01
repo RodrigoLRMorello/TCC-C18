@@ -1,0 +1,25 @@
+{
+  "projeto": "JacksonCore",
+  "bug": 24,
+  "status": "ranqueado",
+  "testes_falhando": 8,
+  "testes_aprovados": 572,
+  "linhas_ranking_completo": 626,
+  "gabarito_comandos": [
+    "src/main/java/com/fasterxml/jackson/core/base/ParserBase.java:869",
+    "src/main/java/com/fasterxml/jackson/core/base/ParserBase.java:870",
+    "src/main/java/com/fasterxml/jackson/core/base/ParserBase.java:871",
+    "src/main/java/com/fasterxml/jackson/core/base/ParserBase.java:887",
+    "src/main/java/com/fasterxml/jackson/core/base/ParserMinimalBase.java:565",
+    "src/main/java/com/fasterxml/jackson/core/base/ParserMinimalBase.java:566",
+    "src/main/java/com/fasterxml/jackson/core/base/ParserMinimalBase.java:582",
+    "src/main/java/com/fasterxml/jackson/core/base/ParserMinimalBase.java:583"
+  ],
+  "gabarito_ranqueado": [
+    "src/main/java/com/fasterxml/jackson/core/base/ParserBase.java:869",
+    "src/main/java/com/fasterxml/jackson/core/base/ParserBase.java:870",
+    "src/main/java/com/fasterxml/jackson/core/base/ParserBase.java:871",
+    "src/main/java/com/fasterxml/jackson/core/base/ParserMinimalBase.java:582",
+    "src/main/java/com/fasterxml/jackson/core/base/ParserMinimalBase.java:583"
+  ]
+}

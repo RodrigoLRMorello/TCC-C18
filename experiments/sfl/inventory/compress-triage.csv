@@ -1,0 +1,36 @@
+projeto,bug,data_ancora_utc,corte_3m_utc,ultima_modificacao,idade_dias,menor_janela,elegivel,motivo
+Compress,2,2009-03-30T15:58:01Z,2008-12-30T15:58:01Z,src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveInputStream.java=2009-03-30T15:49:16Z,0.0,3,sim,
+Compress,4,2009-04-22T06:05:23Z,2009-01-22T06:05:23Z,src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveOutputStream.java=2009-04-22T06:05:23Z;src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveOutputStream.java=2009-04-22T06:05:23Z;src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java=2009-04-22T06:05:23Z,0.0,3,sim,
+Compress,5,2009-10-20T23:00:29Z,2009-07-20T23:00:29Z,src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java=2009-04-28T08:31:15Z,175.6,6,nao,fora da janela de 3 meses: ZipArchiveInputStream.java
+Compress,6,2009-12-13T20:07:59Z,2009-09-13T20:07:59Z,src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java=2009-12-13T18:31:55Z,0.1,3,sim,
+Compress,7,2010-05-13T15:32:39Z,2010-02-13T15:32:39Z,src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java=2009-04-25T15:27:06Z,383.0,completa,nao,fora da janela de 3 meses: TarUtils.java
+Compress,8,2010-06-01T16:58:22Z,2010-03-01T16:58:22Z,src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java=2010-05-17T14:51:17Z,15.1,3,sim,
+Compress,9,2011-10-23T11:52:56Z,2011-07-23T11:52:56Z,src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveOutputStream.java=2011-08-06T16:30:40Z,77.8,3,sim,
+Compress,10,2011-12-05T11:49:03Z,2011-09-05T11:49:03Z,src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java=2011-08-21T01:52:25Z,106.4,6,nao,fora da janela de 3 meses: ZipFile.java
+Compress,12,2012-02-23T00:57:54Z,2011-11-23T00:57:54Z,src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveInputStream.java=2011-12-08T14:03:57Z,76.5,3,sim,
+Compress,14,2012-02-28T11:17:23Z,2011-11-28T11:17:23Z,src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java=2012-02-23T00:36:15Z,5.4,3,sim,
+Compress,15,2012-05-24T08:50:05Z,2012-02-24T08:50:05Z,src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java=2012-04-01T13:19:03Z,52.8,3,sim,
+Compress,16,2012-07-07T05:19:39Z,2012-04-07T05:19:39Z,src/main/java/org/apache/commons/compress/archivers/ArchiveStreamFactory.java=2012-01-29T20:58:41Z,159.3,6,nao,fora da janela de 3 meses: ArchiveStreamFactory.java
+Compress,17,2012-07-16T23:39:38Z,2012-04-16T23:39:38Z,src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java=2012-07-07T05:19:39Z,9.8,3,sim,
+Compress,19,2013-05-26T17:28:17Z,2013-02-26T17:28:17Z,src/main/java/org/apache/commons/compress/archivers/zip/Zip64ExtendedInformationExtraField.java=2013-01-05T19:28:42Z,140.9,6,nao,fora da janela de 3 meses: Zip64ExtendedInformationExtraField.java
+Compress,20,2013-08-08T15:57:55Z,2013-05-08T15:57:55Z,src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveInputStream.java=2013-08-07T14:07:10Z,1.1,3,sim,
+Compress,21,2013-12-20T05:16:56Z,2013-09-20T05:16:56Z,src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZOutputFile.java=2013-12-07T16:03:54Z,12.6,3,sim,
+Compress,22,2014-01-20T05:20:29Z,2013-10-20T05:20:29Z,src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java=2013-08-07T14:15:45Z,165.6,6,nao,fora da janela de 3 meses: BZip2CompressorInputStream.java
+Compress,23,2014-01-20T13:26:08Z,2013-10-20T13:26:08Z,src/main/java/org/apache/commons/compress/archivers/sevenz/Coders.java=2013-10-15T11:49:44Z,97.1,6,nao,fora da janela de 3 meses: Coders.java
+Compress,24,2014-02-20T16:12:37Z,2013-11-20T16:12:37Z,src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java=2013-12-20T17:11:27Z,62.0,3,sim,
+Compress,27,2014-04-18T14:29:36Z,2014-01-18T14:29:36Z,src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java=2014-02-21T05:20:08Z,56.4,3,sim,
+Compress,28,2014-04-19T06:00:19Z,2014-01-19T06:00:19Z,src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveInputStream.java=2014-04-13T08:32:47Z,5.9,3,sim,
+Compress,31,2015-02-20T16:21:26Z,2014-11-20T16:21:26Z,src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java=2015-02-13T19:12:09Z,6.9,3,sim,
+Compress,32,2015-05-06T04:32:48Z,2015-02-06T04:32:48Z,src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveInputStream.java=2015-02-16T23:13:01Z,78.2,3,sim,
+Compress,34,2015-08-18T17:51:21Z,2015-05-18T17:51:21Z,src/main/java/org/apache/commons/compress/archivers/zip/X7875_NewUnix.java=2013-12-22T07:03:43Z,604.4,completa,nao,fora da janela de 3 meses: X7875_NewUnix.java
+Compress,35,2016-02-05T19:42:31Z,2015-11-05T19:42:31Z,src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java=2016-01-31T12:12:31Z,5.3,3,sim,
+Compress,37,2016-05-16T14:44:32Z,2016-02-16T14:44:32Z,src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveInputStream.java=2016-04-09T17:10:28Z,36.9,3,sim,
+Compress,38,2016-05-20T16:18:05Z,2016-02-20T16:18:05Z,src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveEntry.java=2016-04-09T17:10:28Z,41.0,3,sim,
+Compress,39,2016-06-07T00:40:58Z,2016-03-07T00:40:58Z,src/main/java/org/apache/commons/compress/utils/ArchiveUtils.java=2016-04-25T04:31:16Z,42.8,3,sim,
+Compress,40,2016-06-27T08:02:45Z,2016-03-27T08:02:45Z,src/main/java/org/apache/commons/compress/utils/BitInputStream.java=2016-04-09T16:04:17Z,78.7,3,sim,
+Compress,41,2016-12-09T21:42:17Z,2016-09-09T21:42:17Z,src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java=2016-10-07T16:18:13Z,63.2,3,sim,
+Compress,42,2017-01-14T14:12:06Z,2016-10-14T14:12:06Z,src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java=2016-12-20T13:36:10Z,25.0,3,sim,
+Compress,43,2017-05-22T13:57:19Z,2017-02-22T13:57:19Z,src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java=2017-05-22T13:21:54Z,0.0,3,sim,
+Compress,45,2017-06-17T19:46:53Z,2017-03-17T19:46:53Z,src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java=2017-06-17T19:46:53Z,0.0,3,sim,
+Compress,46,2017-07-04T06:51:32Z,2017-04-04T06:51:32Z,src/main/java/org/apache/commons/compress/archivers/zip/X5455_ExtendedTimestamp.java=2017-06-24T16:46:30Z,9.6,3,sim,
+Compress,47,2018-01-13T15:32:10Z,2017-10-13T15:32:10Z,src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java=2018-01-09T17:40:31Z,3.9,3,sim,

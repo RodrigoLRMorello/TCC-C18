@@ -1,0 +1,16 @@
+projeto,bug,janela,formula,linhas_no_ranking,posicao_otimista,posicao_media,posicao_pessimista,exam_otimista,exam_media,exam_pessimista
+Compress,17,completa,ochiai,135,76,85.0,94,0.562963,0.62963,0.696296
+Compress,17,completa,tarantula,135,76,85.0,94,0.562963,0.62963,0.696296
+Compress,17,completa,jaccard,135,76,85.0,94,0.562963,0.62963,0.696296
+Compress,17,12,ochiai,135,76,85.0,94,0.562963,0.62963,0.696296
+Compress,17,12,tarantula,135,76,85.0,94,0.562963,0.62963,0.696296
+Compress,17,12,jaccard,135,76,85.0,94,0.562963,0.62963,0.696296
+Compress,17,9,ochiai,135,76,85.0,94,0.562963,0.62963,0.696296
+Compress,17,9,tarantula,135,76,85.0,94,0.562963,0.62963,0.696296
+Compress,17,9,jaccard,135,76,85.0,94,0.562963,0.62963,0.696296
+Compress,17,6,ochiai,135,76,85.0,94,0.562963,0.62963,0.696296
+Compress,17,6,tarantula,135,76,85.0,94,0.562963,0.62963,0.696296
+Compress,17,6,jaccard,135,76,85.0,94,0.562963,0.62963,0.696296
+Compress,17,3,ochiai,79,44,52.0,60,0.325926,0.385185,0.444444
+Compress,17,3,tarantula,79,44,52.0,60,0.325926,0.385185,0.444444
+Compress,17,3,jaccard,79,44,52.0,60,0.325926,0.385185,0.444444
