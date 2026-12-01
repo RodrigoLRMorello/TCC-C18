@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Projeto de formatura da Poli-USP sobre janelas temporais em cobertura de código, teste de mutação e localização de defeitos.">
+  <title>Avaliação temporal de repositórios de software para tarefas automatizadas de teste e depuração</title>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <p class="brand"><span class="brand-mark">C18</span> TCC Poli-USP</p>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Projeto de Formatura · 2026</p>
+          <h1>Avaliação temporal de repositórios de software para tarefas automatizadas de teste e depuração</h1>
+        </div>
+        <figure class="window-figure">
+          <figcaption>Janelas de análise <span>Histórico do repositório</span></figcaption>
+          <ol class="window-stack">
+            <li class="window-all">Escopo completo</li>
+            <li class="window-12">12 meses</li>
+            <li class="window-9">9 meses</li>
+            <li class="window-6">6 meses</li>
+            <li class="window-3">3 meses</li>
+          </ol>
+          <p class="window-anchor">t₀ · commit de referência</p>
+          <p class="window-note">As quatro janelas terminam no mesmo commit. Cada uma seleciona os arquivos de produção modificados dentro do período.</p>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-white" id="method">
+      <div class="wrap two-columns">
+        <div class="prose">
+          <h2>Como o recorte foi testado</h2>
+          <p>O estudo usa o histórico de repositórios abertos em Java e Python. Em cada trilha, as quatro janelas são comparadas com o escopo completo da mesma versão de referência.</p>
+          <p>Quando um arquivo entra no recorte, todo o seu conteúdo na versão de referência entra na análise. O filtro restringe a medição na cobertura, os pontos de geração de mutantes na mutação e os elementos da lista de suspeitos na localização de defeitos.</p>
+        </div>
+        <aside class="callout">
+          <h3>Por que olhar para o histórico?</h3>
+          <p>Em projetos grandes, medir testes e investigar falhas pode exigir a análise de muito código. O histórico de alterações permite concentrar essa análise em uma parte identificável do projeto e medir quanta informação o recorte deixa de fora.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section wrap">
+      <div class="section-head">
+        <h2>Resultados por trilha</h2>
+        <p>As quatro janelas são comparadas com o escopo completo em cobertura de código, teste de mutação e localização de defeitos.</p>
+      </div>
+
+      <section class="track">
+        <header class="track-header">
+          <h3>Cobertura de código</h3>
+          <p class="track-intro">Quanto código deixa de ser medido quando a cobertura é calculada apenas para os arquivos modificados recentemente?</p>
+          <ul class="track-meta">
+            <li><strong>39 projetos</strong> · 22 Java e 17 Python</li>
+            <li><strong>Ferramentas</strong> · JaCoCo e coverage.py</li>
+          </ul>
+        </header>
+
+        <div class="track-block">
+          <div class="section-head">
+            <h4>O recorte reduz o volume medido</h4>
+            <p>Na janela de 3 meses, a redução mediana de linhas executáveis foi de 44,6% em Java e 28,4% em Python. A diferença mediana de cobertura de linhas foi de +0,13 e +0,51 ponto percentual, respectivamente.</p>
+          </div>
+          <figure class="figure-panel">
+            <h5>Redução mediana de linhas executáveis</h5>
+            <div class="bar-sets">
+              <div class="bar-set java">
+                <p class="bar-language">Java</p>
+                <div class="bar-label"><span>3 meses</span><meter min="0" max="50" value="44.6" aria-hidden="true"></meter><span>44,6%</span></div>
+                <div class="bar-label"><span>6 meses</span><meter min="0" max="50" value="12.3" aria-hidden="true"></meter><span>12,3%</span></div>
+                <div class="bar-label"><span>9 meses</span><meter min="0" max="50" value="8.8" aria-hidden="true"></meter><span>8,8%</span></div>
+                <div class="bar-label"><span>12 meses</span><meter min="0" max="50" value="5.4" aria-hidden="true"></meter><span>5,4%</span></div>
+              </div>
+              <div class="bar-set python">
+                <p class="bar-language">Python</p>
+                <div class="bar-label"><span>3 meses</span><meter min="0" max="50" value="28.4" aria-hidden="true"></meter><span>28,4%</span></div>
+                <div class="bar-label"><span>6 meses</span><meter min="0" max="50" value="14.2" aria-hidden="true"></meter><span>14,2%</span></div>
+                <div class="bar-label"><span>9 meses</span><meter min="0" max="50" value="6.9" aria-hidden="true"></meter><span>6,9%</span></div>
+                <div class="bar-label"><span>12 meses</span><meter min="0" max="50" value="2.4" aria-hidden="true"></meter><span>2,4%</span></div>
+              </div>
+            </div>
+            <figcaption class="figure-caption">Percentual de linhas executáveis retiradas da medição em relação ao escopo completo. Escala de 0% a 50% nos dois painéis.</figcaption>
+          </figure>
+          <details class="table-block">
+            <summary>Ver dados das quatro janelas</summary>
+            <p class="table-hint">Deslize a tabela para ver todas as colunas.</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Redução de escopo e diferença na cobertura de linhas. Medianas por linguagem e janela.">
+              <table>
+                <caption>Redução de escopo e diferença na cobertura de linhas. Medianas por linguagem e janela.</caption>
+                <thead>
+                  <tr><th scope="col">Linguagem e janela</th><th scope="col">Menos arquivos</th><th scope="col">Menos linhas executáveis</th><th scope="col">Diferença de cobertura</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Java · 3 meses</th><td>71,6%</td><td>44,6%</td><td>+0,13 p.p.</td></tr>
+                  <tr><th scope="row">Java · 6 meses</th><td>46,7%</td><td>12,3%</td><td>+0,08 p.p.</td></tr>
+                  <tr><th scope="row">Java · 9 meses</th><td>37,4%</td><td>8,8%</td><td>+0,19 p.p.</td></tr>
+                  <tr><th scope="row">Java · 12 meses</th><td>30,7%</td><td>5,4%</td><td>+0,15 p.p.</td></tr>
+                  <tr><th scope="row">Python · 3 meses</th><td>57,7%</td><td>28,4%</td><td>+0,51 p.p.</td></tr>
+                  <tr><th scope="row">Python · 6 meses</th><td>44,7%</td><td>14,2%</td><td>+0,51 p.p.</td></tr>
+                  <tr><th scope="row">Python · 9 meses</th><td>38,5%</td><td>6,9%</td><td>+0,01 p.p.</td></tr>
+                  <tr><th scope="row">Python · 12 meses</th><td>35,1%</td><td>2,4%</td><td>+0,01 p.p.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+
+        <div class="track-block two-columns case-section">
+          <div class="prose">
+            <p class="eyebrow">Caso ilustrativo</p>
+            <h4>Pydantic</h4>
+            <dl class="case-metrics">
+              <div><dt>Escopo completo</dt><dd>69,31%</dd></div>
+              <div><dt>Janela de 3 meses</dt><dd>85,71%</dd></div>
+              <div><dt>Código fora da janela</dt><dd>43,08%</dd></div>
+            </dl>
+            <p>O recorte deixou de fora quase todo o pacote que mantém a versão anterior da biblioteca. Por isso, o percentual medido nos arquivos recentes ficou bem acima do percentual do projeto completo.</p>
+          </div>
+          <aside class="callout">
+            <h4>O que a medição compara</h4>
+            <p>A mesma suíte de testes é executada em todas as condições do projeto. A janela determina quais arquivos entram na medição. Como o percentual de cobertura é calculado sobre as linhas da própria condição, a composição do recorte afeta o resultado.</p>
+          </aside>
+        </div>
+
+        <div class="track-block prose">
+          <h4>Como ler as medianas</h4>
+          <p>Em 3 meses, entre os 16 projetos com diferença de pelo menos 1 ponto percentual, 15 tiveram cobertura de linhas maior na janela. Os resultados são resumidos por linguagem porque as duas ferramentas definem linhas executáveis e ramos de formas diferentes.</p>
+        </div>
+      </section>
+
+      <section class="track">
+        <header class="track-header">
+          <h3>Teste de mutação</h3>
+          <p class="track-intro">Quanto tempo se economiza ao introduzir pequenas alterações apenas nos arquivos recentes, e quantos mutantes da análise completa permanecem na janela?</p>
+          <ul class="track-meta">
+            <li><strong>16 projetos</strong> · 10 Java e 6 Python · recorte de 29/11/2026</li>
+            <li><strong>Ferramentas</strong> · PIT e Cosmic Ray</li>
+          </ul>
+        </header>
+
+        <div class="track-block">
+          <div class="section-head">
+            <h4>A maior economia mediana ocorreu em 3 meses</h4>
+            <p>Nessa janela, a análise foi mais rápida em todos os dez projetos Java e em cinco dos seis Python. Em Java, ampliar a janela para 6 meses elevou a retenção mediana de mutantes detectados de 74,2% para 94,0%, com economia mediana de 10,4%.</p>
+          </div>
+          <figure class="figure-panel">
+            <h5>Economia mediana de tempo</h5>
+            <div class="bar-sets">
+              <div class="bar-set java">
+                <p class="bar-language">Java</p>
+                <div class="bar-label"><span>3 meses</span><meter min="0" max="20" value="16.4" aria-hidden="true"></meter><span>16,4%</span></div>
+                <div class="bar-label"><span>6 meses</span><meter min="0" max="20" value="10.4" aria-hidden="true"></meter><span>10,4%</span></div>
+                <div class="bar-label"><span>9 meses</span><meter min="0" max="20" value="3.9" aria-hidden="true"></meter><span>3,9%</span></div>
+                <div class="bar-label"><span>12 meses</span><meter min="0" max="20" value="2.3" aria-hidden="true"></meter><span>2,3%</span></div>
+              </div>
+              <div class="bar-set python">
+                <p class="bar-language">Python</p>
+                <div class="bar-label"><span>3 meses</span><meter min="0" max="20" value="6.6" aria-hidden="true"></meter><span>6,6%</span></div>
+                <div class="bar-label"><span>6 meses</span><meter min="0" max="20" value="1.9" aria-hidden="true"></meter><span>1,9%</span></div>
+                <div class="bar-label"><span>9 meses</span><meter min="0" max="20" value="0.8" aria-hidden="true"></meter><span>0,8%</span></div>
+                <div class="bar-label"><span>12 meses</span><meter min="0" max="20" value="0.8" aria-hidden="true"></meter><span>0,8%</span></div>
+              </div>
+            </div>
+            <figcaption class="figure-caption">Redução percentual do tempo em relação ao escopo completo de cada projeto. Escala de 0% a 20% nos dois painéis.</figcaption>
+          </figure>
+          <details class="table-block">
+            <summary>Ver economia e retenção nas quatro janelas</summary>
+            <p class="table-hint">Deslize a tabela para ver todas as colunas.</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Economia de tempo e retenção de mutantes. Medianas por linguagem e janela.">
+              <table>
+                <caption>Economia de tempo e retenção de mutantes. Medianas por linguagem e janela.</caption>
+                <thead>
+                  <tr><th scope="col">Linguagem e janela</th><th scope="col">Economia de tempo</th><th scope="col">Projetos mais rápidos</th><th scope="col">Retenção de mortos</th><th scope="col">Retenção de sobreviventes</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Java · 3 meses</th><td>16,4%</td><td>10/10</td><td>74,2%</td><td>77,0%</td></tr>
+                  <tr><th scope="row">Java · 6 meses</th><td>10,4%</td><td>7/10</td><td>94,0%</td><td>96,1%</td></tr>
+                  <tr><th scope="row">Java · 9 meses</th><td>3,9%</td><td>7/10</td><td>95,4%</td><td>98,1%</td></tr>
+                  <tr><th scope="row">Java · 12 meses</th><td>2,3%</td><td>6/10</td><td>97,5%</td><td>98,4%</td></tr>
+                  <tr><th scope="row">Python · 3 meses</th><td>6,6%</td><td>5/6</td><td>94,1%</td><td>95,7%</td></tr>
+                  <tr><th scope="row">Python · 6 meses</th><td>1,9%</td><td>4/6</td><td>97,2%</td><td>98,5%</td></tr>
+                  <tr><th scope="row">Python · 9 meses</th><td>0,8%</td><td>3/6</td><td>99,7%</td><td>99,7%</td></tr>
+                  <tr><th scope="row">Python · 12 meses</th><td>0,8%</td><td>3/6</td><td>99,8%</td><td>99,7%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+
+        <div class="track-block two-columns case-section">
+          <div class="prose">
+            <p class="eyebrow">Caso ilustrativo · janela de 3 meses</p>
+            <h4>Spring Session</h4>
+            <dl class="case-metrics">
+              <div><dt>Economia de tempo</dt><dd>56,6%</dd></div>
+              <div><dt>Retenção de mortos</dt><dd>26,3%</dd></div>
+              <div><dt>Retenção de sobreviventes</dt><dd>23,0%</dd></div>
+            </dl>
+            <p>No módulo Core, a execução ficou mais curta e o recorte deixou de incluir cerca de três quartos dos mutantes das duas categorias da análise completa.</p>
+          </div>
+          <aside class="callout">
+            <h4>O que é um mutante?</h4>
+            <p>É uma versão do programa com uma pequena alteração, como a troca de um operador de comparação. Se um teste detecta a alteração, o mutante é chamado de morto. A retenção mede quantos mutantes de uma categoria da referência foram gerados novamente no recorte.</p>
+          </aside>
+        </div>
+
+        <div class="track-block prose">
+          <h4>O que os tempos representam</h4>
+          <p>Foram analisadas 16 coletas aceitas no recorte apresentado na monografia. Cada conjunto distinto com arquivos elegíveis foi executado uma vez. Assim, os tempos descrevem as execuções observadas. A variabilidade entre repetições permanece desconhecida.</p>
+          <details class="table-block">
+            <summary>Ver economia e retenção por projeto</summary>
+            <figure class="expanded-figure">
+              <a href="assets/mutation-time-retention.png">
+                <img class="figure-image" src="assets/mutation-time-retention.png" alt="Quatro diagramas de dispersão cruzam economia de tempo e retenção. Janelas com economia semelhante podem ter retenções diferentes, tanto para mutantes mortos como para sobreviventes." loading="lazy">
+              </a>
+              <figcaption class="figure-caption">Cada ponto representa um projeto em uma janela. No eixo horizontal, valores negativos indicam que a execução demorou mais. A linha pontilhada horizontal marca 95% de retenção. Gráfico da monografia. Selecione a imagem para ampliar.</figcaption>
+            </figure>
+          </details>
+        </div>
+      </section>
+
+      <section class="track">
+        <header class="track-header">
+          <h3>Localização de defeitos</h3>
+          <p class="track-intro">Com o ranking restrito aos arquivos recentes, o defeito continua visível e aparece mais perto do topo?</p>
+          <ul class="track-meta">
+            <li><strong>Java</strong> · Defects4J</li>
+            <li><strong>Python</strong> · BugsInPy</li>
+            <li><strong>Ranking</strong> · fórmula Ochiai</li>
+          </ul>
+        </header>
+
+        <div class="track-block">
+          <div class="section-head">
+            <h4>O defeito fica dentro da janela?</h4>
+            <p>Uma janela só inclui o defeito quando todos os arquivos conhecidos como envolvidos na correção estão no recorte. A inclusão é calculada sobre 211 candidatos Java e 95 candidatos Python.</p>
+          </div>
+          <figure class="figure-panel">
+            <h5>Candidatos com o defeito dentro da janela</h5>
+            <div class="bar-sets">
+              <div class="bar-set java">
+                <p class="bar-language">Java</p>
+                <div class="bar-label"><span>3 meses</span><meter min="0" max="100" value="55.9" aria-hidden="true"></meter><span>55,9%</span></div>
+                <div class="bar-label"><span>6 meses</span><meter min="0" max="100" value="71.1" aria-hidden="true"></meter><span>71,1%</span></div>
+                <div class="bar-label"><span>9 meses</span><meter min="0" max="100" value="81.5" aria-hidden="true"></meter><span>81,5%</span></div>
+                <div class="bar-label"><span>12 meses</span><meter min="0" max="100" value="87.2" aria-hidden="true"></meter><span>87,2%</span></div>
+              </div>
+              <div class="bar-set python">
+                <p class="bar-language">Python</p>
+                <div class="bar-label"><span>3 meses</span><meter min="0" max="100" value="75.8" aria-hidden="true"></meter><span>75,8%</span></div>
+                <div class="bar-label"><span>6 meses</span><meter min="0" max="100" value="89.5" aria-hidden="true"></meter><span>89,5%</span></div>
+                <div class="bar-label"><span>9 meses</span><meter min="0" max="100" value="93.7" aria-hidden="true"></meter><span>93,7%</span></div>
+                <div class="bar-label"><span>12 meses</span><meter min="0" max="100" value="95.8" aria-hidden="true"></meter><span>95,8%</span></div>
+              </div>
+            </div>
+            <figcaption class="figure-caption">A inclusão cresce à medida que se amplia o período observado. Escala de 0% a 100% nos dois painéis.</figcaption>
+          </figure>
+        </div>
+
+        <div class="track-block">
+          <div class="section-head">
+            <h4>Quando o defeito entra, ele sobe no ranking?</h4>
+            <p>Foi possível avaliar a posição em 103 bugs Java e 56 Python que passaram pelas etapas de seleção e execução. A janela de 3 meses fez o defeito subir em 40 desses casos em Java e em 15 em Python.</p>
+          </div>
+          <figure class="figure-panel">
+            <h5>Bugs analisados em que o defeito sobe</h5>
+            <div class="bar-sets">
+              <div class="bar-set java">
+                <p class="bar-language">Java</p>
+                <div class="bar-label"><span>3 meses</span><meter min="0" max="50" value="38.83495145631068" aria-hidden="true"></meter><span>38,8%</span></div>
+                <div class="bar-label"><span>6 meses</span><meter min="0" max="50" value="29.12621359223301" aria-hidden="true"></meter><span>29,1%</span></div>
+                <div class="bar-label"><span>9 meses</span><meter min="0" max="50" value="24.271844660194176" aria-hidden="true"></meter><span>24,3%</span></div>
+                <div class="bar-label"><span>12 meses</span><meter min="0" max="50" value="20.388349514563107" aria-hidden="true"></meter><span>20,4%</span></div>
+              </div>
+              <div class="bar-set python">
+                <p class="bar-language">Python</p>
+                <div class="bar-label"><span>3 meses</span><meter min="0" max="50" value="26.785714285714285" aria-hidden="true"></meter><span>26,8%</span></div>
+                <div class="bar-label"><span>6 meses</span><meter min="0" max="50" value="19.642857142857142" aria-hidden="true"></meter><span>19,6%</span></div>
+                <div class="bar-label"><span>9 meses</span><meter min="0" max="50" value="16.071428571428573" aria-hidden="true"></meter><span>16,1%</span></div>
+                <div class="bar-label"><span>12 meses</span><meter min="0" max="50" value="8.928571428571429" aria-hidden="true"></meter><span>8,9%</span></div>
+              </div>
+            </div>
+            <figcaption class="figure-caption">Percentual calculado sobre os bugs analisados que têm ranking e defeito elegível. Escala de 0% a 50% nos dois painéis.</figcaption>
+          </figure>
+          <details class="table-block">
+            <summary>Ver os dados e as bases de comparação</summary>
+            <p class="table-hint">Deslize a tabela para ver todas as colunas.</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Inclusão entre candidatos e subida no ranking entre bugs analisados.">
+              <table>
+                <caption>Inclusão entre candidatos e subida no ranking entre bugs analisados.</caption>
+                <thead>
+                  <tr><th scope="col">Janela</th><th scope="col">Inclusão Java</th><th scope="col">Inclusão Python</th><th scope="col">Sobem em Java</th><th scope="col">Sobem em Python</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">3 meses</th><td>55,9% de 211</td><td>75,8% de 95</td><td>40 de 103</td><td>15 de 56</td></tr>
+                  <tr><th scope="row">6 meses</th><td>71,1% de 211</td><td>89,5% de 95</td><td>30 de 103</td><td>11 de 56</td></tr>
+                  <tr><th scope="row">9 meses</th><td>81,5% de 211</td><td>93,7% de 95</td><td>25 de 103</td><td>9 de 56</td></tr>
+                  <tr><th scope="row">12 meses</th><td>87,2% de 211</td><td>95,8% de 95</td><td>21 de 103</td><td>5 de 56</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+
+        <div class="track-block two-columns case-section">
+          <div class="prose">
+            <p class="eyebrow">Caso ilustrativo · janela de 3 meses</p>
+            <h4>JacksonDatabind-12</h4>
+            <dl class="case-metrics">
+              <div><dt>Linhas no ranking</dt><dd>2.097 para 92</dd></div>
+              <div><dt>Posição do defeito</dt><dd>214 para 36</dd></div>
+            </dl>
+            <p>Com a remoção de muitos trechos que competiam com o defeito, o local conhecido da falha apareceu mais cedo na lista. Em outros bugs, o filtro manteve a posição quando removeu apenas trechos abaixo do defeito.</p>
+          </div>
+          <aside class="callout">
+            <h4>Como o ranking é filtrado</h4>
+            <p>A localização baseada em espectro usa testes aprovados e reprovados para atribuir notas de suspeição. O ranking é calculado uma vez por bug. O filtro remove os trechos de arquivos fora da janela e mantém as notas dos que restam. O ganho observado se refere à posição na lista e ao possível esforço de inspeção.</p>
+          </aside>
+        </div>
+
+        <div class="track-block prose">
+          <h4>O que o histórico revela</h4>
+          <p>A data da última alteração descreve o arquivo. A linha onde está o defeito pode ser mais antiga. Em Java, o ranking usa linhas como unidade. Em Python, usa comandos.</p>
+        </div>
+      </section>
+    </section>
+
+    <section class="section section-white">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Discussão integrada</h2>
+          <p>O princípio é comum às três trilhas. O que muda é a unidade em que o ganho aparece e a informação que fica fora da análise.</p>
+        </div>
+        <div class="discussion-grid">
+          <article class="discussion-row">
+            <h3>Cobertura</h3>
+            <p><strong>Ganho observado</strong> Menos linhas executáveis medidas. Na janela de 3 meses, a cobertura de linhas do recorte ficou próxima da cobertura completa na maioria dos projetos.</p>
+            <p><strong>Informação que fica de fora</strong> A cobertura dos arquivos antigos. No Pydantic, a janela deixou de fora uma parte do código com cobertura menor.</p>
+          </article>
+          <article class="discussion-row">
+            <h3>Mutação</h3>
+            <p><strong>Ganho observado</strong> A janela de 3 meses apresentou a maior economia mediana de tempo nas duas linguagens. O ganho variou entre os projetos.</p>
+            <p><strong>Informação que fica de fora</strong> Os mutantes que só seriam gerados no código excluído. Em Java, ampliar para 6 meses elevou a retenção mediana dos mutantes detectados de 74,2% para 94,0%.</p>
+          </article>
+          <article class="discussion-row">
+            <h3>Localização de defeitos</h3>
+            <p><strong>Ganho observado</strong> Ao remover trechos do ranking, o filtro pode aproximar o defeito do topo. A posição funciona como uma estimativa do esforço de inspeção.</p>
+            <p><strong>Informação que fica de fora</strong> Defeitos em arquivos antigos podem desaparecer do ranking filtrado. Nas duas linguagens, mais candidatos ficaram dentro da janela de 12 meses do que na de 3 meses.</p>
+          </article>
+        </div>
+        <div class="two-columns discussion-context">
+          <div class="prose">
+            <h3>Como interpretar os ganhos</h3>
+            <p>O estudo mede volume de código na cobertura, duração no teste de mutação e posição no ranking na localização de defeitos. Essas medidas respondem a perguntas diferentes e cada uma deve ser interpretada na sua própria unidade.</p>
+            <p>A comparação usa condições de referência de cada projeto ou bug. Variações entre projetos, ferramentas, configurações e conjuntos de defeitos influenciam os resultados. Na mutação, uma execução por conjunto de arquivos permite relatar o tempo observado, com variabilidade entre repetições ainda desconhecida.</p>
+          </div>
+          <aside class="callout">
+            <h3>Qual janela escolher?</h3>
+            <p>Uma janela curta dá prioridade ao código recente. Uma janela mais longa cobre mais do histórico. A escolha depende de quanto se pretende poupar tempo de mutação, concentrar a cobertura nos arquivos alterados ou preservar possíveis locais de defeito.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="materials">
+      <div class="wrap two-columns">
+        <div class="prose">
+          <h2>Equipe</h2>
+          <p>Nicholas Sasaki Ogata<br>Rodrigo Leal Reis Morello<br>Vitor Thompson Borges</p>
+          <p>Orientação do Prof. Dr. Higor Amario de Souza<br>Departamento de Engenharia de Computação e Sistemas Digitais · Escola Politécnica da USP</p>
+        </div>
+        <div class="prose">
+          <h2>Materiais</h2>
+          <p>Síntese elaborada a partir do banner, do press release e dos resultados por trilha descritos no capítulo de resultados da monografia.</p>
+          <ul class="resource-list">
+            <li><a href="materials/banner.pdf">Banner do projeto (PDF)</a></li>
+            <li><a href="materials/press-release.pdf">Press release (PDF)</a></li>
+            <li><a href="https://github.com/RodrigoLRMorello/TCC-C18">Código e dados no GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Projeto de Formatura 2026 · Engenharia de Computação · Poli-USP</p>
+    </div>
+  </footer>
+</body>
+</html>

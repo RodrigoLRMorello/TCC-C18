@@ -1,7 +1,5 @@
 # Project Methodology and Progress
 
-> Prefer the HTML version for day-to-day reading: [`website/methodology-and-progress.html`](../../website/methodology-and-progress.html).
-
 This document records, incrementally, the methodology adopted in the project and what has been completed so far. The intention is to keep this material as a living document throughout the TCC development, adding new stages, decisions, partial results, and process adjustments as the project evolves.
 
 ## Purpose of this document

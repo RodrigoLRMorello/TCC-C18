@@ -5,20 +5,11 @@
 
 > This is the primary documentation in English. Para a versão deste documento em Português, acesse o [README.pt-BR.md](README.pt-BR.md).
 
-Developer-facing HTML documentation lives in:
-* [`website/index.html`](website/index.html)
-* [`dashboard/index.html`](dashboard/index.html)
-* [`website/methodology-and-progress.html`](website/methodology-and-progress.html)
-* [`website/temporal-analysis-pilot.html`](website/temporal-analysis-pilot.html)
-* [`website/data-collection-pipeline.html`](website/data-collection-pipeline.html)
-
-Serve the repository root over HTTP to let the dashboard poll the current CSV files. Both validation scripts update
-the bundled snapshot automatically after saving results. Run `python tools/repository-screening/commands/generate-dashboard-data.py` to regenerate
-it manually when needed.
+The [project website](project-site/index.html) presents the study and its results. The [documentation index](docs/README.md) covers the research methodology, experiment protocols, and operational guides. The [data guide](data/README.md) explains where to find experimental results and evidence. The [screening dashboard guide](dashboard/README.md) explains how to browse the candidate dataset.
 
 This repository contains the ongoing development, automated pipelines, and predictive models for our Graduation Project (TCC) in Computer Engineering at the Escola Politécnica of the University of São Paulo (USP).
 
-The current Python implementation under [`tools/repository-screening/`](tools/repository-screening/) is auxiliary research tooling used to construct the dataset. It is not the implementation of the main temporal-analysis experiments. The integrated temporal-analysis pilot under `tools/temporal-analysis/` is historical for mutation. The active mutation front is independent under `tools/mutation-analysis/`; its [current status](docs/tracks/mutation/status-pt-br.md) separates implementation evidence from incomplete real qualification. Research data, human-maintained documentation, the static website, and the dashboard are kept in `data/`, `docs/`, `website/`, and `dashboard/` respectively.
+The [repository screening tool](tools/repository-screening/) builds the candidate dataset. The [temporal-analysis pilot](docs/methodology/temporal-analysis-pilot-pt-br.md) documents an earlier experimental design. The [mutation analysis tool](tools/mutation-analysis/) implements the independent Java and Python experiments.
 
 ---
 
@@ -71,7 +62,7 @@ Evaluates the quality and robustness of an existing test suite by injecting smal
 * **Java Framework:** `pitest`.
 * **Python Tool:** Cosmic Ray 8.7.0. MutPy belongs to the historical pilot.
 
-The independent mutation implementation is in [`tools/mutation-analysis/`](tools/mutation-analysis/), with PIT 1.24.0 for Java and direct Git temporal extraction. See the [current track status](docs/tracks/mutation/status-pt-br.md): M16 remains blocked; implementation and fixture evidence do not establish scientific qualification.
+The independent mutation implementation is in [`tools/mutation-analysis/`](tools/mutation-analysis/), with PIT 1.24.0 for Java and direct Git temporal extraction. The [campaign tracker](docs/tracks/mutation/controle-projetos-pt-br.md) records qualification, collection, scientific acceptance, and local import for each project.
 
 ### D. Mining Software Repositories (MSR)
 * **Framework:** `PyDriller` (Python). Used to clone repositories and programmatically extract structured Git metadata, including commit hashes, timestamps, authors, modified files, and lines added/deleted. This framework handles the segmentation of code into different time windows.
